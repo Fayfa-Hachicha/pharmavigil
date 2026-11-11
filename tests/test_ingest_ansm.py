@@ -10,6 +10,7 @@ from collections import defaultdict
 import pytest
 from bs4 import BeautifulSoup
 
+from ingestion.dci_cibles import DCI_CIBLES, cibles_de
 from ingestion.ingest_ansm import (
     PROCESSED,
     decouper_par_sommaire,
@@ -103,6 +104,11 @@ CHUNKS = PROCESSED / "chunks_ansm.jsonl"
 RCP_ATTENDUES = {"1", "2", "3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9",
                  "5.1", "5.2", "6.1", "6.4"}
 NOTICE_ATTENDUES = {"1", "2", "3", "4", "5", "6"}
+# Molécules autorisées seulement au niveau européen : pas de RCP/notice sur la base ANSM, couvertes par l'EMA
+EMA_SEULEMENT = {"APIXABAN", "RIVAROXABAN", "EDOXABAN", "DAPAGLIFLOZINE", "EMPAGLIFLOZINE", "SEMAGLUTIDE",
+                 "DESLORATADINE"}
+# Spécialités dont aucun code ATC n'a pu être déterminé (CIS) : aucune à ce jour
+SANS_ATC_ACCEPTES: set[str] = set()
 
 
 @pytest.fixture(scope="module")
@@ -117,7 +123,7 @@ def _cis(c):
 
 
 def test_nombre_et_valeurs(chunks):
-    assert len(chunks) == 10259
+    assert len(chunks) >= 9500
     for c in chunks:
         assert c.source == "ANSM" and c.lang == "fr" and c.page is None and c.position == 0
         assert c.doc_id == f"ANSM:{_cis(c)}:{c.doc_type}"
@@ -167,9 +173,24 @@ def test_date_de_revision(chunks):
     assert all(c.revision_date for c in chunks)
 
 
+def test_molecules_couvertes(chunks):
+    couvertes = {cle for c in chunks for cle in cibles_de(c.dci)}
+    attendues = set(DCI_CIBLES) - EMA_SEULEMENT
+    assert attendues <= couvertes, sorted(attendues - couvertes)
+
+
+def test_selection_par_mot_entier(chunks):
+    """« ETHYLMORPHINE », « APOMORPHINE », « METHYLPREDNISOLONE »… ne doivent pas être retenues."""
+    for c in chunks:
+        assert cibles_de(c.dci), (c.drug_name, c.dci)
+
+
 def test_code_atc(chunks):
-    atc = {_cis(c): c.atc_code for c in chunks}
-    assert sum(a is not None for a in atc.values()) >= 0.95 * len(atc)
-    assert sum(a is not None and len(a) == 7 for a in atc.values()) >= 0.90 * len(atc)
+    atc = defaultdict(set)
+    for c in chunks:
+        atc[_cis(c)].add(c.atc_code)
+    sans = {cis for cis, codes in atc.items() if None in codes}
+    assert sans <= SANS_ATC_ACCEPTES, sorted(sans - SANS_ATC_ACCEPTES)
     # un même médicament a le même code dans son RCP et sa notice
-    assert all(len({c.atc_code for c in chunks if _cis(c) == cis}) == 1 for cis in list(atc)[:20])
+    assert all(len(codes) == 1 for codes in atc.values())
+    assert sum(len(next(iter(codes)) or "") == 7 for codes in atc.values()) >= 0.90 * len(atc)

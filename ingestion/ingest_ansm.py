@@ -18,7 +18,7 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-from ingestion.dci_cibles import DCI_CIBLES  # dictionnaire FR -> EN
+from ingestion.dci_cibles import cibles_de
 from ingestion.schema import Chunk, assembler, ecrire_jsonl
 
 # Chemins construits à partir de la racine du projet (indépendants du dossier courant)
@@ -53,12 +53,12 @@ def selectionner() -> pd.DataFrame:
     spec = spec.merge(dci, on="cis", how="left")
     spec = spec[spec["commercialisation"].str.contains("Commercialis", na=False)]
 
-    motif = "|".join(DCI_CIBLES)
-    sel = spec[spec["dci"].str.contains(motif, na=False, regex=True)]
-    # une seule spécialité par (DCI, forme) pour éviter des dizaines de génériques identiques
+    # molécules cibles trouvées par mot entier (« ETHYLMORPHINE » ne compte pas pour « MORPHINE »)
+    sel = spec.assign(cible=spec["dci"].fillna("").apply(lambda d: " + ".join(cibles_de(d))))
+    sel = sel[sel["cible"] != ""]
+    # une seule spécialité par (molécules cibles, forme) pour éviter des dizaines de génériques identiques
     # (les sels s'écrivent de plusieurs façons : "BESILATE D'AMLODIPINE" / "AMLODIPINE (BESILATE D')",
     #  donc on regroupe sur les molécules cibles trouvées, pas sur le texte brut de la DCI)
-    sel = sel.assign(cible=sel["dci"].apply(lambda d: " + ".join(m for m in DCI_CIBLES if m in d)))
     return sel.drop_duplicates(subset=["cible", "forme"]).reset_index(drop=True)
 
 
