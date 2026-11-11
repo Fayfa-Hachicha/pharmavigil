@@ -1,0 +1,335 @@
+"""
+Ingestion des « Product information » de l'EMA (PDF des EPAR : annexe I = RCP, annexe IIIB = notice).
+
+Entrées : data/sources/ema/<produit>-epar-product-information_<fr|en>.pdf
+          data/sources/ema/medicines-output-medicines-report_en.xlsx (URL EPAR, DCI, code ATC)
+À lancer depuis la racine du dépôt :
+    python -m ingestion.ingest_ema
+Sortie :
+  data/processed/chunks_ema.jsonl      un passage par rubrique numérotée, au format ingestion.schema.Chunk
+
+Structure d'un PDF : ANNEXE I (un ou plusieurs RCP, un par présentation, chacun recommençant à « 1. »),
+ANNEXE II (conditions de l'AMM, ignorée), ANNEXE III = A. ÉTIQUETAGE (ignoré) puis B. NOTICE (une ou
+plusieurs notices, chacune commençant par « Notice : Information du patient »).
+Un titre de rubrique est une ligne en gras : soit le numéro seul (« 4.8 ») suivi de l'intitulé en gras
+sur la ou les lignes suivantes, soit « 1. Qu'est-ce que … » sur une seule ligne. Le sommaire en tête de
+notice n'est pas en gras, il n'est donc pas pris pour des titres.
+"""
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import pandas as pd
+import pymupdf
+
+from ingestion.dci_cibles import DCI_CIBLES
+from ingestion.ingest_ansm import extraire_atc
+from ingestion.schema import Chunk, assembler, ecrire_jsonl
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+SRC = DATA / "sources" / "ema"
+PROCESSED = DATA / "processed"
+RAPPORT_EMA = SRC / "medicines-output-medicines-report_en.xlsx"
+EPAR_URL = "https://www.ema.europa.eu/en/medicines/human/EPAR/{slug}"
+NOM_PDF = re.compile(r"^(?P<slug>[a-z0-9-]+)-epar-product-information_(?P<lang>fr|en)\.pdf$")
+
+NUM_SEUL = re.compile(r"^(\d{1,2}(?:\.\d{1,2})?)\.?$")             # « 4.8 », « 1. »
+NUM_TITRE = re.compile(r"^(\d{1,2}(?:\.\d{1,2})?)\.?\s+(\S.*)$")     # « 1. Qu'est-ce que … »
+PUCES = {"-", "–", "•", "o", "▪", "·"}
+PREAMBULE = "Préambule"
+
+# Intitulés imposés par le gabarit QRD de l'EMA (FR | EN), comparés sans accents ni majuscules.
+# Ils évitent de prendre pour des titres les cellules en gras des tableaux (« 1 » + « mg »).
+INTITULES = {
+    "rcp": {
+        "1": r"denomination|name of the medicinal", "2": r"composition", "3": r"forme pharm|pharmaceutical form",
+        "4": r"donnees cliniques|clinical particulars", "4.1": r"indications", "4.2": r"posologie|posology",
+        "4.3": r"contre-?indications|contraindications", "4.4": r"mises? en garde|special warnings",
+        "4.5": r"interactions", "4.6": r"fertilite|grossesse|fertility|pregnancy",
+        "4.7": r"aptitude a conduire|ability to drive", "4.8": r"effets indesirables|undesirable effects",
+        "4.9": r"surdosage|overdose", "5": r"proprietes pharmacologiques|pharmacological properties",
+        "5.1": r"pharmacodynamique|pharmacodynamic", "5.2": r"pharmacocinetique|pharmacokinetic",
+        "5.3": r"preclinique|preclinical", "6": r"donnees pharmaceutiques|pharmaceutical particulars",
+        "6.1": r"excipients", "6.2": r"incompatibilit", "6.3": r"duree de conservation|shelf life",
+        "6.4": r"precautions particulieres de conservation|precautions for storage",
+        "6.5": r"nature et contenu|nature and contents", "6.6": r"elimination|disposal",
+        "7": r"titulaire|marketing authorisation holder", "8": r"numero|marketing authorisation number",
+        "9": r"premiere autorisation|first authorisation", "10": r"mise a jour du texte|revision of the text",
+        "11": r"dosimetrie|dosimetry", "12": r"radiopharmaceutique|radiopharmaceutical",
+    },
+    "notice": {
+        # « ’ » disparaît à la normalisation : « Qu’est-ce qu’Eliquis » -> « quest-ce queliquis »
+        "1": r"^qu.?est-ce qu|^what .* is and", "2": r"informations a connaitre|need to know",
+        "3": r"^comment (?!conserver)|^how to (?!store)", "4": r"effets indesirables|side effects",
+        "5": r"^comment conserver|^how to store", "6": r"contenu de l.?emballage|contents of the pack",
+    },
+}
+
+
+def _cle(texte: str) -> str:
+    """Majuscules sans accents ni espaces superflus, pour reconnaître les repères d'annexe."""
+    t = unicodedata.normalize("NFKD", texte).encode("ascii", "ignore").decode()
+    return re.sub(r"\s+", " ", t).strip().upper()
+
+
+REPERES = {
+    "ANNEXE I": "rcp", "ANNEX I": "rcp",
+    "ANNEXE II": None, "ANNEX II": None,
+    "ANNEXE III": None, "ANNEX III": None,
+    "B. NOTICE": "notice", "B. PACKAGE LEAFLET": "notice",
+}
+DEBUT_NOTICE = re.compile(r"^(NOTICE|PACKAGE LEAFLET)\s*:\s*INFORMATION")
+SURVEILLANCE = re.compile(r"^(CE MEDICAMENT FAIT L.OBJET D.UNE SURVEILLANCE|THIS MEDICINAL PRODUCT IS SUBJECT)")
+TITRES_ANNEXE = {"RESUME DES CARACTERISTIQUES DU PRODUIT", "SUMMARY OF PRODUCT CHARACTERISTICS"}
+
+
+@dataclass
+class Ligne:
+    page: int        # numéro de page (1 = première page du PDF)
+    texte: str
+    gras: bool
+    x: float         # abscisse du début de la ligne
+    bloc: tuple      # (page, n° de bloc) : un bloc PyMuPDF ≈ un paragraphe
+
+
+@dataclass
+class Section:
+    titre: str
+    num: str | None
+    page: int
+    lignes: list[Ligne] = field(default_factory=list)
+
+
+@dataclass
+class Document:
+    doc_type: str
+    sections: list[Section] = field(default_factory=list)
+
+
+def lire_lignes(pdf: pymupdf.Document) -> list[Ligne]:
+    """Lignes de texte du PDF dans l'ordre de lecture, sans les numéros de page."""
+    lignes = []
+    for pno, page in enumerate(pdf):
+        for b, bloc in enumerate(page.get_text("dict")["blocks"]):
+            for ligne in bloc.get("lines", []):
+                spans = [s for s in ligne["spans"] if s["text"].strip()]
+                if not spans:
+                    continue
+                texte, fin_prec = "", None
+                for s in ligne["spans"]:
+                    # espace manquant entre deux morceaux séparés visuellement (« Forxiga » + « 10 mg »)
+                    if fin_prec is not None and s["bbox"][0] - fin_prec > 1.0 and texte and not texte[-1].isspace() \
+                            and not s["text"][:1].isspace():
+                        texte += " "
+                    texte += s["text"]
+                    fin_prec = s["bbox"][2]
+                texte = re.sub(r"\s+", " ", texte.replace("\xa0", " ")).strip()
+                if texte == str(pno + 1):  # numéro de page
+                    continue
+                gras = all("Bold" in s["font"] or s["flags"] & 16 for s in spans)
+                lignes.append(Ligne(pno + 1, texte, gras, spans[0]["bbox"][0], (pno, b)))
+    return lignes
+
+
+def _ordre(num: str) -> tuple[int, int]:
+    major, _, minor = num.partition(".")
+    return int(major), int(minor or 0)
+
+
+def titre_en(lignes: list[Ligne], i: int, doc_type: str) -> tuple[str, str, int] | None:
+    """Si la ligne i ouvre une rubrique numérotée : (numéro, intitulé, nb de lignes consommées)."""
+    ligne = lignes[i]
+    if not ligne.gras:
+        return None
+    m = NUM_SEUL.match(ligne.texte)
+    if m:
+        morceaux, j, x_titre = [], i + 1, None
+        while j < len(lignes) and len(morceaux) < 3:
+            suivante = lignes[j]
+            if not suivante.gras or NUM_SEUL.match(suivante.texte) or suivante.page != ligne.page:
+                break
+            if x_titre is not None and abs(suivante.x - x_titre) > 3:  # retour à la marge = autre paragraphe
+                break
+            x_titre = suivante.x if x_titre is None else x_titre
+            morceaux.append(suivante.texte)
+            j += 1
+        if not morceaux:
+            return None
+        num, titre, n = m.group(1), " ".join(morceaux), j - i
+    else:
+        m = NUM_TITRE.match(ligne.texte)
+        if not m:
+            return None
+        num, titre, n = m.group(1), m.group(2), 1
+    motif = INTITULES[doc_type].get(num)
+    if motif is None or not re.search(motif, _cle(titre).lower()):
+        return None
+    return num, titre.rstrip(" :"), n
+
+
+def decouper(lignes: list[Ligne]) -> list[Document]:
+    """Parcourt le PDF et renvoie ses documents (RCP et notices), découpés en rubriques."""
+    documents: list[Document] = []
+    zone, doc, dernier = None, None, None
+    i = 0
+    while i < len(lignes):
+        ligne = lignes[i]
+        cle = _cle(ligne.texte)
+        if cle in REPERES:
+            zone, doc, dernier = REPERES[cle], None, None
+            i += 1
+            continue
+        if zone is None:
+            i += 1
+            continue
+        if zone == "notice" and DEBUT_NOTICE.match(cle):
+            doc, dernier = Document("notice", [Section(PREAMBULE, None, ligne.page)]), None
+            documents.append(doc)
+        titre = titre_en(lignes, i, zone)
+        if titre:
+            num, intitule, n = titre
+            if zone == "rcp" and num == "1" and (dernier is None or _ordre(dernier) >= (2, 0)):
+                nouveau = Document("rcp", [Section(PREAMBULE, None, ligne.page)])
+                if doc is not None:
+                    # le début de page avant « 1. » (triangle noir…) appartient au nouveau RCP
+                    fin = doc.sections[-1].lignes
+                    while fin and fin[-1].page == ligne.page:
+                        nouveau.sections[0].lignes.insert(0, fin.pop())
+                doc, dernier = nouveau, None
+                documents.append(doc)
+            # numéros croissants (l'intitulé est déjà vérifié par INTITULES) : une rubrique manquée
+            # dans le PDF ne bloque pas les suivantes
+            attendu = (dernier is None and (zone == "rcp" or num == "1")) or (
+                dernier is not None and _ordre(num) > _ordre(dernier))
+            if doc is not None and attendu:
+                doc.sections.append(Section(f"{num}. {intitule}", num, ligne.page))
+                dernier = num
+                i += n
+                continue
+        if doc is not None:
+            doc.sections[-1].lignes.append(ligne)
+        i += 1
+    return documents
+
+
+def texte_de(lignes: list[Ligne]) -> str:
+    """Un paragraphe par bloc PDF ; les lignes d'un même bloc sont recollées."""
+    morceaux, bloc_prec = [], None
+    for ligne in lignes:
+        if bloc_prec is not None:
+            precedent = morceaux[-1] if morceaux else ""
+            meme_paragraphe = ligne.bloc == bloc_prec or precedent.split("\n")[-1].strip() in PUCES
+            morceaux.append(" " if meme_paragraphe else "\n")
+        morceaux.append(ligne.texte)
+        bloc_prec = ligne.bloc
+    texte = "".join(morceaux)
+    return "\n".join(re.sub(r"\s+", " ", ln).strip() for ln in texte.split("\n") if ln.strip())
+
+
+def sections_utiles(doc: Document) -> list[tuple[Section, str]]:
+    """Sections avec leur texte, sans les titres d'annexe ni les sections vides."""
+    resultat = []
+    for s in doc.sections:
+        lignes = [ln for ln in s.lignes if _cle(ln.texte) not in TITRES_ANNEXE]
+        texte = texte_de(lignes)
+        if texte:
+            resultat.append((s, texte))
+    return resultat
+
+
+def nom_du_medicament(doc: Document, produit: str) -> str:
+    """Dénomination(s) : rubrique 1 du RCP, ou lignes de titre de la notice contenant le nom du produit."""
+    if doc.doc_type == "rcp":
+        rubrique1 = next((s for s in doc.sections if s.num == "1"), None)
+        lignes = [ln.texte for ln in rubrique1.lignes] if rubrique1 else []
+    else:
+        lignes = [ln.texte for ln in doc.sections[0].lignes[:8]]
+    noms = [ln for ln in lignes if ln.lower().startswith(produit.lower()) and len(ln) < 120]
+    return " / ".join(dict.fromkeys(noms)) or produit
+
+
+def charger_rapport() -> pd.DataFrame:
+    rapport = pd.read_excel(RAPPORT_EMA, header=8)
+    rapport = rapport[rapport["Category"] == "Human"]
+    return rapport.assign(cle=rapport["Name of medicine"].str.lower().str.strip())
+
+
+def dci_cible(inn: str) -> str:
+    """DCI anglaise de l'EMA (« dabigatran etexilate ») -> clé française de DCI_CIBLES (« DABIGATRAN »)."""
+    for cle_fr, en in DCI_CIBLES.items():
+        if re.search(rf"\b{re.escape(en)}\b", inn, re.IGNORECASE):
+            return cle_fr
+    return _cle(inn)
+
+
+def traiter_pdf(chemin: Path, rapport: pd.DataFrame) -> tuple[list[Chunk], dict]:
+    m = NOM_PDF.match(chemin.name)
+    slug, lang = m.group("slug"), m.group("lang")
+    infos = rapport[rapport["cle"] == slug.replace("-", " ")]
+    produit = infos["Name of medicine"].iloc[0] if len(infos) else slug.capitalize()
+    inn = infos["International non-proprietary name (INN) / common name"].iloc[0] if len(infos) else slug
+    url = infos["Medicine URL"].iloc[0] if len(infos) else EPAR_URL.format(slug=slug)
+
+    with pymupdf.open(chemin) as pdf:
+        documents = decouper(lire_lignes(pdf))
+
+    rcps = [d for d in documents if d.doc_type == "rcp"]
+    atc = next((a for d in rcps if (a := extraire_atc([(s.titre, t) for s, t in sections_utiles(d)]))), None)
+    if not atc and len(infos) and isinstance(infos["ATC code (human)"].iloc[0], str):
+        atc = infos["ATC code (human)"].iloc[0].strip()
+
+    chunks, compteur = [], {"rcp": 0, "notice": 0}
+    for doc in documents:
+        compteur[doc.doc_type] += 1
+        doc_id = f"EMA:{slug}:{lang}:{doc.doc_type}:{compteur[doc.doc_type]}"
+        sections = sections_utiles(doc)
+        _, positions = assembler([(s.titre, t) for s, t in sections])
+        nom = nom_du_medicament(doc, produit)
+        for (s, texte), (debut, fin) in zip(sections, positions, strict=True):
+            chunks.append(Chunk.creer(
+                drug_name=nom, dci=dci_cible(inn), atc_code=atc, source="EMA", doc_type=doc.doc_type,
+                section=s.titre, lang=lang, revision_date=None, url=url, page=s.page,
+                char_start=debut, char_end=fin, text=texte, doc_id=doc_id, section_num=s.num, position=0,
+            ))
+    pages = sorted({ln.page for d in documents for s in d.sections for ln in s.lignes})
+    stats = {"produit": produit, "lang": lang, "documents": compteur, "pages": pages, "atc": atc}
+    return chunks, stats
+
+
+RUBRIQUES_RCP_PRINCIPALES = ["4.2", "4.3", "4.5", "4.8"]
+
+
+def main() -> None:
+    PROCESSED.mkdir(parents=True, exist_ok=True)
+    rapport = charger_rapport()
+    pdfs = sorted(p for p in SRC.glob("*.pdf") if NOM_PDF.match(p.name))
+    tous, manques = [], []
+    print(f"{'produit':10} {'lang':4} {'RCP':>3} {'not.':>4} {'pass. rcp':>9} {'pass. not.':>10} "
+          f"{'pages':>9} {'rubr. rcp':>9} {'ATC':8}")
+    for pdf in pdfs:
+        chunks, st = traiter_pdf(pdf, rapport)
+        tous += chunks
+        rcp = [c for c in chunks if c.doc_type == "rcp"]
+        notice = [c for c in chunks if c.doc_type == "notice"]
+        pages = f"{st['pages'][0]}-{st['pages'][-1]}" if st["pages"] else "-"
+        print(f"{st['produit']:10} {st['lang']:4} {st['documents']['rcp']:>3} {st['documents']['notice']:>4} "
+              f"{len(rcp):>9} {len(notice):>10} {pages:>9} {len({c.section_num for c in rcp}):>9} {st['atc']}")
+        for doc_id in sorted({c.doc_id for c in rcp}):
+            nums = {c.section_num for c in rcp if c.doc_id == doc_id}
+            absentes = [r for r in RUBRIQUES_RCP_PRINCIPALES if r not in nums]
+            if absentes:
+                manques.append((doc_id, absentes))
+
+    sortie = PROCESSED / "chunks_ema.jsonl"
+    n = ecrire_jsonl(tous, sortie)
+    print(f"\n{n} passages écrits dans {sortie.relative_to(ROOT).as_posix()} (tous validés par le schéma Chunk)")
+    print("rubriques principales du RCP manquantes :", manques or "aucune")
+    if not (SRC / "aerius-epar-product-information_fr.pdf").exists():
+        print("PDF Aerius (desloratadine) absent : "
+              "https://www.ema.europa.eu/fr/documents/product-information/aerius-epar-product-information_fr.pdf")
+
+
+if __name__ == "__main__":
+    main()
