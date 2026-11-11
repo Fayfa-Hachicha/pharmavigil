@@ -91,6 +91,16 @@ def test_variants_optionnel():
         Chunk.creer(**_champs(variants=["Xarelto 10 mg"]))
 
 
+def test_champs_de_redecoupage():
+    c = Chunk.creer(**_champs())
+    assert (c.parent_id, c.n_tokens, c.page_map) == (None, None, None)
+    c = Chunk.creer(**_champs(parent_id="0123456789abcdef", n_tokens=42, page_map=[(0, 3), (10, 4)]))
+    assert c.page_map == [(0, 3), (10, 4)]
+    for mauvais in [{"parent_id": "xyz"}, {"n_tokens": 0}]:
+        with pytest.raises(ValidationError):
+            Chunk.creer(**_champs(**mauvais))
+
+
 def test_assembler_positions():
     document, positions = assembler(SECTIONS)
     assert document == ("4.3. Contre-indications\nInsuffisance hépatique.\n\n"

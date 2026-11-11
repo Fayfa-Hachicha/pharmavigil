@@ -59,6 +59,16 @@ class Chunk(BaseModel):
         default=None, min_length=2,
         description="Présentations dont la rubrique a exactement ce texte (passage fusionné entre dosages). "
                     "doc_id, page et positions sont alors ceux de la première présentation.")
+    page_map: list[tuple[int, int]] | None = Field(
+        default=None,
+        description="PDF : [(position dans text, page)] à chaque changement de page dans la rubrique ; "
+                    "sert à donner à un sous-passage la page où il commence (retiré après redécoupage).")
+
+    # Renseignés par ingestion.rechunk
+    parent_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{16}$",
+                                  description="chunk_id de la rubrique d'origine")
+    n_tokens: int | None = Field(default=None, ge=1,
+                                 description="Tokens bge-m3 de texte_pour_embedding(chunk), tokens spéciaux compris")
 
     @field_validator("revision_date", mode="before")
     @classmethod
@@ -84,6 +94,23 @@ class Chunk(BaseModel):
         champs["chunk_id"] = make_chunk_id(champs["source"], champs["doc_id"], champs["section"],
                                            champs.get("position", 0))
         return cls(**champs)
+
+
+def entete(chunk: Chunk) -> str:
+    """En-tête de contexte ajouté devant le texte pour le calcul des embeddings.
+
+    « {drug_name} · {RCP|Notice} · {section_num} {section} » ; le numéro n'est pas répété quand le titre
+    de section le contient déjà (« 4.8. Effets indésirables »).
+    """
+    titre = chunk.section
+    if chunk.section_num and not titre.startswith(chunk.section_num):
+        titre = f"{chunk.section_num} {titre}"
+    return f"{chunk.drug_name} · {'RCP' if chunk.doc_type == 'rcp' else 'Notice'} · {titre}\n"
+
+
+def texte_pour_embedding(chunk: Chunk) -> str:
+    """Texte donné au modèle d'embeddings : en-tête de contexte + text (text lui-même n'est pas modifié)."""
+    return entete(chunk) + chunk.text
 
 
 def assembler(sections: list[tuple[str, str]]) -> tuple[str, list[tuple[int, int]]]:

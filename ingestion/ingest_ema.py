@@ -280,15 +280,37 @@ def texte_de(lignes: list[Ligne]) -> str:
     return "\n".join(re.sub(r"\s+", " ", ln).strip() for ln in texte.split("\n") if ln.strip())
 
 
+def _lignes_utiles(s: Section) -> list[Ligne]:
+    return [ln for ln in s.lignes if _cle(ln.texte) not in TITRES_ANNEXE]
+
+
 def sections_utiles(doc: Document) -> list[tuple[Section, str]]:
     """Sections avec leur texte, sans les titres d'annexe ni les sections vides."""
     resultat = []
     for s in doc.sections:
-        lignes = [ln for ln in s.lignes if _cle(ln.texte) not in TITRES_ANNEXE]
-        texte = texte_de(lignes)
+        texte = texte_de(_lignes_utiles(s))
         if texte:
             resultat.append((s, texte))
     return resultat
+
+
+def carte_des_pages(s: Section, texte: str) -> list[tuple[int, int]]:
+    """[(position dans texte, page)] à chaque changement de page ; la première entrée est en position 0.
+
+    Chaque ligne du PDF se retrouve telle quelle dans le texte (espaces déjà normalisés), on la
+    recherche donc dans l'ordre à partir de la position de la ligne précédente.
+    """
+    carte, curseur = [], 0
+    for ln in _lignes_utiles(s):
+        i = texte.find(ln.texte, curseur)
+        if i < 0:
+            continue
+        if not carte:
+            carte.append((0, ln.page))
+        elif ln.page != carte[-1][1]:
+            carte.append((i, ln.page))
+        curseur = i + len(ln.texte)
+    return carte
 
 
 def nom_du_medicament(doc: Document, produit: str) -> str:
@@ -346,6 +368,7 @@ def traiter_pdf(chemin: Path, rapport: pd.DataFrame) -> tuple[list[Chunk], dict]
                 drug_name=nom, dci=dci_cible(inn), atc_code=atc, source="EMA", doc_type=doc.doc_type,
                 section=s.titre, lang=lang, revision_date=date and date.strip(), url=url, page=s.page,
                 char_start=debut, char_end=fin, text=texte, doc_id=doc_id, section_num=s.num, position=0,
+                page_map=carte_des_pages(s, texte),
             ))
     pages = sorted({ln.page for d in documents for s in d.sections for ln in s.lignes})
     stats = {"produit": produit, "lang": lang, "documents": compteur, "pages": pages, "atc": atc, "date": date,
