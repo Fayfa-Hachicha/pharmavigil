@@ -1,0 +1,29 @@
+# Environnement Python
+.venv/
+venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Données : jamais versionnées (voir data/README.md et SOURCES.md), sauf le README
+data/*
+!data/README.md
+
+# Index et artefacts calculés (embeddings, BM25, stockage Qdrant)
+qdrant_storage/
+*.npy
+*.pkl
+
+# Cache des modèles (Hugging Face, sentence-transformers) s'il est placé à la racine du projet
+# (ancré avec "/" pour ne pas ignorer par erreur un futur dossier de code comme api/models/)
+/.cache/
+/hf_cache/
+/models/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
