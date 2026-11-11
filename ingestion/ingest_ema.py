@@ -97,6 +97,7 @@ class Ligne:
     gras: bool
     x: float         # abscisse du début de la ligne
     bloc: tuple      # (page, n° de bloc) : un bloc PyMuPDF ≈ un paragraphe
+    souligne: bool = False  # intertitre souligné (convention du gabarit QRD)
 
 
 @dataclass
@@ -113,10 +114,35 @@ class Document:
     sections: list[Section] = field(default_factory=list)
 
 
+def traits_horizontaux(page: pymupdf.Page) -> list[pymupdf.Rect]:
+    """Traits fins horizontaux dessinés sur la page (soulignements, mais aussi bordures de tableau)."""
+    traits = []
+    for dessin in page.get_drawings():
+        for item in dessin["items"]:
+            if item[0] == "re":
+                r = pymupdf.Rect(item[1])
+            elif item[0] == "l":
+                r = pymupdf.Rect(item[1], item[2]).normalize()
+            else:
+                continue
+            if r.height <= 1.5 and r.width >= 5:
+                traits.append(r)
+    return traits
+
+
+def est_souligne(bbox, traits: list[pymupdf.Rect]) -> bool:
+    """Un trait juste sous la ligne et de la même largeur que le texte (une bordure de tableau, qui
+    couvre toute la cellule, est en général bien plus large que le texte qu'elle contient)."""
+    x0, _, x1, y1 = bbox
+    return any(y1 - 3.5 <= t.y0 <= y1 + 1.5 and abs(t.x0 - x0) <= 3 and abs(t.x1 - x1) <= 6
+               for t in traits)
+
+
 def lire_lignes(pdf: pymupdf.Document) -> list[Ligne]:
     """Lignes de texte du PDF dans l'ordre de lecture, sans les numéros de page."""
     lignes = []
     for pno, page in enumerate(pdf):
+        traits = traits_horizontaux(page)
         for b, bloc in enumerate(page.get_text("dict")["blocks"]):
             for ligne in bloc.get("lines", []):
                 spans = [s for s in ligne["spans"] if s["text"].strip()]
@@ -134,7 +160,9 @@ def lire_lignes(pdf: pymupdf.Document) -> list[Ligne]:
                 if texte == str(pno + 1):  # numéro de page
                     continue
                 gras = all("Bold" in s["font"] or s["flags"] & 16 for s in spans)
-                lignes.append(Ligne(pno + 1, texte, gras, spans[0]["bbox"][0], (pno, b)))
+                bbox = (spans[0]["bbox"][0], ligne["bbox"][1], spans[-1]["bbox"][2], ligne["bbox"][3])
+                lignes.append(Ligne(pno + 1, texte, gras, spans[0]["bbox"][0], (pno, b),
+                                    est_souligne(bbox, traits)))
     return lignes
 
 
@@ -219,16 +247,35 @@ def decouper(lignes: list[Ligne]) -> list[Document]:
     return documents
 
 
+# Une ligne d'environ 75 caractères ou plus remplit la colonne : la ligne suivante en est la suite.
+LIGNE_PLEINE = 75
+
+
+def _emphase(ligne: Ligne) -> bool:
+    return ligne.gras or ligne.souligne
+
+
 def texte_de(lignes: list[Ligne]) -> str:
-    """Un paragraphe par bloc PDF ; les lignes d'un même bloc sont recollées."""
-    morceaux, bloc_prec = [], None
-    for ligne in lignes:
-        if bloc_prec is not None:
-            precedent = morceaux[-1] if morceaux else ""
-            meme_paragraphe = ligne.bloc == bloc_prec or precedent.split("\n")[-1].strip() in PUCES
-            morceaux.append(" " if meme_paragraphe else "\n")
+    """Un paragraphe par bloc PDF ; les lignes d'un même bloc sont recollées.
+
+    PyMuPDF met parfois un intertitre (« Résumé du profil de sécurité », en gras ou souligné selon les
+    PDF) dans le même bloc que le paragraphe qui suit : on passe à la ligne à chaque changement
+    d'emphase dans un bloc, ce qui isole l'intertitre (sur une ou plusieurs lignes) sans couper les phrases.
+    """
+    morceaux = []
+    for k, ligne in enumerate(lignes):
+        if k:
+            precedente = lignes[k - 1]
+            if precedente.texte.strip() in PUCES:
+                separateur = " "            # « - » + texte de la puce
+            elif ligne.bloc != precedente.bloc or _emphase(ligne) != _emphase(precedente):
+                separateur = "\n"
+            elif _emphase(ligne) and len(precedente.texte) < LIGNE_PLEINE and not ligne.texte[:1].islower():
+                separateur = "\n"            # deux intertitres courts qui se suivent (pas une suite de phrase)
+            else:
+                separateur = " "
+            morceaux.append(separateur)
         morceaux.append(ligne.texte)
-        bloc_prec = ligne.bloc
     texte = "".join(morceaux)
     return "\n".join(re.sub(r"\s+", " ", ln).strip() for ln in texte.split("\n") if ln.strip())
 

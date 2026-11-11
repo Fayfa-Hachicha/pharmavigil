@@ -16,6 +16,7 @@ from ingestion.ingest_ema import (
     Ligne,
     dci_cible,
     decouper,
+    est_souligne,
     lire_lignes,
     sections_utiles,
     texte_de,
@@ -101,6 +102,36 @@ def test_puces_recollees():
     lignes = [Ligne(1, "-", False, 71, (0, 1)), Ligne(1, "Gardez cette notice.", False, 99, (0, 2)),
               Ligne(1, "Autre paragraphe.", False, 71, (0, 3))]
     assert texte_de(lignes) == "- Gardez cette notice.\nAutre paragraphe."
+
+
+def test_intertitres_isoles_dans_un_bloc():
+    def ligne(texte, gras=False, souligne=False):
+        return Ligne(11, texte, gras, 57, (10, 1), souligne)
+    texte = texte_de([
+        ligne("Effets indésirables graves", gras=True),          # intertitre en gras
+        ligne("La tolérance a été évaluée dans treize études."),
+        ligne("Résumé du profil de sécurité", souligne=True),     # intertitre souligné
+        ligne("Diabète de type 2", souligne=True),                # second intertitre court
+        ligne("Dans les études cliniques, plus de 15 000 patients ont été traités"),
+        ligne("par dapagliflozine."),                             # suite de la phrase
+        ligne("Nombre", gras=True), ligne("de", gras=True), ligne("patients*", gras=True),  # en-tête de tableau
+    ])
+    assert texte.splitlines() == [
+        "Effets indésirables graves",
+        "La tolérance a été évaluée dans treize études.",
+        "Résumé du profil de sécurité",
+        "Diabète de type 2",
+        "Dans les études cliniques, plus de 15 000 patients ont été traités par dapagliflozine.",
+        "Nombre de patients*",
+    ]
+
+
+def test_soulignement():
+    traits = [pymupdf.Rect(56.7, 131.4, 183.2, 131.9),     # sous « Résumé du profil de sécurité »
+              pymupdf.Rect(57.1, 221.2, 246.0, 221.7)]     # bordure de tableau, plus large que le texte
+    assert est_souligne((56.7, 118.7, 185.9, 133.6), traits)
+    assert not est_souligne((57.1, 205.0, 120.0, 220.5), traits)
+    assert not est_souligne((56.7, 300.0, 185.9, 315.0), traits)
 
 
 def test_dci_et_nom_de_fichier():
