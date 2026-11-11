@@ -5,7 +5,6 @@
 - Contrôles de qualité sur data/processed/chunks_ansm.jsonl : ignorés si le fichier n'existe pas
   (lancer d'abord `python -m ingestion.ingest_ansm`).
 """
-import json
 from collections import defaultdict
 
 import pytest
@@ -14,9 +13,11 @@ from bs4 import BeautifulSoup
 from ingestion.ingest_ansm import (
     PROCESSED,
     decouper_par_sommaire,
+    extraire_atc,
     norm,
     pourquoi_pas_de_rcp,
 )
+from ingestion.schema import assembler, lire_jsonl
 
 # ----------------------------------------------------------------------------- tests unitaires
 PANEL_RCP = """
@@ -78,10 +79,27 @@ def test_norm_tolere_accents_et_ponctuation():
     assert norm("6.4._Précautions__particulières") == norm("6.4. Precautions particulieres")
 
 
+@pytest.mark.parametrize(("texte", "attendu"), [
+    ("Classe pharmacothérapeutique : antithrombotiques, code ATC B01AC06.", "B01AC06"),
+    ("code ATC : NO2B.", "N02B"),
+    ("Code ATC: G04B E03", "G04BE03"),
+    ("code ATC : B01AC-04", "B01AC04"),
+    ("code ATC : N 06 AB 10.", "N06AB10"),
+    ("code ATC : (N: système nerveux central)", "N"),
+    ("Pas de code ici.", None),
+])
+def test_extraire_atc(texte, attendu):
+    assert extraire_atc([("5.1. Propriétés pharmacodynamiques", texte)]) == attendu
+
+
+def test_extraire_atc_prefere_le_code_complet():
+    sections = [("4.4. Mises en garde", "classe ATC : N02B"),
+                ("5.1. Propriétés pharmacodynamiques", "code ATC : N02BE01")]
+    assert extraire_atc(sections) == "N02BE01"
+
+
 # ------------------------------------------------------------- contrôles sur les données produites
 CHUNKS = PROCESSED / "chunks_ansm.jsonl"
-CHAMPS = {"chunk_id", "cis", "drug_name", "dci", "forme", "titulaire", "source", "doc_type",
-          "section", "section_num", "revision_date", "lang", "url", "text"}
 RCP_ATTENDUES = {"1", "2", "3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9",
                  "5.1", "5.2", "6.1", "6.4"}
 NOTICE_ATTENDUES = {"1", "2", "3", "4", "5", "6"}
@@ -91,46 +109,67 @@ NOTICE_ATTENDUES = {"1", "2", "3", "4", "5", "6"}
 def chunks():
     if not CHUNKS.exists():
         pytest.skip(f"{CHUNKS} absent : lancer python -m ingestion.ingest_ansm")
-    with open(CHUNKS, encoding="utf-8") as f:
-        return [json.loads(ligne) for ligne in f]
+    return lire_jsonl(CHUNKS)  # valide chaque ligne avec le schéma Chunk
 
 
-def test_champs_et_valeurs(chunks):
-    assert len(chunks) > 5000
+def _cis(c):
+    return c.doc_id.split(":")[1]
+
+
+def test_nombre_et_valeurs(chunks):
+    assert len(chunks) == 10259
     for c in chunks:
-        assert set(c) == CHAMPS, c["chunk_id"]
-        assert c["source"] == "ANSM" and c["lang"] == "fr"
-        assert c["doc_type"] in {"rcp", "notice"}
-        assert c["text"].strip(), c["chunk_id"]
-        assert "Redirection vers le haut de page" not in c["text"], c["chunk_id"]
+        assert c.source == "ANSM" and c.lang == "fr" and c.page is None and c.position == 0
+        assert c.doc_id == f"ANSM:{_cis(c)}:{c.doc_type}"
+        assert c.url.endswith(f"/medicament/{_cis(c)}/extrait#tab-{c.doc_type}")
+        assert "Redirection vers le haut de page" not in c.text, c.chunk_id
 
 
 def test_identifiants_uniques(chunks):
-    ids = [c["chunk_id"] for c in chunks]
+    ids = [c.chunk_id for c in chunks]
     assert len(ids) == len(set(ids))
 
 
 def test_pas_de_section_en_double(chunks):
-    cles = [(c["cis"], c["doc_type"], c["section"]) for c in chunks]
+    cles = [(c.doc_id, c.section) for c in chunks]
     assert len(cles) == len(set(cles))
+
+
+def test_positions_dans_le_document(chunks):
+    """Les positions correspondent au document reconstitué à partir des sections, dans l'ordre."""
+    par_doc = defaultdict(list)
+    for c in chunks:
+        par_doc[c.doc_id].append(c)
+    for doc_id, cs in par_doc.items():
+        document, positions = assembler([(c.section, c.text) for c in cs])
+        assert [(c.char_start, c.char_end) for c in cs] == positions, doc_id
+        assert all(document[c.char_start:c.char_end] == c.text for c in cs), doc_id
 
 
 def test_rubriques_completes(chunks):
     rubriques = defaultdict(set)
     for c in chunks:
-        if c["section_num"]:
-            rubriques[(c["cis"], c["doc_type"])].add(c["section_num"])
-    for (cis, doc_type), nums in rubriques.items():
-        attendues = RCP_ATTENDUES if doc_type == "rcp" else NOTICE_ATTENDUES
-        assert attendues <= nums, (cis, doc_type, sorted(attendues - nums))
+        if c.section_num:
+            rubriques[c.doc_id].add(c.section_num)
+    for doc_id, nums in rubriques.items():
+        attendues = RCP_ATTENDUES if doc_id.endswith(":rcp") else NOTICE_ATTENDUES
+        assert attendues <= nums, (doc_id, sorted(attendues - nums))
 
 
 def test_nombre_de_passages_par_medicament(chunks):
     par_cis = defaultdict(int)
     for c in chunks:
-        par_cis[c["cis"]] += 1
+        par_cis[_cis(c)] += 1
     assert all(20 <= n <= 60 for n in par_cis.values()), min(par_cis.values())
 
 
 def test_date_de_revision(chunks):
-    assert all(c["revision_date"] for c in chunks)
+    assert all(c.revision_date for c in chunks)
+
+
+def test_code_atc(chunks):
+    atc = {_cis(c): c.atc_code for c in chunks}
+    assert sum(a is not None for a in atc.values()) >= 0.95 * len(atc)
+    assert sum(a is not None and len(a) == 7 for a in atc.values()) >= 0.90 * len(atc)
+    # un même médicament a le même code dans son RCP et sa notice
+    assert all(len({c.atc_code for c in chunks if _cis(c) == cis}) == 1 for cis in list(atc)[:20])

@@ -5,10 +5,10 @@ Entrées : data/sources/ansm/CIS_bdpm.txt et CIS_COMPO_bdpm.txt. À lancer depui
     python -m ingestion.ingest_ansm
 Sorties :
   data/raw/ansm_html/<CIS>.html        page brute (cache, on ne retélécharge pas)
-  data/processed/chunks_ansm.jsonl     un passage par section (RCP 4.2, 4.3... / notice 1. à 6.)
+  data/processed/chunks_ansm.jsonl     un passage par section (RCP 4.2, 4.3... / notice 1. à 6.),
+                                       au format du schéma ingestion.schema.Chunk
   data/processed/ansm_sans_rcp.csv     spécialités sans RCP/notice sur la BDPM (autorisation EMA, import parallèle)
 """
-import json
 import re
 import time
 import unicodedata
@@ -19,6 +19,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from ingestion.dci_cibles import DCI_CIBLES  # dictionnaire FR -> EN
+from ingestion.schema import Chunk, assembler, ecrire_jsonl
 
 # Chemins construits à partir de la racine du projet (indépendants du dossier courant)
 ROOT = Path(__file__).resolve().parents[1]
@@ -245,13 +246,39 @@ EST_TITRE = {
     "notice": lambda l: bool(NOTICE_TITRE.match(l)) or l in NOTICE_AUTRES,
 }
 
+
+# ---------------------------------------------------------------- 4. Code ATC
+# Le RCP l'indique en 5.1 (« Classe pharmacothérapeutique : …, code ATC : B01AC06 »), mais avec des
+# écritures variées : « NO2B », « G04B E03 », « B01AC-04 », « N 06 AB 10 », ou seulement la classe
+# (« N : système nerveux central »). Les codes partiels sont gardés tels que le RCP les donne.
+ATC_MOT = re.compile(r"\bATC\b")
+ATC_CODE = re.compile(
+    r"^[\s:(]*([A-Z])(?:\s*([0-9O]{2})(?:\s*([A-Z])(?:\s*-?\s*([A-Z])(?:\s*-?\s*([0-9O]{2}))?)?)?)?"
+    r"(?![A-Za-zÀ-ÿ0-9])")
+
+
+def extraire_atc(sections: list[tuple[str, str]]) -> str | None:
+    """Code ATC le plus précis trouvé dans le RCP (la rubrique 5.1 est lue en premier)."""
+    ordre = sorted(sections, key=lambda s: not s[0].startswith("5.1"))
+    codes = []
+    for _, texte in ordre:
+        for m in ATC_MOT.finditer(texte):
+            c = ATC_CODE.match(texte[m.end():m.end() + 30])
+            if c:
+                code = "".join(g or "" for g in c.groups())
+                codes.append(code[0] + code[1:].replace("O", "0"))  # « NO2B » -> « N02B »
+    complets = [c for c in codes if len(c) == 7]
+    return complets[0] if complets else max(codes, key=len, default=None)
+
+
 def main() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
     PROCESSED.mkdir(parents=True, exist_ok=True)
     sel = selectionner()
     print(f"{len(sel)} spécialités retenues")
 
-    chunks, sans_rcp, methodes = [], [], {"sommaire": 0, "regex": 0}
+    # 1re passe : découper chaque document en sections
+    documents, sans_rcp, methodes = [], [], {"sommaire": 0, "regex": 0}
     for _, m in sel.iterrows():
         html = get_page(m["cis"])
         if not html:
@@ -274,33 +301,66 @@ def main() -> None:
                 methodes["regex"] += 1
             else:
                 methodes["sommaire"] += 1
-            for i, (section, contenu) in enumerate(sections):
-                num = NUM.match(section)
-                chunks.append({
-                    "chunk_id": f"{m['cis']}_{doc_type}_{i:03d}",
-                    "cis": m["cis"],
-                    "drug_name": m["nom"],
-                    "dci": m["dci"],
-                    "forme": m["forme"],
-                    "titulaire": m["titulaire"],
-                    "source": "ANSM",
-                    "doc_type": doc_type,
-                    "section": section,
-                    "section_num": num.group(1) if num else None,
-                    "revision_date": d.group(1) if d else None,
-                    "lang": "fr",
-                    "url": BASE.format(cis=m["cis"]) + f"#tab-{doc_type}",
-                    "text": contenu,
-                })
+            documents.append({"m": m, "doc_type": doc_type, "sections": sections,
+                              "date": d.group(1) if d else None})
+
+    # 2e passe : code ATC par spécialité, lu dans son RCP ; à défaut, le code complet le plus
+    # fréquent parmi les spécialités ayant exactement les mêmes substances ET la même voie
+    # (le code dépend aussi de la voie et des associations : ibuprofène oral M01AE01, gel M02AA13 ;
+    #  paracétamol N02BE01, paracétamol + caféine N02BE51). Sinon, pas de code plutôt qu'un code faux.
+    atc = {d["m"]["cis"]: extraire_atc(d["sections"]) for d in documents if d["doc_type"] == "rcp"}
+    connus = sel.assign(atc=sel["cis"].map(atc)).dropna(subset=["atc"])
+    connus = connus[connus["atc"].str.len() == 7]
+    par_produit = connus.groupby(["dci", "voie"])["atc"].agg(lambda s: s.value_counts().index[0])
+    origine_atc = {"RCP": 0, "mêmes substances et voie": 0, "absent": 0}
+    for _, m in sel.iterrows():
+        if m["cis"] not in atc:
+            continue
+        if atc[m["cis"]]:
+            origine_atc["RCP"] += 1
+        elif (m["dci"], m["voie"]) in par_produit.index:
+            atc[m["cis"]] = par_produit[(m["dci"], m["voie"])]
+            origine_atc["mêmes substances et voie"] += 1
+        else:
+            origine_atc["absent"] += 1
+
+    # 3e passe : un Chunk validé par section, avec sa position dans le document reconstitué
+    chunks = []
+    for d in documents:
+        m, doc_type = d["m"], d["doc_type"]
+        _, positions = assembler(d["sections"])
+        for (section, contenu), (debut, fin) in zip(d["sections"], positions, strict=True):
+            num = NUM.match(section)
+            chunks.append(Chunk.creer(
+                drug_name=m["nom"],
+                dci=m["dci"],
+                atc_code=atc.get(m["cis"]),
+                source="ANSM",
+                doc_type=doc_type,
+                section=section,
+                lang="fr",
+                revision_date=d["date"],
+                url=BASE.format(cis=m["cis"]) + f"#tab-{doc_type}",
+                page=None,
+                char_start=debut,
+                char_end=fin,
+                text=contenu,
+                doc_id=f"ANSM:{m['cis']}:{doc_type}",
+                section_num=num.group(1) if num else None,
+                position=0,
+            ))
 
     sortie = PROCESSED / "chunks_ansm.jsonl"
-    with open(sortie, "w", encoding="utf-8") as f:
-        f.writelines(json.dumps(c, ensure_ascii=False) + "\n" for c in chunks)
+    n = ecrire_jsonl(chunks, sortie)
     pd.DataFrame(sans_rcp, columns=["cis", "drug_name", "dci", "motif", "lien"]).to_csv(
         PROCESSED / "ansm_sans_rcp.csv", index=False, encoding="utf-8")
-    print(f"{len(chunks)} passages écrits dans {sortie.relative_to(ROOT).as_posix()}")
+    print(f"{n} passages écrits dans {sortie.relative_to(ROOT).as_posix()} (tous validés par le schéma Chunk)")
     print(f"documents découpés : {methodes['sommaire']} via le sommaire, "
           f"{methodes['regex']} via la regex de secours")
+    print(f"code ATC des {len(atc)} spécialités : {origine_atc['RCP']} lus dans le RCP, "
+          f"{origine_atc['mêmes substances et voie']} repris d'une spécialité aux mêmes substances "
+          f"et même voie, "
+          f"{origine_atc['absent']} absents")
     print(f"{len(sans_rcp)} spécialités sans RCP/notice sur la BDPM -> data/processed/ansm_sans_rcp.csv")
     for motif, n in pd.Series([s["motif"] for s in sans_rcp], dtype=str).value_counts().items():
         print(f"  {n:3d}  {motif}")
