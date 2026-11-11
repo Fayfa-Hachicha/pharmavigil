@@ -141,6 +141,7 @@ def test_valeurs(chunks):
         assert c.source == "EMA" and c.page is not None and c.position == 0
         assert c.url.startswith("https://www.ema.europa.eu/en/medicines/human/EPAR/")
         assert c.atc_code and len(c.atc_code) == 7, (c.doc_id, c.atc_code)
+        assert c.revision_date is not None, c.doc_id  # colonne « Last updated date » du rapport EMA
     assert len({c.chunk_id for c in chunks}) == len(chunks)
 
 

@@ -2,7 +2,7 @@
 Ingestion des « Product information » de l'EMA (PDF des EPAR : annexe I = RCP, annexe IIIB = notice).
 
 Entrées : data/sources/ema/<produit>-epar-product-information_<fr|en>.pdf
-          data/sources/ema/medicines-output-medicines-report_en.xlsx (URL EPAR, DCI, code ATC)
+          data/sources/ema/medicines-output-medicines-report_en.xlsx (URL EPAR, DCI, code ATC, date)
 À lancer depuis la racine du dépôt :
     python -m ingestion.ingest_ema
 Sortie :
@@ -32,6 +32,9 @@ DATA = ROOT / "data"
 SRC = DATA / "sources" / "ema"
 PROCESSED = DATA / "processed"
 RAPPORT_EMA = SRC / "medicines-output-medicines-report_en.xlsx"
+# Les PDF ne contiennent pas de date de révision (gabarit « {MM/AAAA} ») : on prend la date de dernière
+# mise à jour de la page EPAR du produit dans le rapport EMA (format jj/mm/aaaa).
+COLONNE_DATE = "Last updated date"
 EPAR_URL = "https://www.ema.europa.eu/en/medicines/human/EPAR/{slug}"
 NOM_PDF = re.compile(r"^(?P<slug>[a-z0-9-]+)-epar-product-information_(?P<lang>fr|en)\.pdf$")
 
@@ -273,6 +276,8 @@ def traiter_pdf(chemin: Path, rapport: pd.DataFrame) -> tuple[list[Chunk], dict]
     produit = infos["Name of medicine"].iloc[0] if len(infos) else slug.capitalize()
     inn = infos["International non-proprietary name (INN) / common name"].iloc[0] if len(infos) else slug
     url = infos["Medicine URL"].iloc[0] if len(infos) else EPAR_URL.format(slug=slug)
+    date = infos[COLONNE_DATE].iloc[0] if len(infos) and COLONNE_DATE in infos else None
+    date = date if isinstance(date, str) and re.fullmatch(r"\d{2}/\d{2}/\d{4}", date.strip()) else None
 
     with pymupdf.open(chemin) as pdf:
         documents = decouper(lire_lignes(pdf))
@@ -292,11 +297,11 @@ def traiter_pdf(chemin: Path, rapport: pd.DataFrame) -> tuple[list[Chunk], dict]
         for (s, texte), (debut, fin) in zip(sections, positions, strict=True):
             chunks.append(Chunk.creer(
                 drug_name=nom, dci=dci_cible(inn), atc_code=atc, source="EMA", doc_type=doc.doc_type,
-                section=s.titre, lang=lang, revision_date=None, url=url, page=s.page,
+                section=s.titre, lang=lang, revision_date=date and date.strip(), url=url, page=s.page,
                 char_start=debut, char_end=fin, text=texte, doc_id=doc_id, section_num=s.num, position=0,
             ))
     pages = sorted({ln.page for d in documents for s in d.sections for ln in s.lignes})
-    stats = {"produit": produit, "lang": lang, "documents": compteur, "pages": pages, "atc": atc}
+    stats = {"produit": produit, "lang": lang, "documents": compteur, "pages": pages, "atc": atc, "date": date}
     return chunks, stats
 
 
@@ -309,7 +314,7 @@ def main() -> None:
     pdfs = sorted(p for p in SRC.glob("*.pdf") if NOM_PDF.match(p.name))
     tous, manques = [], []
     print(f"{'produit':10} {'lang':4} {'RCP':>3} {'not.':>4} {'pass. rcp':>9} {'pass. not.':>10} "
-          f"{'pages':>9} {'rubr. rcp':>9} {'ATC':8}")
+          f"{'pages':>9} {'rubr. rcp':>9} {'ATC':8} {'màj EPAR':10}")
     for pdf in pdfs:
         chunks, st = traiter_pdf(pdf, rapport)
         tous += chunks
@@ -317,7 +322,7 @@ def main() -> None:
         notice = [c for c in chunks if c.doc_type == "notice"]
         pages = f"{st['pages'][0]}-{st['pages'][-1]}" if st["pages"] else "-"
         print(f"{st['produit']:10} {st['lang']:4} {st['documents']['rcp']:>3} {st['documents']['notice']:>4} "
-              f"{len(rcp):>9} {len(notice):>10} {pages:>9} {len({c.section_num for c in rcp}):>9} {st['atc']}")
+              f"{len(rcp):>9} {len(notice):>10} {pages:>9} {len({c.section_num for c in rcp}):>9} {st['atc']:8} {st['date'] or '-':10}")
         for doc_id in sorted({c.doc_id for c in rcp}):
             nums = {c.section_num for c in rcp if c.doc_id == doc_id}
             absentes = [r for r in RUBRIQUES_RCP_PRINCIPALES if r not in nums]
