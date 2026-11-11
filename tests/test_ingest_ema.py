@@ -9,6 +9,7 @@ from collections import defaultdict
 import pymupdf
 import pytest
 
+from ingestion.dci_cibles import DCI_CIBLES, cibles_de
 from ingestion.ingest_ema import (
     NOM_PDF,
     PROCESSED,
@@ -114,9 +115,9 @@ CHUNKS = PROCESSED / "chunks_ema.jsonl"
 RCP_PRINCIPALES = {"1", "2", "3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9",
                    "5.1", "5.2", "6.1", "6.4"}
 NOTICE_RUBRIQUES = ["1", "2", "3", "4", "5", "6"]
-# molécules couvertes uniquement par l'EMA ; la desloratadine attend le PDF Aerius
+# molécules attendues dans les PDF de l'EMA (dont les 7 absentes de la base ANSM)
 EMA_ATTENDUES = {"APIXABAN", "RIVAROXABAN", "EDOXABAN", "DABIGATRAN", "DAPAGLIFLOZINE", "EMPAGLIFLOZINE",
-                 "SEMAGLUTIDE", "SITAGLIPTINE"}
+                 "SEMAGLUTIDE", "SITAGLIPTINE", "DESLORATADINE"}
 
 
 @pytest.fixture(scope="module")
@@ -145,6 +146,15 @@ def test_valeurs(chunks):
 
 def test_molecules(chunks):
     assert EMA_ATTENDUES <= {c.dci for c in chunks}
+
+
+def test_toutes_les_molecules_couvertes_ansm_et_ema(chunks):
+    """Chaque molécule de DCI_CIBLES a au moins un passage, toutes sources confondues."""
+    ansm = PROCESSED / "chunks_ansm.jsonl"
+    if not ansm.exists():
+        pytest.skip(f"{ansm} absent")
+    couvertes = {cle for c in [*chunks, *lire_jsonl(ansm)] for cle in cibles_de(c.dci)}
+    assert set(DCI_CIBLES) <= couvertes, sorted(set(DCI_CIBLES) - couvertes)
 
 
 def test_rubriques(par_doc):

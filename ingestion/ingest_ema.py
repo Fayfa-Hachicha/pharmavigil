@@ -51,7 +51,9 @@ INTITULES = {
         "4.7": r"aptitude a conduire|ability to drive", "4.8": r"effets indesirables|undesirable effects",
         "4.9": r"surdosage|overdose", "5": r"proprietes pharmacologiques|pharmacological properties",
         "5.1": r"pharmacodynamique|pharmacodynamic", "5.2": r"pharmacocinetique|pharmacokinetic",
-        "5.3": r"preclinique|preclinical", "6": r"donnees pharmaceutiques|pharmaceutical particulars",
+        # gabarit récent : « Données de sécurité non-clinique » / « Non-clinical safety data »
+        "5.3": r"preclinique|non-clinique|preclinical|non-clinical",
+        "6": r"donnees pharmaceutiques|pharmaceutical particulars",
         "6.1": r"excipients", "6.2": r"incompatibilit", "6.3": r"duree de conservation|shelf life",
         "6.4": r"precautions particulieres de conservation|precautions for storage",
         "6.5": r"nature et contenu|nature and contents", "6.6": r"elimination|disposal",
