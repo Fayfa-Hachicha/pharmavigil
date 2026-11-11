@@ -55,6 +55,10 @@ class Chunk(BaseModel):
     doc_id: str = Field(min_length=1, description="Document d'origine, ex. « ANSM:66313736:rcp »")
     section_num: str | None = Field(default=None, pattern=r"^\d{1,2}(\.\d{1,2})?$", description="ex. « 4.8 »")
     position: int = Field(default=0, ge=0, description="Rang du passage dans sa section (0 si non redécoupée)")
+    variants: list[str] | None = Field(
+        default=None, min_length=2,
+        description="Présentations dont la rubrique a exactement ce texte (passage fusionné entre dosages). "
+                    "doc_id, page et positions sont alors ceux de la première présentation.")
 
     @field_validator("revision_date", mode="before")
     @classmethod

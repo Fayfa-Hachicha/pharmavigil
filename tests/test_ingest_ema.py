@@ -4,6 +4,7 @@
 - Contrôles de qualité sur data/processed/chunks_ema.jsonl : ignorés si le fichier n'existe pas
   (lancer d'abord `python -m ingestion.ingest_ema`).
 """
+import itertools
 from collections import defaultdict
 
 import pymupdf
@@ -17,12 +18,13 @@ from ingestion.ingest_ema import (
     dci_cible,
     decouper,
     est_souligne,
+    fusionner_variantes,
     lire_lignes,
     sections_utiles,
     texte_de,
     titre_en,
 )
-from ingestion.schema import assembler, lire_jsonl
+from ingestion.schema import Chunk, assembler, lire_jsonl
 
 # ----------------------------------------------------------------------------- petit PDF de test
 # (texte, gras, x) ; une page par liste. « hebo » = Helvetica-Bold, « helv » = Helvetica.
@@ -134,6 +136,33 @@ def test_soulignement():
     assert not est_souligne((56.7, 300.0, 185.9, 315.0), traits)
 
 
+def _passage(k, nom, num, texte, debut=0):
+    return Chunk.creer(
+        drug_name=nom, dci="RIVAROXABAN", atc_code="B01AF01", source="EMA", doc_type="rcp",
+        section=f"{num}. Rubrique", lang="fr", url="https://www.ema.europa.eu/en/medicines/human/EPAR/xarelto",
+        page=10 * k, char_start=debut, char_end=debut + len(texte), text=texte,
+        doc_id=f"EMA:xarelto:fr:rcp:{k}", section_num=num)
+
+
+def test_fusion_des_presentations():
+    chunks = [
+        _passage(1, "Xarelto 10 mg", "4.2", "Un comprimé de 10 mg."),
+        _passage(1, "Xarelto 10 mg", "4.3", "Hypersensibilité.", 30),
+        _passage(2, "Xarelto 15 mg / Xarelto 20 mg", "4.2", "Un comprimé de 15 ou 20 mg."),
+        _passage(2, "Xarelto 15 mg / Xarelto 20 mg", "4.3", "Hypersensibilité.\n", 40),  # espaces en plus
+        _passage(3, "Xarelto 2,5 mg", "4.3", "Hypersensibilité. Saignement actif.", 50),
+    ]
+    fusion = fusionner_variantes(chunks, "Xarelto")
+    assert [(c.section_num, c.drug_name, c.variants) for c in fusion] == [
+        ("4.2", "Xarelto 10 mg", None),
+        ("4.3", "Xarelto", ["Xarelto 10 mg", "Xarelto 15 mg", "Xarelto 20 mg"]),  # même texte : fusionné
+        ("4.2", "Xarelto 15 mg / Xarelto 20 mg", None),
+        ("4.3", "Xarelto 2,5 mg", None),                                          # texte différent : gardé
+    ]
+    fusionne = fusion[1]
+    assert (fusionne.doc_id, fusionne.page, fusionne.char_start) == ("EMA:xarelto:fr:rcp:1", 10, 30)
+
+
 def test_dci_et_nom_de_fichier():
     assert dci_cible("dabigatran etexilate") == "DABIGATRAN"
     assert dci_cible("dapagliflozin") == "DAPAGLIFLOZINE"
@@ -189,19 +218,51 @@ def test_toutes_les_molecules_couvertes_ansm_et_ema(chunks):
     assert set(DCI_CIBLES) <= couvertes, sorted(set(DCI_CIBLES) - couvertes)
 
 
-def test_rubriques(par_doc):
+def _famille(doc_id):
+    """« EMA:xarelto:fr:rcp:3 » -> « EMA:xarelto:fr:rcp » (toutes les présentations d'un produit)."""
+    return doc_id.rsplit(":", 1)[0]
+
+
+def test_rubriques_completes_par_presentation(chunks, par_doc):
+    """Chaque présentation garde toutes ses rubriques : les siennes + les passages fusionnés qui la citent."""
+    fusionnes = [c for c in chunks if c.variants]
     for doc_id, cs in par_doc.items():
-        nums = [c.section_num for c in cs if c.section_num]
-        assert len(nums) == len(set(nums)), doc_id
+        presentations = {n for c in cs if not c.variants for n in c.drug_name.split(" / ")}
+        nums = {c.section_num for c in cs if c.section_num}
+        nums |= {c.section_num for c in fusionnes if _famille(c.doc_id) == _famille(doc_id)
+                 and presentations & set(c.variants) and c.section_num}
         if ":rcp:" in doc_id:
-            assert RCP_PRINCIPALES <= set(nums), (doc_id, sorted(RCP_PRINCIPALES - set(nums)))
+            assert RCP_PRINCIPALES <= nums, (doc_id, sorted(RCP_PRINCIPALES - nums))
         else:
-            assert nums == NOTICE_RUBRIQUES, (doc_id, nums)
+            assert nums == set(NOTICE_RUBRIQUES), (doc_id, sorted(nums))
 
 
-def test_positions_et_pages(par_doc):
+def test_pas_de_texte_en_double_entre_presentations(chunks):
+    vus = set()
+    for c in chunks:
+        cle = (_famille(c.doc_id), c.section_num or c.section, " ".join(c.text.split()))
+        assert cle not in vus, cle[:2]
+        vus.add(cle)
+
+
+def test_passages_fusionnes(chunks):
+    fusionnes = [c for c in chunks if c.variants]
+    assert fusionnes
+    for c in fusionnes:
+        produit = c.drug_name
+        assert "mg" not in produit and len(c.variants) >= 2, (c.chunk_id, produit)
+        assert all(v.lower().startswith(produit.lower()) for v in c.variants), c.variants
+
+
+def test_positions_et_pages(chunks, par_doc):
+    familles_fusionnees = {_famille(c.doc_id) for c in chunks if c.variants}
     for doc_id, cs in par_doc.items():
-        _, positions = assembler([(c.section, c.text) for c in cs])
-        assert [(c.char_start, c.char_end) for c in cs] == positions, doc_id
+        # positions croissantes et sans chevauchement, pages dans l'ordre du PDF
+        bornes = [(c.char_start, c.char_end) for c in cs]
+        assert all(a[1] < b[0] for a, b in itertools.pairwise(bornes)), doc_id
         pages = [c.page for c in cs]
-        assert pages == sorted(pages), doc_id  # les rubriques se suivent dans le PDF
+        assert pages == sorted(pages), doc_id
+        # aucune fusion pour ce produit : le document est complet, ses positions sont exactes
+        if _famille(doc_id) not in familles_fusionnees:
+            _, positions = assembler([(c.section, c.text) for c in cs])
+            assert bornes == positions, doc_id

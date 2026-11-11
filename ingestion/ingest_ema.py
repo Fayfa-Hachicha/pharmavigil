@@ -348,28 +348,65 @@ def traiter_pdf(chemin: Path, rapport: pd.DataFrame) -> tuple[list[Chunk], dict]
                 char_start=debut, char_end=fin, text=texte, doc_id=doc_id, section_num=s.num, position=0,
             ))
     pages = sorted({ln.page for d in documents for s in d.sections for ln in s.lignes})
-    stats = {"produit": produit, "lang": lang, "documents": compteur, "pages": pages, "atc": atc, "date": date}
-    return chunks, stats
+    stats = {"produit": produit, "lang": lang, "documents": compteur, "pages": pages, "atc": atc, "date": date,
+             "avant_fusion": chunks}
+    return fusionner_variantes(chunks, produit), stats
+
+
+def _cle_texte(texte: str) -> str:
+    return re.sub(r"\s+", " ", texte).strip()
+
+
+def fusionner_variantes(chunks: list[Chunk], produit: str) -> list[Chunk]:
+    """Un seul passage quand une rubrique a exactement le même texte dans plusieurs présentations.
+
+    Pour chaque (doc_type, rubrique), les passages sont regroupés par texte (espaces normalisés). Un texte
+    présent dans au moins deux présentations donne un seul passage : drug_name = nom du produit sans
+    dosage, variants = présentations concernées ; il garde doc_id, page et positions de la première
+    présentation qui le contient. Un texte propre à une présentation est gardé tel quel.
+    """
+    groupes: dict[tuple, list[Chunk]] = {}
+    for c in chunks:
+        groupes.setdefault((c.doc_type, c.section_num or c.section, _cle_texte(c.text)), []).append(c)
+    resultat = []
+    for c in chunks:
+        groupe = groupes[(c.doc_type, c.section_num or c.section, _cle_texte(c.text))]
+        if len({g.doc_id for g in groupe}) < 2:
+            resultat.append(c)
+        elif c is groupe[0]:
+            presentations = list(dict.fromkeys(n for g in groupe for n in g.drug_name.split(" / ")))
+            champs = c.model_dump(exclude={"chunk_id"}) | {"drug_name": produit, "variants": presentations}
+            resultat.append(Chunk.creer(**champs))
+    return resultat
 
 
 RUBRIQUES_RCP_PRINCIPALES = ["4.2", "4.3", "4.5", "4.8"]
+
+
+def _compte(chunks: list[Chunk], doc_type: str) -> int:
+    return sum(c.doc_type == doc_type for c in chunks)
 
 
 def main() -> None:
     PROCESSED.mkdir(parents=True, exist_ok=True)
     rapport = charger_rapport()
     pdfs = sorted(p for p in SRC.glob("*.pdf") if NOM_PDF.match(p.name))
-    tous, manques = [], []
-    print(f"{'produit':10} {'lang':4} {'RCP':>3} {'not.':>4} {'pass. rcp':>9} {'pass. not.':>10} "
+    tous, manques, n_avant = [], [], 0
+    print(f"{'produit':10} {'lang':4} {'RCP':>3} {'not.':>4} {'pass. rcp':>12} {'pass. not.':>12} "
           f"{'pages':>9} {'rubr. rcp':>9} {'ATC':8} {'màj EPAR':10}")
     for pdf in pdfs:
         chunks, st = traiter_pdf(pdf, rapport)
         tous += chunks
-        rcp = [c for c in chunks if c.doc_type == "rcp"]
-        notice = [c for c in chunks if c.doc_type == "notice"]
+        avant = st["avant_fusion"]
+        n_avant += len(avant)
+        rcp = [c for c in avant if c.doc_type == "rcp"]
         pages = f"{st['pages'][0]}-{st['pages'][-1]}" if st["pages"] else "-"
+        p_rcp = f"{_compte(avant, 'rcp')} -> {_compte(chunks, 'rcp')}"
+        p_not = f"{_compte(avant, 'notice')} -> {_compte(chunks, 'notice')}"
         print(f"{st['produit']:10} {st['lang']:4} {st['documents']['rcp']:>3} {st['documents']['notice']:>4} "
-              f"{len(rcp):>9} {len(notice):>10} {pages:>9} {len({c.section_num for c in rcp}):>9} {st['atc']:8} {st['date'] or '-':10}")
+              f"{p_rcp:>12} {p_not:>12} {pages:>9} {len({c.section_num for c in rcp}):>9} "
+              f"{st['atc']:8} {st['date'] or '-':10}")
+        # contrôle avant fusion : chaque présentation doit avoir ses rubriques principales
         for doc_id in sorted({c.doc_id for c in rcp}):
             nums = {c.section_num for c in rcp if c.doc_id == doc_id}
             absentes = [r for r in RUBRIQUES_RCP_PRINCIPALES if r not in nums]
@@ -378,7 +415,9 @@ def main() -> None:
 
     sortie = PROCESSED / "chunks_ema.jsonl"
     n = ecrire_jsonl(tous, sortie)
-    print(f"\n{n} passages écrits dans {sortie.relative_to(ROOT).as_posix()} (tous validés par le schéma Chunk)")
+    print(f"\n{n} passages écrits dans {sortie.relative_to(ROOT).as_posix()} (tous validés par le schéma "
+          f"Chunk) ; {n_avant} avant fusion des présentations, dont {sum(c.variants is not None for c in tous)} "
+          f"passages fusionnés")
     print("rubriques principales du RCP manquantes :", manques or "aucune")
     if not (SRC / "aerius-epar-product-information_fr.pdf").exists():
         print("PDF Aerius (desloratadine) absent : "

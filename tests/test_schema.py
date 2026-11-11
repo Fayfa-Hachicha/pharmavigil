@@ -83,6 +83,14 @@ def test_codes_atc_partiels_acceptes(code):
     assert Chunk.creer(**_champs(atc_code=code)).atc_code == code
 
 
+def test_variants_optionnel():
+    assert Chunk.creer(**_champs()).variants is None
+    c = Chunk.creer(**_champs(drug_name="Xarelto", variants=["Xarelto 10 mg", "Xarelto 20 mg"]))
+    assert c.variants == ["Xarelto 10 mg", "Xarelto 20 mg"]
+    with pytest.raises(ValidationError):  # une fusion concerne au moins deux présentations
+        Chunk.creer(**_champs(variants=["Xarelto 10 mg"]))
+
+
 def test_assembler_positions():
     document, positions = assembler(SECTIONS)
     assert document == ("4.3. Contre-indications\nInsuffisance hépatique.\n\n"
@@ -92,7 +100,7 @@ def test_assembler_positions():
 
 
 def test_aller_retour_jsonl(tmp_path):
-    chunks = [Chunk.creer(**_champs()), Chunk.creer(**_champs(position=1))]
+    chunks = [Chunk.creer(**_champs()), Chunk.creer(**_champs(position=1, variants=["A 1 mg", "A 2 mg"]))]
     chemin = tmp_path / "chunks.jsonl"
     assert ecrire_jsonl(chunks, chemin) == 2
     assert lire_jsonl(chemin) == chunks
