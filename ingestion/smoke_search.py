@@ -19,16 +19,30 @@ from ingestion.build_index import (
     qdrant_disponible,
     tokeniser_bm25,
 )
-from ingestion.dci_cibles import DCI_CIBLES
+from ingestion.dci_cibles import cibles_de
 from ingestion.schema import lire_jsonl
 
 
+def normaliser_dci(valeur: str) -> str:
+    """Majuscules sans accents, espaces réduits : « Paracétamol » -> « PARACETAMOL »."""
+    return " ".join(unidecode(valeur).upper().split())
+
+
 def filtres(dci: str | None, source: str | None, doc_type: str | None) -> dict[str, str]:
-    """{champ du payload: valeur} ; --dci vise le champ molecules si c'est une molécule cible."""
+    """{champ du payload: valeur}.
+
+    --dci est normalisé (casse, accents, espaces) puis rapporté à une molécule cible par mot entier,
+    synonymes compris (« chlorhydrate de tramadol » -> TRAMADOL, « acide valproïque » -> VALPROATE) : le
+    filtre porte alors sur le champ molecules. Sinon, filtre exact sur dci.
+    """
     f = {}
     if dci:
-        cle = unidecode(dci).upper().strip()
-        f["molecules" if cle in DCI_CIBLES else "dci"] = cle
+        cle = normaliser_dci(dci)
+        cibles = cibles_de(cle)
+        if cibles:
+            f["molecules"] = cibles[0]
+        else:
+            f["dci"] = cle
     if source:
         f["source"] = source
     if doc_type:
