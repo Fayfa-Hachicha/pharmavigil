@@ -19,6 +19,9 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from unidecode import unidecode
+
+from ingestion.dci_cibles import NOMS_FR, cibles_de
 
 SEPARATEUR_SECTIONS = "\n\n"
 # Code ATC complet (B01AC06) ou partiel (N, N02, N02B, N02BE) tel qu'écrit dans certains RCP
@@ -116,16 +119,30 @@ class Chunk(BaseModel):
         return cls(**champs)
 
 
+def molecules_absentes_du_nom(chunk: Chunk) -> list[str]:
+    """Molécules cibles de la DCI que le nom de spécialité ne cite pas (« COUMADINE » -> [WARFARINE]).
+
+    Comparaison par mot entier, sans accents ni casse, synonymes compris (voir dci_cibles.cibles_de).
+    """
+    nommees = set(cibles_de(unidecode(chunk.drug_name).upper()))
+    return [m for m in cibles_de(chunk.dci) if m not in nommees]
+
+
 def entete(chunk: Chunk) -> str:
     """En-tête de contexte ajouté devant le texte pour le calcul des embeddings.
 
-    « {drug_name} · {RCP|Notice} · {section_num} {section} » ; le numéro n'est pas répété quand le titre
-    de section le contient déjà (« 4.8. Effets indésirables »).
+    « {drug_name} ({molécules}) · {RCP|Notice} · {section_num} {section} ». Les molécules cibles (nom français
+    avec accents, en minuscules, NOMS_FR) ne sont ajoutées que si le nom de spécialité ne les cite pas :
+    « DOLIPRANE 1000 mg, comprimé (paracétamol) », mais « RAMIPRIL ALMUS 1,25 mg, comprimé » reste tel quel.
+    Le numéro de rubrique n'est pas répété quand le titre le contient déjà (« 4.8. Effets indésirables »).
     """
     titre = chunk.section
     if chunk.section_num and not titre.startswith(chunk.section_num):
         titre = f"{chunk.section_num} {titre}"
-    return f"{chunk.drug_name} · {'RCP' if chunk.doc_type == 'rcp' else 'Notice'} · {titre}\n"
+    nom = chunk.drug_name
+    if absentes := molecules_absentes_du_nom(chunk):
+        nom = f"{nom} ({', '.join(NOMS_FR[m] for m in absentes)})"
+    return f"{nom} · {'RCP' if chunk.doc_type == 'rcp' else 'Notice'} · {titre}\n"
 
 
 def texte_pour_embedding(chunk: Chunk) -> str:

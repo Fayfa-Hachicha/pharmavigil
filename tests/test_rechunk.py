@@ -65,9 +65,31 @@ def test_est_vide():
 
 def test_entete_et_texte_pour_embedding():
     p = _parent()
-    assert entete(p) == "Forxiga · RCP · 5.1. Propriétés pharmacodynamiques\n"  # numéro non répété
+    assert entete(p) == "Forxiga (dapagliflozine) · RCP · 5.1. Propriétés pharmacodynamiques\n"  # numéro non répété
     assert texte_pour_embedding(p) == entete(p) + p.text
-    assert entete(_parent(section="Préambule", section_num=None, doc_type="notice")) == "Forxiga · Notice · Préambule\n"
+    assert (entete(_parent(section="Préambule", section_num=None, doc_type="notice"))
+            == "Forxiga (dapagliflozine) · Notice · Préambule\n")
+
+
+@pytest.mark.parametrize(("drug_name", "dci", "attendu"), [
+    ("COUMADINE 2 mg, comprimé sécable", "WARFARINE SODIQUE CLATHRATE", "COUMADINE 2 mg, comprimé sécable (warfarine)"),
+    ("RAMIPRIL ALMUS 1,25 mg, comprimé", "RAMIPRIL", "RAMIPRIL ALMUS 1,25 mg, comprimé"),         # déjà dans le nom
+    ("PARACÉTAMOL BIOGARAN 1 g, comprimé", "PARACETAMOL", "PARACÉTAMOL BIOGARAN 1 g, comprimé"),   # accents
+    ("Paracetamol Arrow 500 mg", "PARACETAMOL", "Paracetamol Arrow 500 mg"),                      # casse
+    ("DAFALGAN CODEINE, comprimé", "CODEINE (PHOSPHATE DE) / PARACETAMOL",
+     "DAFALGAN CODEINE, comprimé (paracétamol)"),                                                # association
+    ("ASPIRINE UPSA 500 mg", "ACIDE ACETYLSALICYLIQUE", "ASPIRINE UPSA 500 mg (acide acétylsalicylique)"),
+    ("PROFENID 100 mg", "KETOPROFENE", "PROFENID 100 mg (kétoprofène)"),                           # nom accentué
+    ("ACIDE VALPROIQUE ARROW 500 mg", "VALPROATE DE SODIUM / ACIDE VALPROIQUE",
+     "ACIDE VALPROIQUE ARROW 500 mg"),                                                           # synonyme
+    ("ETHYLMORPHINE TEST 10 mg", "SULFATE DE MORPHINE", "ETHYLMORPHINE TEST 10 mg (morphine)"),   # mot entier
+    ("BACTRIM FORTE, comprimé", "SULFAMETHOXAZOLE / TRIMETHOPRIME", "BACTRIM FORTE, comprimé (sulfaméthoxazole)"),
+    ("Kétoprofène Biogaran 100 mg", "KETOPROFENE", "Kétoprofène Biogaran 100 mg"),               # nom accentué cité
+])
+def test_entete_ajoute_les_molecules_absentes_du_nom(drug_name, dci, attendu):
+    p = _parent(drug_name=drug_name, dci=dci, section="4.5. Interactions", section_num="4.5")
+    assert entete(p) == f"{attendu} · RCP · 4.5. Interactions\n"
+    assert p.drug_name == drug_name and p.dci == dci and p.text == TEXTE  # métadonnées et texte inchangés
 
 
 def test_rubrique_courte_gardee_entiere():
@@ -163,7 +185,7 @@ def test_regroupement_des_rubriques_voisines():
     assert p.sections == [r[0] for r in rubriques]                      # « Sans objet » au milieu gardé
     assert p.text == document[p.char_start:p.char_end]                  # extrait exact du document
     assert p.char_end == len(document) and p.text.startswith("Douleur légère.\n\n4.2. Posologie\n")
-    assert entete(p) == "Testix 5 mg · RCP · 4.1. Indications\n"
+    assert entete(p) == "Testix 5 mg (paracétamol) · RCP · 4.1. Indications\n"
     assert p.n_tokens == TOK.compter(texte_pour_embedding(p)) <= 1024
 
 
