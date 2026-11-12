@@ -21,3 +21,6 @@ unidecode
 # --- Qualité ---
 pytest
 ruff
+
+# --- Documentation (figures de la data card) ---
+matplotlib

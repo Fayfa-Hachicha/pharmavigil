@@ -1,0 +1,74 @@
+{
+  "rubriques": {
+    "ANSM": 9970,
+    "EMA": 541
+  },
+  "rubriques_vides_retirees": {
+    "ANSM": 627,
+    "EMA": 8
+  },
+  "specialites_ansm": 276,
+  "produits_ema": 9,
+  "documents": {
+    "ANSM rcp": 276,
+    "ANSM notice": 276,
+    "EMA rcp": 20,
+    "EMA notice": 23
+  },
+  "molecules": {
+    "ANSM": 57,
+    "EMA": 9,
+    "total": 64,
+    "cibles": 64
+  },
+  "modes": {
+    "section": {
+      "passages": 14171,
+      "par_type": {
+        "ANSM rcp": 9104,
+        "ANSM notice": 3824,
+        "EMA rcp": 950,
+        "EMA notice": 293
+      },
+      "n_tokens": {
+        "min": 17,
+        "mediane": 365,
+        "p95": 970,
+        "max": 1024
+      },
+      "rubriques_redecoupees": 1695
+    },
+    "512": {
+      "passages": 21867,
+      "par_type": {
+        "ANSM rcp": 13254,
+        "ANSM notice": 6340,
+        "EMA rcp": 1722,
+        "EMA notice": 551
+      },
+      "n_tokens": {
+        "min": 17,
+        "mediane": 338,
+        "p95": 487,
+        "max": 512
+      },
+      "rubriques_redecoupees": 2722
+    },
+    "1024": {
+      "passages": 14171,
+      "par_type": {
+        "ANSM rcp": 9104,
+        "ANSM notice": 3824,
+        "EMA rcp": 950,
+        "EMA notice": 293
+      },
+      "n_tokens": {
+        "min": 17,
+        "mediane": 365,
+        "p95": 970,
+        "max": 1024
+      },
+      "rubriques_redecoupees": 1695
+    }
+  }
+}

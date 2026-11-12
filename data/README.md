@@ -30,6 +30,7 @@ sources/
 ```
 python -m ingestion.ingest_ansm      # -> processed/chunks_ansm.jsonl (+ raw/ansm_html/)
 python -m ingestion.ingest_ema       # -> processed/chunks_ema.jsonl
-python -m ingestion.rechunk --mode section   # -> processed/chunks_section.jsonl (ou 512, 1024)
+python -m ingestion.rechunk         # -> processed/chunks_{section,512,1024}.jsonl
+python -m ingestion.stats_corpus    # -> docs/figures/ (statistiques reprises dans docs/data_card.md)
 python -m ingestion.build_index --mode section   # -> index/ + collection Qdrant
 ```
