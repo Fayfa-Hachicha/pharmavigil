@@ -53,6 +53,7 @@ MIN_TOKENS = 50            # en dessous, un morceau est fusionné avec son voisi
 CHEVAUCHEMENT = 0.10       # part de la limite réservée au chevauchement entre sous-passages
 MARGE = 2                  # tokens de marge sur le comptage par positions (frontières de tokens)
 VIDES = {"", "sans objet", "non applicable", "not applicable"}
+FORMULE_ENTRE_CROCHETS = re.compile(r"\[[^\[\]]*\]")  # tout le texte = un seul bloc entre crochets
 
 Span = tuple[int, int]     # (début, fin) dans le texte de la rubrique
 
@@ -120,8 +121,11 @@ class Mesure:
 
 # ---------------------------------------------------------------- filtrage
 def est_vide(texte: str) -> bool:
-    """« Sans objet. », « Non applicable. », « Not applicable. » ou vide, à la casse et aux espaces près."""
-    return re.sub(r"\s+", " ", texte).strip().rstrip(".").strip().lower() in VIDES
+    """Passage sans contenu, à la casse et aux espaces près : « Sans objet. », « Non applicable. »,
+    « Not applicable. », vide, ou formule entre crochets laissée par le titulaire
+    (« [à compléter ultérieurement par le titulaire] » et ses variantes)."""
+    norme = re.sub(r"\s+", " ", texte).strip().rstrip(".").strip().lower()
+    return norme in VIDES or bool(FORMULE_ENTRE_CROCHETS.fullmatch(norme))
 
 
 # ---------------------------------------------------------------- points de coupe

@@ -42,22 +42,24 @@ rubrique) suivi du texte ; `n_tokens` et les limites portent sur ce texte comple
 
 ## Passages après redécoupage
 
-635 rubriques sans contenu ont été retirées (« Sans objet », « Non applicable ») : 627 ANSM, 8 EMA.
+1 110 rubriques sans contenu ont été retirées : « Sans objet », « Non applicable » et formules laissées vides
+par le titulaire (« [à compléter ultérieurement par le titulaire] » et variantes, 475 rubriques) ; 1 102 ANSM,
+8 EMA.
 
 | | mode section | mode 512 | mode 1024 |
 |---|---:|---:|---:|
-| Passages | 13 589 | 21 285 | 8 676 |
-| ANSM RCP | 9 104 | 13 254 | 4 870 |
+| Passages | 13 114 | 20 810 | 8 676 |
+| ANSM RCP | 8 629 | 12 779 | 4 870 |
 | ANSM notice | 3 242 | 5 758 | 2 711 |
 | EMA RCP | 950 | 1 722 | 822 |
 | EMA notice | 293 | 551 | 273 |
 | n_tokens min | 17 | 17 | 17 |
-| n_tokens médiane | 404 | 346 | 761 |
-| n_tokens p95 | 972 | 488 | 996 |
+| n_tokens médiane | 432 | 352 | 761 |
+| n_tokens p95 | 973 | 488 | 996 |
 | n_tokens max | 1 024 | 512 | 1 024 |
 | Rubriques redécoupées | 1 695 | 2 722 | 1 695 |
-| Passages regroupant plusieurs rubriques | 0 | 0 | 1 619 |
-| Groupes de textes identiques (`text_hash`) | 635 | 1 382 | 303 |
+| Passages regroupant plusieurs rubriques | 0 | 0 | 1 604 |
+| Groupes de textes identiques (`text_hash`) | 631 | 1 378 | 303 |
 | Molécules sans passage | 0 | 0 | 0 |
 
 - **section** : une rubrique par passage, redécoupée seulement si elle dépasse 1 024 tokens.
@@ -94,10 +96,10 @@ renforcée) forment un seul passage « Préambule » (`section_num` « 0 ») ; a
   « N »), tel qu'écrit dans leur RCP, et 6 ont repris le code d'une spécialité aux mêmes substances et même voie.
 - **Langue** : tout le corpus est en français ; la notice Eliquis en anglais, prévue pour tester le
   multilingue, n'est pas encore téléchargée.
-- **Textes identiques entre génériques** : en mode section, 635 groupes réunissent 2 876 passages au texte
-  identique (`text_hash`). Les plus gros sont des formules répétées (« [à compléter ultérieurement par le
-  titulaire] » × 458, « Pas d'exigences particulières. » × 100, « 3 ans. » × 96) ; rien n'est supprimé, le
-  retriever peut dédupliquer par `text_hash`.
+- **Textes identiques entre génériques** : en mode section, 631 groupes réunissent 2 402 passages au texte
+  identique (`text_hash`). Les plus gros sont des contenus courts répétés (« Pas d'exigences particulières. »
+  × 100, « 3 ans. » × 96, conditions de prescription en rubrique 12) ; rien n'est supprimé, le retriever peut
+  dédupliquer par `text_hash`.
 - **Interactions (rubrique 4.5)** : le thésaurus ANSM nomme souvent des classes (« + AINS ») et
   « l'anticoagulant oral » plutôt que les molécules ; une requête « warfarine ibuprofène » sans filtre ne
   retrouve pas l'entrée « + AINS » du RCP de la warfarine (voir la proposition dans la PR d'ingestion).

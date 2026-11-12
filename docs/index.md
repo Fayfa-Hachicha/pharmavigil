@@ -60,9 +60,9 @@ dénomination, encadré) ; les sommaires de notice ne sont pas indexés.
 
 ### Dédupliquer par `text_hash`
 
-Beaucoup de génériques ont des rubriques mot pour mot identiques : en mode section, 635 groupes réunissent
-2 876 passages au même `text_hash` (le plus gros, « [à compléter ultérieurement par le titulaire] », compte
-458 passages). Rien n'est supprimé à l'indexation, pour pouvoir citer chaque spécialité. Le retriever peut
+Beaucoup de génériques ont des rubriques mot pour mot identiques : en mode section, 631 groupes réunissent
+2 402 passages au même `text_hash` (le plus gros, « Pas d'exigences particulières. », compte 100 passages ;
+les formules vides comme « [à compléter ultérieurement par le titulaire] » sont déjà retirées). Rien n'est supprimé à l'indexation, pour pouvoir citer chaque spécialité. Le retriever peut
 garder un seul passage par `text_hash` dans les résultats (le mieux classé), puis, s'il le souhaite, citer
 les autres spécialités concernées :
 

@@ -56,6 +56,11 @@ def test_est_vide():
     for texte in ["Sans objet.", "  sans objet ", "Non applicable.", "Not applicable", "", " . "]:
         assert est_vide(texte), texte
     assert not est_vide("Sans objet particulier signalé.")
+    for formule in ["[à compléter ultérieurement par le titulaire]", "[A compléter ultérieurement par le titulaire].",
+                    " [à compléter par le titulaire] "]:
+        assert est_vide(formule), formule
+    assert not est_vide("Laboratoire X [à compléter ultérieurement par le titulaire]")   # vrai contenu autour
+    assert not est_vide("[1] Étude A. [2] Étude B.")
 
 
 def test_entete_et_texte_pour_embedding():

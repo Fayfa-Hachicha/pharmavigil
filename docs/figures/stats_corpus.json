@@ -4,7 +4,7 @@
     "EMA": 541
   },
   "rubriques_vides_retirees": {
-    "ANSM": 627,
+    "ANSM": 1102,
     "EMA": 8
   },
   "specialites_ansm": 276,
@@ -23,33 +23,33 @@
   },
   "modes": {
     "section": {
-      "passages": 13589,
+      "passages": 13114,
       "par_type": {
-        "ANSM rcp": 9104,
+        "ANSM rcp": 8629,
         "ANSM notice": 3242,
         "EMA rcp": 950,
         "EMA notice": 293
       },
       "n_tokens": {
         "min": 17,
-        "mediane": 404,
-        "p95": 972,
+        "mediane": 432,
+        "p95": 973,
         "max": 1024
       },
       "rubriques_redecoupees": 1695,
       "passages_regroupes": 0
     },
     "512": {
-      "passages": 21285,
+      "passages": 20810,
       "par_type": {
-        "ANSM rcp": 13254,
+        "ANSM rcp": 12779,
         "ANSM notice": 5758,
         "EMA rcp": 1722,
         "EMA notice": 551
       },
       "n_tokens": {
         "min": 17,
-        "mediane": 346,
+        "mediane": 352,
         "p95": 488,
         "max": 512
       },
@@ -71,7 +71,7 @@
         "max": 1024
       },
       "rubriques_redecoupees": 1695,
-      "passages_regroupes": 1619
+      "passages_regroupes": 1604
     }
   }
 }
