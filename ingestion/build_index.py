@@ -43,7 +43,8 @@ MAX_SEQ_LENGTH = 1024
 QDRANT_URL = os.environ.get("QDRANT_URL", "http://localhost:6333")
 # Espace de noms fixe : un même chunk_id donne toujours le même identifiant de point Qdrant
 NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/Fayfa-Hachicha/pharmavigil")
-CHAMPS_INDEXES = ["dci", "molecules", "source", "doc_type", "section_num", "lang", "text_hash"]
+CHAMPS_INDEXES = ["dci", "molecules", "source", "doc_type", "section_num", "lang", "text_hash", "niveau",
+                  "interaction_avec_norm"]
 LOT_QDRANT = 256
 
 

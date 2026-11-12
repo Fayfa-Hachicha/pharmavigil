@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 from ingestion.build_index import (
+    CHAMPS_INDEXES,
     MOTS_MOLECULES,
     MOTS_VIDES,
     ecrire_cache,
@@ -58,6 +59,15 @@ def test_payload():
     assert p["text"] == "Un comprimé toutes les 6 heures." and p["chunk_id"] == _chunk().chunk_id
     assert p["molecules"] == ["TRAMADOL"]          # filtre possible malgré « CHLORHYDRATE DE TRAMADOL »
     assert "page_map" not in p and p["section_num"] == "4.2"
+    assert p["niveau"] is None and p["interaction_avec_norm"] is None
+
+
+def test_payload_entree_d_interaction_indexee():
+    c = _chunk().model_copy(update={"niveau": "déconseillée", "interaction_avec": "Anticoagulants oraux",
+                                    "interaction_avec_norm": "ANTICOAGULANTS ORAUX"})
+    p = payload(c)
+    assert p["niveau"] == "déconseillée" and p["interaction_avec_norm"] == "ANTICOAGULANTS ORAUX"
+    assert {"niveau", "interaction_avec_norm"} <= set(CHAMPS_INDEXES)
 
 
 # ----------------------------------------------------------------------------- cache
