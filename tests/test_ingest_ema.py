@@ -174,7 +174,7 @@ def test_dci_et_nom_de_fichier():
 CHUNKS = PROCESSED / "chunks_ema.jsonl"
 RCP_PRINCIPALES = {"1", "2", "3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9",
                    "5.1", "5.2", "6.1", "6.4"}
-NOTICE_RUBRIQUES = ["1", "2", "3", "4", "5", "6"]
+NOTICE_RUBRIQUES = ["0", "1", "2", "3", "4", "5", "6"]  # 0 = préambule
 # molécules attendues dans les PDF de l'EMA (dont les 7 absentes de la base ANSM)
 EMA_ATTENDUES = {"APIXABAN", "RIVAROXABAN", "EDOXABAN", "DABIGATRAN", "DAPAGLIFLOZINE", "EMPAGLIFLOZINE",
                  "SEMAGLUTIDE", "SITAGLIPTINE", "DESLORATADINE"}

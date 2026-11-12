@@ -88,6 +88,7 @@ REPERES = {
 DEBUT_NOTICE = re.compile(r"^(NOTICE|PACKAGE LEAFLET)\s*:\s*INFORMATION")
 SURVEILLANCE = re.compile(r"^(CE MEDICAMENT FAIT L.OBJET D.UNE SURVEILLANCE|THIS MEDICINAL PRODUCT IS SUBJECT)")
 TITRES_ANNEXE = {"RESUME DES CARACTERISTIQUES DU PRODUIT", "SUMMARY OF PRODUCT CHARACTERISTICS"}
+SOMMAIRE_NOTICE = re.compile(r"^(QUE CONTIENT CETTE NOTICE|WHAT IS IN THIS LEAFLET)")
 
 
 @dataclass
@@ -281,7 +282,15 @@ def texte_de(lignes: list[Ligne]) -> str:
 
 
 def _lignes_utiles(s: Section) -> list[Ligne]:
-    return [ln for ln in s.lignes if _cle(ln.texte) not in TITRES_ANNEXE]
+    """Lignes de la section sans les titres d'annexe ; le préambule s'arrête au sommaire de la notice
+    (« Que contient cette notice : 1. … 6. ») qui ne fait que lister les rubriques."""
+    lignes = []
+    for ln in s.lignes:
+        if s.titre == PREAMBULE and SOMMAIRE_NOTICE.match(_cle(ln.texte)):
+            break
+        if _cle(ln.texte) not in TITRES_ANNEXE:
+            lignes.append(ln)
+    return lignes
 
 
 def sections_utiles(doc: Document) -> list[tuple[Section, str]]:
@@ -367,7 +376,8 @@ def traiter_pdf(chemin: Path, rapport: pd.DataFrame) -> tuple[list[Chunk], dict]
             chunks.append(Chunk.creer(
                 drug_name=nom, dci=dci_cible(inn), atc_code=atc, source="EMA", doc_type=doc.doc_type,
                 section=s.titre, lang=lang, revision_date=date and date.strip(), url=url, page=s.page,
-                char_start=debut, char_end=fin, text=texte, doc_id=doc_id, section_num=s.num, position=0,
+                char_start=debut, char_end=fin, text=texte, doc_id=doc_id, position=0,
+                section_num=s.num or ("0" if s.titre == PREAMBULE else None),
                 page_map=carte_des_pages(s, texte),
             ))
     pages = sorted({ln.page for d in documents for s in d.sections for ln in s.lignes})

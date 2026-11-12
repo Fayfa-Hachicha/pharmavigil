@@ -91,6 +91,27 @@ NOTICE_TITRE = re.compile(r"^(\d)\.\s+[A-ZÀ-Ü'’\- ]{8,}")                   
 NOTICE_AUTRES = {"Dénomination du médicament", "Encadré", "Que contient cette notice ?"}
 DATE = re.compile(r"Mis à jour le\s*:?\s*(\d{2}/\d{2}/\d{4})")
 NUM = re.compile(r"^(\d{1,2}(?:\.\d{1,2})?)\.?\s")
+PREAMBULE = "Préambule"
+SOMMAIRE = "Que contient cette notice ?"  # simple liste des rubriques 1 à 6 : pas de contenu propre
+
+
+def normaliser_entete(sections: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Retire le sommaire de la notice et réunit les rubriques non numérotées du début du document
+    (avertissement « ATTENTION », « Dénomination du médicament », « Encadré ») en une seule rubrique
+    « Préambule » (section_num « 0 »). Leurs titres restent dans le texte, qui garde ainsi la même forme
+    que dans le document assemblé.
+    """
+    sections = [(t, x) for t, x in sections if t != SOMMAIRE]
+    tete = []
+    while sections and not NUM.match(sections[0][0]):
+        tete.append(sections.pop(0))
+    if not tete:
+        return sections
+    morceaux = [x if t == PREAMBULE else f"{t}\n{x}" for t, x in tete[:1]]
+    morceaux += [f"{t}\n{x}" for t, x in tete[1:]]
+    return [(PREAMBULE, "\n\n".join(morceaux)), *sections]
+
+
 # éléments d'interface à ignorer dans le texte (infobulles, flèches "haut de page", bouton imprimer)
 BRUIT = ".fr-tooltip, .lien-retour-hautdepage, .print-div, .sr-only, script, style, head, title"
 BLOCS = {"p", "li", "div", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6", "table"}
@@ -301,7 +322,7 @@ def main() -> None:
                 methodes["regex"] += 1
             else:
                 methodes["sommaire"] += 1
-            documents.append({"m": m, "doc_type": doc_type, "sections": sections,
+            documents.append({"m": m, "doc_type": doc_type, "sections": normaliser_entete(sections),
                               "date": d.group(1) if d else None})
 
     # 2e passe : code ATC par spécialité, lu dans son RCP ; à défaut, le code complet le plus
@@ -346,7 +367,7 @@ def main() -> None:
                 char_end=fin,
                 text=contenu,
                 doc_id=f"ANSM:{m['cis']}:{doc_type}",
-                section_num=num.group(1) if num else None,
+                section_num=num.group(1) if num else ("0" if section == PREAMBULE else None),
                 position=0,
             ))
 

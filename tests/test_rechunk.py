@@ -227,6 +227,13 @@ def test_fichiers_regroupement_seulement_en_mode_taille_fixe(produits):
     assert mode_fixe or not regroupes
 
 
+def test_fichiers_toujours_une_rubrique(produits):
+    """Aucun passage indexé sans rubrique (section « - ») ni sommaire de notice."""
+    _, chunks, _ = produits
+    assert all(c.section_num for c in chunks)
+    assert not any("Que contient cette notice" in c.section for c in chunks)
+
+
 def test_fichiers_sans_objet_ni_doublon(produits):
     _, chunks, _ = produits
     assert not any(est_vide(c.text) for c in chunks)

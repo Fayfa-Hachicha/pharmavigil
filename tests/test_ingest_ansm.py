@@ -16,6 +16,7 @@ from ingestion.ingest_ansm import (
     decouper_par_sommaire,
     extraire_atc,
     norm,
+    normaliser_entete,
     pourquoi_pas_de_rcp,
 )
 from ingestion.schema import assembler, lire_jsonl
@@ -123,7 +124,7 @@ def _cis(c):
 
 
 def test_nombre_et_valeurs(chunks):
-    assert len(chunks) >= 9500
+    assert len(chunks) >= 9000  # 9 388 après retrait des sommaires de notice (novembre 2026)
     for c in chunks:
         assert c.source == "ANSM" and c.lang == "fr" and c.page is None and c.position == 0
         assert c.doc_id == f"ANSM:{_cis(c)}:{c.doc_type}"
@@ -134,6 +135,31 @@ def test_nombre_et_valeurs(chunks):
 def test_identifiants_uniques(chunks):
     ids = [c.chunk_id for c in chunks]
     assert len(ids) == len(set(ids))
+
+
+def test_preambule_et_pas_de_sommaire(chunks):
+    """Aucun passage sans rubrique ; le sommaire de notice est retiré ; un seul préambule, en tête."""
+    assert all(c.section_num for c in chunks)
+    assert not any(c.section == "Que contient cette notice ?" for c in chunks)
+    premiers = {}
+    for c in chunks:
+        premiers.setdefault(c.doc_id, c)
+    for c in chunks:
+        if c.section_num == "0":
+            assert c.section == "Préambule" and premiers[c.doc_id] is c, c.doc_id
+    notices = [c for c in chunks if c.doc_type == "notice" and c.section_num == "0"]
+    assert all("Que contient cette notice" not in c.text for c in notices)
+
+
+def test_normaliser_entete():
+    sections = [("Dénomination du médicament", "TESTIX 5 mg"), ("Encadré", "Veuillez lire."),
+                ("Que contient cette notice ?", "1. Qu'est-ce que…\n2. Quelles sont…"),
+                ("1. QU’EST-CE QUE TESTIX", "Un antalgique.")]
+    assert normaliser_entete(sections) == [
+        ("Préambule", "Dénomination du médicament\nTESTIX 5 mg\n\nEncadré\nVeuillez lire."),
+        ("1. QU’EST-CE QUE TESTIX", "Un antalgique.")]
+    assert normaliser_entete([("Préambule", "ATTENTION"), ("Encadré", "Lire.")]) == [
+        ("Préambule", "ATTENTION\n\nEncadré\nLire.")]
 
 
 def test_pas_de_section_en_double(chunks):
