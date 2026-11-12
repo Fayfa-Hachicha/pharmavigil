@@ -1,0 +1,659 @@
+{
+ "index": "section",
+ "passages": 13153,
+ "synthese": {
+  "reglage": {
+   "sans_filtre_dense": {
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.792,
+    "evalues": 10,
+    "total": 10
+   },
+   "sans_filtre_bm25": {
+    "recall@5": 0.9,
+    "recall@10": 0.9,
+    "mrr": 0.827,
+    "evalues": 10,
+    "total": 10
+   },
+   "cote_a_dense": {
+    "recall@5": 0.6,
+    "recall@10": 0.7,
+    "mrr": 0.467,
+    "evalues": 10,
+    "total": 10
+   },
+   "cote_a_bm25": {
+    "recall@5": 0.7,
+    "recall@10": 0.7,
+    "mrr": 0.563,
+    "evalues": 10,
+    "total": 10
+   },
+   "cote_b_dense": {
+    "recall@5": 0.7,
+    "recall@10": 0.9,
+    "mrr": 0.447,
+    "evalues": 10,
+    "total": 10
+   },
+   "cote_b_bm25": {
+    "recall@5": 0.3,
+    "recall@10": 0.5,
+    "mrr": 0.348,
+    "evalues": 10,
+    "total": 10
+   }
+  },
+  "test": {
+   "sans_filtre_dense": {
+    "recall@5": 0.6,
+    "recall@10": 0.75,
+    "mrr": 0.308,
+    "evalues": 20,
+    "total": 20
+   },
+   "sans_filtre_bm25": {
+    "recall@5": 0.5,
+    "recall@10": 0.6,
+    "mrr": 0.404,
+    "evalues": 20,
+    "total": 20
+   },
+   "cote_a_dense": {
+    "recall@5": 0.222,
+    "recall@10": 0.611,
+    "mrr": 0.156,
+    "evalues": 18,
+    "total": 20
+   },
+   "cote_a_bm25": {
+    "recall@5": 0.389,
+    "recall@10": 0.444,
+    "mrr": 0.262,
+    "evalues": 18,
+    "total": 20
+   },
+   "cote_b_dense": {
+    "recall@5": 0.421,
+    "recall@10": 0.579,
+    "mrr": 0.234,
+    "evalues": 19,
+    "total": 20
+   },
+   "cote_b_bm25": {
+    "recall@5": 0.263,
+    "recall@10": 0.421,
+    "mrr": 0.231,
+    "evalues": 19,
+    "total": 20
+   }
+  }
+ },
+ "couverture_manquante": [
+  {
+   "id": "P09",
+   "groupe": "test",
+   "cote": "A",
+   "documents_de": "FLUCONAZOLE",
+   "partenaire_absent": "DOMPERIDONE"
+  },
+  {
+   "id": "P22",
+   "groupe": "test",
+   "cote": "A",
+   "documents_de": "RIVAROXABAN",
+   "partenaire_absent": "PREDNISOLONE"
+  },
+  {
+   "id": "P23",
+   "groupe": "test",
+   "cote": "B",
+   "documents_de": "PAROXETINE",
+   "partenaire_absent": "CLOPIDOGREL"
+  }
+ ],
+ "paires": [
+  {
+   "id": "P01",
+   "groupe": "reglage",
+   "paire": [
+    "IBUPROFENE",
+    "WARFARINE"
+   ],
+   "niveau": "déconseillée",
+   "requete": "interaction ibuprofene warfarine",
+   "pertinents_cote_a": 22,
+   "pertinents_cote_b": 4,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 1,
+   "cote_a_bm25": 1,
+   "cote_b_dense": 9,
+   "cote_b_bm25": 458
+  },
+  {
+   "id": "P02",
+   "groupe": "reglage",
+   "paire": [
+    "ACIDE ACETYLSALICYLIQUE",
+    "WARFARINE"
+   ],
+   "niveau": "contre-indiquée",
+   "requete": "interaction acide acetylsalicylique warfarine",
+   "pertinents_cote_a": 18,
+   "pertinents_cote_b": 5,
+   "sans_filtre_dense": 3,
+   "sans_filtre_bm25": 4,
+   "cote_a_dense": 4,
+   "cote_a_bm25": 4,
+   "cote_b_dense": 3,
+   "cote_b_bm25": 16
+  },
+  {
+   "id": "P03",
+   "groupe": "reglage",
+   "paire": [
+    "FLUCONAZOLE",
+    "WARFARINE"
+   ],
+   "niveau": "précaution d'emploi",
+   "requete": "interaction fluconazole warfarine",
+   "pertinents_cote_a": 4,
+   "pertinents_cote_b": 1,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 1,
+   "cote_a_bm25": 1,
+   "cote_b_dense": 39,
+   "cote_b_bm25": 466
+  },
+  {
+   "id": "P04",
+   "groupe": "reglage",
+   "paire": [
+    "CLARITHROMYCINE",
+    "SIMVASTATINE"
+   ],
+   "niveau": "contre-indiquée",
+   "requete": "interaction clarithromycine simvastatine",
+   "pertinents_cote_a": 19,
+   "pertinents_cote_b": 15,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 1,
+   "cote_a_bm25": 4,
+   "cote_b_dense": 6,
+   "cote_b_bm25": 1
+  },
+  {
+   "id": "P05",
+   "groupe": "reglage",
+   "paire": [
+    "AMIODARONE",
+    "DIGOXINE"
+   ],
+   "niveau": "précaution d'emploi",
+   "requete": "interaction amiodarone digoxine",
+   "pertinents_cote_a": 10,
+   "pertinents_cote_b": 6,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 4,
+   "cote_a_bm25": 1,
+   "cote_b_dense": 1,
+   "cote_b_bm25": 11
+  },
+  {
+   "id": "P06",
+   "groupe": "reglage",
+   "paire": [
+    "RAMIPRIL",
+    "SPIRONOLACTONE"
+   ],
+   "niveau": "précaution d'emploi",
+   "requete": "interaction ramipril spironolactone",
+   "pertinents_cote_a": 5,
+   "pertinents_cote_b": 12,
+   "sans_filtre_dense": 3,
+   "sans_filtre_bm25": 57,
+   "cote_a_dense": 360,
+   "cote_a_bm25": 87,
+   "cote_b_dense": 3,
+   "cote_b_bm25": 57
+  },
+  {
+   "id": "P07",
+   "groupe": "test",
+   "paire": [
+    "ACIDE ACETYLSALICYLIQUE",
+    "EDOXABAN"
+   ],
+   "niveau": "contre-indiquée",
+   "requete": "interaction acide acetylsalicylique edoxaban",
+   "pertinents_cote_a": 17,
+   "pertinents_cote_b": 4,
+   "sans_filtre_dense": 6,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 8,
+   "cote_a_bm25": 4,
+   "cote_b_dense": 6,
+   "cote_b_bm25": 1
+  },
+  {
+   "id": "P08",
+   "groupe": "test",
+   "paire": [
+    "CLARITHROMYCINE",
+    "DOMPERIDONE"
+   ],
+   "niveau": "contre-indiquée",
+   "requete": "interaction clarithromycine domperidone",
+   "pertinents_cote_a": 9,
+   "pertinents_cote_b": 4,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 6,
+   "cote_a_dense": 1,
+   "cote_a_bm25": 12,
+   "cote_b_dense": 28,
+   "cote_b_bm25": 6
+  },
+  {
+   "id": "P09",
+   "groupe": "test",
+   "paire": [
+    "FLUCONAZOLE",
+    "DOMPERIDONE"
+   ],
+   "niveau": "contre-indiquée",
+   "requete": "interaction fluconazole domperidone",
+   "pertinents_cote_a": 0,
+   "pertinents_cote_b": 2,
+   "sans_filtre_dense": 86,
+   "sans_filtre_bm25": 13,
+   "cote_a_dense": null,
+   "cote_a_bm25": null,
+   "cote_b_dense": 86,
+   "cote_b_bm25": 13
+  },
+  {
+   "id": "P10",
+   "groupe": "test",
+   "paire": [
+    "AMIODARONE",
+    "DOMPERIDONE"
+   ],
+   "niveau": "contre-indiquée",
+   "requete": "interaction amiodarone domperidone",
+   "pertinents_cote_a": 6,
+   "pertinents_cote_b": 2,
+   "sans_filtre_dense": 5,
+   "sans_filtre_bm25": 2,
+   "cote_a_dense": 10,
+   "cote_a_bm25": 2,
+   "cote_b_dense": 5,
+   "cote_b_bm25": 8
+  },
+  {
+   "id": "P11",
+   "groupe": "test",
+   "paire": [
+    "SULFAMETHOXAZOLE",
+    "FLUINDIONE"
+   ],
+   "niveau": "déconseillée",
+   "requete": "interaction sulfamethoxazole fluindione",
+   "pertinents_cote_a": 3,
+   "pertinents_cote_b": 1,
+   "sans_filtre_dense": 44,
+   "sans_filtre_bm25": 3,
+   "cote_a_dense": 44,
+   "cote_a_bm25": 3,
+   "cote_b_dense": 196,
+   "cote_b_bm25": 361
+  },
+  {
+   "id": "P12",
+   "groupe": "reglage",
+   "paire": [
+    "SERTRALINE",
+    "CARBAMAZEPINE"
+   ],
+   "niveau": "déconseillée",
+   "requete": "interaction sertraline carbamazepine",
+   "pertinents_cote_a": 3,
+   "pertinents_cote_b": 9,
+   "sans_filtre_dense": 4,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 23,
+   "cote_a_bm25": 1,
+   "cote_b_dense": 4,
+   "cote_b_bm25": 6
+  },
+  {
+   "id": "P13",
+   "groupe": "test",
+   "paire": [
+    "DICLOFENAC",
+    "EDOXABAN"
+   ],
+   "niveau": "déconseillée",
+   "requete": "interaction diclofenac edoxaban",
+   "pertinents_cote_a": 16,
+   "pertinents_cote_b": 3,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 8,
+   "cote_a_dense": 26,
+   "cote_a_bm25": 111,
+   "cote_b_dense": 1,
+   "cote_b_bm25": 8
+  },
+  {
+   "id": "P14",
+   "groupe": "reglage",
+   "paire": [
+    "NAPROXENE",
+    "ACIDE ACETYLSALICYLIQUE"
+   ],
+   "niveau": "déconseillée",
+   "requete": "interaction naproxene acide acetylsalicylique",
+   "pertinents_cote_a": 16,
+   "pertinents_cote_b": 25,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 1,
+   "cote_a_bm25": 1,
+   "cote_b_dense": 4,
+   "cote_b_bm25": 7
+  },
+  {
+   "id": "P15",
+   "groupe": "reglage",
+   "paire": [
+    "CLARITHROMYCINE",
+    "RIVAROXABAN"
+   ],
+   "niveau": "déconseillée",
+   "requete": "interaction clarithromycine rivaroxaban",
+   "pertinents_cote_a": 18,
+   "pertinents_cote_b": 7,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 10,
+   "cote_a_bm25": 11,
+   "cote_b_dense": 1,
+   "cote_b_bm25": 1
+  },
+  {
+   "id": "P16",
+   "groupe": "test",
+   "paire": [
+    "SULFAMETHOXAZOLE",
+    "ACENOCOUMAROL"
+   ],
+   "niveau": "déconseillée",
+   "requete": "interaction sulfamethoxazole acenocoumarol",
+   "pertinents_cote_a": 4,
+   "pertinents_cote_b": 6,
+   "sans_filtre_dense": 6,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 6,
+   "cote_a_bm25": 1,
+   "cote_b_dense": 22,
+   "cote_b_bm25": 239
+  },
+  {
+   "id": "P17",
+   "groupe": "test",
+   "paire": [
+    "TRAMADOL",
+    "FLUOXETINE"
+   ],
+   "niveau": "déconseillée",
+   "requete": "interaction tramadol fluoxetine",
+   "pertinents_cote_a": 35,
+   "pertinents_cote_b": 6,
+   "sans_filtre_dense": 3,
+   "sans_filtre_bm25": 4,
+   "cote_a_dense": 3,
+   "cote_a_bm25": 25,
+   "cote_b_dense": 6,
+   "cote_b_bm25": 4
+  },
+  {
+   "id": "P18",
+   "groupe": "test",
+   "paire": [
+    "LEVOTHYROXINE",
+    "CARBAMAZEPINE"
+   ],
+   "niveau": "précaution d'emploi",
+   "requete": "interaction levothyroxine carbamazepine",
+   "pertinents_cote_a": 5,
+   "pertinents_cote_b": 9,
+   "sans_filtre_dense": 2,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 59,
+   "cote_a_bm25": 1,
+   "cote_b_dense": 2,
+   "cote_b_bm25": 67
+  },
+  {
+   "id": "P19",
+   "groupe": "test",
+   "paire": [
+    "GLICLAZIDE",
+    "SALBUTAMOL"
+   ],
+   "niveau": "précaution d'emploi",
+   "requete": "interaction gliclazide salbutamol",
+   "pertinents_cote_a": 4,
+   "pertinents_cote_b": 1,
+   "sans_filtre_dense": 5,
+   "sans_filtre_bm25": 4,
+   "cote_a_dense": 5,
+   "cote_a_bm25": 4,
+   "cote_b_dense": 365,
+   "cote_b_bm25": 184
+  },
+  {
+   "id": "P20",
+   "groupe": "test",
+   "paire": [
+    "CLARITHROMYCINE",
+    "FLUINDIONE"
+   ],
+   "niveau": "précaution d'emploi",
+   "requete": "interaction clarithromycine fluindione",
+   "pertinents_cote_a": 3,
+   "pertinents_cote_b": 2,
+   "sans_filtre_dense": 38,
+   "sans_filtre_bm25": 34,
+   "cote_a_dense": 38,
+   "cote_a_bm25": 34,
+   "cote_b_dense": 51,
+   "cote_b_bm25": 447
+  },
+  {
+   "id": "P21",
+   "groupe": "test",
+   "paire": [
+    "NAPROXENE",
+    "VALSARTAN"
+   ],
+   "niveau": "précaution d'emploi",
+   "requete": "interaction naproxene valsartan",
+   "pertinents_cote_a": 3,
+   "pertinents_cote_b": 4,
+   "sans_filtre_dense": 4,
+   "sans_filtre_bm25": 13,
+   "cote_a_dense": 131,
+   "cote_a_bm25": 1161,
+   "cote_b_dense": 4,
+   "cote_b_bm25": 13
+  },
+  {
+   "id": "P22",
+   "groupe": "test",
+   "paire": [
+    "RIVAROXABAN",
+    "PREDNISOLONE"
+   ],
+   "niveau": "précaution d'emploi",
+   "requete": "interaction rivaroxaban prednisolone",
+   "pertinents_cote_a": 0,
+   "pertinents_cote_b": 4,
+   "sans_filtre_dense": 31,
+   "sans_filtre_bm25": 326,
+   "cote_a_dense": null,
+   "cote_a_bm25": null,
+   "cote_b_dense": 31,
+   "cote_b_bm25": 326
+  },
+  {
+   "id": "P23",
+   "groupe": "test",
+   "paire": [
+    "CLOPIDOGREL",
+    "PAROXETINE"
+   ],
+   "niveau": "à prendre en compte",
+   "requete": "interaction clopidogrel paroxetine",
+   "pertinents_cote_a": 4,
+   "pertinents_cote_b": 0,
+   "sans_filtre_dense": 4,
+   "sans_filtre_bm25": 20,
+   "cote_a_dense": 4,
+   "cote_a_bm25": 20,
+   "cote_b_dense": null,
+   "cote_b_bm25": null
+  },
+  {
+   "id": "P24",
+   "groupe": "test",
+   "paire": [
+    "CODEINE",
+    "MORPHINE"
+   ],
+   "niveau": "à prendre en compte",
+   "requete": "interaction codeine morphine",
+   "pertinents_cote_a": 27,
+   "pertinents_cote_b": 10,
+   "sans_filtre_dense": 6,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 10,
+   "cote_a_bm25": 8,
+   "cote_b_dense": 6,
+   "cote_b_bm25": 1
+  },
+  {
+   "id": "P25",
+   "groupe": "test",
+   "paire": [
+    "IBUPROFENE",
+    "PREDNISOLONE"
+   ],
+   "niveau": "à prendre en compte",
+   "requete": "interaction ibuprofene prednisolone",
+   "pertinents_cote_a": 7,
+   "pertinents_cote_b": 4,
+   "sans_filtre_dense": 3,
+   "sans_filtre_bm25": 20,
+   "cote_a_dense": 8,
+   "cote_a_bm25": 125,
+   "cote_b_dense": 3,
+   "cote_b_bm25": 20
+  },
+  {
+   "id": "P26",
+   "groupe": "test",
+   "paire": [
+    "FLUINDIONE",
+    "SERTRALINE"
+   ],
+   "niveau": "à prendre en compte",
+   "requete": "interaction fluindione sertraline",
+   "pertinents_cote_a": 1,
+   "pertinents_cote_b": 1,
+   "sans_filtre_dense": 19,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 28,
+   "cote_a_bm25": 303,
+   "cote_b_dense": 19,
+   "cote_b_bm25": 1
+  },
+  {
+   "id": "P27",
+   "groupe": "reglage",
+   "paire": [
+    "ACENOCOUMAROL",
+    "PAROXETINE"
+   ],
+   "niveau": "à prendre en compte",
+   "requete": "interaction acenocoumarol paroxetine",
+   "pertinents_cote_a": 2,
+   "pertinents_cote_b": 2,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 38,
+   "cote_a_bm25": 39,
+   "cote_b_dense": 1,
+   "cote_b_bm25": 1
+  },
+  {
+   "id": "P28",
+   "groupe": "test",
+   "paire": [
+    "KETOPROFENE",
+    "CLOPIDOGREL"
+   ],
+   "niveau": "à prendre en compte",
+   "requete": "interaction ketoprofene clopidogrel",
+   "pertinents_cote_a": 20,
+   "pertinents_cote_b": 8,
+   "sans_filtre_dense": 4,
+   "sans_filtre_bm25": 12,
+   "cote_a_dense": 31,
+   "cote_a_bm25": 42,
+   "cote_b_dense": 4,
+   "cote_b_bm25": 12
+  },
+  {
+   "id": "P29",
+   "groupe": "test",
+   "paire": [
+    "DICLOFENAC",
+    "CLOPIDOGREL"
+   ],
+   "niveau": "à prendre en compte",
+   "requete": "interaction diclofenac clopidogrel",
+   "pertinents_cote_a": 11,
+   "pertinents_cote_b": 8,
+   "sans_filtre_dense": 5,
+   "sans_filtre_bm25": 13,
+   "cote_a_dense": 9,
+   "cote_a_bm25": 160,
+   "cote_b_dense": 5,
+   "cote_b_bm25": 13
+  },
+  {
+   "id": "P30",
+   "groupe": "test",
+   "paire": [
+    "AMLODIPINE",
+    "SILDENAFIL"
+   ],
+   "niveau": "à prendre en compte",
+   "requete": "interaction amlodipine sildenafil",
+   "pertinents_cote_a": 2,
+   "pertinents_cote_b": 3,
+   "sans_filtre_dense": 1,
+   "sans_filtre_bm25": 1,
+   "cote_a_dense": 9,
+   "cote_a_bm25": 1,
+   "cote_b_dense": 1,
+   "cote_b_bm25": 3
+  }
+ ]
+}
