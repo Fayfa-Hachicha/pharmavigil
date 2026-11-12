@@ -66,7 +66,11 @@ class Chunk(BaseModel):
 
     # Renseignés par ingestion.rechunk
     parent_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{16}$",
-                                  description="chunk_id de la rubrique d'origine")
+                                  description="chunk_id de la rubrique d'origine (de départ si regroupement)")
+    sections: list[str] | None = Field(
+        default=None, min_length=2,
+        description="Mode 1024 : titres de toutes les rubriques regroupées dans ce passage ; section et "
+                    "section_num sont ceux de la première.")
     n_tokens: int | None = Field(default=None, ge=1,
                                  description="Tokens bge-m3 de texte_pour_embedding(chunk), tokens spéciaux compris")
 

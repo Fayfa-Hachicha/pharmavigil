@@ -96,7 +96,8 @@ def test_champs_de_redecoupage():
     assert (c.parent_id, c.n_tokens, c.page_map) == (None, None, None)
     c = Chunk.creer(**_champs(parent_id="0123456789abcdef", n_tokens=42, page_map=[(0, 3), (10, 4)]))
     assert c.page_map == [(0, 3), (10, 4)]
-    for mauvais in [{"parent_id": "xyz"}, {"n_tokens": 0}]:
+    assert Chunk.creer(**_champs(sections=["4.1. A", "4.2. B"])).sections == ["4.1. A", "4.2. B"]
+    for mauvais in [{"parent_id": "xyz"}, {"n_tokens": 0}, {"sections": ["4.1. A"]}]:
         with pytest.raises(ValidationError):
             Chunk.creer(**_champs(**mauvais))
 

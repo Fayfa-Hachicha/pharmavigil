@@ -11,8 +11,8 @@ from collections import defaultdict
 import pytest
 
 from ingestion.dci_cibles import DCI_CIBLES, cibles_de
-from ingestion.rechunk import LIMITES, PROCESSED, est_vide, redecouper
-from ingestion.schema import Chunk, entete, lire_jsonl, texte_pour_embedding
+from ingestion.rechunk import LIMITES, PROCESSED, REGROUPEMENT, est_vide, redecouper, regrouper_document
+from ingestion.schema import Chunk, assembler, entete, lire_jsonl, texte_pour_embedding
 
 
 class TokeniseurMots:
@@ -132,6 +132,63 @@ def test_dernier_recours_au_milieu_d_un_mot():
     assert len(enfants) > 1 and "".join(e.text for e in enfants).count("x") >= 300
 
 
+# ------------------------------------------------------------- mode 1024 : regroupement de rubriques
+def _document(rubriques, variants_derniere=None):
+    """Rubriques (titre, texte) d'un même document, positions calculées par assembler()."""
+    _, positions = assembler(rubriques)
+    chunks = []
+    for k, ((titre, texte), (debut, fin)) in enumerate(zip(rubriques, positions, strict=True)):
+        variants = variants_derniere if k == len(rubriques) - 1 else None
+        chunks.append(Chunk.creer(
+            drug_name="Testix" if variants else "Testix 5 mg", dci="PARACETAMOL", source="ANSM", doc_type="rcp",
+            section=titre, section_num=titre.split(". ")[0], lang="fr", url="https://exemple.org/testix",
+            char_start=debut, char_end=fin, text=texte, doc_id="ANSM:00000001:rcp", variants=variants))
+    return chunks
+
+
+def test_regroupement_des_rubriques_voisines():
+    rubriques = [("4.1. Indications", "Douleur légère."), ("4.2. Posologie", "Un comprimé par jour."),
+                 ("6.2. Incompatibilités", "Sans objet."), ("6.3. Durée de conservation", "3 ans."),
+                 ("6.4. Conservation", "Pas de précaution.")]
+    document, _ = assembler(rubriques)
+    passages, redecoupees = regrouper_document(_document(rubriques), 1024, TOK)
+    assert redecoupees == 0 and len(passages) == 1
+    (p,) = passages
+    assert (p.section, p.section_num) == ("4.1. Indications", "4.1")   # rubrique de départ
+    assert p.sections == [r[0] for r in rubriques]                      # « Sans objet » au milieu gardé
+    assert p.text == document[p.char_start:p.char_end]                  # extrait exact du document
+    assert p.char_end == len(document) and p.text.startswith("Douleur légère.\n\n4.2. Posologie\n")
+    assert entete(p) == "Testix 5 mg · RCP · 4.1. Indications\n"
+    assert p.n_tokens == TOK.compter(texte_pour_embedding(p)) <= 1024
+
+
+def test_regroupement_limite_et_rubrique_trop_longue():
+    longue = " ".join([PHRASE] * 8)                                      # ~112 mots
+    rubriques = [("4.1. Indications", "Douleur légère et fièvre."), ("4.2. Posologie", longue),
+                 ("4.3. Contre-indications", "Insuffisance hépatique."), ("4.4. Mises en garde", "Aucune."),
+                 ("6.2. Incompatibilités", "Sans objet.")]
+    document, _ = assembler(rubriques)
+    passages, redecoupees = regrouper_document(_document(rubriques), 60, TOK)
+    assert redecoupees == 1
+    assert all(p.n_tokens <= 60 for p in passages)
+    assert all(p.text == document[p.char_start:p.char_end] for p in passages)
+    assert passages[0].sections is None and passages[0].section_num == "4.1"   # seule : 4.2 ne tient pas avec
+    assert {p.parent_id for p in passages[1:-1]} == {_document(rubriques)[1].chunk_id}  # 4.2 redécoupée
+    dernier = passages[-1]
+    assert dernier.sections == ["4.3. Contre-indications", "4.4. Mises en garde"]  # « Sans objet » final retiré
+    bornes = sorted((p.char_start, p.char_end, p.parent_id) for p in passages)
+    for (a1, b1, id1), (a2, _, id2) in itertools.pairwise(bornes):
+        assert a2 >= b1 or id1 == id2                                     # pas de chevauchement entre passages
+
+
+def test_regroupement_respecte_les_presentations():
+    """Une rubrique fusionnée entre présentations (variants) n'est pas regroupée avec une rubrique propre."""
+    rubriques = [("4.1. Indications", "Douleur."), ("4.3. Contre-indications", "Grossesse.")]
+    passages, _ = regrouper_document(_document(rubriques, variants_derniere=["Testix 5 mg", "Testix 10 mg"]),
+                                     1024, TOK)
+    assert len(passages) == 2 and passages[1].variants == ["Testix 5 mg", "Testix 10 mg"]
+
+
 # ------------------------------------------------------------- contrôles sur les fichiers produits
 @pytest.fixture(scope="module", params=list(LIMITES))
 def produits(request):
@@ -145,11 +202,29 @@ def produits(request):
 
 def test_fichiers_limite_et_sous_chaines(produits):
     limite, chunks, parents = produits
+    par_doc = defaultdict(list)
+    for p in parents.values():
+        par_doc[p.doc_id].append(p)
     for c in chunks:
         assert c.n_tokens is not None and c.n_tokens <= limite, c.chunk_id
-        p = parents[c.parent_id]
-        assert c.text == p.text[c.char_start - p.char_start:c.char_end - p.char_start], c.chunk_id
         assert c.page_map is None and (c.page is not None) == (c.source == "EMA")
+        if c.sections:  # passage regroupé : reconstitué à partir des rubriques qu'il couvre
+            couvertes = sorted((p for p in par_doc[c.doc_id]
+                                if c.char_start <= p.char_start and p.char_end <= c.char_end),
+                               key=lambda p: p.char_start)
+            assert [p.section for p in couvertes] == c.sections, c.chunk_id
+            assert c.text == couvertes[0].text + "".join(
+                "\n\n" + p.section + "\n" + p.text for p in couvertes[1:]), c.chunk_id
+        else:
+            p = parents[c.parent_id]
+            assert c.text == p.text[c.char_start - p.char_start:c.char_end - p.char_start], c.chunk_id
+
+
+def test_fichiers_regroupement_seulement_en_mode_taille_fixe(produits):
+    limite, chunks, _ = produits
+    regroupes = [c for c in chunks if c.sections]
+    mode_fixe = any(LIMITES[m] == limite and m in REGROUPEMENT for m in LIMITES) and len(regroupes) > 0
+    assert mode_fixe or not regroupes
 
 
 def test_fichiers_sans_objet_ni_doublon(produits):

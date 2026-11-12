@@ -8,7 +8,9 @@ Sorties : data/processed/chunks_{mode}.jsonl, pour --mode section, 512 et/ou 102
 
 - section : une rubrique reste entière si texte_pour_embedding(passage) tient en 1024 tokens, sinon elle
             est redécoupée sous cette limite (contrainte de mémoire de la RTX 3050, 4 Go).
-- 512, 1024 : taille maximale correspondante.
+- 512       : une rubrique reste entière si elle tient en 512 tokens, sinon elle est redécoupée.
+- 1024      : taille fixe ; dans un même document, les rubriques voisines sont regroupées jusqu'à 1024 tokens
+              (section / section_num = rubrique de départ, sections = toutes les rubriques couvertes).
 La limite s'applique au texte réellement donné au modèle : en-tête de contexte + text, tokens spéciaux compris.
 
 Découpage d'une rubrique trop longue, par ordre de préférence des points de coupe : intertitres (lignes
@@ -32,13 +34,21 @@ from pathlib import Path
 from typing import Protocol
 
 from ingestion.dci_cibles import DCI_CIBLES, cibles_de
-from ingestion.schema import Chunk, ecrire_jsonl, entete, lire_jsonl, texte_pour_embedding
+from ingestion.schema import (
+    SEPARATEUR_SECTIONS,
+    Chunk,
+    ecrire_jsonl,
+    entete,
+    lire_jsonl,
+    texte_pour_embedding,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
 ENTREES = ["chunks_ansm.jsonl", "chunks_ema.jsonl"]
 MODELE = "BAAI/bge-m3"
 LIMITES = {"section": 1024, "512": 512, "1024": 1024}
+REGROUPEMENT = {"1024"}    # modes à taille fixe : rubriques voisines regroupées jusqu'à la limite
 MIN_TOKENS = 50            # en dessous, un morceau est fusionné avec son voisin si la limite le permet
 CHEVAUCHEMENT = 0.10       # part de la limite réservée au chevauchement entre sous-passages
 MARGE = 2                  # tokens de marge sur le comptage par positions (frontières de tokens)
@@ -283,6 +293,79 @@ def lire_entrees() -> list[Chunk]:
     return chunks
 
 
+def contigues(a: Chunk, b: Chunk) -> bool:
+    """b suit immédiatement a dans le document assemblé, avec les mêmes métadonnées de présentation."""
+    return (a.doc_id == b.doc_id and a.drug_name == b.drug_name and a.variants == b.variants
+            and b.char_start == a.char_end + len(SEPARATEUR_SECTIONS) + len(b.section) + 1)
+
+
+def texte_regroupe(rubriques: list[Chunk]) -> str:
+    """Extrait du document assemblé qui va du texte de la première rubrique à la fin de la dernière."""
+    texte = rubriques[0].text
+    for r in rubriques[1:]:
+        texte += SEPARATEUR_SECTIONS + r.section + "\n" + r.text
+    return texte
+
+
+def passage_regroupe(rubriques: list[Chunk], tok: Tokeniseur) -> Chunk:
+    """Un passage qui couvre plusieurs rubriques voisines : métadonnées de la première."""
+    premiere = rubriques[0]
+    champs = premiere.model_dump(exclude={"chunk_id"}) | {
+        "text": texte_regroupe(rubriques),
+        "char_end": rubriques[-1].char_end,
+        "position": 0,
+        "page_map": None,
+        "parent_id": premiere.chunk_id,
+        "sections": [r.section for r in rubriques] if len(rubriques) > 1 else None,
+        "n_tokens": None,
+    }
+    champs["n_tokens"] = tok.compter(texte_pour_embedding(Chunk.creer(**champs)))
+    return Chunk.creer(**champs)
+
+
+def regrouper_document(rubriques: list[Chunk], limite: int, tok: Tokeniseur) -> tuple[list[Chunk], int]:
+    """Mode à taille fixe : regroupe les rubriques voisines d'un document jusqu'à la limite (en-tête compris).
+
+    Les rubriques sont prises dans l'ordre du document (« Sans objet » compris, pour savoir ce qui est
+    contigu) ; une rubrique vide n'ouvre ni ne ferme jamais un passage. Une rubrique trop longue à elle
+    seule est redécoupée comme dans les autres modes. Pas de chevauchement entre passages regroupés.
+    Renvoie les passages et le nombre de rubriques redécoupées.
+    """
+    sortie, groupe, redecoupees = [], [], 0
+
+    def fermer():
+        while groupe and est_vide(groupe[-1].text):  # pas de « Sans objet » en fin de passage
+            groupe.pop()
+        if groupe:
+            sortie.append(passage_regroupe(groupe, tok))
+        groupe.clear()
+
+    for r in sorted(rubriques, key=lambda c: c.char_start):
+        if not groupe:
+            if est_vide(r.text):
+                continue
+            if tok.compter(entete(r) + r.text) > limite:  # trop longue seule : redécoupée
+                enfants = redecouper(r, limite, tok, garder_entier=False)
+                redecoupees += len(enfants) > 1
+                sortie += enfants
+                continue
+            groupe.append(r)
+            continue
+        if contigues(groupe[-1], r) and tok.compter(entete(groupe[0]) + texte_regroupe([*groupe, r])) <= limite:
+            groupe.append(r)
+            continue
+        fermer()
+        if not est_vide(r.text):
+            if tok.compter(entete(r) + r.text) > limite:
+                enfants = redecouper(r, limite, tok, garder_entier=False)
+                redecoupees += len(enfants) > 1
+                sortie += enfants
+            else:
+                groupe.append(r)
+    fermer()
+    return sortie, redecoupees
+
+
 def statistiques(chunks: list[Chunk], parents_redecoupes: int) -> dict:
     n = sorted(c.n_tokens for c in chunks)
     couvertes = {k for c in chunks for k in cibles_de(c.dci)}
@@ -291,22 +374,34 @@ def statistiques(chunks: list[Chunk], parents_redecoupes: int) -> dict:
         "par_type": Counter((c.source, c.doc_type) for c in chunks),
         "min": n[0], "mediane": int(statistics.median(n)), "p95": n[int(0.95 * (len(n) - 1))], "max": n[-1],
         "redecoupees": parents_redecoupes,
+        "regroupes": sum(c.sections is not None for c in chunks),
         "sans_passage": [k for k in DCI_CIBLES if k not in couvertes],
     }
 
 
-def traiter_mode(mode: str, parents: list[Chunk], tok: Tokeniseur) -> dict:
+def traiter_mode(mode: str, rubriques: list[Chunk], tok: Tokeniseur) -> dict:
+    """rubriques : toutes les rubriques lues, « Sans objet » compris (filtrées ici)."""
     limite = LIMITES[mode]
     sortie, redecoupees = [], 0
-    for parent in parents:
-        enfants = redecouper(parent, limite, tok)
-        redecoupees += len(enfants) > 1
-        sortie += enfants
+    if mode in REGROUPEMENT:
+        par_doc: dict[str, list[Chunk]] = {}
+        for r in rubriques:
+            par_doc.setdefault(r.doc_id, []).append(r)
+        for doc in par_doc.values():
+            passages, n = regrouper_document(doc, limite, tok)
+            sortie += passages
+            redecoupees += n
+    else:
+        for parent in (r for r in rubriques if not est_vide(r.text)):
+            enfants = redecouper(parent, limite, tok)
+            redecoupees += len(enfants) > 1
+            sortie += enfants
     chemin = PROCESSED / f"chunks_{mode}.jsonl"
     ecrire_jsonl(sortie, chemin)
     st = statistiques(sortie, redecoupees)
     print(f"[{mode}] {st['passages']} passages -> {chemin.relative_to(ROOT).as_posix()} ; "
-          f"{redecoupees} rubriques redécoupées ; n_tokens max {st['max']} (limite {limite})")
+          f"{redecoupees} rubriques redécoupées ; {st['regroupes']} passages regroupant plusieurs rubriques ; "
+          f"n_tokens max {st['max']} (limite {limite})")
     return st
 
 
@@ -318,17 +413,17 @@ def main() -> None:
     tok, methode = charger_tokeniseur()
     print(f"comptage des tokens : {methode}")
     tous = lire_entrees()
-    parents = [c for c in tous if not est_vide(c.text)]
     retires = Counter(c.source for c in tous if est_vide(c.text))
     print(f"{len(tous)} rubriques lues ; supprimées car « Sans objet » / « Non applicable » / vides : "
-          f"{dict(retires)} ; {len(parents)} gardées")
+          f"{dict(retires)} ; {len(tous) - sum(retires.values())} gardées")
 
-    resultats = {mode: traiter_mode(mode, parents, tok) for mode in args.mode}
+    resultats = {mode: traiter_mode(mode, tous, tok) for mode in args.mode}
 
     lignes = [("passages", "passages"), ("ANSM rcp", ("ANSM", "rcp")), ("ANSM notice", ("ANSM", "notice")),
               ("EMA rcp", ("EMA", "rcp")), ("EMA notice", ("EMA", "notice")), ("n_tokens min", "min"),
               ("n_tokens médiane", "mediane"), ("n_tokens p95", "p95"), ("n_tokens max", "max"),
-              ("rubriques redécoupées", "redecoupees"), ("molécules sans passage", "sans_passage")]
+              ("rubriques redécoupées", "redecoupees"), ("passages regroupés", "regroupes"),
+              ("molécules sans passage", "sans_passage")]
     print("\n" + f"{'':24}" + "".join(f"{m:>10}" for m in resultats))
     for libelle, cle in lignes:
         valeurs = []

@@ -66,7 +66,7 @@ def figure_passages_par_source(par_mode: dict, chemin: Path) -> None:
     _style(ax)
     ax.legend(frameon=False, fontsize=9, labelcolor=ENCRE_2, loc="upper right")
     _titre(fig, "Passages par source et type de document",
-           "Après filtrage des « Sans objet » ; les modes section et 1024 sont identiques (voir data card)")
+           "Après filtrage des « Sans objet » ; mode 1024 : rubriques voisines regroupées jusqu’à 1024 tokens")
     fig.subplots_adjust(left=0.09, right=0.98, bottom=0.14)
     fig.savefig(chemin, dpi=150, facecolor=SURFACE)
     plt.close(fig)
@@ -149,6 +149,7 @@ def resume(rubriques: list, par_mode: dict) -> dict:
                 "n_tokens": {"min": min(n := sorted(c.n_tokens for c in cs)), "mediane": int(statistics.median(n)),
                              "p95": n[int(0.95 * (len(n) - 1))], "max": max(n)},
                 "rubriques_redecoupees": sum(v > 1 for v in Counter(c.parent_id for c in cs).values()),
+                "passages_regroupes": sum(c.sections is not None for c in cs),
             }
             for mode, cs in par_mode.items()
         },

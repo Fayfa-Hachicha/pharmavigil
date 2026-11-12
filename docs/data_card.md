@@ -31,11 +31,12 @@ Autres sources du projet, non indexées dans ce corpus : thésaurus ANSM des int
 | Découpage ANSM | `ingest_ansm` | une rubrique par passage, repérée par le sommaire des pages HTML (regex en secours) |
 | Découpage EMA | `ingest_ema` | annexes I et IIIB, rubriques vérifiées sur les intitulés du gabarit QRD, page de chaque rubrique |
 | Fusion EMA | `ingest_ema` | une rubrique identique dans plusieurs présentations devient un seul passage (`variants`) |
-| Redécoupage | `rechunk` | filtrage des « Sans objet », découpage sous la limite de tokens bge-m3, chevauchement ~10 % |
+| Redécoupage | `rechunk` | filtrage des « Sans objet », découpage sous la limite de tokens bge-m3, chevauchement ~10 % ; en mode 1024, regroupement des rubriques voisines |
 
 Chaque passage suit le schéma `ingestion/schema.py` : `chunk_id` stable, `drug_name`, `dci`, `atc_code`,
 `source`, `doc_type`, `section`, `section_num`, `lang`, `revision_date`, `url`, `page` (PDF), `char_start` /
-`char_end` (le texte est une sous-chaîne exacte du document reconstitué), `variants`, `parent_id`, `n_tokens`.
+`char_end` (le texte est une sous-chaîne exacte du document reconstitué), `variants`, `parent_id`, `n_tokens`,
+`sections` (mode 1024).
 Le texte donné au modèle d'embeddings est `texte_pour_embedding()` : un en-tête (médicament · RCP/Notice ·
 rubrique) suivi du texte ; `n_tokens` et les limites portent sur ce texte complet.
 
@@ -45,20 +46,25 @@ rubrique) suivi du texte ; `n_tokens` et les limites portent sur ce texte comple
 
 | | mode section | mode 512 | mode 1024 |
 |---|---:|---:|---:|
-| Passages | 14 171 | 21 867 | 14 171 |
-| ANSM RCP | 9 104 | 13 254 | 9 104 |
-| ANSM notice | 3 824 | 6 340 | 3 824 |
-| EMA RCP | 950 | 1 722 | 950 |
-| EMA notice | 293 | 551 | 293 |
+| Passages | 14 171 | 21 867 | 8 690 |
+| ANSM RCP | 9 104 | 13 254 | 4 870 |
+| ANSM notice | 3 824 | 6 340 | 2 724 |
+| EMA RCP | 950 | 1 722 | 822 |
+| EMA notice | 293 | 551 | 274 |
 | n_tokens min | 17 | 17 | 17 |
-| n_tokens médiane | 365 | 338 | 365 |
-| n_tokens p95 | 970 | 487 | 970 |
+| n_tokens médiane | 365 | 338 | 764 |
+| n_tokens p95 | 970 | 487 | 996 |
 | n_tokens max | 1 024 | 512 | 1 024 |
 | Rubriques redécoupées | 1 695 | 2 722 | 1 695 |
+| Passages regroupant plusieurs rubriques | 0 | 0 | 1 621 |
 | Molécules sans passage | 0 | 0 | 0 |
 
-Les modes `section` et `1024` sont identiques : dans les deux, une rubrique qui tient en 1 024 tokens reste
-entière et une rubrique plus longue est redécoupée sous 1 024 tokens.
+- **section** : une rubrique par passage, redécoupée seulement si elle dépasse 1 024 tokens.
+- **512** : même principe avec une limite de 512 tokens.
+- **1024** (taille fixe) : dans un même document, les rubriques voisines sont regroupées jusqu'à 1 024 tokens
+  (sans chevauchement entre passages regroupés) ; `section` et `section_num` sont ceux de la rubrique de départ
+  et `sections` liste toutes les rubriques couvertes. Un filtre sur `section_num` ne voit donc que la rubrique
+  de départ d'un passage regroupé.
 
 ![Passages par source et type de document](figures/passages_par_source.png)
 
