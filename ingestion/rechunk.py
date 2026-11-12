@@ -68,8 +68,10 @@ class Tokeniseur(Protocol):
 
 class TokeniseurHF:
     def __init__(self, modele: str = MODELE):
+        from ingestion.build_index import passer_hors_ligne_si_en_cache
+        hors_ligne = passer_hors_ligne_si_en_cache(modele)
         from transformers import AutoTokenizer
-        self.tok = AutoTokenizer.from_pretrained(modele)
+        self.tok = AutoTokenizer.from_pretrained(modele, local_files_only=hors_ligne)
         self.tok.model_max_length = 10**9  # on ne tronque pas : on veut la longueur réelle
         self._cache: dict[str, int] = {}
 
