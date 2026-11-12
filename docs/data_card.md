@@ -12,9 +12,9 @@ Les chiffres ci-dessous sont produits par `python -m ingestion.stats_corpus`
 
 | Source | Contenu indexé | Licence | Spécialités / produits | Documents | Rubriques | Molécules |
 |---|---|---|---|---|---|---|
-| ANSM, base de données publique des médicaments | RCP et notices HTML | Licence Ouverte (Etalab) | 301 spécialités retenues, dont 276 avec RCP et notice | 276 RCP, 276 notices | 9 970 | 57 |
+| ANSM, base de données publique des médicaments | RCP et notices HTML | Licence Ouverte (Etalab) | 301 spécialités retenues, dont 276 avec RCP et notice | 276 RCP, 276 notices | 9 388 | 57 |
 | EMA, *product information* des EPAR | Annexe I (RCP) et annexe IIIB (notice), PDF en français | Réutilisation autorisée avec citation de l'EMA | 9 produits autorisés au niveau européen | 20 RCP, 23 notices (une par présentation) | 541 (662 avant fusion des présentations) | 9 |
-| **Total** | | | | | **10 511** | **64 / 64** |
+| **Total** | | | | | **9 929** | **64 / 64** |
 
 Les 64 molécules cibles sont listées dans `ingestion/dci_cibles.py`. Sept ne sont couvertes que par l'EMA
 (apixaban, rivaroxaban, édoxaban, dapagliflozine, empagliflozine, sémaglutide, desloratadine) ; le dabigatran et
@@ -28,7 +28,7 @@ Autres sources du projet, non indexées dans ce corpus : thésaurus ANSM des int
 | Étape | Script | Résultat |
 |---|---|---|
 | Sélection ANSM | `ingest_ansm` | spécialités commercialisées contenant une molécule cible (recherche par mot entier), une par (molécules, forme) |
-| Découpage ANSM | `ingest_ansm` | une rubrique par passage, repérée par le sommaire des pages HTML (regex en secours) |
+| Découpage ANSM | `ingest_ansm` | une rubrique par passage, repérée par le sommaire des pages HTML (regex en secours) ; sommaire de notice retiré, en-têtes réunis en un « Préambule » (`section_num` « 0 ») |
 | Découpage EMA | `ingest_ema` | annexes I et IIIB, rubriques vérifiées sur les intitulés du gabarit QRD, page de chaque rubrique |
 | Fusion EMA | `ingest_ema` | une rubrique identique dans plusieurs présentations devient un seul passage (`variants`) |
 | Redécoupage | `rechunk` | filtrage des « Sans objet », découpage sous la limite de tokens bge-m3, chevauchement ~10 % ; en mode 1024, regroupement des rubriques voisines |
@@ -36,7 +36,7 @@ Autres sources du projet, non indexées dans ce corpus : thésaurus ANSM des int
 Chaque passage suit le schéma `ingestion/schema.py` : `chunk_id` stable, `drug_name`, `dci`, `atc_code`,
 `source`, `doc_type`, `section`, `section_num`, `lang`, `revision_date`, `url`, `page` (PDF), `char_start` /
 `char_end` (le texte est une sous-chaîne exacte du document reconstitué), `variants`, `parent_id`, `n_tokens`,
-`sections` (mode 1024).
+`sections` (mode 1024), `text_hash` (empreinte du texte normalisé).
 Le texte donné au modèle d'embeddings est `texte_pour_embedding()` : un en-tête (médicament · RCP/Notice ·
 rubrique) suivi du texte ; `n_tokens` et les limites portent sur ce texte complet.
 
@@ -46,17 +46,18 @@ rubrique) suivi du texte ; `n_tokens` et les limites portent sur ce texte comple
 
 | | mode section | mode 512 | mode 1024 |
 |---|---:|---:|---:|
-| Passages | 14 171 | 21 867 | 8 690 |
+| Passages | 13 589 | 21 285 | 8 676 |
 | ANSM RCP | 9 104 | 13 254 | 4 870 |
-| ANSM notice | 3 824 | 6 340 | 2 724 |
+| ANSM notice | 3 242 | 5 758 | 2 711 |
 | EMA RCP | 950 | 1 722 | 822 |
-| EMA notice | 293 | 551 | 274 |
+| EMA notice | 293 | 551 | 273 |
 | n_tokens min | 17 | 17 | 17 |
-| n_tokens médiane | 365 | 338 | 764 |
-| n_tokens p95 | 970 | 487 | 996 |
+| n_tokens médiane | 404 | 346 | 761 |
+| n_tokens p95 | 972 | 488 | 996 |
 | n_tokens max | 1 024 | 512 | 1 024 |
 | Rubriques redécoupées | 1 695 | 2 722 | 1 695 |
-| Passages regroupant plusieurs rubriques | 0 | 0 | 1 621 |
+| Passages regroupant plusieurs rubriques | 0 | 0 | 1 619 |
+| Groupes de textes identiques (`text_hash`) | 635 | 1 382 | 303 |
 | Molécules sans passage | 0 | 0 | 0 |
 
 - **section** : une rubrique par passage, redécoupée seulement si elle dépasse 1 024 tokens.
@@ -65,6 +66,11 @@ rubrique) suivi du texte ; `n_tokens` et les limites portent sur ce texte comple
   (sans chevauchement entre passages regroupés) ; `section` et `section_num` sont ceux de la rubrique de départ
   et `sections` liste toutes les rubriques couvertes. Un filtre sur `section_num` ne voit donc que la rubrique
   de départ d'un passage regroupé.
+
+Les sommaires de notice (« Que contient cette notice ? », simple liste des rubriques 1 à 6) ne sont pas
+indexés : ils remontaient en tête du BM25 sur toute requête contenant le nom du médicament. Les rubriques non
+numérotées du début d'un document (avertissement « ATTENTION », dénomination, encadré, triangle de surveillance
+renforcée) forment un seul passage « Préambule » (`section_num` « 0 ») ; aucun passage n'est sans rubrique.
 
 ![Passages par source et type de document](figures/passages_par_source.png)
 
@@ -88,6 +94,13 @@ rubrique) suivi du texte ; `n_tokens` et les limites portent sur ce texte comple
   « N »), tel qu'écrit dans leur RCP, et 6 ont repris le code d'une spécialité aux mêmes substances et même voie.
 - **Langue** : tout le corpus est en français ; la notice Eliquis en anglais, prévue pour tester le
   multilingue, n'est pas encore téléchargée.
+- **Textes identiques entre génériques** : en mode section, 635 groupes réunissent 2 876 passages au texte
+  identique (`text_hash`). Les plus gros sont des formules répétées (« [à compléter ultérieurement par le
+  titulaire] » × 458, « Pas d'exigences particulières. » × 100, « 3 ans. » × 96) ; rien n'est supprimé, le
+  retriever peut dédupliquer par `text_hash`.
+- **Interactions (rubrique 4.5)** : le thésaurus ANSM nomme souvent des classes (« + AINS ») et
+  « l'anticoagulant oral » plutôt que les molécules ; une requête « warfarine ibuprofène » sans filtre ne
+  retrouve pas l'entrée « + AINS » du RCP de la warfarine (voir la proposition dans la PR d'ingestion).
 - **Fusion des présentations** (EMA) : un passage fusionné porte la page et les positions de la première
   présentation qui contient le texte ; `variants` liste toutes les présentations concernées.
 - **Ancienneté** : instantané de novembre 2026 ; les notices évoluent et le corpus doit être régénéré pour

@@ -1,6 +1,6 @@
 {
   "rubriques": {
-    "ANSM": 9970,
+    "ANSM": 9388,
     "EMA": 541
   },
   "rubriques_vides_retirees": {
@@ -23,55 +23,55 @@
   },
   "modes": {
     "section": {
-      "passages": 14171,
+      "passages": 13589,
       "par_type": {
         "ANSM rcp": 9104,
-        "ANSM notice": 3824,
+        "ANSM notice": 3242,
         "EMA rcp": 950,
         "EMA notice": 293
       },
       "n_tokens": {
         "min": 17,
-        "mediane": 365,
-        "p95": 970,
+        "mediane": 404,
+        "p95": 972,
         "max": 1024
       },
       "rubriques_redecoupees": 1695,
       "passages_regroupes": 0
     },
     "512": {
-      "passages": 21867,
+      "passages": 21285,
       "par_type": {
         "ANSM rcp": 13254,
-        "ANSM notice": 6340,
+        "ANSM notice": 5758,
         "EMA rcp": 1722,
         "EMA notice": 551
       },
       "n_tokens": {
         "min": 17,
-        "mediane": 338,
-        "p95": 487,
+        "mediane": 346,
+        "p95": 488,
         "max": 512
       },
       "rubriques_redecoupees": 2722,
       "passages_regroupes": 0
     },
     "1024": {
-      "passages": 8690,
+      "passages": 8676,
       "par_type": {
         "ANSM rcp": 4870,
-        "ANSM notice": 2724,
+        "ANSM notice": 2711,
         "EMA rcp": 822,
-        "EMA notice": 274
+        "EMA notice": 273
       },
       "n_tokens": {
         "min": 17,
-        "mediane": 764,
+        "mediane": 761,
         "p95": 996,
         "max": 1024
       },
       "rubriques_redecoupees": 1695,
-      "passages_regroupes": 1621
+      "passages_regroupes": 1619
     }
   }
 }
