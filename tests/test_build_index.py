@@ -19,9 +19,10 @@ from ingestion.build_index import (
     payload,
     point_id,
     qdrant_disponible,
+    texte_bm25,
     tokeniser_bm25,
 )
-from ingestion.schema import Chunk
+from ingestion.schema import Chunk, texte_pour_embedding
 
 
 def _chunk(k=0, dci="CHLORHYDRATE DE TRAMADOL", texte="Un comprimé toutes les 6 heures."):
@@ -40,6 +41,19 @@ def _chunk(k=0, dci="CHLORHYDRATE DE TRAMADOL", texte="Un comprimé toutes les 6
 ])
 def test_tokenisation_bm25(texte, attendu):
     assert tokeniser_bm25(texte) == attendu
+
+
+def test_bm25_indexe_le_meme_texte_que_les_embeddings():
+    texte = "+ AINS\nAugmentation du risque hémorragique de l'anticoagulant oral."
+    c = Chunk.creer(drug_name="COUMADINE 2 mg, comprimé sécable", dci="WARFARINE SODIQUE CLATHRATE",
+                    source="ANSM", doc_type="rcp", section="4.5. Interactions avec d'autres médicaments",
+                    section_num="4.5", lang="fr", url="https://exemple.org/coumadine", char_start=0,
+                    char_end=len(texte), text=texte, doc_id="ANSM:00000009:rcp", niveau="déconseillée",
+                    interaction_avec="AINS")
+    assert texte_bm25(c) == texte_pour_embedding(c)
+    mots = tokeniser_bm25(texte_bm25(c))
+    assert "warfarine" not in tokeniser_bm25(c.text)        # le texte seul ne nomme pas la molécule…
+    assert {"warfarine", "deconseillees", "ains", "coumadine"} <= set(mots)   # …l'en-tête, si
 
 
 def test_noms_de_molecules_jamais_retires():

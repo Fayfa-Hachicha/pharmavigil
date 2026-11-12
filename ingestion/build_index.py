@@ -7,7 +7,7 @@ Sorties :
   data/index/emb_{mode}.npy                   cache des embeddings (float32, normalisés)
   data/index/emb_{mode}_ids.json              chunk_id de chaque ligne de emb_{mode}.npy
   data/index/emb_{mode}_meta.json             modèle + empreinte du texte de chaque ligne (validité du cache)
-  data/index/bm25_{mode}.pkl                  index BM25Okapi + chunk_id alignés
+  data/index/bm25_{mode}.pkl                  index BM25Okapi + chunk_id alignés, sur texte_pour_embedding
 
     docker compose up -d qdrant
     python -m ingestion.build_index --mode section [--limit 200] [--recreate] [--batch-size 16]
@@ -101,13 +101,20 @@ def tokeniser_bm25(texte: str) -> list[str]:
 
 
 def texte_bm25(chunk: Chunk) -> str:
-    return f"{chunk.drug_name} {chunk.section} {chunk.text}"
+    """Texte indexé par le BM25 : exactement celui des embeddings (en-tête de contexte + text).
+
+    L'en-tête apporte au BM25 les molécules absentes du nom de spécialité (« COUMADINE … (warfarine) »), le
+    niveau et le partenaire d'une entrée d'interaction : un passage court « + AINS » d'un RCP de la warfarine
+    ne contient presque jamais le mot « warfarine » dans son texte.
+    """
+    return texte_pour_embedding(chunk)
 
 
 def construire_bm25(chunks: list[Chunk], chemin: Path) -> int:
     from rank_bm25 import BM25Okapi
     corpus = [tokeniser_bm25(texte_bm25(c)) for c in chunks]
     contenu = {"chunk_ids": [c.chunk_id for c in chunks], "bm25": BM25Okapi(corpus),
+               "texte": "texte_pour_embedding (en-tête + text)",
                "tokenisation": "unidecode + minuscules + [^a-z0-9]+ + mots vides FR (molécules gardées)"}
     with open(chemin, "wb") as f:
         pickle.dump(contenu, f)
