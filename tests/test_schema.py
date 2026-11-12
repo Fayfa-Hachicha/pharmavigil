@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from ingestion.schema import Chunk, assembler, ecrire_jsonl, lire_jsonl, make_chunk_id
+from ingestion.schema import Chunk, assembler, ecrire_jsonl, empreinte_texte, lire_jsonl, make_chunk_id
 
 SECTIONS = [("4.3. Contre-indications", "Insuffisance hépatique."),
             ("4.8. Effets indésirables", "Nausées.\nCéphalées.")]
@@ -100,6 +100,16 @@ def test_champs_de_redecoupage():
     for mauvais in [{"parent_id": "xyz"}, {"n_tokens": 0}, {"sections": ["4.1. A"]}]:
         with pytest.raises(ValidationError):
             Chunk.creer(**_champs(**mauvais))
+
+
+def test_text_hash():
+    a = Chunk.creer(**_champs())
+    assert a.text_hash == empreinte_texte(a.text) and len(a.text_hash) == 40
+    # même contenu à la casse et aux espaces près : même empreinte (doublons entre génériques)
+    assert empreinte_texte("Nausées.\nCéphalées.") == empreinte_texte("  nausées. CÉPHALÉES. ".lower())
+    assert empreinte_texte("Nausées.") != empreinte_texte("Céphalées.")
+    # toujours recalculée à partir du texte, même si une autre valeur est fournie
+    assert Chunk.creer(**_champs(text_hash="0" * 40)).text_hash == a.text_hash
 
 
 def test_assembler_positions():

@@ -25,6 +25,11 @@ SEPARATEUR_SECTIONS = "\n\n"
 ATC_MOTIF = r"^[A-Z](\d{2}([A-Z]([A-Z](\d{2})?)?)?)?$"
 
 
+def empreinte_texte(texte: str) -> str:
+    """sha1 du texte en minuscules, espaces réduits : deux passages au même contenu ont la même empreinte."""
+    return hashlib.sha1(" ".join(texte.split()).lower().encode("utf-8")).hexdigest()
+
+
 def make_chunk_id(source: str, doc_id: str, section: str, position: int) -> str:
     """Identifiant stable : le même passage garde le même identifiant d'une exécution à l'autre."""
     cle = "|".join([source, doc_id, section, str(position)])
@@ -73,6 +78,17 @@ class Chunk(BaseModel):
                     "section_num sont ceux de la première.")
     n_tokens: int | None = Field(default=None, ge=1,
                                  description="Tokens bge-m3 de texte_pour_embedding(chunk), tokens spéciaux compris")
+    text_hash: str | None = Field(
+        default=None, pattern=r"^[0-9a-f]{40}$",
+        description="sha1 du texte normalisé (minuscules, espaces réduits) : repère les textes identiques "
+                    "entre génériques. Toujours recalculé à partir de text.")
+
+    @model_validator(mode="before")
+    @classmethod
+    def _calculer_text_hash(cls, data):
+        if isinstance(data, dict) and isinstance(data.get("text"), str):
+            data = {**data, "text_hash": empreinte_texte(data["text"])}
+        return data
 
     @field_validator("revision_date", mode="before")
     @classmethod
