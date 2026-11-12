@@ -28,6 +28,17 @@ SEPARATEUR_SECTIONS = "\n\n"
 ATC_MOTIF = r"^[A-Z](\d{2}([A-Z]([A-Z](\d{2})?)?)?)?$"
 
 
+NIVEAUX_INTERACTION = ("contre-indiquée", "déconseillée", "précaution d'emploi", "à prendre en compte")
+LIBELLES_NIVEAU = {"contre-indiquée": "Associations contre-indiquées", "déconseillée": "Associations déconseillées",
+                   "précaution d'emploi": "Précautions d'emploi", "à prendre en compte": "À prendre en compte"}
+
+
+def normaliser_nom(nom: str) -> str:
+    """Majuscules sans accents, espaces réduits, apostrophes droites : « Acide acétylsalicylique » -> « ACIDE
+    ACETYLSALICYLIQUE »."""
+    return " ".join(unidecode(nom.replace("’", "'")).upper().split())
+
+
 def empreinte_texte(texte: str) -> str:
     """sha1 du texte en minuscules, espaces réduits : deux passages au même contenu ont la même empreinte."""
     return hashlib.sha1(" ".join(texte.split()).lower().encode("utf-8")).hexdigest()
@@ -86,11 +97,23 @@ class Chunk(BaseModel):
         description="sha1 du texte normalisé (minuscules, espaces réduits) : repère les textes identiques "
                     "entre génériques. Toujours recalculé à partir de text.")
 
+    # Rubriques 4.5 ANSM au format du thésaurus : un passage par entrée « + … » (ingestion.interactions_45)
+    niveau: Literal[NIVEAUX_INTERACTION] | None = Field(
+        default=None, description="Niveau du sous-titre qui précède l'entrée, ex. « déconseillée »")
+    interaction_avec: str | None = Field(
+        default=None, min_length=1, description="Partenaire de l'entrée, tel qu'écrit : « AINS », « Miconazole »")
+    interaction_avec_norm: str | None = Field(
+        default=None, description="interaction_avec en majuscules sans accents (« AINS », « MICONAZOLE ») ; "
+                                  "toujours recalculé, sert de filtre exact.")
+
     @model_validator(mode="before")
     @classmethod
     def _calculer_text_hash(cls, data):
         if isinstance(data, dict) and isinstance(data.get("text"), str):
             data = {**data, "text_hash": empreinte_texte(data["text"])}
+        if isinstance(data, dict):
+            data = {**data, "interaction_avec_norm": normaliser_nom(data["interaction_avec"])
+                    if data.get("interaction_avec") else None}
         return data
 
     @field_validator("revision_date", mode="before")
@@ -135,6 +158,7 @@ def entete(chunk: Chunk) -> str:
     avec accents, en minuscules, NOMS_FR) ne sont ajoutées que si le nom de spécialité ne les cite pas :
     « DOLIPRANE 1000 mg, comprimé (paracétamol) », mais « RAMIPRIL ALMUS 1,25 mg, comprimé » reste tel quel.
     Le numéro de rubrique n'est pas répété quand le titre le contient déjà (« 4.8. Effets indésirables »).
+    Entrée d'interaction : « … · 4.5. Interactions … · Associations déconseillées · + AINS ».
     """
     titre = chunk.section
     if chunk.section_num and not titre.startswith(chunk.section_num):
@@ -142,7 +166,12 @@ def entete(chunk: Chunk) -> str:
     nom = chunk.drug_name
     if absentes := molecules_absentes_du_nom(chunk):
         nom = f"{nom} ({', '.join(NOMS_FR[m] for m in absentes)})"
-    return f"{nom} · {'RCP' if chunk.doc_type == 'rcp' else 'Notice'} · {titre}\n"
+    parties = [nom, "RCP" if chunk.doc_type == "rcp" else "Notice", titre]
+    if chunk.niveau:
+        parties.append(LIBELLES_NIVEAU[chunk.niveau])
+    if chunk.interaction_avec:
+        parties.append(f"+ {chunk.interaction_avec}")
+    return " · ".join(parties) + "\n"
 
 
 def texte_pour_embedding(chunk: Chunk) -> str:
