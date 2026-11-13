@@ -21,25 +21,12 @@
 """
 from agent.state import EtatAgent
 from ingestion.dci_cibles import NOMS_FR
-from rag.types import Filtres, Passage, Retriever
+from rag.rubriques import SECTIONS, filtres_par_document, fusionner, substance_seule_d_abord
+from rag.types import Filtres, Retriever
 
 K_PAR_RECHERCHE = 15   # large : laisse de la place au tri « substance seule » et à la déduplication des génériques
 K_TOTAL = 8
 
-# rubrique -> {doc_type: numéros de rubrique (section_num)}
-SECTIONS: dict[str, dict[str, list[str]]] = {
-    "indications": {"rcp": ["4.1"], "notice": ["1"]},
-    "posologie": {"rcp": ["4.2"], "notice": ["3"]},
-    "contre_indications": {"rcp": ["4.3"], "notice": ["2"]},
-    "mises_en_garde": {"rcp": ["4.4"], "notice": ["2"]},
-    "interactions": {"rcp": ["4.5"], "notice": ["2"]},
-    "grossesse_allaitement": {"rcp": ["4.6"], "notice": ["2"]},
-    "conduite": {"rcp": ["4.7"], "notice": ["2"]},
-    "effets_indesirables": {"rcp": ["4.8"], "notice": ["4"]},
-    "surdosage": {"rcp": ["4.9"], "notice": ["3"]},
-    "composition": {"rcp": ["2", "6.1"], "notice": ["6"]},
-    "conservation": {"rcp": ["6.3", "6.4"], "notice": ["5"]},
-}
 RUBRIQUE_PAR_TYPE = {"effets_indesirables": "effets_indesirables", "interaction": "interactions"}
 
 
@@ -60,51 +47,18 @@ def requete_pour(etat: EtatAgent, molecule: str | None) -> str:
 
 
 def recherches(etat: EtatAgent) -> list[tuple[str, Filtres]]:
-    """Liste des (requête, filtres) à lancer pour cette question."""
-    rubrique = rubrique_visee(etat)
-    par_document = SECTIONS[rubrique].items() if rubrique else [(None, None)]
+    """Liste des (requête, filtres) à lancer pour cette question : une par molécule et par type de document."""
+    par_document = filtres_par_document(rubrique_visee(etat))
     liste = []
     for molecule in etat.get("molecules") or [None]:
-        for doc_type, sections in par_document:
-            filtres: Filtres = {}
-            if molecule:
-                filtres["molecules"] = molecule
-            if doc_type:
-                filtres["doc_type"] = doc_type
-                filtres["section_num"] = sections
-            liste.append((requete_pour(etat, molecule), filtres))
+        for f in par_document:
+            filtres: Filtres = {"molecules": molecule} if molecule else {}
+            liste.append((requete_pour(etat, molecule), {**filtres, **f}))
     return liste
-
-
-def est_association(p: Passage) -> bool:
-    """Spécialité à plusieurs substances actives (la DCI les sépare par « / »)."""
-    return "/" in (p.meta.get("dci") or "")
-
-
-def substance_seule_d_abord(passages: list[Passage]) -> list[Passage]:
-    return sorted(passages, key=est_association)   # tri stable : l'ordre du retriever est gardé dans chaque groupe
-
-
-def fusionner(listes: list[list[Passage]], k: int = K_TOTAL) -> list[Passage]:
-    """Alterne les listes (1er de chaque, puis 2e…) pour que chacune soit représentée, sans doublon."""
-    vus_id, vus_texte, resultat = set(), set(), []
-    for rang in range(max((len(liste) for liste in listes), default=0)):
-        for liste in listes:
-            if rang >= len(liste):
-                continue
-            p = liste[rang]
-            empreinte = p.meta.get("text_hash")
-            if p.chunk_id in vus_id or (empreinte and empreinte in vus_texte):
-                continue
-            vus_id.add(p.chunk_id)
-            if empreinte:
-                vus_texte.add(empreinte)
-            resultat.append(p)
-    return resultat[:k]
 
 
 def retrieve(etat: EtatAgent, retriever: Retriever) -> EtatAgent:
     listes = [retriever.rechercher(requete, filtres, k=K_PAR_RECHERCHE) for requete, filtres in recherches(etat)]
     if etat.get("type_question") != "interaction":
         listes = [substance_seule_d_abord(liste) for liste in listes]
-    return {"passages": fusionner(listes)}
+    return {"passages": fusionner(listes, K_TOTAL)}
