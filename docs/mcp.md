@@ -1,0 +1,66 @@
+# Serveur MCP et outil `search_leaflets`
+
+Code : `mcp_server/server.py` (serveur FastMCP minimal, SDK officiel `mcp` v1) et
+`mcp_server/tools/search_leaflets.py` (logique de l'outil). Le squelette commun du serveur (autres outils,
+transport HTTP…) est la partie d'Anas et peut remplacer `server.py` ; l'outil reste dans `tools/`.
+
+Version : `mcp>=1.24,<2`, car `langchain-mcp-adapters` (pour brancher l'agent LangGraph sur les outils)
+n'accepte pas encore `mcp` 2.x, où `FastMCP` a été renommé `MCPServer`.
+
+## `search_leaflets`
+
+| Paramètre | Type | Exemple | Effet |
+|---|---|---|---|
+| `query` | texte, obligatoire | « posologie chez l'adulte » | requête du retriever hybride |
+| `drug` | texte | « ibuprofène », « Doliprane » | substance → toutes les spécialités qui la contiennent (`molecules`) ; nom commercial → ce médicament précis (`drug_name`) |
+| `section` | texte | « posologie », « 4.8 » | rubrique (une recherche RCP + une recherche notice, voir `rag/rubriques.py`) ou numéro exact |
+| `source` | ANSM / EMA | | |
+| `lang` | fr / en | | |
+| `doc_type` | rcp / notice | | |
+| `k` | 1 à 20 (5) | | nombre de passages |
+
+Sortie structurée (`ResultatRecherche`) : `filtres_appliques`, `nb_resultats`, `message` (si rien n'est
+trouvé, ex. médicament inconnu) et `passages` : `rang`, `chunk_id`, `score`, `texte` (exact, à citer),
+`reference`, `drug_name`, `dci`, `molecules`, `source`, `doc_type`, `section`, `section_num`, `lang`,
+`revision_date`, `url`, `page`, `char_start`, `char_end`, `niveau` et `interaction_avec` (entrées
+d'interaction). Un paramètre invalide (section inconnue, k hors limites) renvoie une erreur d'outil lisible.
+
+## Lancer et tester
+
+```bash
+python -m mcp_server.server          # stdio ; charge le retriever au démarrage (~30-50 s sur CPU)
+```
+
+Retriever : `PHARMAVIGIL_RETRIEVER=hybride|bm25|dense` (défaut hybride), `PHARMAVIGIL_DENSE=local|qdrant`.
+
+**MCP Inspector** (interface web officielle pour essayer un serveur MCP, demande Node.js) :
+
+```bash
+npx @modelcontextprotocol/inspector .venv/bin/python -m mcp_server.server          # Node.js 22 ou plus
+npx @modelcontextprotocol/inspector@0.15.0 .venv/bin/python -m mcp_server.server   # avec Node.js 20
+```
+
+Les versions récentes de l'Inspector demandent Node.js 22 (sinon : « Cannot find native binding ») ; la
+0.15.0 (ancienne, sans nouvelles fonctions) fonctionne avec Node.js 20.
+
+Ouvrir le lien affiché dans le terminal (il contient le jeton `MCP_PROXY_AUTH_TOKEN`), puis : *Connect*
+(attendre ~40 s, chargement du modèle), onglet *Tools*, *List Tools*, `search_leaflets`, remplir `query`
+(et par exemple `drug` = Doliprane, `section` = posologie), *Run Tool*.
+
+Si l'appel échoue avec « MCP error -32001: Request timed out » : l'Inspector n'attend que 10 s par défaut.
+Dans *Configuration*, passer *Request Timeout* à 60000, puis relancer (un appel prend ~1 s une fois le
+modèle chargé, plus si la machine manque de mémoire). Les cases laissées vides comptent comme « pas de
+filtre ».
+
+**Claude Desktop** (ou un autre client MCP), dans sa configuration `mcpServers` :
+
+```json
+{"pharmavigil": {"command": "/chemin/vers/pharmavigil/.venv/bin/python",
+                 "args": ["-m", "mcp_server.server"], "cwd": "/chemin/vers/pharmavigil"}}
+```
+
+Tests sans index ni modèle (retriever factice ; dont un aller-retour client ↔ serveur par le protocole MCP,
+en mémoire) : `pytest tests/test_search_leaflets.py`.
+
+Sur stdio, stdout transporte le protocole : rien ne doit y être écrit (les messages de chargement du modèle
+sont redirigés vers stderr).
