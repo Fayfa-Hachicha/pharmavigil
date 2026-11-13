@@ -6,7 +6,7 @@ import pytest
 from agent.graph import construire_graphe, repondre
 from agent.llm import ErreurLLM
 from agent.nodes.grade_evidence import Evaluation
-from agent.nodes.retrieve import fusionner, recherches
+from agent.nodes.retrieve import fusionner, recherches, substance_seule_d_abord
 from agent.nodes.router import Routage, molecules_reconnues
 from agent.nodes.verify_citations import Verification
 from agent.prompts import AVERTISSEMENT
@@ -146,15 +146,33 @@ def test_molecules_reconnues_par_nom_et_dci():
     assert molecules_reconnues("Et le Doliprane ?", ["molécule inconnue"]) == []
 
 
-@pytest.mark.parametrize("type_question, sections", [
-    ("effets_indesirables", ["4.8", "4"]), ("interaction", ["4.5", "2"]), ("info_generale", None)])
-def test_filtres_par_type(type_question, sections):
-    etat = {"question": "q", "type_question": type_question, "molecules": ["IBUPROFENE", "WARFARINE"]}
+@pytest.mark.parametrize("type_question, rubrique, attendu", [
+    ("effets_indesirables", "autre", [("rcp", ["4.8"]), ("notice", ["4"])]),
+    ("interaction", "posologie", [("rcp", ["4.5"]), ("notice", ["2"])]),   # le type l'emporte
+    ("info_generale", "posologie", [("rcp", ["4.2"]), ("notice", ["3"])]),
+    ("info_generale", "autre", [(None, None)]),
+])
+def test_filtres_par_rubrique(type_question, rubrique, attendu):
+    etat = {"question": "q", "type_question": type_question, "rubrique": rubrique,
+            "molecules": ["IBUPROFENE", "WARFARINE"]}
     liste = recherches(etat)
-    assert [f["molecules"] for _, f in liste] == ["IBUPROFENE", "WARFARINE"]
-    assert all(f.get("section_num") == sections for _, f in liste)
+    # une recherche par molécule et par type de document
+    assert [f["molecules"] for _, f in liste] == [m for m in ["IBUPROFENE", "WARFARINE"] for _ in attendu]
+    assert [(f.get("doc_type"), f.get("section_num")) for _, f in liste] == attendu * 2
     if type_question == "interaction":
-        assert "warfarine" in liste[0][0] and "ibuprofène" in liste[1][0]
+        assert "warfarine" in liste[0][0] and "ibuprofène" in liste[-1][0]
+
+
+def test_sans_molecule_ni_rubrique():
+    assert recherches({"question": "q", "type_question": "info_generale"}) == [("q", {})]
+
+
+def test_substance_seule_d_abord():
+    actron = passage("1" * 16, "a")
+    actron.meta["dci"] = "ACIDE ACETYLSALICYLIQUE / CAFEINE / PARACETAMOL"
+    doliprane = passage("2" * 16, "d")
+    doliprane.meta["dci"] = "PARACETAMOL"
+    assert [p.chunk_id for p in substance_seule_d_abord([actron, doliprane])] == ["2" * 16, "1" * 16]
 
 
 def test_fusion_alterne_et_deduplique():

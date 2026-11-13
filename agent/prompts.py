@@ -15,6 +15,12 @@ personnelle (son poids, son âge, sa maladie, « combien dois-je prendre ») ou 
 (« ai-je telle maladie ? »). Une question générale (« quelle est la posologie chez l'adulte ? ») n'est \
 pas personnalisée.
 
+Dans `rubrique`, indique la rubrique de la notice qui contient la réponse : "indications" (à quoi sert \
+le médicament), "posologie" (dose, fréquence, mode d'administration, durée), "contre_indications", \
+"mises_en_garde" (précautions d'emploi), "interactions", "grossesse_allaitement", "conduite" (conduite \
+de véhicules), "effets_indesirables", "surdosage", "composition" (substances, excipients), \
+"conservation", ou "autre" si aucune ne convient ou si la question en touche plusieurs.
+
 Dans `dci`, donne la DCI française (dénomination commune) de chaque médicament cité, en minuscules : \
 « Doliprane » → « paracétamol », « Advil » → « ibuprofène », « Coumadine » → « warfarine ». Liste vide si \
 aucun médicament n'est cité."""

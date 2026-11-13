@@ -18,6 +18,7 @@ class EtatAgent(TypedDict, total=False):
     type_question: TypeQuestion
     demande_personnalisee: bool        # posologie personnalisée, diagnostic : refusé
     molecules: list[str]               # molécules cibles reconnues (ex. ["IBUPROFENE", "WARFARINE"])
+    rubrique: str                      # rubrique visée (posologie, contre_indications…), voir nodes/retrieve.py
 
     # retrieve
     passages: list[Passage]            # candidats, triés par score
