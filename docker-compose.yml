@@ -1,3 +1,7 @@
+# docker compose up -d qdrant        # seulement Qdrant (développement : API et frontend lancés à la main)
+# docker compose up --build          # tout : Qdrant + API (http://localhost:8000) + interface (http://localhost:8080)
+#
+# L'API lit les données dans ./data (non versionné, voir data/README.md) et la clé du LLM dans .env.
 services:
   qdrant:
     # version alignée sur qdrant-client (requirements.txt)
@@ -9,3 +13,34 @@ services:
     volumes:
       - ./qdrant_storage:/qdrant/storage   # données persistantes, non versionnées (.gitignore)
     restart: unless-stopped
+
+  api:
+    build: .
+    container_name: pharmavigil-api
+    env_file:
+      - path: .env
+        required: false          # sans clé de LLM, tout fonctionne sauf le chat
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      PHARMAVIGIL_CORS: http://localhost:8080
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro                 # passages, index et pages brutes
+      - ./eval/results:/app/eval/results:ro # résultats de benchmark (page Benchmarks)
+      - modeles:/cache/huggingface          # modèle d'embeddings, téléchargé une seule fois
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: pharmavigil-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  modeles:
