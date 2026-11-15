@@ -50,9 +50,9 @@ document lu, la méthode, et pour chaque effet : `effet`, `frequence`, `classe_o
 |---|---|
 | Molécules avec au moins 10 effets extraits | 64 / 64 |
 | Méthode | 36 par tableaux HTML, 28 par texte |
-| Effets extraits | 3 960 |
-| Fréquence « non précisée » | 353 (9 %), uniquement en méthode texte |
-| Gravité « non classé » par les règles | 1 843 (47 %) : c'est ce que le classifieur doit améliorer |
+| Effets extraits | 3 902 |
+| Fréquence « non précisée » | 329 (8 %), uniquement en méthode texte |
+| Gravité « non classé » par les règles | 1 788 (46 %) : c'est ce que le classifieur doit améliorer |
 
 ### Limites connues
 
@@ -66,3 +66,31 @@ document lu, la méthode, et pour chaque effet : `effet`, `frequence`, `classe_o
 
 `pytest tests/test_extract_side_effects.py tests/test_mcp_server.py tests/test_api.py` (faux graphe, payloads
 factices : ni index, ni modèle, ni LLM).
+
+## Docker Compose
+
+```bash
+docker compose up --build        # Qdrant + API (http://localhost:8000) + interface (http://localhost:8080)
+```
+
+L'API monte `./data` en lecture seule et lit la clé du LLM dans `.env` (facultatif : sans clé, seul le chat
+échoue). L'image utilise torch CPU. État : fichiers écrits et `docker compose config` valide, mais les images
+n'ont pas encore été construites ni lancées.
+
+## Latence et coût (`eval/run_latency.py`)
+
+```bash
+python -m eval.run_latency --configs bm25 hybride --n 10 --prix-entree <$/M> --prix-sortie <$/M>
+```
+
+Mesure, par question et par configuration de retriever : durée totale et par nœud du graphe, appels au LLM,
+tokens (champ `usage` de l'API), coût estimé, abstention ; puis moyennes, p50 et p95. Résultat dans
+`eval/results/latency_<date>_<commit>.json`, au format lu par la page Benchmarks. Demande une clé de LLM ;
+pas encore exécuté sur le vrai LLM.
+
+## Jeu d'annotation de gravité (`classifier/dataset.py`)
+
+`python -m classifier.dataset` écrit `classifier/data/effets_a_annoter.csv` : 1 500 libellés d'effets distincts
+(sur 1 838 extraits), 500 par annotateur, avec la pré-annotation des règles (975 « non classé », 248 « modéré »,
+208 « grave », 69 « bénin »). Remplir la colonne `gravite` : grave / modéré / bénin, ou « écarter » si la ligne
+n'est pas un effet (l'extraction est heuristique : environ une ligne sur dix est un fragment).
