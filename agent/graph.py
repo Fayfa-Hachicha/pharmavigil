@@ -6,8 +6,9 @@
       └── hors sujet /           └── preuves                     │
           personnalisé               insuffisantes ──► abstain ◄─┘ citations toujours invalides
 
-Le LLM et le retriever sont injectés : `construire_graphe(llm, retriever)`. Pour l'instant le retriever
-est appelé directement ; il sera remplacé par l'outil MCP search_leaflets (même protocole).
+Le LLM et le retriever sont injectés : `construire_graphe(llm, retriever)`. Le retriever est soit appelé
+directement (hybride, bm25, dense), soit l'outil MCP search_leaflets (`--retriever mcp`, même protocole :
+agent/mcp_client.py).
 
     python -m agent.graph "Quelle est la posologie du paracétamol chez l'adulte ?"
 """
@@ -91,8 +92,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Poser une question à l'agent PharmaVigil")
     parser.add_argument("question")
     parser.add_argument("--mode", default="section", choices=["section", "512", "1024"])
-    parser.add_argument("--retriever", default="hybride", choices=["hybride", "bm25", "dense"],
-                        help="hybride : dense + BM25 fusionnés par RRF (défaut) ; bm25 : sans modèle d'embeddings")
+    parser.add_argument("--retriever", default="hybride", choices=["hybride", "bm25", "dense", "mcp"],
+                        help="hybride : dense + BM25 fusionnés par RRF (défaut) ; bm25 : sans modèle d'embeddings ; "
+                             "mcp : outil search_leaflets du serveur MCP (voir agent/mcp_client.py)")
+    parser.add_argument("--mcp-url", help="avec --retriever mcp : serveur HTTP déjà lancé "
+                                          "(sinon le serveur est lancé en stdio)")
     parser.add_argument("--dense", default="local", choices=["local", "qdrant"],
                         help="partie dense : cache numpy local (défaut, sans Docker) ou collection Qdrant")
     parser.add_argument("--llm", choices=["meta", "groq", "xai"],
@@ -100,8 +104,12 @@ def main() -> None:
     parser.add_argument("--json", action="store_true", help="afficher l'état final complet en JSON")
     args = parser.parse_args()
 
-    from rag.hybride import creer_retriever
-    retriever = creer_retriever(args.retriever, args.mode, args.dense)
+    if args.retriever == "mcp":
+        from agent.mcp_client import RetrieverMCP
+        retriever = RetrieverMCP(url=args.mcp_url)
+    else:
+        from rag.hybride import creer_retriever
+        retriever = creer_retriever(args.retriever, args.mode, args.dense)
     graphe = construire_graphe(LLMCompatibleOpenAI(args.llm), retriever)
     etat = repondre(graphe, args.question)
 
