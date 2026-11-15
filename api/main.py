@@ -112,8 +112,17 @@ class Services:
                 from agent.graph import construire_graphe
                 from agent.llm import LLMCompatibleOpenAI
                 from mcp_server.server import etat
-                self._graphe = construire_graphe(LLMCompatibleOpenAI(), etat.obtenir_retriever())
+                self._graphe = construire_graphe(LLMCompatibleOpenAI(), self._retriever_agent(etat))
         return self._graphe
+
+    @staticmethod
+    def _retriever_agent(etat):
+        """PHARMAVIGIL_AGENT_RETRIEVER=mcp : l'agent passe par l'outil MCP search_leaflets (serveur HTTP donné
+        par PHARMAVIGIL_MCP_URL, sinon lancé en stdio) ; par défaut, le retriever chargé dans ce processus."""
+        if os.environ.get("PHARMAVIGIL_AGENT_RETRIEVER", "direct").lower() == "mcp":
+            from agent.mcp_client import RetrieverMCP
+            return RetrieverMCP(url=os.environ.get("PHARMAVIGIL_MCP_URL") or None)
+        return etat.obtenir_retriever()
 
     def etat(self) -> dict[str, bool]:
         return {"payloads": self._payloads is not None, "agent": self._graphe is not None}
