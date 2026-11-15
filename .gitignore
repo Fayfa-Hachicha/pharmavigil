@@ -30,3 +30,7 @@ Thumbs.db
 
 # Archives (jeux de données compressés, sauvegardes)
 *.zip
+
+# Frontend
+node_modules/
+frontend/dist/
