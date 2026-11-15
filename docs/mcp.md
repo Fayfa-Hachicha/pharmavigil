@@ -7,6 +7,9 @@ transport HTTP…) est la partie d'Anas et peut remplacer `server.py` ; l'outil 
 Version : `mcp>=1.24,<2`, car `langchain-mcp-adapters` (pour brancher l'agent LangGraph sur les outils)
 n'accepte pas encore `mcp` 2.x, où `FastMCP` a été renommé `MCPServer`.
 
+Le serveur expose aussi `extract_side_effects` (voir [`api.md`](api.md)) et accepte
+`--transport streamable-http` (HTTP sur le port 8001) en plus de stdio.
+
 ## `search_leaflets`
 
 | Paramètre | Type | Exemple | Effet |

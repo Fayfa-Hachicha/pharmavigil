@@ -22,3 +22,15 @@ pip install -r requirements.txt
 Vérifier que le GPU est bien vu : `python -c "import torch; print(torch.cuda.is_available())"`.
 
 Les données ne sont pas versionnées : voir [`SOURCES.md`](SOURCES.md) et [`data/README.md`](data/README.md).
+
+## Lancer l'application
+
+```bash
+docker compose up -d qdrant                    # optionnel : seulement pour la recherche dense via Qdrant
+uvicorn api.main:app --port 8000               # API (docs : http://localhost:8000/docs)
+cd frontend && npm install && npm run dev      # interface : http://localhost:5173
+python -m mcp_server.server                    # serveur MCP (stdio) pour Claude Desktop / MCP Inspector
+```
+
+Détails : [`docs/api.md`](docs/api.md) (API, effets indésirables, frontend), [`docs/mcp.md`](docs/mcp.md),
+[`docs/agent.md`](docs/agent.md). Tests et lint : `pytest` et `ruff check .`.
