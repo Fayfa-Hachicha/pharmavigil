@@ -34,10 +34,6 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <p role="note" className="border-b border-trait bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
-        Outil d'information fondé sur les notices officielles (ANSM, EMA). Ce n'est pas un dispositif médical : il ne
-        remplace pas l'avis d'un médecin ou d'un pharmacien.
-      </p>
       <main className="mx-auto max-w-6xl px-4 py-6">
         <Routes>
           <Route path="/" element={<ChatPage />} />
