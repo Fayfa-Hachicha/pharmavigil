@@ -94,3 +94,18 @@ pas encore exécuté sur le vrai LLM.
 (sur 1 838 extraits), 500 par annotateur, avec la pré-annotation des règles (975 « non classé », 248 « modéré »,
 208 « grave », 69 « bénin »). Remplir la colonne `gravite` : grave / modéré / bénin, ou « écarter » si la ligne
 n'est pas un effet (l'extraction est heuristique : environ une ligne sur dix est un fragment).
+
+## Agent branché sur le serveur MCP (`agent/mcp_client.py`)
+
+```bash
+python -m agent.graph "Posologie du paracétamol chez l'adulte ?" --retriever mcp      # lance le serveur en stdio
+python -m agent.graph "…" --retriever mcp --mcp-url http://127.0.0.1:8001/mcp         # serveur HTTP déjà lancé
+PHARMAVIGIL_AGENT_RETRIEVER=mcp uvicorn api.main:app                                  # idem pour l'API
+```
+
+`RetrieverMCP` respecte le protocole `Retriever` : le graphe ne change pas, il reçoit ce retriever à la place
+du retriever direct. L'outil `search_leaflets` est chargé avec `langchain-mcp-adapters` sur une session MCP
+gardée ouverte (fil d'arrière-plan), et les filtres de l'agent sont traduits en paramètres de l'outil
+(molécule → `drug`, numéros de rubrique → `section`). Vérifié de bout en bout avec le vrai LLM et le serveur
+en stdio (retriever BM25). Différence connue : l'outil place toujours les spécialités à une seule substance
+devant les associations, y compris pour les questions d'interaction.
