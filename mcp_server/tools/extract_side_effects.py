@@ -65,6 +65,9 @@ _BRUIT = re.compile(
     r"si vous ressentez|parlez-en|en signalant|vous pouvez egalement|ne surviennent pas systematiquement|"
     r"classe de systeme|classes? de systemes|system organ class|^frequence$|^effets? indesirables?$|"
     r"^tableau\b|resume du profil|liste des effets")
+# en plus, pour un libellé seul (pas pour une ligne entière, qui peut contenir un renvoi après un effet)
+_BRUIT_EFFET = re.compile(r"rubrique|paragraphe|\bvoir\b|informations|etudes? cliniques?|effets? indesirables?|"
+                          r"\d\s*/\s*\d|\b(?:19|20)\d\d\b|voies? d'administration|^frequemment$")
 _DEFINITION = re.compile(r"^[:(\s]*(?:peu(?:t|vent) (?:affecter|toucher|concerner)|[≥>≤<³]|\d[\d\s]*/|"
                          r"la frequence ne peut|ne peut etre estimee|affecte|plus d.?1|moins d.?1|jusqu)")
 _VERBE = re.compile(r"\b(?:a ete|ont ete|impose|imposent|peut|peuvent|doit|doivent|est|sont|ont|"
@@ -195,6 +198,10 @@ def nettoyer(effet: str) -> str:
     if " : " in effet:                                  # « Très exceptionnelles : thrombopénie »
         effet = effet.rsplit(" : ", 1)[1]
     effet = re.sub(r"\s+", " ", effet).strip(" .:;,-–•·*	")
+    if effet.count(")") > effet.count("("):             # « Embolie pulmonaire) » : parenthèse coupée par une virgule
+        effet = effet.rstrip(")").strip()
+    elif effet.count("(") > effet.count(")"):
+        effet = effet.split("(")[0].strip() if effet.rfind("(") > 0 else effet.lstrip("(")
     while (m := _PREFIXE.match(effet)):
         effet = effet[m.end():]
     return effet[:1].upper() + effet[1:] if effet else effet
@@ -226,7 +233,8 @@ def libelles(texte: str) -> list[str]:
             if not effet or not re.search(r"[^\W\d_]{3,}", effet):
                 continue
             norm = normaliser(effet)
-            if _BRUIT.search(norm) or _DEFINITION.match(norm) or _DEBUT_DE_PHRASE.match(norm):
+            if (_BRUIT.search(norm) or _BRUIT_EFFET.search(norm) or _DEFINITION.match(norm)
+                    or _DEBUT_DE_PHRASE.match(norm) or _EN_TETE.fullmatch(_plier(effet))):
                 continue
             if _FIN_INCOMPLETE.search(norm) or len(_MOT_FREQUENCE.findall(norm)) >= 2:
                 continue                                 # « AVC et de », « Fréquent Peu fréquent Fréquent »
