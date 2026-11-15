@@ -70,3 +70,21 @@ def test_jeu_d_annotation():
     lignes = repartir(tirage)
     assert lignes[0]["id"] == "G-0001" and lignes[0]["gravite"] == ""
     assert [sum(ligne["annotateur"] == a for ligne in lignes) for a in ANNOTATEURS] == [40, 40, 40]
+
+
+def test_rotation_des_cles(monkeypatch):
+    from eval.run_latency import cles_numerotees
+
+    for i, valeur in enumerate(["a", "b", ""], start=1):
+        monkeypatch.setenv(f"GROQ_API_KEY_{i}", valeur)
+    for i in range(4, 10):
+        monkeypatch.delenv(f"GROQ_API_KEY_{i}", raising=False)
+    assert cles_numerotees() == ["a", "b"]
+
+    llm, compteur = faux_llm([(1, 1)] * 3), Compteur(["a", "b"])
+    compteur.brancher(llm)
+    utilisees = []
+    for _ in range(3):
+        llm.client.chat.completions.create(model="x")
+        utilisees.append(llm.client.api_key)
+    assert utilisees == ["a", "b", "a"]

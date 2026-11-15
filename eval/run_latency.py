@@ -10,14 +10,19 @@ et de sortie (champ `usage` de l'API), coût estimé, abstention. Par configurat
 Sortie : eval/results/latency_<date>_<commit>.json (+ .csv), au même format que le benchmark de récupération
 ({"meta", "configs": {nom: {"moyennes", "details"}}}), donc affiché par la page Benchmarks.
 
+Plusieurs clés : si GROQ_API_KEY_1, GROQ_API_KEY_2… existent, chaque appel utilise la suivante (le quota par
+minute est par clé), ce qui réduit les attentes.
+
 Limites : l'offre gratuite de Groq limite les tokens par minute ; le client relance après une erreur 429 et
 cette attente est comptée dans la latence (--pause espace les questions). Les prix sont des paramètres :
 vérifier le tarif du fournisseur avant de citer un coût.
 """
 import argparse
 import csv
+import itertools
 import json
 import math
+import os
 import time
 from datetime import datetime
 from pathlib import Path
@@ -32,14 +37,17 @@ NOEUDS = ["router", "retrieve", "grade_evidence", "generate", "verify_citations"
 class Compteur:
     """Compte les appels au LLM et leurs tokens en enveloppant `client.chat.completions.create`."""
 
-    def __init__(self):
+    def __init__(self, cles: list[str] | None = None):
         self.appels = self.tokens_entree = self.tokens_sortie = 0
+        self.cles = itertools.cycle(cles) if cles else None
 
     def brancher(self, llm) -> None:
         completions = llm.client.chat.completions
         origine = completions.create
 
         def create(*args, **kwargs):
+            if self.cles:                 # une clé différente à chaque appel : le quota par minute est par clé
+                llm.client.api_key = next(self.cles)
             reponse = origine(*args, **kwargs)
             usage = getattr(reponse, "usage", None)
             self.appels += 1
@@ -51,6 +59,16 @@ class Compteur:
 
     def releve(self) -> tuple[int, int, int]:
         return self.appels, self.tokens_entree, self.tokens_sortie
+
+
+def cles_numerotees(prefixe: str = "GROQ_API_KEY") -> list[str]:
+    """Clés GROQ_API_KEY_1, _2… de l'environnement (jamais affichées ni enregistrées)."""
+    cles = []
+    for i in range(1, 10):
+        cle = os.environ.get(f"{prefixe}_{i}", "").strip()
+        if cle:
+            cles.append(cle)
+    return cles
 
 
 def centile(valeurs: list[float], p: float) -> float:
@@ -81,6 +99,7 @@ def mesurer_question(graphe, question: str, compteur: Compteur | None = None) ->
         "tokens_entree": apres[1] - avant[1],
         "tokens_sortie": apres[2] - avant[2],
         "abstention": etat.get("abstention"),
+        "erreur": etat.get("erreur"),
         "tentatives": etat.get("tentatives", 0),
     }
 
@@ -150,7 +169,11 @@ def main() -> None:
     from rag.hybride import creer_retriever
 
     questions = lire_questions(GOLD, args.n, args.type_question)
-    llm, compteur = LLMCompatibleOpenAI(args.llm), Compteur()
+    cles = cles_numerotees()
+    if cles:
+        os.environ.setdefault("GROQ_API_KEY", cles[0])
+        print(f"{len(cles)} clés Groq numérotées : rotation à chaque appel")
+    llm, compteur = LLMCompatibleOpenAI(args.llm), Compteur(cles)
     compteur.brancher(llm)
     resultats: dict = {"configs": {}}
     for config in args.configs:
@@ -160,14 +183,15 @@ def main() -> None:
             mesure = mesurer_question(graphe, q["question"], compteur)
             details.append({"id": q["id"], **mesure})
             print(f"{config:8} {q['id']}  {mesure['total_s']:6.1f} s  {mesure['appels_llm']} appels  "
-                  f"{mesure['tokens_entree'] + mesure['tokens_sortie']:6d} tokens  {mesure['abstention'] or ''}")
+                  f"{mesure['tokens_entree'] + mesure['tokens_sortie']:6d} tokens  {mesure['abstention'] or ''} {mesure['erreur'] or ''}")
             time.sleep(args.pause)
         resultats["configs"][config] = {"moyennes": resumer(details, args.prix_entree, args.prix_sortie),
                                         "details": details}
     meta = {"date": datetime.now().isoformat(timespec="seconds"), "commit": commit_courant(), "mode": args.mode,
             "nb_questions": len(questions), "type": args.type_question, "fournisseur": llm.fournisseur.nom,
             "modele": llm.modele, "prix_entree_usd_par_million": args.prix_entree,
-            "prix_sortie_usd_par_million": args.prix_sortie}
+            "prix_sortie_usd_par_million": args.prix_sortie, "nb_cles": max(len(cles), 1),
+            "note": "la latence inclut les attentes après une erreur 429 (quota par minute du fournisseur)"}
     print(f"\nrésultats : {enregistrer(resultats, meta).relative_to(RACINE)}")
 
 
