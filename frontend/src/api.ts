@@ -100,10 +100,16 @@ export interface ResumeBenchmark {
   moyennes: Record<string, Record<string, number>>;
 }
 
+/** Une citation [numero] de la réponse (Passage.source_ui côté backend, rag/types.py). */
 export interface SourceCitee {
   numero: number;
+  chunk_id?: string;
   reference: string;
   extrait: string;
+  drug_name?: string | null;
+  source?: string | null;
+  doc_type?: string | null;
+  section?: string | null;
   url: string | null;
   page: number | null;
 }
