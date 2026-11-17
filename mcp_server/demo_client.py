@@ -2,6 +2,7 @@
 
     python -m mcp_server.demo_client                       # amoxicilline, retriever BM25 (démarrage rapide)
     python -m mcp_server.demo_client --drug ibuprofène --retriever hybride
+    python -m mcp_server.demo_client --url http://localhost:8001/mcp     # serveur HTTP déjà lancé (Docker)
 
 Sert à vérifier le serveur depuis un client extérieur au projet (aucun import du code des outils : tout
 passe par le protocole MCP) et de secours pour la démo si Claude Desktop ou MCP Inspector ne sont pas
@@ -9,6 +10,7 @@ disponibles.
 """
 import argparse
 import asyncio
+import contextlib
 import os
 import sys
 import time
@@ -16,15 +18,27 @@ from pathlib import Path
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+from mcp.client.streamable_http import streamablehttp_client
 
 RACINE = Path(__file__).resolve().parents[1]
 
 
-async def demo(drug: str, retriever: str) -> None:
+@contextlib.asynccontextmanager
+async def connexion(retriever: str, url: str | None):
+    """(lecture, écriture) vers le serveur : HTTP s'il y a une URL, sinon serveur lancé en stdio."""
+    if url:
+        async with streamablehttp_client(url) as (lecture, ecriture, _):
+            yield lecture, ecriture
+        return
     serveur = StdioServerParameters(command=sys.executable, args=["-m", "mcp_server.server"], cwd=str(RACINE),
                                     env={**os.environ, "PHARMAVIGIL_RETRIEVER": retriever, "PYTHONIOENCODING": "utf-8"})
+    async with stdio_client(serveur) as (lecture, ecriture):
+        yield lecture, ecriture
+
+
+async def demo(drug: str, retriever: str, url: str | None = None) -> None:
     debut = time.perf_counter()
-    async with stdio_client(serveur) as (lecture, ecriture), ClientSession(lecture, ecriture) as session:
+    async with connexion(retriever, url) as (lecture, ecriture), ClientSession(lecture, ecriture) as session:
         infos = await session.initialize()
         print(f"serveur : {infos.serverInfo.name} (connexion en {time.perf_counter() - debut:.1f} s)")
         for outil in (await session.list_tools()).tools:
@@ -50,11 +64,13 @@ async def demo(drug: str, retriever: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Appeler le serveur MCP PharmaVigil depuis un client stdio")
+    parser = argparse.ArgumentParser(description="Appeler le serveur MCP PharmaVigil depuis un client extérieur")
     parser.add_argument("--drug", default="amoxicilline")
-    parser.add_argument("--retriever", default="bm25", choices=["bm25", "dense", "hybride", "hybride+reranker"])
+    parser.add_argument("--retriever", default="bm25", choices=["bm25", "dense", "hybride", "hybride+reranker"],
+                        help="retriever du serveur lancé en stdio (sans effet avec --url)")
+    parser.add_argument("--url", help="serveur HTTP déjà lancé, ex. http://localhost:8001/mcp")
     args = parser.parse_args()
-    asyncio.run(demo(args.drug, args.retriever))
+    asyncio.run(demo(args.drug, args.retriever, args.url))
 
 
 if __name__ == "__main__":
