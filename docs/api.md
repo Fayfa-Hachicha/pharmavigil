@@ -88,12 +88,9 @@ tokens (champ `usage` de l'API), coût estimé, abstention ; puis moyennes, p50 
 `eval/results/latency_<date>_<commit>.json`, au format lu par la page Benchmarks. Demande une clé de LLM ;
 pas encore exécuté sur le vrai LLM.
 
-## Jeu d'annotation de gravité (`classifier/dataset.py`)
+## Classifieur de gravité
 
-`python -m classifier.dataset` écrit `classifier/data/effets_a_annoter.csv` : 1 500 libellés d'effets distincts
-(sur 1 838 extraits), 500 par annotateur, avec la pré-annotation des règles (975 « non classé », 248 « modéré »,
-208 « grave », 69 « bénin »). Remplir la colonne `gravite` : grave / modéré / bénin, ou « écarter » si la ligne
-n'est pas un effet (l'extraction est heuristique : environ une ligne sur dix est un fragment).
+Jeu d'annotation, pré-annotation par LLM, entraînement et métriques : voir [`classifier.md`](classifier.md).
 
 ## Agent branché sur le serveur MCP (`agent/mcp_client.py`)
 
