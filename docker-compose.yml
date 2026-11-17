@@ -28,6 +28,7 @@ services:
     volumes:
       - ./data:/app/data:ro                 # passages, index et pages brutes
       - ./eval/results:/app/eval/results:ro # résultats de benchmark (page Benchmarks)
+      - ./classifier/model:/app/classifier/model:ro   # classifieur de gravité fine-tuné, s'il existe
       - modeles:/cache/huggingface          # modèle d'embeddings, téléchargé une seule fois
     depends_on:
       - qdrant

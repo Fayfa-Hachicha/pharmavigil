@@ -36,6 +36,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
 from pydantic import BeforeValidator, Field
 
+from classifier.predire import charger_classifieur
 from mcp_server.tools import extract_side_effects as outil_effets
 from mcp_server.tools import search_leaflets as outil_recherche
 from rag.rubriques import RUBRIQUES
@@ -145,11 +146,12 @@ def extract_side_effects(
 
     Chaque effet a : libellé, fréquence (très fréquent, fréquent, peu fréquent, rare, très rare, fréquence
     indéterminée, ou non précisée), classe de système d'organes, gravité (grave / modéré / bénin / non classé,
-    estimée par règles) et le passage source à citer (chunk_id, référence, URL).
+    estimée par un classifieur fine-tuné s'il est installé, sinon par règles : voir gravite_methode) et le
+    passage source à citer (chunk_id, référence, URL).
     """
     try:
         return outil_effets.extract_side_effects(etat.obtenir_payloads(), drug, source=source, doc_type=doc_type,
-                                                 tri=tri)
+                                                 tri=tri, classifieur=charger_classifieur())
     except outil_recherche.ErreurParametre as e:
         raise ToolError(str(e)) from e
 

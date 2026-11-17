@@ -24,6 +24,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from classifier.predire import graduer
 from classifier.regles import RANG_GRAVITE, Gravite, gravite_par_regles, normaliser
 from mcp_server.tools.search_leaflets import ErreurParametre, filtre_medicament
 from rag.rubriques import SECTIONS, est_association
@@ -396,7 +397,8 @@ def html_ansm(passage: Passage, dossier: Path = RAW_ANSM) -> str | None:
 def extract_side_effects(payloads: list[dict], drug: str, source: Literal["ANSM", "EMA"] | None = None,
                          doc_type: Literal["rcp", "notice"] | None = None,
                          tri: Literal["gravite", "frequence"] = "gravite",
-                         dossier_html: Path = RAW_ANSM) -> ResultatEffets:
+                         dossier_html: Path = RAW_ANSM, classifieur=None) -> ResultatEffets:
+    """`classifieur` : modèle de gravité fine-tuné (classifier.predire.charger_classifieur) ; None = règles."""
     if not drug or not drug.strip():
         raise ErreurParametre("drug est vide.")
     passages, echec = passages_effets(payloads, drug.strip(), source, doc_type)
@@ -414,15 +416,18 @@ def extract_side_effects(payloads: list[dict], drug: str, source: Literal["ANSM"
         if len(du_texte) > len(trouves):
             trouves, methode = du_texte, "texte"
 
-    effets, vus = [], set()
+    uniques, vus = [], set()
     for effet, frequence, classe, passage in trouves:
         cle = (normaliser(effet), frequence)
-        if cle in vus:
-            continue
-        vus.add(cle)
+        if cle not in vus:
+            vus.add(cle)
+            uniques.append((effet, frequence, classe, passage))
+    gravites = graduer([{"effet": e, "classe_organe": c} for e, _, c, _ in uniques], classifieur)
+    effets = []
+    for (effet, frequence, classe, passage), (gravite, methode_gravite) in zip(uniques, gravites, strict=True):
         m = passage.meta
         effets.append(EffetIndesirable(
-            effet=effet, frequence=frequence, classe_organe=classe, gravite=gravite_par_regles(effet),
+            effet=effet, frequence=frequence, classe_organe=classe, gravite=gravite, gravite_methode=methode_gravite,
             chunk_id=passage.chunk_id, reference=passage.reference(), url=m.get("url", ""), page=m.get("page")))
     cle_tri = (lambda e: (RANG_GRAVITE[e.gravite], RANG_FREQUENCE[e.frequence])) if tri == "gravite" else \
         (lambda e: (RANG_FREQUENCE[e.frequence], RANG_GRAVITE[e.gravite]))

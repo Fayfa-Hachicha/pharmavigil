@@ -36,6 +36,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+from classifier.predire import charger_classifieur
 from ingestion.dci_cibles import DCI_CIBLES, NOMS_FR
 from mcp_server.tools.extract_side_effects import ResultatEffets, extract_side_effects
 from mcp_server.tools.search_leaflets import ErreurParametre
@@ -190,7 +191,8 @@ def creer_app(graphe=None, payloads: list[dict] | None = None,
                      doc_type: Literal["rcp", "notice"] | None = None,
                      tri: Literal["gravite", "frequence"] = "gravite") -> ResultatEffets:
         try:
-            return extract_side_effects(services.payloads(), drug, source=source, doc_type=doc_type, tri=tri)
+            return extract_side_effects(services.payloads(), drug, source=source, doc_type=doc_type, tri=tri,
+                                        classifieur=charger_classifieur())
         except ErreurParametre as e:
             raise HTTPException(status_code=400, detail=str(e)) from e
 
