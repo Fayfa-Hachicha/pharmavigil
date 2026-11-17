@@ -7,9 +7,9 @@ Un libellé identique (sans accents ni casse) n'est gardé qu'une fois. On tire 
 en gardant les proportions des classes données par les règles, puis on les répartit en trois lots égaux
 (yosra, fayfa, anas). Le tirage est déterministe (graine fixe) : relancer le script redonne le même fichier.
 
-Colonnes : id, effet, classe_organe, frequence, molecule, gravite_regles (pré-annotation à corriger),
-gravite (à remplir : grave / modéré / bénin), annotateur. La pré-annotation vient des règles de mots-clés
-(classifier/regles.py), pas d'un LLM : « non classé » veut dire « à décider entièrement à la main ».
+Colonnes : id, effet, classe_organe, frequence, molecule, gravite_regles (règles de mots-clés,
+classifier/regles.py ; « non classé » = aucune règle), gravite_llm (suggestion d'un LLM, remplie ensuite par
+classifier/preannoter.py), gravite (à remplir à la main : grave / modéré / bénin), annotateur.
 L'extraction est heuristique : une ligne qui n'est pas un effet indésirable (fragment de phrase, titre)
 s'annote « écarter » et sera retirée avant l'entraînement.
 """
@@ -23,7 +23,8 @@ from classifier.regles import GRAVITES, normaliser
 
 SORTIE = Path(__file__).resolve().parent / "data" / "effets_a_annoter.csv"
 ANNOTATEURS = ("yosra", "fayfa", "anas")
-COLONNES = ["id", "effet", "classe_organe", "frequence", "molecule", "gravite_regles", "gravite", "annotateur"]
+COLONNES = ["id", "effet", "classe_organe", "frequence", "molecule", "gravite_regles", "gravite_llm", "gravite",
+            "annotateur"]
 
 
 def effets_uniques(resultats: dict[str, list]) -> list[dict]:
@@ -62,7 +63,7 @@ def echantillonner(exemples: list[dict], n: int, graine: int = 0) -> list[dict]:
 
 def repartir(exemples: list[dict], annotateurs: tuple[str, ...] = ANNOTATEURS) -> list[dict]:
     """Ajoute id, annotateur (à tour de rôle : lots égaux, mêmes proportions) et la colonne à remplir."""
-    return [{**ex, "id": f"G-{i:04d}", "gravite": "", "annotateur": annotateurs[(i - 1) % len(annotateurs)]}
+    return [{**ex, "id": f"G-{i:04d}", "gravite_llm": "", "gravite": "", "annotateur": annotateurs[(i - 1) % len(annotateurs)]}
             for i, ex in enumerate(exemples, start=1)]
 
 
