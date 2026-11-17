@@ -204,20 +204,13 @@ def encodeur_requetes(st, modele: ModeleEmbeddings):
 
 
 def retriever_bm25(mode: str, chunks: list) -> Retriever:
-    """BM25 du mode ; l'index data/index/bm25_{mode}.pkl est construit s'il manque ou s'il est périmé."""
+    """BM25 du mode, toujours reconstruit depuis les passages actuels (quelques secondes) : un ancien
+    data/index/bm25_{mode}.pkl peut avoir les mêmes chunk_id mais des textes périmés."""
     from ingestion.build_index import INDEX, construire_bm25
     from rag.bm25 import RetrieverBM25
 
-    chemin = INDEX / f"bm25_{mode}.pkl"
-    try:
-        r = RetrieverBM25(mode)
-        if len(r.chunk_ids) == len(chunks):
-            return r
-    except (FileNotFoundError, ValueError):
-        pass
-    print(f"construction de {chemin.name} ({len(chunks)} passages)")
     INDEX.mkdir(parents=True, exist_ok=True)
-    construire_bm25(chunks, chemin)
+    construire_bm25(chunks, INDEX / f"bm25_{mode}.pkl")
     return RetrieverBM25(mode)
 
 
