@@ -10,7 +10,10 @@ et de sortie (champ `usage` de l'API), coût estimé, abstention. Par configurat
 Sortie : eval/results/latency_<date>_<commit>.json (+ .csv), au même format que le benchmark de récupération
 ({"meta", "configs": {nom: {"moyennes", "details"}}}), donc affiché par la page Benchmarks.
 
-Plusieurs clés : si GROQ_API_KEY_1, GROQ_API_KEY_2… existent, chaque appel utilise la suivante (le quota par
+LLM local : `--llm ollama` (eval/llm_local.py, serveur Ollama sur localhost:11434, `OLLAMA_MODELE` pour le
+modèle) ; les tokens viennent aussi du champ `usage`, le coût en dollars est nul (matériel local).
+
+Plusieurs clés (Groq seulement) : si GROQ_API_KEY_1, GROQ_API_KEY_2… existent, chaque appel utilise la suivante (le quota par
 minute est par clé), ce qui réduit les attentes.
 
 Limites : l'offre gratuite de Groq limite les tokens par minute ; le client relance après une erreur 429 et
@@ -169,11 +172,17 @@ def main() -> None:
     from rag.hybride import creer_retriever
 
     questions = lire_questions(GOLD, args.n, args.type_question)
-    cles = cles_numerotees()
+    fournisseur = (args.llm or os.environ.get("PHARMAVIGIL_FOURNISSEUR") or "groq").strip().lower()
+    cles = cles_numerotees() if fournisseur == "groq" else []
     if cles:
         os.environ.setdefault("GROQ_API_KEY", cles[0])
         print(f"{len(cles)} clés Groq numérotées : rotation à chaque appel")
-    llm, compteur = LLMCompatibleOpenAI(args.llm), Compteur(cles)
+    if fournisseur == "ollama":
+        from eval.llm_local import LLMOllama
+        llm = LLMOllama()
+    else:
+        llm = LLMCompatibleOpenAI(fournisseur)
+    compteur = Compteur(cles)
     compteur.brancher(llm)
     resultats: dict = {"configs": {}}
     for config in args.configs:
@@ -191,7 +200,8 @@ def main() -> None:
             "nb_questions": len(questions), "type": args.type_question, "fournisseur": llm.fournisseur.nom,
             "modele": llm.modele, "prix_entree_usd_par_million": args.prix_entree,
             "prix_sortie_usd_par_million": args.prix_sortie, "nb_cles": max(len(cles), 1),
-            "note": "la latence inclut les attentes après une erreur 429 (quota par minute du fournisseur)"}
+            "note": ("LLM local, aucune attente de quota" if fournisseur == "ollama" else
+                     "la latence inclut les attentes après une erreur 429 (quota par minute du fournisseur)")}
     print(f"\nrésultats : {enregistrer(resultats, meta).relative_to(RACINE)}")
 
 
