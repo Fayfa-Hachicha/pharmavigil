@@ -90,15 +90,44 @@ tokens (champ `usage` de l'API), coût estimé, abstention ; puis moyennes, p50 
 `eval/results/latency_<date>_<commit>.json`, au format lu par la page Benchmarks (chiffres clés par
 configuration + temps par nœud). Configurations : `bm25`, `dense`, `hybride`, `hybride+reranker`.
 
-**État (17/11/2026) : pas encore de mesure exploitable.** Deux lancements sur Groq `openai/gpt-oss-120b`
-(offre gratuite, 3 clés en rotation) : le dernier, 8 questions × 3 configurations, a vu 17 questions sur 24
-finir en erreur du fournisseur (HTTP 413 : la requête dépasse le quota de tokens par minute ; une
-HTTP 400). Les latences obtenues (médianes de 21 à 49 s) mesurent donc surtout les attentes et les rejets
-du quota, pas l'agent : ces fichiers ne sont pas versionnés. Ce qu'on peut en retenir : une question
-réussie coûte 13 000 à 27 000 tokens en 3 à 5 appels, et les nœuds `grade_evidence` et `generate`
-concentrent le temps. Pour une vraie mesure il faut un LLM sans ce plafond : clé payante, ou LLM local via
-Ollama (installé sur la machine de test, aucun modèle téléchargé ; `agent/llm.py` n'a pas encore de
-fournisseur Ollama).
+### Résultats (17/11/2026)
+
+`eval/results/latency_20261117-0516_0ffbc3a.json` : 8 questions (4 infos générales, 4 effets indésirables),
+passages de 512 tokens, Groq `openai/gpt-oss-20b` (offre gratuite, 3 clés en rotation, 10 s de pause entre
+deux questions), retrievers sur GPU (RTX 2050).
+
+| Retriever | p50 | p95 | moyenne | appels LLM | tokens entrée / sortie | recherche | erreurs LLM | abstentions |
+|---|---|---|---|---|---|---|---|---|
+| BM25 | 16,4 s | 62,8 s | 28,4 s | 5,0 | 11 059 / 3 744 | 0,10 s | 0 / 8 | 4 / 8 |
+| hybride | 28,4 s | 63,6 s | 29,4 s | 5,1 | 11 965 / 4 029 | 0,19 s | 1 / 8 | 1 / 8 |
+| hybride + reranker | 23,8 s | 56,4 s | 27,4 s | 4,8 | 12 167 / 3 454 | 5,30 s | 1 / 8 | 2 / 8 |
+
+- **Le LLM fait presque toute la latence** : `grade_evidence`, `generate` et `verify_citations` prennent 8 à
+  12 s chacun en moyenne, la recherche 0,1 à 0,2 s. Une question demande 4 à 7 appels (une correction des
+  citations ajoute un `generate` et un `verify_citations`) et environ 15 000 tokens.
+- **Le reranker coûte 5 s par question dans l'agent**, pas 1,2 s : `retrieve` lance une recherche par type
+  de document, chacune reclasse 30 candidats, et le GPU de 4 Go est partagé avec bge-m3. Sur 8 questions, cela
+  ne se voit pas dans la latence totale, dominée par le LLM.
+- **Le choix du retriever change peu le nombre de tokens** (les passages font la même taille), mais il change
+  les abstentions : 4 sur 8 en BM25 (3 « citations invalides », 1 « preuves insuffisantes »), 1 à 2 avec
+  l'hybride. Sur 8 questions, c'est une indication, pas une mesure.
+- **Coût** : non chiffré (offre gratuite, prix laissés à 0). Avec un tarif `p_e` / `p_s` en dollars par
+  million de tokens, une question coûte environ `(12 000 × p_e + 3 700 × p_s) / 10^6` ; `--prix-entree` et
+  `--prix-sortie` le calculent.
+
+Avec `openai/gpt-oss-120b` et le BM25 (même protocole, fichier non versionné car les deux autres
+configurations ont épuisé le quota journalier) : p50 17,0 s, p95 53,8 s, 4,9 appels, 11 783 / 4 120 tokens,
+1 abstention sur 8, aucune erreur.
+
+### Ce que le quota de Groq impose
+
+Les trois modèles disponibles sur le compte ont la même limite de 8 000 tokens par minute et par clé. Avec
+les passages « section » (3 400 tokens pour cinq passages), une seule requête dépasse cette limite : 17
+questions sur 24 finissaient en HTTP 413. Les passages de 512 tokens (1 900 tokens pour cinq) passent ; c'est
+pourquoi ce benchmark utilise `--mode 512`. Les latences incluent les attentes après une erreur 429 : elles
+mesurent le système **sous ce quota**, pas la vitesse du modèle. Pour une mesure sans cet effet, il faut une
+clé payante ou un LLM local (Ollama est installé sur la machine de test, sans modèle ; `agent/llm.py` n'a pas
+encore de fournisseur Ollama). 8 questions par configuration : le p95 est en pratique le maximum.
 
 ## Classifieur de gravité
 
