@@ -1,7 +1,8 @@
 # 8 (partie Anas). Expériences d'embeddings, reranker, coûts et latence
 
 *Brouillon du 17/11/2026. Tableaux complets : `docs/experiences_embeddings.md` et `docs/api.md` ; fichiers de
-résultats dans `eval/results/` (préfixes `embeddings_`, `retrieval_`, `latency_`), affichés par la page
+résultats dans `eval/results/` (préfixes `embeddings_`, `retrieval_`, `latency_` ; LLM local :
+`latency_20261117-1730_113a18b.json`), affichés par la page
 Benchmarks.*
 
 ## 8.x Modèle d'embeddings et taille des passages
@@ -88,9 +89,47 @@ sur 8 ; le quota journalier n'a pas permis de mesurer les deux autres configurat
 
 **Limites.** Huit questions par configuration : le p95 est en pratique le maximum, et les écarts
 d'abstention (4, 1 et 2 sur 8) sont des indications. Les latences incluent les attentes imposées par le
-quota : elles décrivent le système sous cette offre, pas la vitesse du modèle. Une mesure sans cet effet
-demande une clé payante ou un LLM local ; la comparaison « LLM par API contre LLM local » prévue au plan
-reste à faire.
+quota : elles décrivent le système sous cette offre, pas la vitesse du modèle.
+
+## 8.y bis LLM par API contre LLM local
+
+**Protocole.** Mêmes 8 questions, passages de 512 tokens, retriever BM25 (la configuration mesurée avec les
+deux modèles de Groq). LLM local : `qwen2.5:3b` (quantifié en 4 bits) servi par Ollama sur la machine de
+test, entièrement sur le GPU (RTX 2050, 4 Go ; 2,3 Go occupés), fenêtre de contexte portée à 8 192 tokens
+(`eval/Modelfile.qwen2.5-3b` ; par défaut Ollama ouvre 4 096 tokens et tronquerait les appels de
+vérification). Le client local (`eval/llm_local.py`) réutilise les prompts, les schémas de sortie et les
+contrôles de l'agent : seul le serveur change. Seul le BM25 a été mesuré : l'hybride et le reranker
+auraient chargé bge-m3 sur le même GPU de 4 Go, déjà occupé à 90 %.
+
+| LLM (BM25, 512 tokens) | p50 | p95 | appels LLM | tokens (entrée / sortie) | réponses citées | coût |
+|---|---|---|---|---|---|---|
+| `gpt-oss-120b`, Groq | 17,0 s | 53,8 s | 4,9 | 11 783 / 4 120 | 7 / 8 | gratuit (quota) |
+| `gpt-oss-20b`, Groq | 16,4 s | 62,8 s | 5,0 | 11 059 / 3 744 | 4 / 8 | gratuit (quota) |
+| `qwen2.5:3b`, Ollama local | 6,6 s | 17,0 s | 4,6 | 9 755 / 384 | **0 / 8** | électricité du poste |
+
+**Le local est plus rapide, mais inutilisable pour la génération.** Sans quota, la latence baisse de
+moitié et le p95 de deux tiers ; le modèle écrit aussi dix fois moins de tokens (pas de raisonnement
+interne, réponses courtes). Mais l'agent s'est abstenu sur les 8 questions : 7 « citations invalides » et
+une question sur le surdosage classée hors sujet par le routeur. Une trace sur la question « combien de
+comprimés de Doliprane 1000 mg par jour au maximum ? » montre la cause : le modèle n'écrit jamais les
+marqueurs `[n]`, même après les deux retours du vérificateur, et sa réponse est fausse (« 6 comprimés »
+pour une dose de 3 g par jour). Le routage et le tri des preuves, eux, sont corrects et prennent 1 à 2 s.
+
+**Ce que la mesure montre sur l'architecture.** Le contrôle structurel des citations (`rag.citations`,
+sans LLM) a bloqué une réponse fausse dans tous les cas : un modèle faible produit des abstentions, pas
+des erreurs affichées. C'est le comportement voulu pour un outil de pharmacovigilance. Pour un usage
+local, le choix réaliste est mixte : petit modèle local pour le routage et le tri des preuves (deux
+appels sur cinq, peu de tokens de sortie), modèle plus capable par API pour la rédaction et la
+vérification. Un modèle de 7 à 8 milliards de paramètres ne tient pas entier dans 4 Go de mémoire
+graphique ; il n'a pas été mesuré.
+
+**Coût.** Le coût marginal local est nul en dollars ; il se paie en matériel (un GPU de 4 Go suffit au
+modèle de 3B, pas à la fois au modèle et au retriever dense) et en qualité. Côté API, le coût par question
+reste la formule ci-dessus, avec environ 12 000 tokens d'entrée.
+
+**Limites.** 8 questions, une configuration de retriever, un seul petit modèle local ; les prompts sont
+ceux écrits pour `gpt-oss`, sans adaptation au petit modèle (des exemples de citation dans le prompt
+pourraient changer le résultat).
 
 ## 8.z Pistes
 
@@ -98,3 +137,6 @@ reste à faire.
   est élevé (il donne une probabilité de pertinence utilisable comme seuil).
 - Donner moins de poids au BM25 pour les questions d'effets indésirables, ou n'utiliser que le dense.
 - Mesurer le reranker sur CPU avant de l'activer dans l'image Docker.
+- Configuration mixte : LLM local pour `router` et `grade_evidence`, LLM par API pour `generate` et
+  `verify_citations` (demande que `construire_graphe` accepte un LLM par nœud ; aujourd'hui il en reçoit un
+  seul).

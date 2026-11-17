@@ -126,8 +126,34 @@ les passages « section » (3 400 tokens pour cinq passages), une seule requête
 questions sur 24 finissaient en HTTP 413. Les passages de 512 tokens (1 900 tokens pour cinq) passent ; c'est
 pourquoi ce benchmark utilise `--mode 512`. Les latences incluent les attentes après une erreur 429 : elles
 mesurent le système **sous ce quota**, pas la vitesse du modèle. Pour une mesure sans cet effet, il faut une
-clé payante ou un LLM local (Ollama est installé sur la machine de test, sans modèle ; `agent/llm.py` n'a pas
-encore de fournisseur Ollama). 8 questions par configuration : le p95 est en pratique le maximum.
+clé payante ou un LLM local (ci-dessous). 8 questions par configuration : le p95 est en pratique le maximum.
+
+### LLM local (Ollama)
+
+```bash
+ollama pull qwen2.5:3b
+ollama create pharmavigil-qwen2.5-3b -f eval/Modelfile.qwen2.5-3b     # contexte 8 192 (défaut Ollama : 4 096)
+python -m eval.run_latency --llm ollama --mode 512 --n 8 --configs bm25
+```
+
+`eval/llm_local.py` (`LLMOllama`) réutilise `agent.llm.LLMCompatibleOpenAI` (mêmes prompts, schémas et
+contrôles) avec le serveur Ollama comme API : pas de clé, délai de 600 s. Variables : `OLLAMA_BASE_URL`
+(défaut `http://localhost:11434/v1`), `OLLAMA_MODELE` (défaut `pharmavigil-qwen2.5-3b`).
+
+Résultat du 17/11/2026 (`eval/results/latency_20261117-1730_113a18b.json`, même protocole, BM25,
+`qwen2.5:3b` 4 bits, 100 % sur le GPU de 4 Go) :
+
+| LLM | p50 | p95 | appels LLM | tokens entrée / sortie | réponses citées |
+|---|---|---|---|---|---|
+| `gpt-oss-120b` (Groq) | 17,0 s | 53,8 s | 4,9 | 11 783 / 4 120 | 7 / 8 |
+| `gpt-oss-20b` (Groq) | 16,4 s | 62,8 s | 5,0 | 11 059 / 3 744 | 4 / 8 |
+| `qwen2.5:3b` (local) | 6,6 s | 17,0 s | 4,6 | 9 755 / 384 | 0 / 8 |
+
+Deux fois plus rapide (pas de quota, réponses courtes), mais 8 abstentions sur 8 : le modèle n'écrit pas les
+marqueurs `[n]` malgré les retours du vérificateur (7 « citations invalides ») et le routeur classe une
+question sur le surdosage hors sujet. Le contrôle structurel des citations a empêché d'afficher une réponse
+fausse (« 6 comprimés » de Doliprane 1000 mg par jour). Routage et tri des preuves fonctionnent (1 à 2 s).
+L'hybride n'a pas été mesuré : bge-m3 et le LLM ne tiennent pas ensemble dans 4 Go.
 
 ## Classifieur de gravité
 
