@@ -82,7 +82,7 @@ Détails et tableaux complets : `docs/benchmark_retrieval.md`, `docs/experiences
 ## 3.4 Principes transverses
 
 - **Injection des dépendances** : le graphe reçoit son LLM et son retriever, l'API reçoit son graphe et ses
-  passages. Les 320 tests unitaires tournent sans données, sans modèle, sans Qdrant et sans clé de LLM, ce qui
+  passages. Les 328 tests unitaires tournent sans données, sans modèle, sans Qdrant et sans clé de LLM, ce qui
   permet à l'intégration continue de les lancer à chaque Pull Request.
 - **Un seul chemin de recherche** : l'agent, l'outil MCP et les benchmarks utilisent le même protocole
   `Retriever` et les mêmes fonctions de filtrage par rubrique ; ce qui est mesuré est ce qui est servi.

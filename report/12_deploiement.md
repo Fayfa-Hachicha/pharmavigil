@@ -75,7 +75,7 @@ GitHub Actions lance trois tâches à chaque Pull Request et à chaque poussée 
 
 Les tests n'ont besoin ni des données, ni de Qdrant, ni d'une clé de LLM : les dépendances lourdes sont
 injectées et remplacées par des faux (LLM, retriever, modèle d'embeddings, classifieur) ; ceux qui demandent
-un service réel sont sautés quand il ne répond pas. État : 320 tests passent ; deux tests de cohérence des
+un service réel sont sautés quand il ne répond pas. État (17/11) : 326 tests passent sur 328 ; deux tests de cohérence des
 fichiers d'ingestion échouent sur les données locales actuelles (passages vides) et sont à corriger côté
 ingestion.
 
