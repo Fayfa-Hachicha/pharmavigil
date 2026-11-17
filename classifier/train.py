@@ -2,7 +2,7 @@
 
     python -m classifier.train                          # étiquettes : colonne `gravite` (annotation manuelle)
     python -m classifier.train --etiquettes gravite_llm # essai du pipeline sur les suggestions du LLM
-    python -m classifier.train --epoques 5 --modele almanach/camembert-bio-base
+    python -m classifier.train --epoques 8 --modele almanach/camembert-bio-base
 
 Données : classifier/data/effets_a_annoter.csv ; seules les lignes étiquetées grave / modéré / bénin servent
 (« écarter » et les lignes vides sont retirées). Découpage stratifié par classe, graine fixe : 70 %
@@ -115,8 +115,8 @@ def predire(modele, tokenizer, exemples: list[dict], device: str, taille_lot: in
     return classes
 
 
-def entrainer(train: list[dict], val: list[dict], modele_base: str = MODELE_BASE, epoques: int = 4,
-              taux: float = 3e-5, taille_lot: int = 16, graine: int = 0, sortie: Path = MODELE_SORTIE) -> dict:
+def entrainer(train: list[dict], val: list[dict], modele_base: str = MODELE_BASE, epoques: int = 6,
+              taux: float = 5e-5, taille_lot: int = 16, graine: int = 0, sortie: Path = MODELE_SORTIE) -> dict:
     """Fine-tuning ; garde dans `sortie` les poids de la meilleure époque (F1 macro de validation)."""
     import torch
     from transformers import (
@@ -197,8 +197,8 @@ def main() -> None:
     parser.add_argument("--donnees", type=Path, default=DONNEES)
     parser.add_argument("--etiquettes", default="gravite", choices=["gravite", "gravite_llm"])
     parser.add_argument("--modele", default=MODELE_BASE)
-    parser.add_argument("--epoques", type=int, default=4)
-    parser.add_argument("--taux", type=float, default=3e-5)
+    parser.add_argument("--epoques", type=int, default=6)
+    parser.add_argument("--taux", type=float, default=5e-5)
     parser.add_argument("--taille-lot", type=int, default=16)
     parser.add_argument("--graine", type=int, default=0)
     parser.add_argument("--sortie", type=Path, default=MODELE_SORTIE)

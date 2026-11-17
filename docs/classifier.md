@@ -74,7 +74,7 @@ python -m classifier.train --etiquettes gravite_llm  # essai du pipeline sur les
 - Lignes gardées : étiquette grave / modéré / bénin (les « écarter » et les lignes vides sont retirées).
 - Découpage stratifié, graine fixe : 70 % entraînement, 15 % validation, 15 % test.
 - Modèle : `cmarkea/distilcamembert-base` + couche de classification ; entrée = libellé (+ classe d'organe en
-  second segment), 64 tokens au plus ; 4 époques, taux 3e-5, lots de 16, entropie croisée pondérée par
+  second segment), 64 tokens au plus ; 6 époques, taux 5e-5, lots de 16, entropie croisée pondérée par
   l'inverse de la fréquence des classes ; la meilleure époque (F1 macro de validation) est gardée.
 - Comparaison sur le même jeu de test : règles, LLM zero-shot (`gravite_llm`), modèle fine-tuné. Une
   prédiction hors classes (« non classé », « écarter ») compte comme une erreur.
@@ -83,6 +83,23 @@ python -m classifier.train --etiquettes gravite_llm  # essai du pipeline sur les
 - Sorties : `classifier/model/` (non versionné) et `eval/results/classifier_<date>_<commit>.json`, affiché
   par la page Benchmarks. Avec `--etiquettes gravite_llm`, rien n'est écrit dans `eval/results/` : le score
   mesure alors l'accord avec le LLM, pas la qualité du classifieur.
+
+### Essai du pipeline (17/11/2026, étiquettes du LLM)
+
+Pour vérifier que l'entraînement tourne de bout en bout avant l'annotation, le modèle a été entraîné sur les
+suggestions du LLM (1 296 lignes hors « écarter » : 908 entraînement, 193 validation, 195 test), sur
+RTX 2050, en moins d'une minute.
+
+| Sur le jeu de test (référence = LLM) | F1 macro | rappel « grave » | exactitude |
+|---|---|---|---|
+| Règles de mots-clés | 0,47 | 0,49 | 0,34 |
+| DistilCamemBERT, 4 époques, taux 3e-5 | 0,56 | 0,77 | 0,57 |
+| DistilCamemBERT, 10 époques, taux 5e-5 | 0,64 | 0,79 | 0,66 |
+
+Ces scores mesurent l'accord avec le LLM, pas la qualité réelle : ils ne sont pas versionnés dans
+`eval/results/` et ne doivent pas être cités comme résultat du classifieur. Ils montrent seulement que le
+modèle apprend (il dépasse les règles) et ont servi à fixer les valeurs par défaut : avec 10 époques le F1
+de validation plafonne à partir de la 5e, d'où 6 époques et un taux de 5e-5.
 
 ## Reste à faire
 
