@@ -1,6 +1,6 @@
 # Expériences : modèle d'embeddings et taille des passages
 
-Code : `eval/run_embeddings.py`. Résultats : `eval/results/embeddings_20261117-0147_22d7efa.json` (détail par
+Code : `eval/run_embeddings.py`. Résultats : `eval/results/embeddings_20261117-0210_6062919.json` (détail par
 question et par type) et `.csv`, affichés dans la page Benchmarks (`/benchmarks?resultat=embeddings_…`).
 
 ```bash
@@ -29,11 +29,11 @@ python -m eval.run_embeddings --modeles bge-m3 --modes section   # une combinais
 
 | Passages | Retriever | hit@5 | recall@5 | MRR | nDCG@10 | tokens pour 5 passages |
 |---|---|---|---|---|---|---|
-| section | BM25 | 0,68 | 0,43 | 0,58 | 0,41 | 3 208 |
+| section | BM25 | 0,71 | 0,45 | 0,60 | 0,44 | 3 151 |
 | section | bge-m3 dense | 0,87 | 0,60 | **0,79** | 0,57 | 3 439 |
-| section | bge-m3 hybride | 0,85 | 0,56 | 0,75 | 0,53 | 3 309 |
+| section | bge-m3 hybride | 0,87 | 0,57 | 0,77 | 0,55 | 3 286 |
 | section | e5-base dense | 0,87 | 0,55 | 0,72 | 0,53 | 2 918 |
-| section | e5-base hybride | 0,84 | 0,53 | 0,72 | 0,50 | 3 100 |
+| section | e5-base hybride | 0,86 | 0,55 | 0,73 | 0,52 | 3 024 |
 | 512 | BM25 | 0,74 | 0,47 | 0,61 | 0,44 | 1 723 |
 | 512 | bge-m3 dense | **0,89** | **0,61** | 0,76 | **0,59** | 1 909 |
 | 512 | bge-m3 hybride | 0,85 | 0,60 | 0,73 | 0,56 | 1 836 |
@@ -49,9 +49,9 @@ MRR par type de question (le détail complet est dans le JSON, clé `par_type`) 
 
 | Passages | Retriever | infos générales | effets indésirables |
 |---|---|---|---|
-| section | BM25 | 0,77 | 0,40 |
+| section | BM25 | 0,77 | 0,43 |
 | section | bge-m3 dense | 0,79 | **0,78** |
-| section | bge-m3 hybride | 0,84 | 0,66 |
+| section | bge-m3 hybride | 0,87 | 0,66 |
 | 512 | bge-m3 dense | 0,78 | 0,74 |
 | 512 | bge-m3 hybride | 0,80 | 0,67 |
 | 1024 | bge-m3 dense | 0,76 | **0,79** |
@@ -73,13 +73,13 @@ Coût de l'index (RTX 2050, 4 Go, fp16) :
 
 ## Lecture
 
-- **Le dense bat nettement le BM25 seul** : hit@5 de 0,86 à 0,89 contre 0,68 à 0,74, quelle que soit la
+- **Le dense bat nettement le BM25 seul** : hit@5 de 0,86 à 0,89 contre 0,71 à 0,74, quelle que soit la
   taille.
 - **L'hybride à poids égaux n'aide que sur les infos générales.** Sur ces questions il gagne 0,02 à 0,15 de
-  MRR sur le dense. Sur les effets indésirables il en perd 0,07 à 0,13 : le BM25 y est faible (MRR 0,40 en
+  MRR sur le dense. Sur les effets indésirables il en perd 0,07 à 0,13 : le BM25 y est faible (MRR 0,43 en
   mode section, contre 0,77 sur les infos générales) et tire la fusion vers le bas. Sur les 100 questions,
   le dense seul de bge-m3 fait donc jeu égal ou mieux que son hybride (MRR 0,79 / 0,76 / 0,78 contre
-  0,75 / 0,73 / 0,78). Pistes : donner moins de poids au BM25 pour ce
+  0,77 / 0,73 / 0,78). Pistes : donner moins de poids au BM25 pour ce
   type de question (`RetrieverHybride(poids_bm25=…)`), ou filtrer sur la rubrique, ce que fait l'agent
   quand le router la reconnaît.
 - **bge-m3 et e5-base sont proches.** bge-m3 est devant en mode section (MRR 0,79 contre 0,72 en dense) ;
@@ -92,10 +92,28 @@ Coût de l'index (RTX 2050, 4 Go, fp16) :
   d'entrée). Le mode 1024 donne le meilleur MRR hybride sur les infos générales (0,88 à 0,91) avec le
   contexte le plus long.
 
+## Reranker (`rag/reranker.py`)
+
+`python -m eval.run_retrieval --configs hybride hybride+reranker` : un cross-encoder
+(`BAAI/bge-reranker-v2-m3`, fp16, 512 tokens par paire) reclasse les 30 premiers candidats de l'hybride.
+Résultat `eval/results/retrieval_20261117-0206_050fc91.json`, mode section, bge-m3, 100 questions :
+
+| Configuration | hit@5 | recall@5 | MRR | nDCG@10 | MRR infos générales | MRR effets indésirables | s/question |
+|---|---|---|---|---|---|---|---|
+| dense | 0,87 | 0,60 | 0,79 | 0,57 | 0,79 | 0,78 | 0,03 |
+| hybride | 0,87 | 0,57 | 0,77 | 0,55 | 0,87 | 0,66 | 0,05 |
+| **hybride + reranker** | **0,91** | **0,68** | **0,85** | **0,65** | **0,88** | **0,82** | 1,24 |
+
+Le reranker corrige la faiblesse de l'hybride sur les effets indésirables (MRR 0,66 → 0,82) sans rien perdre
+sur les infos générales, et dépasse le dense seul partout. Son prix est la latence : 1,2 s par question sur
+GPU (RTX 2050) pour 30 paires, contre 0,05 s ; sur CPU (image Docker actuelle) ce sera nettement plus lent,
+à mesurer avant de l'activer par défaut. Activation : `creer_retriever("hybride+reranker")`, ou
+`PHARMAVIGIL_RETRIEVER=hybride+reranker` pour le serveur MCP.
+
 ## Décision proposée
 
 Garder `bge-m3` : il est déjà indexé, au moins aussi bon partout, et lit les passages entiers. Garder le mode
-`section` pour l'instant ; le mode `512` est le candidat à essayer dans le benchmark de génération et de
+`section` pour l'instant et ajouter le reranker là où un GPU est disponible ; le mode `512` est le candidat à essayer dans le benchmark de génération et de
 latence, puisqu'il divise le contexte par 1,8 sans perte mesurée à la récupération.
 
 ## Limites
@@ -105,7 +123,7 @@ latence, puisqu'il divise le contexte par 1,8 sans perte mesurée à la récupé
   passages (rappel, nDCG) : un passage 512 d'une rubrique longue est compté pertinent même si la réponse est
   dans le passage voisin. Pour comparer deux tailles, regarder d'abord hit@5 et MRR.
 - Jeu gold en brouillon, sans `gold_chunk_ids` ni réponses de référence.
-- Le fichier de résultats porte le commit `22d7efa` (HEAD au moment de l'enregistrement) ; le script lui-même
-  a été versionné juste après, sans modification.
-- Non mesuré ici : l'effet sur la qualité des réponses (benchmark de génération) et le reranker
-  (`hybride+reranker`, voir `rag/reranker.py`).
+- Les durées d'encodage viennent du premier lancement (01 h 47) ; le fichier versionné est un second
+  lancement, sur les vecteurs en cache, après reconstruction de l'index BM25 du mode section (l'ancien
+  fichier `bm25_section.pkl` datait d'avant la dernière ingestion et faussait trois lignes).
+- Non mesuré ici : l'effet sur la qualité des réponses (benchmark de génération).
