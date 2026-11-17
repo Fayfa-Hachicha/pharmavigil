@@ -22,6 +22,9 @@ qdrant_storage/
 /hf_cache/
 /models/
 
+# Classifieur de gravité fine-tuné (poids, tokenizer, métriques d'essai) : reconstruit par classifier.train
+classifier/model/
+
 # Éditeurs et système
 .vscode/
 .idea/

@@ -4,6 +4,7 @@
 //   embeddings            : une métrique choisie, groupée par taille de passage, une barre par retriever ;
 //   latency               : chiffres clés par configuration + temps moyen par nœud du graphe (barres empilées).
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { api, type ResumeBenchmark } from "../api";
@@ -134,13 +135,15 @@ function ChiffresLatence({ moyennes, meta }: { moyennes: Moyennes; meta: Record<
 export default function BenchmarksPage() {
   const [benchmarks, setBenchmarks] = useState<ResumeBenchmark[] | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [choisi, setChoisi] = useState(0);
+  // ?resultat=<nom du fichier> : lien direct vers un résultat (utile pour la démo et le rapport)
+  const [parametres, setParametres] = useSearchParams();
   const [metriqueChoisie, setMetriqueChoisie] = useState<string | null>(null);
 
   useEffect(() => {
     api.benchmarks().then(setBenchmarks).catch((e: Error) => setErreur(e.message));
   }, []);
 
+  const choisi = Math.max(0, benchmarks?.findIndex((x) => x.nom === parametres.get("resultat")) ?? 0);
   const b = benchmarks?.[choisi];
   const configs = useMemo(() => Object.keys(b?.moyennes ?? {}), [b]);
   const toutesMetriques = useMemo(() => Object.keys(Object.values(b?.moyennes ?? {})[0] ?? {}), [b]);
@@ -182,7 +185,7 @@ export default function BenchmarksPage() {
           <span className="text-encre-2">Résultat :</span>
           <select
             value={choisi}
-            onChange={(e) => setChoisi(Number(e.target.value))}
+            onChange={(e) => setParametres({ resultat: benchmarks[Number(e.target.value)].nom }, { replace: true })}
             className="rounded-md border border-trait bg-surface px-2 py-1"
           >
             {benchmarks.map((x, i) => (
@@ -239,11 +242,12 @@ export default function BenchmarksPage() {
                   contentStyle={{ borderRadius: 6, borderColor: "#e4e3de", fontSize: 13 }}
                   itemStyle={{ color: "#0b0b0b" }}
                 />
-                <Legend iconType="square" wrapperStyle={{ fontSize: 13 }} formatter={(v) => <span style={{ color: "#0b0b0b" }}>{v}</span>} />
+                <Legend itemSorter={null} iconType="square" wrapperStyle={{ fontSize: 13 }} formatter={(v) => <span style={{ color: "#0b0b0b" }}>{v}</span>} />
                 {vue.series.map((s, i) => (
                   <Bar
                     key={s}
                     dataKey={s}
+                    isAnimationActive={false}
                     stackId={vue.empile ? "pile" : undefined}
                     fill={COULEURS[i % COULEURS.length]}
                     stroke={vue.empile ? "#fcfcfb" : undefined}
