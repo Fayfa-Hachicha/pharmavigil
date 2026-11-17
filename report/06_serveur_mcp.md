@@ -75,7 +75,8 @@ terrain.
 graphe ne change pas, il reçoit ce retriever à la place. L'outil est chargé avec `langchain-mcp-adapters`
 sur une session MCP gardée ouverte, et les filtres de l'agent sont traduits en paramètres de l'outil
 (molécule → `drug`, numéros de rubrique → `section`). Activation : `--retriever mcp` pour l'agent,
-`PHARMAVIGIL_AGENT_RETRIEVER=mcp` pour l'API.
+`PHARMAVIGIL_AGENT_RETRIEVER=mcp` pour l'API. Vérifié dans Docker le 17/11/2026 : l'API interroge le
+conteneur `mcp` en HTTP et renvoie une réponse citée (section 12).
 
 ## 6.5 Vérification depuis un client externe
 

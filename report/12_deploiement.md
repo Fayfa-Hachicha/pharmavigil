@@ -43,7 +43,12 @@ Vérification du 17/11/2026 (Docker 29) :
   (Groq `gpt-oss-20b`, passages de 512 tokens, retriever hybride sur CPU) ;
 - **serveur MCP** : `mcp_server.demo_client --url` liste les deux outils et lit les 39 effets de
   l'amoxicilline depuis la machine hôte (`localhost:8001`) et depuis le conteneur de l'API
-  (`mcp:8001`) ; un en-tête `Host` inconnu est refusé (HTTP 421).
+  (`mcp:8001`) ; un en-tête `Host` inconnu est refusé (HTTP 421) ;
+- **agent branché sur le serveur MCP** (`PHARMAVIGIL_AGENT_RETRIEVER=mcp`, `PHARMAVIGIL_MCP_URL=http://mcp:8001/mcp`) :
+  la même question passe par l'outil `search_leaflets` du conteneur `mcp` et donne une réponse citée (2 sources,
+  RCP de Dafalgan, rubrique 4.2), en 80 s, dont l'essentiel en attente du quota de Groq : une question consomme
+  environ 10 000 tokens d'entrée, au-delà de la limite par minute de l'offre gratuite (deux réponses HTTP 429,
+  puis nouvelle tentative). Ce test a montré qu'il manquait `langchain-mcp-adapters` dans `requirements.txt`.
 
 Un défaut trouvé pendant cette vérification : le premier appel du chat construit l'agent (retriever et
 modèle d'embeddings) ; avec un modèle à finir de télécharger sur une connexion lente, rien n'était envoyé
@@ -102,6 +107,8 @@ maintenant l'index lexical à partir des passages courants, et l'index principal
 ## Limites et suite
 
 - Pas de déploiement public : la démonstration se fait en local avec Docker Compose.
-- L'agent de l'API utilise par défaut son propre retriever ; le passage par le serveur MCP
-  (`PHARMAVIGIL_AGENT_RETRIEVER=mcp`) est vérifié hors Docker, pas encore dans les conteneurs.
+- L'agent de l'API utilise par défaut son propre retriever ; le passage par le serveur MCP reste une option
+  (`PHARMAVIGIL_AGENT_RETRIEVER=mcp` avec le profil `mcp`), vérifiée une fois, pas mesurée sur le jeu complet.
+- Le quota par minute de Groq ralentit le chat dès la première question ; une clé payante ou un LLM local
+  (section 8) lèverait cette limite.
 - Pas de surveillance ni de traces (Langfuse ou LangSmith étaient envisagés).
