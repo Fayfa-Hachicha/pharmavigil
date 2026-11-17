@@ -7,14 +7,19 @@
 Une commande démarre les trois services :
 
 ```bash
-docker compose up --build     # Qdrant (6333), API (8000), interface (8080)
+docker compose up --build                 # Qdrant (6333), API (8000), interface (8080)
+docker compose --profile mcp up --build   # + serveur MCP en HTTP (8001), pour un client extérieur
 ```
 
 | Service | Image | Rôle |
 |---|---|---|
 | `qdrant` | `qdrant/qdrant:v1.20.0` | base vectorielle, stockage persistant dans `./qdrant_storage` |
 | `api` | `python:3.11-slim` + dépendances, torch CPU (2,9 Go) | FastAPI : chat, effets indésirables, benchmarks |
+| `mcp` (profil `mcp`) | même image que l'API | serveur MCP en streamable HTTP sur `http://localhost:8001/mcp` |
 | `frontend` | construction Node 22, puis `nginx:1.27-alpine` | fichiers statiques ; nginx relaie `/api` vers l'API |
+
+L'API et le serveur MCP ont un contrôle de santé (`/api/health` ; port 8001 ouvert), visible dans
+`docker ps`.
 
 Choix de déploiement :
 
@@ -29,9 +34,21 @@ Choix de déploiement :
 - **nginx sans tampon sur `/api`** : sinon les événements SSE du chat arrivent d'un seul bloc à la fin.
 - Le modèle d'embeddings est téléchargé une fois dans un volume nommé, pas à chaque démarrage.
 
-Vérification du 17/11/2026 (Docker 29) : les trois conteneurs démarrent ; `/api/health`, `/api/benchmarks` et
-`/api/side-effects?drug=amoxicilline` (39 effets lus dans `./data`) répondent à travers nginx sur le port
-8080. Le chat n'a pas encore été essayé dans le conteneur.
+Vérification du 17/11/2026 (Docker 29) :
+
+- les quatre conteneurs démarrent et passent leur contrôle de santé ; `/api/health`, `/api/benchmarks` et
+  `/api/side-effects?drug=amoxicilline` (39 effets lus dans `./data`) répondent à travers nginx (port 8080) ;
+- **chat de bout en bout dans le conteneur**, à travers nginx : « posologie du paracétamol chez
+  l'adulte » donne six événements SSE (un par nœud), puis une réponse citée avec 4 sources, en 22 s
+  (Groq `gpt-oss-20b`, passages de 512 tokens, retriever hybride sur CPU) ;
+- **serveur MCP** : `mcp_server.demo_client --url` liste les deux outils et lit les 39 effets de
+  l'amoxicilline depuis la machine hôte (`localhost:8001`) et depuis le conteneur de l'API
+  (`mcp:8001`) ; un en-tête `Host` inconnu est refusé (HTTP 421).
+
+Un défaut trouvé pendant cette vérification : le premier appel du chat construit l'agent (retriever et
+modèle d'embeddings) ; avec un modèle à finir de télécharger sur une connexion lente, rien n'était envoyé
+pendant plus de 300 s et nginx coupait le flux (`proxy_read_timeout`). Le flux envoie maintenant une étape
+« Chargement de l'agent », puis un commentaire SSE toutes les 10 s jusqu'à ce que l'agent soit prêt.
 
 ## Développement local
 
@@ -85,5 +102,6 @@ maintenant l'index lexical à partir des passages courants, et l'index principal
 ## Limites et suite
 
 - Pas de déploiement public : la démonstration se fait en local avec Docker Compose.
-- Le chat dans le conteneur reste à vérifier.
+- L'agent de l'API utilise par défaut son propre retriever ; le passage par le serveur MCP
+  (`PHARMAVIGIL_AGENT_RETRIEVER=mcp`) est vérifié hors Docker, pas encore dans les conteneurs.
 - Pas de surveillance ni de traces (Langfuse ou LangSmith étaient envisagés).
