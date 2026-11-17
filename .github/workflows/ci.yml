@@ -58,3 +58,34 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+
+  docker:
+    name: Docker (compose + images)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Valider docker-compose.yml (tous les profils)
+        run: docker compose --profile mcp config -q
+
+      - uses: docker/setup-buildx-action@v3
+
+      # Construction seule (pas de push) ; le cache GitHub Actions évite de réinstaller torch à chaque PR.
+      - name: Image de l'API (et du serveur MCP)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: pharmavigil-api:ci
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+
+      - name: Image du frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          push: false
+          tags: pharmavigil-frontend:ci
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
