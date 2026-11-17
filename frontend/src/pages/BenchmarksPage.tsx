@@ -235,7 +235,7 @@ export default function BenchmarksPage() {
               >
                 <CartesianGrid vertical={vue.horizontal} horizontal={!vue.horizontal} stroke="#e4e3de" />
                 {vue.horizontal ? <XAxis {...axeValeurs} unit=" s" /> : <XAxis {...axeCategories} />}
-                {vue.horizontal ? <YAxis {...axeCategories} width={70} /> : <YAxis {...axeValeurs} />}
+                {vue.horizontal ? <YAxis {...axeCategories} width={130} /> : <YAxis {...axeValeurs} />}
                 <Tooltip
                   cursor={{ fill: "#f0efec" }}
                   formatter={(v) => (typeof v === "number" ? (vue.horizontal ? `${v.toFixed(2)} s` : v.toFixed(3)) : String(v))}

@@ -102,15 +102,15 @@ deux questions), retrievers sur GPU (RTX 2050).
 | hybride | 28,4 s | 63,6 s | 29,4 s | 5,1 | 11 965 / 4 029 | 0,19 s | 1 / 8 | 1 / 8 |
 | hybride + reranker | 23,8 s | 56,4 s | 27,4 s | 4,8 | 12 167 / 3 454 | 5,30 s | 1 / 8 | 2 / 8 |
 
-- **Le LLM fait presque toute la latence** : `grade_evidence`, `generate` et `verify_citations` prennent 8 à
+- **Le LLM fait presque toute la latence** : `grade_evidence`, `generate` et `verify_citations` prennent 3 à
   12 s chacun en moyenne, la recherche 0,1 à 0,2 s. Une question demande 4 à 7 appels (une correction des
   citations ajoute un `generate` et un `verify_citations`) et environ 15 000 tokens.
 - **Le reranker coûte 5 s par question dans l'agent**, pas 1,2 s : `retrieve` lance une recherche par type
   de document, chacune reclasse 30 candidats, et le GPU de 4 Go est partagé avec bge-m3. Sur 8 questions, cela
   ne se voit pas dans la latence totale, dominée par le LLM.
 - **Le choix du retriever change peu le nombre de tokens** (les passages font la même taille), mais il change
-  les abstentions : 4 sur 8 en BM25 (3 « citations invalides », 1 « preuves insuffisantes »), 1 à 2 avec
-  l'hybride. Sur 8 questions, c'est une indication, pas une mesure.
+  les abstentions : 4 sur 8 en BM25 (3 « citations invalides », 1 « preuves insuffisantes »), 1 avec
+  l'hybride (l'erreur du fournisseur) et 2 avec le reranker (l'erreur et 1 « citations invalides »). Sur 8 questions, c'est une indication, pas une mesure.
 - **Coût** : non chiffré (offre gratuite, prix laissés à 0). Avec un tarif `p_e` / `p_s` en dollars par
   million de tokens, une question coûte environ `(12 000 × p_e + 3 700 × p_s) / 10^6` ; `--prix-entree` et
   `--prix-sortie` le calculent.

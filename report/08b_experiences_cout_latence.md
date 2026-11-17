@@ -1,0 +1,100 @@
+# 8 (partie Anas). Expériences d'embeddings, reranker, coûts et latence
+
+*Brouillon du 17/11/2026. Tableaux complets : `docs/experiences_embeddings.md` et `docs/api.md` ; fichiers de
+résultats dans `eval/results/` (préfixes `embeddings_`, `retrieval_`, `latency_`), affichés par la page
+Benchmarks.*
+
+## 8.x Modèle d'embeddings et taille des passages
+
+**Protocole.** 100 questions gold répondables (50 infos générales, 50 effets indésirables), sans filtre, 10
+passages par question. Deux modèles (`BAAI/bge-m3`, `intfloat/multilingual-e5-base`), trois tailles de
+passage (une rubrique entière, 512 tokens, 1024 tokens), trois retrievers (BM25, dense, hybride RRF). Un
+passage est pertinent s'il concerne la bonne molécule et la bonne rubrique.
+
+| Passages | Retriever | hit@5 | MRR | tokens pour 5 passages |
+|---|---|---|---|---|
+| section | BM25 | 0,71 | 0,60 | 3 151 |
+| section | bge-m3 dense | 0,87 | 0,79 | 3 439 |
+| section | bge-m3 hybride | 0,87 | 0,77 | 3 286 |
+| section | e5-base dense | 0,87 | 0,72 | 2 918 |
+| 512 | bge-m3 dense | 0,89 | 0,76 | 1 909 |
+| 512 | e5-base dense | 0,88 | 0,77 | 1 765 |
+| 1024 | bge-m3 dense | 0,86 | 0,78 | 3 933 |
+| 1024 | bge-m3 hybride | 0,89 | 0,78 | 3 822 |
+
+**Ce que montrent les chiffres.**
+
+1. *Le dense est indispensable* : hit@5 de 0,86 à 0,89 contre 0,71 à 0,74 pour le BM25 seul.
+2. *L'hybride à poids égaux n'est pas toujours un gain.* Il aide sur les infos générales (MRR 0,79 → 0,87 en
+   mode section) et dégrade les effets indésirables (0,78 → 0,66), où le BM25 est faible (MRR 0,43). C'est le
+   résultat le moins attendu : la fusion suppose que les deux retrievers sont de qualité comparable.
+3. *Les deux modèles sont proches* ; bge-m3 est devant sur les rubriques entières, qu'il lit en totalité
+   (1024 tokens contre 512 pour e5). e5-base encode 3 à 5 fois plus vite (104 contre 21 à 33 passages par
+   seconde sur RTX 2050) et son index est 25 % plus petit.
+4. *La taille des passages change peu le classement mais divise le contexte par 1,8* entre les modes section
+   et 512, ce qui se répercute directement sur le nombre de tokens envoyés au LLM.
+
+**Reranker.** Un cross-encoder (`BAAI/bge-reranker-v2-m3`) reclasse les 30 premiers candidats de l'hybride.
+
+| Mode section, bge-m3 | hit@5 | recall@5 | MRR | MRR effets indésirables | s/question |
+|---|---|---|---|---|---|
+| hybride | 0,87 | 0,57 | 0,77 | 0,66 | 0,05 |
+| hybride + reranker | 0,91 | 0,68 | 0,85 | 0,82 | 1,24 |
+
+Le reranker est la meilleure amélioration mesurée : il corrige la faiblesse de l'hybride sur les effets
+indésirables sans rien perdre ailleurs. Son prix est le temps de calcul.
+
+**Décisions.** bge-m3 est conservé. Le reranker est disponible en option (`hybride+reranker`) et recommandé
+quand un GPU est présent. Les passages de 512 tokens sont retenus pour les mesures de latence (voir
+ci-dessous) et proposés pour le benchmark de génération.
+
+**Limites.** 100 questions : un écart inférieur à 0,03 n'est pas significatif. Le critère de pertinence
+(molécule + rubrique) est large ; 34 des 50 questions sur les effets indésirables portent maintenant des
+termes de preuve (`termes_preuve`) qui permettront une mesure plus stricte. Le jeu gold est encore au statut
+brouillon.
+
+## 8.y Latence et coût de l'agent
+
+**Protocole.** `eval/run_latency.py` exécute le graphe en flux et relève, par question : durée totale, durée
+de chaque nœud, nombre d'appels au LLM, tokens d'entrée et de sortie (champ `usage` de l'API), abstention.
+Mesure du 17/11/2026 : 8 questions par configuration, passages de 512 tokens, LLM `openai/gpt-oss-20b` chez
+Groq (offre gratuite), retrievers sur GPU.
+
+| Retriever | p50 | p95 | appels LLM | tokens (entrée / sortie) | temps de recherche | abstentions |
+|---|---|---|---|---|---|---|
+| BM25 | 16,4 s | 62,8 s | 5,0 | 11 059 / 3 744 | 0,10 s | 4 / 8 |
+| hybride | 28,4 s | 63,6 s | 5,1 | 11 965 / 4 029 | 0,19 s | 1 / 8 |
+| hybride + reranker | 23,8 s | 56,4 s | 4,8 | 12 167 / 3 454 | 5,30 s | 2 / 8 |
+
+**Où part le temps.** Le LLM représente presque toute la latence : `grade_evidence`, `generate` et
+`verify_citations` prennent chacun 3 à 12 s en moyenne, contre 0,1 à 0,2 s pour la recherche. Une question
+demande 4 à 7 appels : le routage, le tri des preuves, la rédaction, la vérification, et une ou deux boucles
+de correction quand une citation est jugée invalide. Le reranker ajoute 5 s par question dans l'agent
+(plusieurs recherches par question, 30 candidats chacune, GPU de 4 Go partagé), ce qui reste inférieur au
+temps d'un seul appel au LLM.
+
+**Coût.** Une question consomme environ 12 000 tokens d'entrée et 3 700 de sortie. L'offre utilisée étant
+gratuite, aucun coût en dollars n'est rapporté ; le runner le calcule à partir d'un tarif
+(`--prix-entree`, `--prix-sortie`, en dollars par million de tokens) : coût ≈ (12 000 × prix d'entrée +
+3 700 × prix de sortie) / 10⁶. La vérification des citations est le poste le plus cher : elle relit les
+passages, et chaque correction relance deux appels.
+
+**La contrainte du quota a pesé sur l'architecture de mesure.** Les modèles disponibles sont limités à
+8 000 tokens par minute et par clé. Avec des rubriques entières (3 400 tokens pour cinq passages), une
+requête dépassait à elle seule cette limite : 17 questions sur 24 échouaient. Passer aux passages de 512
+tokens a rendu la mesure possible, ce qui illustre concrètement le lien entre taille des passages et coût.
+Avec le modèle `gpt-oss-120b` et le BM25, même protocole : p50 de 17,0 s, 11 783 / 4 120 tokens, 1 abstention
+sur 8 ; le quota journalier n'a pas permis de mesurer les deux autres configurations avec ce modèle.
+
+**Limites.** Huit questions par configuration : le p95 est en pratique le maximum, et les écarts
+d'abstention (4, 1 et 2 sur 8) sont des indications. Les latences incluent les attentes imposées par le
+quota : elles décrivent le système sous cette offre, pas la vitesse du modèle. Une mesure sans cet effet
+demande une clé payante ou un LLM local ; la comparaison « LLM par API contre LLM local » prévue au plan
+reste à faire.
+
+## 8.z Pistes
+
+- Réduire le nombre d'appels : fusionner le tri des preuves et la vérification quand le score du reranker
+  est élevé (il donne une probabilité de pertinence utilisable comme seuil).
+- Donner moins de poids au BM25 pour les questions d'effets indésirables, ou n'utiliser que le dense.
+- Mesurer le reranker sur CPU avant de l'activer dans l'image Docker.
