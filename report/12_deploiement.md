@@ -22,7 +22,8 @@ Choix de déploiement :
   seule, comme `./eval/results` (page Benchmarks) et `./classifier/model` (classifieur, s'il existe). Les
   notices ne sont pas redistribuées dans le dépôt : chacun les reconstruit avec les scripts d'ingestion.
 - **torch en version CPU** dans l'image : les embeddings des passages sont précalculés, seul l'encodage de la
-  question se fait au moment de la requête. L'image reste utilisable sur une machine sans GPU.
+  question se fait au moment de la requête. L'image reste utilisable sur une machine sans GPU. Le reranker
+  n'y est pas activé : sur CPU, il prend 26,6 s par recherche (0,88 s sur la RTX 2050), voir section 8.
 - **La clé du LLM vient d'un fichier `.env`** jamais versionné (`.env.example` sert de modèle). Sans clé,
   tout fonctionne sauf le chat.
 - **nginx sans tampon sur `/api`** : sinon les événements SSE du chat arrivent d'un seul bloc à la fin.
@@ -47,12 +48,13 @@ ne demandent aucun service.
 
 ## Intégration continue
 
-GitHub Actions lance deux tâches à chaque Pull Request et à chaque poussée sur `main` :
+GitHub Actions lance trois tâches à chaque Pull Request et à chaque poussée sur `main` :
 
 | Tâche | Étapes |
 |---|---|
 | Backend | Python 3.11, torch CPU, `ruff check .`, `pytest` |
 | Frontend | Node 22, `npm ci`, `eslint`, vérification des types et construction Vite |
+| Docker | validation de `docker-compose.yml` (tous les profils), construction des images de l'API et du frontend, avec cache |
 
 Les tests n'ont besoin ni des données, ni de Qdrant, ni d'une clé de LLM : les dépendances lourdes sont
 injectées et remplacées par des faux (LLM, retriever, modèle d'embeddings, classifieur) ; ceux qui demandent
@@ -83,5 +85,5 @@ maintenant l'index lexical à partir des passages courants, et l'index principal
 ## Limites et suite
 
 - Pas de déploiement public : la démonstration se fait en local avec Docker Compose.
-- Le chat dans le conteneur, et le coût du reranker sur CPU, restent à vérifier.
+- Le chat dans le conteneur reste à vérifier.
 - Pas de surveillance ni de traces (Langfuse ou LangSmith étaient envisagés).

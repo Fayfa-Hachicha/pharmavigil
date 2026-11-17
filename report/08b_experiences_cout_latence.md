@@ -136,7 +136,10 @@ pourraient changer le résultat).
 - Réduire le nombre d'appels : fusionner le tri des preuves et la vérification quand le score du reranker
   est élevé (il donne une probabilité de pertinence utilisable comme seuil).
 - Donner moins de poids au BM25 pour les questions d'effets indésirables, ou n'utiliser que le dense.
-- Mesurer le reranker sur CPU avant de l'activer dans l'image Docker.
+- Reranker sur CPU : mesuré le 17/11/2026 (10 questions, 30 candidats BM25 de 512 tokens, 6 fils), **26,6 s
+  par recherche** en médiane contre 0,88 s sur la RTX 2050, soit 30 fois plus lent. Il reste désactivé dans
+  l'image Docker (torch CPU) ; pour l'activer sans GPU, il faudrait reclasser moins de candidats (10) et
+  couper les paires à 256 tokens, à mesurer.
 - Configuration mixte : LLM local pour `router` et `grade_evidence`, LLM par API pour `generate` et
   `verify_citations` (demande que `construire_graphe` accepte un LLM par nœud ; aujourd'hui il en reçoit un
   seul).

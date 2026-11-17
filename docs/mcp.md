@@ -69,7 +69,17 @@ en 0,4 s) ; sert aussi de secours pour la démo.
 
 ```bash
 python -m mcp_server.demo_client --drug amoxicilline          # --retriever hybride pour le retriever complet
+python -m mcp_server.demo_client --url http://localhost:8001/mcp   # serveur HTTP déjà lancé (Docker)
 ```
+
+**Serveur HTTP et Docker.** `docker compose --profile mcp up -d mcp` lance le serveur en streamable HTTP
+sur `http://localhost:8001/mcp` (même image que l'API, données montées en lecture seule ; retriever choisi
+par `PHARMAVIGIL_MCP_RETRIEVER`, `hybride` par défaut). Le SDK n'accepte par défaut que l'en-tête
+`Host: localhost` / `127.0.0.1` (protection contre le DNS rebinding) : un appel depuis le conteneur de
+l'API vers `http://mcp:8001/mcp` serait refusé (HTTP 421). `PHARMAVIGIL_MCP_HOTES` donne la liste des
+hôtes acceptés ; le service Docker la fixe à `mcp:*,localhost:*,127.0.0.1:*`. Pour que l'agent de l'API
+passe par ce serveur : `PHARMAVIGIL_AGENT_RETRIEVER=mcp` et `PHARMAVIGIL_MCP_URL=http://mcp:8001/mcp` dans
+`.env`.
 
 Tests sans index ni modèle (retriever factice ; dont un aller-retour client ↔ serveur par le protocole MCP,
 en mémoire) : `pytest tests/test_search_leaflets.py`.

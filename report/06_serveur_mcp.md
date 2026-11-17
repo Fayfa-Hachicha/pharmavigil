@@ -31,7 +31,10 @@ n'accepte pas encore la version 2). Trois règles de conception :
 | HTTP (streamable) | `python -m mcp_server.server --transport streamable-http` | serveur partagé sur `http://127.0.0.1:8001/mcp` |
 
 Sur stdio, la sortie standard porte le protocole : tous les messages (chargement du modèle, journaux) sont
-redirigés vers la sortie d'erreur. C'est le piège principal rencontré.
+redirigés vers la sortie d'erreur. C'est le piège principal rencontré. Le second concerne HTTP dans
+Docker : le SDK protège contre le DNS rebinding en n'acceptant que l'en-tête `Host` localhost, si bien que
+l'API, qui appelle le serveur par le nom du service (`mcp:8001`), aurait été refusée (HTTP 421). La liste des
+hôtes acceptés est maintenant un paramètre (`PHARMAVIGIL_MCP_HOTES`) ; un hôte inconnu reste refusé.
 
 Configuration par variables d'environnement : `PHARMAVIGIL_RETRIEVER` (`hybride`, `bm25`, `dense`,
 `hybride+reranker`), `PHARMAVIGIL_DENSE` (`local` ou `qdrant`), `PHARMAVIGIL_MODE` (taille des passages).
@@ -80,7 +83,9 @@ sur une session MCP gardée ouverte, et les filtres de l'agent sont traduits en 
 code des outils. Résultat du 17/11/2026 : connexion en 4 s (retriever BM25), deux outils publiés avec leurs
 schémas, 39 effets indésirables de l'amoxicilline en 0,4 s, 3 passages de `search_leaflets` en 0,1 s, et un
 message explicite pour un médicament inconnu. La même configuration s'utilise dans Claude Desktop
-(`docs/mcp.md`) ; c'est la partie « outil MCP dans un client externe » de la démonstration.
+(`docs/mcp.md`) ; c'est la partie « outil MCP dans un client externe » de la démonstration. Avec `--url`, le
+même client se connecte à un serveur HTTP déjà lancé : sur le serveur local en BM25, connexion en 0,5 s,
+39 effets en 0,5 s, et une requête portant un en-tête `Host` étranger est refusée (421).
 
 ## 6.6 Tests
 
