@@ -69,6 +69,32 @@ def test_chat_stream():
     assert final["reponse"] == ETAT_FINAL["reponse"] and final["type_question"] == "info_generale"
 
 
+def test_chat_stream_premier_chargement(monkeypatch):
+    """Agent pas encore chargé : étape « chargement », puis des commentaires SSE tant qu'il se construit."""
+    import time
+
+    monkeypatch.setattr(main, "ATTENTE_SSE_S", 0.02)
+    app = main.creer_app(payloads=PAYLOADS)
+    services = app.state.services
+
+    def charger_lentement():
+        if services._graphe is None:
+            time.sleep(0.2)
+            services._graphe = FauxGraphe()
+        return services._graphe
+
+    monkeypatch.setattr(services, "graphe", charger_lentement)
+    texte = TestClient(app).post("/api/chat/stream", json={"question": "Posologie du paracétamol ?"}).text
+    blocs = texte.strip().split("\n\n")
+    assert any(b.startswith(": chargement") for b in blocs)
+    evts = evenements_sse("\n\n".join(b for b in blocs if not b.startswith(":")))
+    assert evts[0] == ("etape", {"noeud": "chargement", "libelle": "Chargement de l'agent (premier appel)"})
+    assert evts[-1][0] == "reponse"
+    # deuxième appel : agent déjà chargé, ni étape de chargement ni commentaire
+    texte = TestClient(app).post("/api/chat/stream", json={"question": "Posologie du paracétamol ?"}).text
+    assert ": chargement" not in texte and "chargement" not in [e[1].get("noeud") for e in evenements_sse(texte)]
+
+
 def test_chat_stream_erreur():
     client = TestClient(main.creer_app(graphe=FauxGraphe(erreur=RuntimeError("panne")), payloads=PAYLOADS))
     evts = evenements_sse(client.post("/api/chat/stream", json={"question": "Posologie ?"}).text)

@@ -19,6 +19,7 @@ tests, `creer_app(graphe=…, payloads=…)` injecte des faux.
 
 Format SSE de /api/chat/stream (text/event-stream) :
     event: etape     data: {"noeud": "retrieve", "libelle": "Recherche dans les notices"}
+    : chargement en cours                  (commentaire toutes les 10 s pendant le premier chargement)
     event: reponse   data: {ReponseChat}
     event: erreur    data: {"detail": "…"}
 """
@@ -28,6 +29,7 @@ import re
 import threading
 import time
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Literal
 
@@ -45,7 +47,9 @@ RACINE = Path(__file__).resolve().parents[1]
 RESULTATS = RACINE / "eval" / "results"
 VERSION = "0.1.0"
 
+ATTENTE_SSE_S = 10.0          # intervalle des commentaires SSE pendant le chargement de l'agent
 LIBELLES_ETAPES = {
+    "chargement": "Chargement de l'agent (premier appel)",
     "router": "Analyse de la question",
     "retrieve": "Recherche dans les notices",
     "grade_evidence": "Évaluation des passages",
@@ -125,8 +129,28 @@ class Services:
             return RetrieverMCP(url=os.environ.get("PHARMAVIGIL_MCP_URL") or None)
         return etat.obtenir_retriever()
 
+    def graphe_pret(self) -> bool:
+        return self._graphe is not None
+
     def etat(self) -> dict[str, bool]:
         return {"payloads": self._payloads is not None, "agent": self._graphe is not None}
+
+
+def avec_battements(fonction):
+    """Exécute `fonction` dans un fil et, tant qu'elle n'a pas fini, émet un commentaire SSE (« : … ») toutes
+    les ATTENTE_SSE_S secondes ; renvoie son résultat (`x = yield from avec_battements(f)`).
+
+    Le premier appel du chat charge le retriever et le modèle d'embeddings (plusieurs minutes sur CPU avec une
+    connexion lente) : sans octet envoyé, nginx coupe le flux au bout de proxy_read_timeout. Les clients SSE
+    ignorent les commentaires.
+    """
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        futur = pool.submit(fonction)
+        while True:
+            try:
+                return futur.result(timeout=ATTENTE_SSE_S)
+            except TimeoutError:
+                yield ": chargement en cours\n\n"
 
 
 def entree_agent(question: str) -> dict:
@@ -174,7 +198,10 @@ def creer_app(graphe=None, payloads: list[dict] | None = None,
         def evenements() -> Iterator[str]:
             debut, etat = time.perf_counter(), entree_agent(entree.question)
             try:
-                for maj in services.graphe().stream(etat, stream_mode="updates"):
+                if not services.graphe_pret():
+                    yield _sse("etape", {"noeud": "chargement", "libelle": LIBELLES_ETAPES["chargement"]})
+                graphe = yield from avec_battements(services.graphe)
+                for maj in graphe.stream(etat, stream_mode="updates"):
                     for noeud, champs in maj.items():
                         etat.update(champs or {})
                         yield _sse("etape", {"noeud": noeud, "libelle": LIBELLES_ETAPES.get(noeud, noeud)})
