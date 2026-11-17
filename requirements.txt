@@ -41,4 +41,5 @@ sentencepiece         # tokenizer de DistilCamemBERT (classifier/train.py)
 # --- Serveur MCP ---
 # v1 : langchain-mcp-adapters (branchement de l'agent) demande mcp < 2
 mcp>=1.24,<2
-anyio>=4              # tests asynchrones du serveur MCP (pytest.mark.anyio)
+langchain-mcp-adapters>=0.3,<0.4   # agent -> outil search_leaflets (agent/mcp_client.py, PHARMAVIGIL_AGENT_RETRIEVER=mcp)
+anyio>=4             # tests asynchrones du serveur MCP (pytest.mark.anyio)
