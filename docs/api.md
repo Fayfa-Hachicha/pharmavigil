@@ -87,8 +87,18 @@ python -m eval.run_latency --configs bm25 hybride --n 10 --prix-entree <$/M> --p
 
 Mesure, par question et par configuration de retriever : durée totale et par nœud du graphe, appels au LLM,
 tokens (champ `usage` de l'API), coût estimé, abstention ; puis moyennes, p50 et p95. Résultat dans
-`eval/results/latency_<date>_<commit>.json`, au format lu par la page Benchmarks. Demande une clé de LLM ;
-pas encore exécuté sur le vrai LLM.
+`eval/results/latency_<date>_<commit>.json`, au format lu par la page Benchmarks (chiffres clés par
+configuration + temps par nœud). Configurations : `bm25`, `dense`, `hybride`, `hybride+reranker`.
+
+**État (17/11/2026) : pas encore de mesure exploitable.** Deux lancements sur Groq `openai/gpt-oss-120b`
+(offre gratuite, 3 clés en rotation) : le dernier, 8 questions × 3 configurations, a vu 17 questions sur 24
+finir en erreur du fournisseur (HTTP 413 : la requête dépasse le quota de tokens par minute ; une
+HTTP 400). Les latences obtenues (médianes de 21 à 49 s) mesurent donc surtout les attentes et les rejets
+du quota, pas l'agent : ces fichiers ne sont pas versionnés. Ce qu'on peut en retenir : une question
+réussie coûte 13 000 à 27 000 tokens en 3 à 5 appels, et les nœuds `grade_evidence` et `generate`
+concentrent le temps. Pour une vraie mesure il faut un LLM sans ce plafond : clé payante, ou LLM local via
+Ollama (installé sur la machine de test, aucun modèle téléchargé ; `agent/llm.py` n'a pas encore de
+fournisseur Ollama).
 
 ## Classifieur de gravité
 
