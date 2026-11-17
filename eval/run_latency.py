@@ -154,7 +154,7 @@ def enregistrer(resultats: dict, meta: dict) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Latence et coût de l'agent par configuration de retriever")
-    parser.add_argument("--configs", nargs="+", default=["bm25", "hybride"], choices=["bm25", "dense", "hybride"])
+    parser.add_argument("--configs", nargs="+", default=["bm25", "hybride"], choices=["bm25", "dense", "hybride", "hybride+reranker"])
     parser.add_argument("--n", type=int, default=10, help="nombre de questions du jeu gold")
     parser.add_argument("--type", dest="type_question")
     parser.add_argument("--mode", default="section", choices=["section", "512", "1024"])

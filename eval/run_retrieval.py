@@ -10,6 +10,8 @@ Configurations comparées (10 passages par question) :
 | bm25                    | BM25      | aucun                                                         |
 | dense                   | dense     | aucun                                                         |
 | hybride                 | RRF       | aucun                                                         |
+| hybride+reranker        | RRF, puis cross-encoder sur 30 candidats (rag.reranker) ; à demander avec |
+|                         | --configs (lent sans GPU), absent du lancement par défaut                 |
 | hybride+molecule        | RRF       | molécule de la question                                       |
 | hybride+molecule+rubrique | RRF     | molécule + rubrique (une recherche RCP + une notice), comme   |
 |                         |           | l'agent quand le router trouve la bonne rubrique (« oracle ») |
@@ -37,6 +39,7 @@ GOLD = RACINE / "eval" / "gold" / "questions.jsonl"
 RESULTATS = RACINE / "eval" / "results"
 K = 10
 CONFIGS = ["bm25", "dense", "hybride", "hybride+molecule", "hybride+molecule+rubrique"]
+CONFIGS_OPTIONNELLES = ["hybride+reranker"]
 
 
 def lire_questions(chemin: Path = GOLD, type_question: str | None = None) -> list[dict]:
@@ -47,7 +50,7 @@ def lire_questions(chemin: Path = GOLD, type_question: str | None = None) -> lis
 
 def rechercher(config: str, retrievers: dict[str, Retriever], question: dict) -> list[dict]:
     texte = question["question"]
-    if config in ("bm25", "dense", "hybride"):
+    if config in ("bm25", "dense", "hybride", "hybride+reranker"):
         passages = retrievers[config].rechercher(texte, None, k=K)
     elif config == "hybride+molecule":
         passages = retrievers["hybride"].rechercher(texte, {"molecules": question["drug"]}, k=K)
@@ -119,7 +122,7 @@ def enregistrer(resultats: dict, meta: dict) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark de récupération sur le jeu gold")
-    parser.add_argument("--configs", nargs="+", default=CONFIGS, choices=CONFIGS)
+    parser.add_argument("--configs", nargs="+", default=CONFIGS, choices=CONFIGS + CONFIGS_OPTIONNELLES)
     parser.add_argument("--type", dest="type_question", help="ne garder qu'un type de question")
     parser.add_argument("--mode", default="section", choices=["section", "512", "1024"])
     parser.add_argument("--gold", type=Path, default=GOLD)
@@ -136,12 +139,18 @@ def main() -> None:
     besoin_dense = any(c != "bm25" for c in args.configs)
     dense = RetrieverDenseLocal(args.mode) if besoin_dense else None
     retrievers = {"bm25": bm25, "dense": dense, "hybride": RetrieverHybride(dense, bm25) if dense else None}
+    if "hybride+reranker" in args.configs:
+        from rag.reranker import MODELE as MODELE_RERANKER
+        from rag.reranker import RetrieverRerank
+        retrievers["hybride+reranker"] = RetrieverRerank(retrievers["hybride"])
 
     resultats = executer(args.configs, questions, retrievers, list(charger_payloads(args.mode).values()))
     afficher(resultats)
     meta = {"date": datetime.now().isoformat(timespec="seconds"), "commit": commit_courant(), "k": K,
             "mode": args.mode, "gold": args.gold.name, "nb_questions": len(questions),
             "type": args.type_question, "modele_embeddings": "BAAI/bge-m3", "k_rrf": 60}
+    if "hybride+reranker" in args.configs:
+        meta |= {"reranker": MODELE_RERANKER, "k_candidats_reranker": retrievers["hybride+reranker"].k_candidats}
     print(f"\nrésultats : {enregistrer(resultats, meta).relative_to(RACINE)}")
 
 
