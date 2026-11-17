@@ -74,8 +74,10 @@ docker compose up --build        # Qdrant + API (http://localhost:8000) + interf
 ```
 
 L'API monte `./data` en lecture seule et lit la clé du LLM dans `.env` (facultatif : sans clé, seul le chat
-échoue). L'image utilise torch CPU. État : fichiers écrits et `docker compose config` valide, mais les images
-n'ont pas encore été construites ni lancées.
+échoue). L'image utilise torch CPU (2,9 Go). Vérifié le 17/11/2026 avec Docker 29 : les trois services
+démarrent, `/api/health`, `/api/benchmarks` et `/api/side-effects?drug=amoxicilline` (39 effets, lus dans
+`./data`) répondent à travers nginx sur le port 8080. Le chat n'a pas été essayé dans le conteneur (pas de
+`.env` sur la machine de test).
 
 ## Latence et coût (`eval/run_latency.py`)
 
