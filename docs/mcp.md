@@ -62,6 +62,15 @@ filtre ».
                  "args": ["-m", "mcp_server.server"], "cwd": "/chemin/vers/pharmavigil"}}
 ```
 
+**Client de démonstration** (`mcp_server/demo_client.py`) : lance le serveur en stdio comme un client
+externe, liste les outils et appelle `extract_side_effects` puis `search_leaflets`, uniquement par le
+protocole MCP. Vérifié le 17/11/2026 (connexion en 4 s avec le retriever BM25, 39 effets pour l'amoxicilline
+en 0,4 s) ; sert aussi de secours pour la démo.
+
+```bash
+python -m mcp_server.demo_client --drug amoxicilline          # --retriever hybride pour le retriever complet
+```
+
 Tests sans index ni modèle (retriever factice ; dont un aller-retour client ↔ serveur par le protocole MCP,
 en mémoire) : `pytest tests/test_search_leaflets.py`.
 

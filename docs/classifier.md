@@ -105,5 +105,12 @@ de validation plafonne à partir de la 5e, d'où 6 époques et un taux de 5e-5.
 
 - Annotation manuelle des trois lots, puis double annotation d'un échantillon pour mesurer l'accord.
 - Entraînement sur les étiquettes manuelles, carte du modèle (données, métriques, limites, usage prévu).
-- Brancher le modèle dans `extract_side_effects` (`gravite_methode = "classifieur"`), les règles restant le
-  repli quand le modèle n'est pas disponible.
+
+## Utilisation par `extract_side_effects` (`classifier/predire.py`)
+
+L'outil MCP et l'API appellent `charger_classifieur()` : si `classifier/model/` contient un modèle entraîné
+sur l'annotation manuelle (`metriques.json` avec `etiquettes = "gravite"`), il classe les effets et
+`gravite_methode` vaut « classifieur » ; sinon les règles s'appliquent, comme avant. Un effet que les règles
+disent « grave » reste grave quel que soit le modèle. Le modèle d'essai (étiquettes du LLM) est refusé, sauf
+avec `PHARMAVIGIL_CLASSIFIEUR=essai` ; `PHARMAVIGIL_CLASSIFIEUR=0` désactive le modèle. Dans Docker, le
+dossier `./classifier/model` est monté dans le conteneur de l'API.

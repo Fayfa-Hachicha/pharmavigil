@@ -16,6 +16,7 @@ reste, y compris les « non classé », c'est le modèle qui décide.
 """
 import json
 import os
+import sys
 from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
@@ -50,8 +51,10 @@ def charger_classifieur() -> Predicteur | None:
     try:
         from classifier.train import Classifieur
         return Classifieur(dossier).predire
-    except (ImportError, OSError, ValueError, RuntimeError) as e:   # torch absent, poids corrompus… : l'outil continue avec les règles
-        print(f"classifieur de gravité indisponible ({type(e).__name__}) : règles de mots-clés utilisées")
+    except (ImportError, OSError, ValueError, RuntimeError) as e:   # torch absent, poids corrompus…
+        # stderr : sur le transport stdio du serveur MCP, stdout porte le protocole
+        print(f"classifieur de gravité indisponible ({type(e).__name__}) : règles de mots-clés utilisées",
+              file=sys.stderr)
         return None
 
 
