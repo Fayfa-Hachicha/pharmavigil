@@ -104,7 +104,9 @@ de validation plafonne à partir de la 5e, d'où 6 époques et un taux de 5e-5.
 ## Reste à faire
 
 - Annotation manuelle des trois lots, puis double annotation d'un échantillon pour mesurer l'accord.
-- Entraînement sur les étiquettes manuelles, carte du modèle (données, métriques, limites, usage prévu).
+- Entraînement sur les étiquettes manuelles, puis compléter la carte du modèle
+  ([`model_card_classifier.md`](model_card_classifier.md) : usage prévu, données, limites déjà rédigés ;
+  comptes, accord entre annotateurs et métriques à remplir).
 
 ## Utilisation par `extract_side_effects` (`classifier/predire.py`)
 
