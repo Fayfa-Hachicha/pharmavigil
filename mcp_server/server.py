@@ -17,7 +17,8 @@ Transports :
     npx @modelcontextprotocol/inspector .venv/bin/python -m mcp_server.server
 
 Variables : PHARMAVIGIL_RETRIEVER = hybride (défaut) | bm25 | dense ; PHARMAVIGIL_DENSE = local | qdrant ;
-PHARMAVIGIL_MODE = section (défaut) | 512 | 1024. Le retriever est chargé au démarrage (modèle bge-m3 :
+PHARMAVIGIL_MODE = section (défaut) | 512 | 1024 ; PHARMAVIGIL_MCP_HOTES = en-têtes Host acceptés en HTTP
+(défaut du SDK : localhost seulement ; Docker : « mcp:*,localhost:*,127.0.0.1:* »). Le retriever est chargé au démarrage (modèle bge-m3 :
 ~10 s), pour que le premier appel ne fasse pas attendre le client ; --sans-prechargement le charge au
 premier appel de search_leaflets (extract_side_effects n'a besoin que des payloads, chargés en ~2 s).
 
@@ -34,6 +35,7 @@ from typing import Annotated, Literal
 
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
+from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BeforeValidator, Field
 
 from classifier.predire import charger_classifieur
@@ -156,6 +158,23 @@ def extract_side_effects(
         raise ToolError(str(e)) from e
 
 
+def securite_transport(hotes: str) -> TransportSecuritySettings | None:
+    """Hôtes acceptés par le transport HTTP, depuis PHARMAVIGIL_MCP_HOTES (« mcp:*,localhost:* »).
+
+    Le SDK protège contre le DNS rebinding en n'acceptant que l'en-tête Host localhost / 127.0.0.1 ; dans
+    Docker, l'API appelle le serveur par le nom du service (« mcp:8001 ») et serait refusée. None : garder la
+    règle du SDK.
+    """
+    liste = [h.strip() for h in hotes.split(",") if h.strip()]
+    if not liste:
+        return None
+    return TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=liste,
+        allowed_origins=[f"http://{h}" for h in liste],
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Serveur MCP PharmaVigil")
     parser.add_argument("--transport", default="stdio", choices=["stdio", "streamable-http", "sse"])
@@ -173,6 +192,9 @@ def main() -> None:
         journal.info("serveur MCP prêt (stdio)")
     else:
         mcp.settings.host, mcp.settings.port = args.host, args.port
+        securite = securite_transport(os.environ.get("PHARMAVIGIL_MCP_HOTES", ""))
+        if securite:
+            mcp.settings.transport_security = securite
         journal.info("serveur MCP prêt (%s) sur http://%s:%d", args.transport, args.host, args.port)
     mcp.run(transport=args.transport)
 

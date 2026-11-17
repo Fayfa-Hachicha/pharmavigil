@@ -34,3 +34,17 @@ async def test_outils_declares_et_extract_side_effects():
 
         erreur = await client.call_tool("extract_side_effects", {"drug": " "})
         assert erreur.isError
+
+
+def test_hotes_http_pour_docker():
+    from mcp.server.transport_security import TransportSecurityMiddleware
+
+    from mcp_server.server import securite_transport
+
+    assert securite_transport("") is None and securite_transport(" , ") is None
+    reglage = securite_transport("mcp:*, localhost:*")
+    assert reglage.allowed_hosts == ["mcp:*", "localhost:*"]
+    garde = TransportSecurityMiddleware(reglage)
+    assert garde._validate_host("mcp:8001") and garde._validate_host("localhost:8001")
+    assert not garde._validate_host("attaquant.example:8001")
+    assert garde._validate_origin("http://localhost:8001") and not garde._validate_origin("http://attaquant.example")
