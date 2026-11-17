@@ -45,10 +45,12 @@ Vérification du 17/11/2026 (Docker 29) :
   l'amoxicilline depuis la machine hôte (`localhost:8001`) et depuis le conteneur de l'API
   (`mcp:8001`) ; un en-tête `Host` inconnu est refusé (HTTP 421) ;
 - **agent branché sur le serveur MCP** (`PHARMAVIGIL_AGENT_RETRIEVER=mcp`, `PHARMAVIGIL_MCP_URL=http://mcp:8001/mcp`) :
-  la même question passe par l'outil `search_leaflets` du conteneur `mcp` et donne une réponse citée (2 sources,
-  RCP de Dafalgan, rubrique 4.2), en 80 s, dont l'essentiel en attente du quota de Groq : une question consomme
-  environ 10 000 tokens d'entrée, au-delà de la limite par minute de l'offre gratuite (deux réponses HTTP 429,
-  puis nouvelle tentative). Ce test a montré qu'il manquait `langchain-mcp-adapters` dans `requirements.txt`.
+  la même question passe par l'outil `search_leaflets` du conteneur `mcp` (BM25). Deux essais : une réponse
+  citée (2 sources, RCP de Dafalgan, rubrique 4.2) en 80 s, puis, avec l'image reconstruite, une abstention
+  (`citations_invalides` après trois rédactions) en 191 s. La chaîne Docker fonctionne ; l'écart vient du LLM.
+  Les durées sont surtout de l'attente du quota de Groq : une question consomme environ 10 000 tokens
+  d'entrée, au-delà de la limite par minute de l'offre gratuite (2 puis 7 réponses HTTP 429, chacune suivie
+  d'une nouvelle tentative). Ce test a montré qu'il manquait `langchain-mcp-adapters` dans `requirements.txt`.
 
 Un défaut trouvé pendant cette vérification : le premier appel du chat construit l'agent (retriever et
 modèle d'embeddings) ; avec un modèle à finir de télécharger sur une connexion lente, rien n'était envoyé
