@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "date": "2026-11-17T17:30:29",
+    "commit": "113a18b",
+    "mode": "512",
+    "nb_questions": 8,
+    "type": null,
+    "fournisseur": "Ollama (local)",
+    "modele": "pharmavigil-qwen2.5-3b",
+    "prix_entree_usd_par_million": 0.0,
+    "prix_sortie_usd_par_million": 0.0,
+    "nb_cles": 1,
+    "note": "LLM local, aucune attente de quota (Ollama, RTX 2050, 100 % GPU, contexte 8 192) ; code de eval/llm_local.py non encore commité au moment de la mesure"
+  },
+  "configs": {
+    "bm25": {
+      "moyennes": {
+        "latence_moyenne_s": 9.940281149999976,
+        "latence_p50_s": 6.597842700000001,
+        "latence_p95_s": 16.99799629999984,
+        "appels_llm": 4.625,
+        "tokens_entree": 9754.625,
+        "tokens_sortie": 384.125,
+        "cout_usd": 0.0,
+        "taux_abstention": 1.0,
+        "router_s": 1.4260452249999958,
+        "retrieve_s": 0.054435737500000414,
+        "grade_evidence_s": 1.3039175250000028,
+        "generate_s": 6.465318400000029,
+        "verify_citations_s": 0.6903607999999792
+      },
+      "details": [
+        {
+          "id": "IG-001",
+          "total_s": 13.931505700000116,
+          "noeuds_s": {
+            "router": 3.134583799999973,
+            "retrieve": 0.03900700000008328,
+            "grade_evidence": 2.3145776999999725,
+            "generate": 8.441975500000126,
+            "verify_citations": 0.0011720999998487969,
+            "abstain": 0.00016490000007252092
+          },
+          "appels_llm": 5,
+          "tokens_entree": 14626,
+          "tokens_sortie": 427,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "EI-001",
+          "total_s": 16.50871209999991,
+          "noeuds_s": {
+            "router": 1.2574592000000848,
+            "retrieve": 0.04813309999985904,
+            "grade_evidence": 1.0126290000000608,
+            "generate": 14.189211099999966,
+            "verify_citations": 0.001076700000112396,
+            "abstain": 0.00017149999985122122
+          },
+          "appels_llm": 5,
+          "tokens_entree": 12608,
+          "tokens_sortie": 698,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "IG-002",
+          "total_s": 4.723208399999976,
+          "noeuds_s": {
+            "router": 1.0925392000001466,
+            "retrieve": 0.10253949999992074,
+            "grade_evidence": 2.080580300000065,
+            "generate": 1.4464615000001686,
+            "verify_citations": 0.0009127999996962899,
+            "abstain": 0.00015200000007098424
+          },
+          "appels_llm": 5,
+          "tokens_entree": 7894,
+          "tokens_sortie": 127,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "EI-002",
+          "total_s": 16.99799629999984,
+          "noeuds_s": {
+            "router": 1.2491481999998086,
+            "retrieve": 0.06823690000010174,
+            "grade_evidence": 0.8045709999998962,
+            "generate": 14.87479710000025,
+            "verify_citations": 0.001065299999936542,
+            "abstain": 0.00015459999985978357
+          },
+          "appels_llm": 5,
+          "tokens_entree": 11705,
+          "tokens_sortie": 776,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "IG-003",
+          "total_s": 13.527197200000046,
+          "noeuds_s": {
+            "router": 1.1013289999998506,
+            "retrieve": 0.05151150000006055,
+            "grade_evidence": 1.6230436999999256,
+            "generate": 5.23458450000021,
+            "verify_citations": 5.5165265999999065,
+            "abstain": 0.00017759999991540099
+          },
+          "appels_llm": 6,
+          "tokens_entree": 12175,
+          "tokens_sortie": 525,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "EI-003",
+          "total_s": 6.114760599999954,
+          "noeuds_s": {
+            "router": 1.2472525999999107,
+            "retrieve": 0.05585130000008576,
+            "grade_evidence": 0.9673373000000538,
+            "generate": 3.843109799999638,
+            "verify_citations": 0.001030500000297252,
+            "abstain": 0.00015549999989161734
+          },
+          "appels_llm": 5,
+          "tokens_entree": 9087,
+          "tokens_sortie": 241,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "IG-004",
+          "total_s": 1.1210261999999602,
+          "noeuds_s": {
+            "router": 1.1207811000001584,
+            "abstain": 0.0002238999998098734
+          },
+          "appels_llm": 1,
+          "tokens_entree": 499,
+          "tokens_sortie": 48,
+          "abstention": "hors_sujet",
+          "erreur": null,
+          "tentatives": 0
+        },
+        {
+          "id": "EI-004",
+          "total_s": 6.597842700000001,
+          "noeuds_s": {
+            "router": 1.2052687000000333,
+            "retrieve": 0.0702065999998922,
+            "grade_evidence": 1.6286012000000483,
+            "generate": 3.692407699999876,
+            "verify_citations": 0.0011024000000361411,
+            "abstain": 0.0002272000001539709
+          },
+          "appels_llm": 5,
+          "tokens_entree": 9443,
+          "tokens_sortie": 231,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        }
+      ]
+    }
+  }
+}
