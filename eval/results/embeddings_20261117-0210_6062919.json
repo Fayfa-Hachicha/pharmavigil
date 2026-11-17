@@ -1,7 +1,7 @@
 {
   "meta": {
-    "date": "2026-11-17T01:47:03",
-    "commit": "22d7efa",
+    "date": "2026-11-17T02:10:07",
+    "commit": "6062919",
     "k": 10,
     "mode": "section, 512, 1024",
     "gold": "questions.jsonl",
@@ -30,41 +30,41 @@
   "configs": {
     "section · bm25": {
       "moyennes": {
-        "hit@5": 0.68,
-        "hit@10": 0.79,
-        "precision@5": 0.43200000000000005,
-        "recall@5": 0.43300000000000005,
-        "recall@10": 0.38087698412698406,
-        "mrr": 0.5839404761904763,
-        "ndcg@10": 0.4093881257614331,
-        "filtre_molecule@5": 0.8699999999999999,
-        "tokens_contexte@5": 3207.52
+        "hit@5": 0.71,
+        "hit@10": 0.83,
+        "precision@5": 0.4520000000000002,
+        "recall@5": 0.4535000000000002,
+        "recall@10": 0.4202936507936507,
+        "mrr": 0.6004246031746034,
+        "ndcg@10": 0.43473800459374934,
+        "filtre_molecule@5": 0.8659999999999998,
+        "tokens_contexte@5": 3151.31
       },
       "par_type": {
         "effets_indesirables": {
-          "hit@5": 0.52,
-          "hit@10": 0.72,
-          "precision@5": 0.26799999999999996,
-          "recall@5": 0.26999999999999996,
-          "recall@10": 0.2521666666666666,
-          "mrr": 0.39621428571428574,
-          "ndcg@10": 0.26296689085100317,
-          "filtre_molecule@5": 0.8440000000000001,
-          "tokens_contexte@5": 3582.98
+          "hit@5": 0.58,
+          "hit@10": 0.76,
+          "precision@5": 0.29999999999999993,
+          "recall@5": 0.30299999999999994,
+          "recall@10": 0.3163333333333333,
+          "mrr": 0.4271269841269841,
+          "ndcg@10": 0.3076691136071179,
+          "filtre_molecule@5": 0.8320000000000002,
+          "tokens_contexte@5": 3505.58
         },
         "info_generale": {
           "hit@5": 0.84,
-          "hit@10": 0.86,
-          "precision@5": 0.5960000000000001,
-          "recall@5": 0.5960000000000001,
-          "recall@10": 0.5095873015873016,
-          "mrr": 0.7716666666666666,
-          "ndcg@10": 0.555809360671863,
-          "filtre_molecule@5": 0.8959999999999998,
-          "tokens_contexte@5": 2832.06
+          "hit@10": 0.9,
+          "precision@5": 0.6040000000000001,
+          "recall@5": 0.6040000000000001,
+          "recall@10": 0.5242539682539682,
+          "mrr": 0.7737222222222222,
+          "ndcg@10": 0.561806895580381,
+          "filtre_molecule@5": 0.8999999999999999,
+          "tokens_contexte@5": 2797.04
         }
       },
-      "secondes_par_question": 0.0314832159999969,
+      "secondes_par_question": 0.05656619700001102,
       "details": [
         {
           "id": "IG-001",
@@ -72,13 +72,13 @@
           "nb_pertinents": 95,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.8,
-          "recall@5": 0.8,
-          "recall@10": 0.9,
+          "precision@5": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.914856882358379,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2419.0
+          "tokens_contexte@5": 2514.0
         },
         {
           "id": "IG-002",
@@ -116,11 +116,11 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 1.0,
+          "recall@10": 0.8,
           "mrr": 1.0,
-          "ndcg@10": 1.0,
+          "ndcg@10": 0.8572048559638628,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3226.0
+          "tokens_contexte@5": 2913.0
         },
         {
           "id": "IG-005",
@@ -130,11 +130,11 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.8,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.866947989864271,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 1461.0
+          "tokens_contexte@5": 1460.0
         },
         {
           "id": "IG-006",
@@ -260,7 +260,7 @@
           "mrr": 1.0,
           "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2272.0
+          "tokens_contexte@5": 2148.0
         },
         {
           "id": "IG-015",
@@ -298,9 +298,9 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.5,
+          "recall@10": 0.6,
           "mrr": 0.5,
-          "ndcg@10": 0.48649183542828267,
+          "ndcg@10": 0.5469356251448461,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3500.0
         },
@@ -328,7 +328,7 @@
           "recall@5": 0.6,
           "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.5580759111248786,
+          "ndcg@10": 0.5631102580041939,
           "filtre_molecule@5": 0.8,
           "tokens_contexte@5": 1155.0
         },
@@ -354,11 +354,11 @@
           "hit@10": 1.0,
           "precision@5": 0.2,
           "recall@5": 0.2,
-          "recall@10": 0.2,
+          "recall@10": 0.3,
           "mrr": 1.0,
-          "ndcg@10": 0.2934556883974402,
-          "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3548.0
+          "ndcg@10": 0.3499667779514209,
+          "filtre_molecule@5": 0.8,
+          "tokens_contexte@5": 3881.0
         },
         {
           "id": "IG-022",
@@ -372,7 +372,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.7600791051976192,
           "filtre_molecule@5": 0.8,
-          "tokens_contexte@5": 2565.0
+          "tokens_contexte@5": 3088.0
         },
         {
           "id": "IG-023",
@@ -400,7 +400,7 @@
           "mrr": 0.0,
           "ndcg@10": 0.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4626.0
+          "tokens_contexte@5": 3695.0
         },
         {
           "id": "IG-025",
@@ -414,7 +414,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.3589542101716347,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3424.0
+          "tokens_contexte@5": 3161.0
         },
         {
           "id": "IG-026",
@@ -422,13 +422,13 @@
           "nb_pertinents": 11,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
+          "precision@5": 0.8,
+          "recall@5": 0.8,
           "recall@10": 0.7,
-          "mrr": 0.5,
-          "ndcg@10": 0.6214990811334173,
+          "mrr": 1.0,
+          "ndcg@10": 0.716485063693381,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2839.0
+          "tokens_contexte@5": 2943.0
         },
         {
           "id": "IG-027",
@@ -436,13 +436,13 @@
           "nb_pertinents": 5,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
+          "precision@5": 0.8,
+          "recall@5": 0.8,
           "recall@10": 0.8,
           "mrr": 1.0,
-          "ndcg@10": 0.8200261225503443,
+          "ndcg@10": 0.830419897363192,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3227.0
+          "tokens_contexte@5": 3728.0
         },
         {
           "id": "IG-028",
@@ -466,9 +466,9 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.6,
-          "mrr": 1.0,
-          "ndcg@10": 0.684383072597662,
+          "recall@10": 0.5,
+          "mrr": 0.5,
+          "ndcg@10": 0.48649183542828267,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2483.0
         },
@@ -496,7 +496,7 @@
           "recall@5": 0.8,
           "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.715550648768261,
+          "ndcg@10": 0.7065836017263629,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3785.0
         },
@@ -508,11 +508,11 @@
           "hit@10": 1.0,
           "precision@5": 0.2,
           "recall@5": 0.2,
-          "recall@10": 0.4,
-          "mrr": 0.3333333333333333,
-          "ndcg@10": 0.3164618153841291,
+          "recall@10": 0.2,
+          "mrr": 0.2,
+          "ndcg@10": 0.15139734109601002,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2578.0
+          "tokens_contexte@5": 1657.0
         },
         {
           "id": "IG-033",
@@ -520,13 +520,13 @@
           "nb_pertinents": 6,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
           "recall@10": 0.5,
           "mrr": 0.25,
-          "ndcg@10": 0.33847876227179224,
+          "ndcg@10": 0.3255846345362898,
           "filtre_molecule@5": 0.6,
-          "tokens_contexte@5": 3184.0
+          "tokens_contexte@5": 3770.0
         },
         {
           "id": "IG-034",
@@ -536,11 +536,11 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.8,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.8701249883466593,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2990.0
+          "tokens_contexte@5": 2960.0
         },
         {
           "id": "IG-035",
@@ -561,12 +561,12 @@
           "type": "info_generale",
           "nb_pertinents": 20,
           "hit@5": 0.0,
-          "hit@10": 0.0,
+          "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.0,
-          "mrr": 0.0,
-          "ndcg@10": 0.0,
+          "recall@10": 0.1,
+          "mrr": 0.125,
+          "ndcg@10": 0.06943122193677727,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 4128.0
         },
@@ -618,13 +618,13 @@
           "nb_pertinents": 15,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.2,
-          "recall@10": 0.1,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
+          "recall@10": 0.2,
           "mrr": 1.0,
-          "ndcg@10": 0.22009176629808017,
+          "ndcg@10": 0.30523488393970116,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4113.0
+          "tokens_contexte@5": 3789.0
         },
         {
           "id": "IG-041",
@@ -637,8 +637,8 @@
           "recall@10": 0.1,
           "mrr": 0.16666666666666666,
           "ndcg@10": 0.07839826897867533,
-          "filtre_molecule@5": 0.4,
-          "tokens_contexte@5": 1931.0
+          "filtre_molecule@5": 0.8,
+          "tokens_contexte@5": 1638.0
         },
         {
           "id": "IG-042",
@@ -646,13 +646,13 @@
           "nb_pertinents": 14,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
           "recall@10": 0.2,
           "mrr": 1.0,
-          "ndcg@10": 0.33013764944712026,
+          "ndcg@10": 0.2863459897524692,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2783.0
+          "tokens_contexte@5": 1827.0
         },
         {
           "id": "IG-043",
@@ -708,7 +708,7 @@
           "mrr": 0.5,
           "ndcg@10": 0.48509692977884844,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2706.0
+          "tokens_contexte@5": 3146.0
         },
         {
           "id": "IG-047",
@@ -757,14 +757,14 @@
           "type": "info_generale",
           "nb_pertinents": 3,
           "hit@5": 0.0,
-          "hit@10": 0.0,
+          "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.0,
-          "mrr": 0.0,
-          "ndcg@10": 0.0,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.1111111111111111,
+          "ndcg@10": 0.14126697285982898,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2080.0
+          "tokens_contexte@5": 1903.0
         },
         {
           "id": "EI-001",
@@ -774,9 +774,9 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.5,
+          "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.5919268187287083,
+          "ndcg@10": 0.6555476069276601,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 4099.0
         },
@@ -805,8 +805,8 @@
           "recall@10": 0.0,
           "mrr": 0.0,
           "ndcg@10": 0.0,
-          "filtre_molecule@5": 0.2,
-          "tokens_contexte@5": 4416.0
+          "filtre_molecule@5": 0.4,
+          "tokens_contexte@5": 4134.0
         },
         {
           "id": "EI-004",
@@ -816,9 +816,9 @@
           "hit@10": 1.0,
           "precision@5": 0.2,
           "recall@5": 0.2,
-          "recall@10": 0.5,
+          "recall@10": 0.625,
           "mrr": 0.2,
-          "ndcg@10": 0.352060376105862,
+          "ndcg@10": 0.4251772145497719,
           "filtre_molecule@5": 0.2,
           "tokens_contexte@5": 3976.0
         },
@@ -834,7 +834,7 @@
           "mrr": 0.0,
           "ndcg@10": 0.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3546.0
+          "tokens_contexte@5": 3539.0
         },
         {
           "id": "EI-006",
@@ -862,7 +862,7 @@
           "mrr": 0.0,
           "ndcg@10": 0.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4465.0
+          "tokens_contexte@5": 4512.0
         },
         {
           "id": "EI-008",
@@ -872,11 +872,11 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.8,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.8643145546088337,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3394.0
+          "tokens_contexte@5": 2991.0
         },
         {
           "id": "EI-009",
@@ -884,13 +884,13 @@
           "nb_pertinents": 69,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.2,
-          "recall@10": 0.4,
-          "mrr": 0.5,
-          "ndcg@10": 0.3471357245055706,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
+          "recall@10": 0.5,
+          "mrr": 1.0,
+          "ndcg@10": 0.5141863642577489,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3905.0
+          "tokens_contexte@5": 2520.0
         },
         {
           "id": "EI-010",
@@ -901,24 +901,24 @@
           "precision@5": 0.4,
           "recall@5": 0.4,
           "recall@10": 0.4,
-          "mrr": 0.25,
-          "ndcg@10": 0.3098064936645125,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.34695119186869644,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3433.0
+          "tokens_contexte@5": 3095.0
         },
         {
           "id": "EI-011",
           "type": "effets_indesirables",
           "nb_pertinents": 35,
-          "hit@5": 0.0,
+          "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
           "recall@10": 0.1,
-          "mrr": 0.16666666666666666,
-          "ndcg@10": 0.07839826897867533,
-          "filtre_molecule@5": 0.0,
-          "tokens_contexte@5": 4105.0
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.11004588314904008,
+          "filtre_molecule@5": 0.2,
+          "tokens_contexte@5": 4006.0
         },
         {
           "id": "EI-012",
@@ -928,9 +928,9 @@
           "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.1,
-          "mrr": 0.125,
-          "ndcg@10": 0.06943122193677727,
+          "recall@10": 0.2,
+          "mrr": 0.16666666666666666,
+          "ndcg@10": 0.1478294909154526,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 1751.0
         },
@@ -938,15 +938,15 @@
           "id": "EI-013",
           "type": "effets_indesirables",
           "nb_pertinents": 4,
-          "hit@5": 0.0,
-          "hit@10": 0.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
-          "recall@10": 0.0,
-          "mrr": 0.0,
-          "ndcg@10": 0.0,
+          "hit@5": 1.0,
+          "hit@10": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.25,
+          "recall@10": 0.25,
+          "mrr": 0.2,
+          "ndcg@10": 0.15101961822780524,
           "filtre_molecule@5": 0.8,
-          "tokens_contexte@5": 4135.0
+          "tokens_contexte@5": 3542.0
         },
         {
           "id": "EI-014",
@@ -972,7 +972,7 @@
           "recall@5": 0.2,
           "recall@10": 0.2,
           "mrr": 0.2,
-          "ndcg@10": 0.15850703974098102,
+          "ndcg@10": 0.15457433957839825,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3890.0
         },
@@ -996,13 +996,13 @@
           "nb_pertinents": 33,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.8,
-          "recall@5": 0.8,
-          "recall@10": 0.4,
+          "precision@5": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.5637884576902256,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3236.0
+          "tokens_contexte@5": 3248.0
         },
         {
           "id": "EI-018",
@@ -1028,7 +1028,7 @@
           "recall@5": 0.4,
           "recall@10": 0.3,
           "mrr": 1.0,
-          "ndcg@10": 0.42257499837058643,
+          "ndcg@10": 0.43231813227099475,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2722.0
         },
@@ -1051,12 +1051,12 @@
           "type": "effets_indesirables",
           "nb_pertinents": 19,
           "hit@5": 0.0,
-          "hit@10": 0.0,
+          "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.0,
-          "mrr": 0.0,
-          "ndcg@10": 0.0,
+          "recall@10": 0.1,
+          "mrr": 0.1,
+          "ndcg@10": 0.06362078819895171,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 1399.0
         },
@@ -1068,9 +1068,9 @@
           "hit@10": 1.0,
           "precision@5": 0.8,
           "recall@5": 0.8,
-          "recall@10": 0.7,
+          "recall@10": 0.8,
           "mrr": 1.0,
-          "ndcg@10": 0.7241528458281337,
+          "ndcg@10": 0.7917063341896681,
           "filtre_molecule@5": 0.8,
           "tokens_contexte@5": 3954.0
         },
@@ -1080,27 +1080,27 @@
           "nb_pertinents": 23,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.8,
-          "recall@5": 0.8,
-          "recall@10": 0.6,
+          "precision@5": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 0.7,
           "mrr": 1.0,
-          "ndcg@10": 0.715550648768261,
-          "filtre_molecule@5": 0.8,
-          "tokens_contexte@5": 3714.0
+          "ndcg@10": 0.7846170207230129,
+          "filtre_molecule@5": 1.0,
+          "tokens_contexte@5": 4227.0
         },
         {
           "id": "EI-024",
           "type": "effets_indesirables",
           "nb_pertinents": 45,
           "hit@5": 0.0,
-          "hit@10": 1.0,
+          "hit@10": 0.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.1,
-          "mrr": 0.1,
-          "ndcg@10": 0.06362078819895171,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3936.0
+          "tokens_contexte@5": 4604.0
         },
         {
           "id": "EI-025",
@@ -1114,7 +1114,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.3589542101716347,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3846.0
+          "tokens_contexte@5": 3456.0
         },
         {
           "id": "EI-026",
@@ -1124,9 +1124,9 @@
           "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.3,
-          "mrr": 0.125,
-          "ndcg@10": 0.199306233590118,
+          "recall@10": 0.4,
+          "mrr": 0.14285714285714285,
+          "ndcg@10": 0.2726701556894781,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 4743.0
         },
@@ -1152,9 +1152,9 @@
           "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.1,
+          "recall@10": 0.2,
           "mrr": 0.16666666666666666,
-          "ndcg@10": 0.07839826897867533,
+          "ndcg@10": 0.15176219107803537,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 1884.0
         },
@@ -1162,15 +1162,15 @@
           "id": "EI-029",
           "type": "effets_indesirables",
           "nb_pertinents": 38,
-          "hit@5": 1.0,
+          "hit@5": 0.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.2,
+          "precision@5": 0.0,
+          "recall@5": 0.0,
           "recall@10": 0.3,
-          "mrr": 0.25,
-          "ndcg@10": 0.2426178552850034,
+          "mrr": 0.16666666666666666,
+          "ndcg@10": 0.21408371436984167,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4426.0
+          "tokens_contexte@5": 4523.0
         },
         {
           "id": "EI-030",
@@ -1180,11 +1180,11 @@
           "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.2,
-          "mrr": 0.125,
-          "ndcg@10": 0.13305201013572898,
+          "recall@10": 0.1,
+          "mrr": 0.1111111111111111,
+          "ndcg@10": 0.06625422345438903,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3968.0
+          "tokens_contexte@5": 4156.0
         },
         {
           "id": "EI-031",
@@ -1212,7 +1212,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.800693766409882,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4286.0
+          "tokens_contexte@5": 3714.0
         },
         {
           "id": "EI-033",
@@ -1224,9 +1224,9 @@
           "recall@5": 0.6,
           "recall@10": 0.375,
           "mrr": 1.0,
-          "ndcg@10": 0.4772656487866461,
-          "filtre_molecule@5": 0.8,
-          "tokens_contexte@5": 4419.0
+          "ndcg@10": 0.48835054676924156,
+          "filtre_molecule@5": 0.6,
+          "tokens_contexte@5": 3503.0
         },
         {
           "id": "EI-034",
@@ -1238,9 +1238,9 @@
           "recall@5": 0.4,
           "recall@10": 0.2,
           "mrr": 1.0,
-          "ndcg@10": 0.33013764944712026,
-          "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4199.0
+          "ndcg@10": 0.30523488393970116,
+          "filtre_molecule@5": 0.6,
+          "tokens_contexte@5": 4284.0
         },
         {
           "id": "EI-035",
@@ -1274,15 +1274,15 @@
           "id": "EI-037",
           "type": "effets_indesirables",
           "nb_pertinents": 28,
-          "hit@5": 0.0,
+          "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
           "recall@10": 0.3,
-          "mrr": 0.16666666666666666,
-          "ndcg@10": 0.20827328063201608,
+          "mrr": 0.5,
+          "ndcg@10": 0.28762634971412726,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3787.0
+          "tokens_contexte@5": 3324.0
         },
         {
           "id": "EI-038",
@@ -1304,13 +1304,13 @@
           "nb_pertinents": 6,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
-          "recall@10": 0.5,
+          "precision@5": 0.6,
+          "recall@5": 0.6,
+          "recall@10": 0.6666666666666666,
           "mrr": 1.0,
-          "ndcg@10": 0.540715333933695,
+          "ndcg@10": 0.7456919575934261,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4054.0
+          "tokens_contexte@5": 4005.0
         },
         {
           "id": "EI-040",
@@ -1345,14 +1345,14 @@
           "type": "effets_indesirables",
           "nb_pertinents": 2,
           "hit@5": 0.0,
-          "hit@10": 0.0,
+          "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.0,
-          "mrr": 0.0,
-          "ndcg@10": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666,
+          "ndcg@10": 0.40298313359773236,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3498.0
+          "tokens_contexte@5": 3741.0
         },
         {
           "id": "EI-043",
@@ -1390,11 +1390,11 @@
           "hit@10": 1.0,
           "precision@5": 0.2,
           "recall@5": 0.2,
-          "recall@10": 0.2,
-          "mrr": 0.2,
-          "ndcg@10": 0.15457433957839825,
+          "recall@10": 0.3,
+          "mrr": 0.25,
+          "ndcg@10": 0.23047380976071707,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3554.0
+          "tokens_contexte@5": 3549.0
         },
         {
           "id": "EI-046",
@@ -1407,8 +1407,8 @@
           "recall@10": 0.0,
           "mrr": 0.0,
           "ndcg@10": 0.0,
-          "filtre_molecule@5": 0.4,
-          "tokens_contexte@5": 4035.0
+          "filtre_molecule@5": 0.2,
+          "tokens_contexte@5": 4008.0
         },
         {
           "id": "EI-047",
@@ -1435,22 +1435,22 @@
           "recall@10": 0.0,
           "mrr": 0.0,
           "ndcg@10": 0.0,
-          "filtre_molecule@5": 0.8,
-          "tokens_contexte@5": 4442.0
+          "filtre_molecule@5": 0.4,
+          "tokens_contexte@5": 4320.0
         },
         {
           "id": "EI-049",
           "type": "effets_indesirables",
           "nb_pertinents": 6,
-          "hit@5": 0.0,
+          "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
-          "recall@10": 0.16666666666666666,
-          "mrr": 0.16666666666666666,
-          "ndcg@10": 0.10778915452451093,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
+          "recall@10": 0.3333333333333333,
+          "mrr": 0.25,
+          "ndcg@10": 0.22578419899983795,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3276.0
+          "tokens_contexte@5": 3204.0
         },
         {
           "id": "EI-050",
@@ -1507,7 +1507,7 @@
           "tokens_contexte@5": 3087.02
         }
       },
-      "secondes_par_question": 0.034433294999998906,
+      "secondes_par_question": 0.04421421299999565,
       "details": [
         {
           "id": "IG-001",
@@ -2912,50 +2912,49 @@
       ],
       "index": {
         "nb_passages": 13589,
-        "passages_encodes": 8439,
-        "encodage_s": 405.4,
-        "passages_par_s": 20.8,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 1024,
         "taille_mo": 53.1
       }
     },
     "section · bge-m3 · hybride": {
       "moyennes": {
-        "hit@5": 0.85,
-        "hit@10": 0.93,
-        "precision@5": 0.5540000000000002,
-        "recall@5": 0.5570000000000002,
-        "recall@10": 0.4907380952380953,
-        "mrr": 0.7464642857142857,
-        "ndcg@10": 0.5288135793829271,
+        "hit@5": 0.87,
+        "hit@10": 0.94,
+        "precision@5": 0.5660000000000001,
+        "recall@5": 0.5733333333333334,
+        "recall@10": 0.511154761904762,
+        "mrr": 0.7656190476190474,
+        "ndcg@10": 0.5475490367693339,
         "filtre_molecule@5": 0.948,
-        "tokens_contexte@5": 3308.85
+        "tokens_contexte@5": 3285.71
       },
       "par_type": {
         "effets_indesirables": {
           "hit@5": 0.78,
           "hit@10": 0.92,
-          "precision@5": 0.4679999999999998,
-          "recall@5": 0.47399999999999987,
-          "recall@10": 0.44422222222222224,
-          "mrr": 0.6547619047619047,
-          "ndcg@10": 0.46333699958924507,
+          "precision@5": 0.47999999999999987,
+          "recall@5": 0.4919999999999999,
+          "recall@10": 0.4720555555555556,
+          "mrr": 0.6595714285714286,
+          "ndcg@10": 0.4858884530952029,
           "filtre_molecule@5": 0.9279999999999999,
-          "tokens_contexte@5": 3619.06
+          "tokens_contexte@5": 3630.48
         },
         "info_generale": {
-          "hit@5": 0.92,
-          "hit@10": 0.94,
-          "precision@5": 0.6400000000000002,
-          "recall@5": 0.6400000000000002,
-          "recall@10": 0.5372539682539682,
-          "mrr": 0.8381666666666667,
-          "ndcg@10": 0.5942901591766085,
+          "hit@5": 0.96,
+          "hit@10": 0.96,
+          "precision@5": 0.6520000000000001,
+          "recall@5": 0.6546666666666668,
+          "recall@10": 0.5502539682539683,
+          "mrr": 0.8716666666666666,
+          "ndcg@10": 0.6092096204434647,
           "filtre_molecule@5": 0.9680000000000001,
-          "tokens_contexte@5": 2998.64
+          "tokens_contexte@5": 2940.94
         }
       },
-      "secondes_par_question": 0.0685650749999968,
+      "secondes_par_question": 0.06472948999999062,
       "details": [
         {
           "id": "IG-001",
@@ -2969,7 +2968,7 @@
           "mrr": 1.0,
           "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3323.0
+          "tokens_contexte@5": 2551.0
         },
         {
           "id": "IG-002",
@@ -3011,7 +3010,7 @@
           "mrr": 1.0,
           "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3438.0
+          "tokens_contexte@5": 3103.0
         },
         {
           "id": "IG-005",
@@ -3021,11 +3020,11 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.9,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.9363792118010483,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 1732.0
+          "tokens_contexte@5": 1753.0
         },
         {
           "id": "IG-006",
@@ -3081,7 +3080,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.6594803070902429,
           "filtre_molecule@5": 0.6,
-          "tokens_contexte@5": 3986.0
+          "tokens_contexte@5": 3994.0
         },
         {
           "id": "IG-010",
@@ -3101,15 +3100,15 @@
           "id": "IG-011",
           "type": "info_generale",
           "nb_pertinents": 100,
-          "hit@5": 0.0,
-          "hit@10": 0.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
-          "recall@10": 0.0,
-          "mrr": 0.0,
-          "ndcg@10": 0.0,
+          "hit@5": 1.0,
+          "hit@10": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
+          "recall@10": 0.2,
+          "mrr": 1.0,
+          "ndcg@10": 0.28371255449703187,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3816.0
+          "tokens_contexte@5": 2946.0
         },
         {
           "id": "IG-012",
@@ -3119,9 +3118,9 @@
           "hit@10": 1.0,
           "precision@5": 0.2,
           "recall@5": 0.2,
-          "recall@10": 0.2,
+          "recall@10": 0.1,
           "mrr": 0.25,
-          "ndcg@10": 0.16421958630632802,
+          "ndcg@10": 0.09478836436955078,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3519.0
         },
@@ -3151,7 +3150,7 @@
           "mrr": 1.0,
           "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2499.0
+          "tokens_contexte@5": 2472.0
         },
         {
           "id": "IG-015",
@@ -3161,9 +3160,9 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.6,
+          "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.684383072597662,
+          "ndcg@10": 0.6207622843987103,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2464.0
         },
@@ -3203,9 +3202,9 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.7,
+          "recall@10": 0.8,
           "mrr": 1.0,
-          "ndcg@10": 0.7909506325094737,
+          "ndcg@10": 0.857980942822373,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2319.0
         },
@@ -3247,7 +3246,7 @@
           "recall@5": 0.4,
           "recall@10": 0.3,
           "mrr": 0.5,
-          "ndcg@10": 0.28762634971412726,
+          "ndcg@10": 0.32730659600126993,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2709.0
         },
@@ -3291,7 +3290,7 @@
           "mrr": 0.0,
           "ndcg@10": 0.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4704.0
+          "tokens_contexte@5": 4803.0
         },
         {
           "id": "IG-025",
@@ -3315,9 +3314,9 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.6,
+          "recall@10": 0.7,
           "mrr": 1.0,
-          "ndcg@10": 0.6601585067762746,
+          "ndcg@10": 0.6879509227782195,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3078.0
         },
@@ -3355,13 +3354,13 @@
           "nb_pertinents": 19,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.8,
-          "recall@5": 0.8,
+          "precision@5": 0.6,
+          "recall@5": 0.6,
           "recall@10": 0.4,
           "mrr": 1.0,
-          "ndcg@10": 0.5637884576902256,
+          "ndcg@10": 0.5473983622993502,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3742.0
+          "tokens_contexte@5": 3600.0
         },
         {
           "id": "IG-030",
@@ -3387,9 +3386,9 @@
           "recall@5": 0.8,
           "recall@10": 0.4,
           "mrr": 1.0,
-          "ndcg@10": 0.5637884576902256,
+          "ndcg@10": 0.5541432109622958,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3785.0
+          "tokens_contexte@5": 3822.0
         },
         {
           "id": "IG-032",
@@ -3397,13 +3396,13 @@
           "nb_pertinents": 35,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
-          "recall@10": 0.5,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
+          "recall@10": 0.4,
           "mrr": 1.0,
-          "ndcg@10": 0.5965377185773229,
+          "ndcg@10": 0.5009732673492616,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3025.0
+          "tokens_contexte@5": 2965.0
         },
         {
           "id": "IG-033",
@@ -3425,13 +3424,13 @@
           "nb_pertinents": 17,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
+          "precision@5": 0.8,
+          "recall@5": 0.8,
           "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.6331992944486872,
+          "ndcg@10": 0.6399441431116327,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3510.0
+          "tokens_contexte@5": 3137.0
         },
         {
           "id": "IG-035",
@@ -3456,8 +3455,8 @@
           "precision@5": 0.2,
           "recall@5": 0.2,
           "recall@10": 0.3,
-          "mrr": 0.2,
-          "ndcg@10": 0.21501812929496175,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.24573132854020638,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3643.0
         },
@@ -3509,13 +3508,13 @@
           "nb_pertinents": 15,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.2,
-          "recall@10": 0.1,
-          "mrr": 0.5,
-          "ndcg@10": 0.13886244387355454,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
+          "recall@10": 0.3,
+          "mrr": 1.0,
+          "ndcg@10": 0.42520843362602373,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3105.0
+          "tokens_contexte@5": 3165.0
         },
         {
           "id": "IG-041",
@@ -3526,8 +3525,8 @@
           "precision@5": 0.2,
           "recall@5": 0.2,
           "recall@10": 0.1,
-          "mrr": 0.3333333333333333,
-          "ndcg@10": 0.11004588314904008,
+          "mrr": 0.25,
+          "ndcg@10": 0.09478836436955078,
           "filtre_molecule@5": 0.6,
           "tokens_contexte@5": 2772.0
         },
@@ -3539,11 +3538,11 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.4,
+          "recall@10": 0.3,
           "mrr": 1.0,
-          "ndcg@10": 0.5271064966405455,
+          "ndcg@10": 0.4537425745411855,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 1779.0
+          "tokens_contexte@5": 1613.0
         },
         {
           "id": "IG-043",
@@ -3553,11 +3552,11 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.9,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.9363792118010483,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4917.0
+          "tokens_contexte@5": 4462.0
         },
         {
           "id": "IG-044",
@@ -3571,7 +3570,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.6020521034564038,
           "filtre_molecule@5": 0.6,
-          "tokens_contexte@5": 1012.0
+          "tokens_contexte@5": 1015.0
         },
         {
           "id": "IG-045",
@@ -3593,13 +3592,13 @@
           "nb_pertinents": 8,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
-          "recall@10": 0.25,
+          "precision@5": 0.6,
+          "recall@5": 0.6,
+          "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.41253177989255346,
+          "ndcg@10": 0.5784505554216093,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3125.0
+          "tokens_contexte@5": 3101.0
         },
         {
           "id": "IG-047",
@@ -3647,15 +3646,15 @@
           "id": "IG-050",
           "type": "info_generale",
           "nb_pertinents": 3,
-          "hit@5": 0.0,
+          "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
           "recall@10": 0.3333333333333333,
-          "mrr": 0.125,
-          "ndcg@10": 0.1480409554829326,
+          "mrr": 0.25,
+          "ndcg@10": 0.20210734650054757,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2539.0
+          "tokens_contexte@5": 2650.0
         },
         {
           "id": "EI-001",
@@ -3693,11 +3692,11 @@
           "hit@10": 1.0,
           "precision@5": 0.4,
           "recall@5": 0.4,
-          "recall@10": 0.3,
+          "recall@10": 0.4,
           "mrr": 0.3333333333333333,
-          "ndcg@10": 0.2685529228900211,
-          "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4191.0
+          "ndcg@10": 0.3468533046962179,
+          "filtre_molecule@5": 0.8,
+          "tokens_contexte@5": 3994.0
         },
         {
           "id": "EI-004",
@@ -3725,7 +3724,7 @@
           "mrr": 0.0,
           "ndcg@10": 0.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3546.0
+          "tokens_contexte@5": 2916.0
         },
         {
           "id": "EI-006",
@@ -3736,10 +3735,10 @@
           "precision@5": 0.2,
           "recall@5": 0.5,
           "recall@10": 0.5,
-          "mrr": 0.5,
-          "ndcg@10": 0.38685280723454163,
-          "filtre_molecule@5": 0.2,
-          "tokens_contexte@5": 3006.0
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
+          "filtre_molecule@5": 0.4,
+          "tokens_contexte@5": 3306.0
         },
         {
           "id": "EI-007",
@@ -3763,9 +3762,9 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.6,
+          "recall@10": 0.8,
           "mrr": 1.0,
-          "ndcg@10": 0.727329844310522,
+          "ndcg@10": 0.8701249883466593,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3352.0
         },
@@ -3792,10 +3791,10 @@
           "precision@5": 0.4,
           "recall@5": 0.4,
           "recall@10": 0.4,
-          "mrr": 0.5,
-          "ndcg@10": 0.36352581989644606,
+          "mrr": 1.0,
+          "ndcg@10": 0.46001266110046096,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2841.0
+          "tokens_contexte@5": 2939.0
         },
         {
           "id": "EI-011",
@@ -3817,13 +3816,13 @@
           "nb_pertinents": 17,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.8,
-          "recall@5": 0.8,
+          "precision@5": 1.0,
+          "recall@5": 1.0,
           "recall@10": 0.8,
           "mrr": 1.0,
-          "ndcg@10": 0.8364586133797037,
+          "ndcg@10": 0.8553475075669357,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3526.0
+          "tokens_contexte@5": 3835.0
         },
         {
           "id": "EI-013",
@@ -3861,9 +3860,9 @@
           "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.2,
+          "recall@10": 0.3,
           "mrr": 0.14285714285714285,
-          "ndcg@10": 0.13961814555374907,
+          "ndcg@10": 0.2032389337527008,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 4302.0
         },
@@ -3877,7 +3876,7 @@
           "recall@5": 0.0,
           "recall@10": 0.4,
           "mrr": 0.16666666666666666,
-          "ndcg@10": 0.27770450256879337,
+          "ndcg@10": 0.2874476364692017,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2319.0
         },
@@ -3889,11 +3888,11 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.9,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.9266360779006401,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3380.0
+          "tokens_contexte@5": 2980.0
         },
         {
           "id": "EI-018",
@@ -3904,8 +3903,8 @@
           "precision@5": 0.4,
           "recall@5": 0.4,
           "recall@10": 0.3,
-          "mrr": 1.0,
-          "ndcg@10": 0.388244052766991,
+          "mrr": 0.5,
+          "ndcg@10": 0.31204907722178066,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3876.0
         },
@@ -3915,13 +3914,13 @@
           "nb_pertinents": 12,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
-          "recall@10": 0.4,
+          "precision@5": 0.8,
+          "recall@5": 0.8,
+          "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.5423640154200349,
+          "ndcg@10": 0.6371523797895856,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3774.0
+          "tokens_contexte@5": 3832.0
         },
         {
           "id": "EI-020",
@@ -3943,13 +3942,13 @@
           "nb_pertinents": 19,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.2,
-          "recall@10": 0.2,
-          "mrr": 0.5,
-          "ndcg@10": 0.21222636597291458,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
+          "recall@10": 0.4,
+          "mrr": 1.0,
+          "ndcg@10": 0.4569970750177365,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2257.0
+          "tokens_contexte@5": 2207.0
         },
         {
           "id": "EI-022",
@@ -3983,15 +3982,15 @@
           "id": "EI-024",
           "type": "effets_indesirables",
           "nb_pertinents": 45,
-          "hit@5": 1.0,
+          "hit@5": 0.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.2,
-          "recall@10": 0.3,
-          "mrr": 0.2,
-          "ndcg@10": 0.22082856303278728,
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.2,
+          "mrr": 0.16666666666666666,
+          "ndcg@10": 0.15176219107803537,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4168.0
+          "tokens_contexte@5": 3973.0
         },
         {
           "id": "EI-025",
@@ -4003,7 +4002,7 @@
           "recall@5": 0.6,
           "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.677273373952691,
+          "ndcg@10": 0.6691255538181726,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2871.0
         },
@@ -4017,7 +4016,7 @@
           "recall@5": 0.6,
           "recall@10": 0.5,
           "mrr": 0.5,
-          "ndcg@10": 0.4710361549625273,
+          "ndcg@10": 0.46392645631755636,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 4450.0
         },
@@ -4029,9 +4028,9 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.375,
+          "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.5390031312763821,
+          "ndcg@10": 0.6151464719937656,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3813.0
         },
@@ -4043,9 +4042,9 @@
           "hit@10": 1.0,
           "precision@5": 0.2,
           "recall@5": 0.2,
-          "recall@10": 0.2,
-          "mrr": 0.3333333333333333,
-          "ndcg@10": 0.17947710508581735,
+          "recall@10": 0.4,
+          "mrr": 0.25,
+          "ndcg@10": 0.30306164500156685,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2152.0
         },
@@ -4058,8 +4057,8 @@
           "precision@5": 0.4,
           "recall@5": 0.4,
           "recall@10": 0.5,
-          "mrr": 0.5,
-          "ndcg@10": 0.4330549290057019,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.4163824138054737,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3940.0
         },
@@ -4089,7 +4088,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.22009176629808017,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3927.0
+          "tokens_contexte@5": 4330.0
         },
         {
           "id": "EI-032",
@@ -4101,9 +4100,9 @@
           "recall@5": 1.0,
           "recall@10": 0.8,
           "mrr": 1.0,
-          "ndcg@10": 0.8643145546088337,
+          "ndcg@10": 0.8701249883466593,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4286.0
+          "tokens_contexte@5": 3714.0
         },
         {
           "id": "EI-033",
@@ -4159,7 +4158,7 @@
           "mrr": 0.3333333333333333,
           "ndcg@10": 0.33480714634441017,
           "filtre_molecule@5": 0.4,
-          "tokens_contexte@5": 2221.0
+          "tokens_contexte@5": 2474.0
         },
         {
           "id": "EI-037",
@@ -4173,7 +4172,7 @@
           "mrr": 1.0,
           "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2419.0
+          "tokens_contexte@5": 3565.0
         },
         {
           "id": "EI-038",
@@ -4195,13 +4194,13 @@
           "nb_pertinents": 6,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
-          "recall@10": 0.5,
+          "precision@5": 0.8,
+          "recall@5": 0.8,
+          "recall@10": 0.6666666666666666,
           "mrr": 1.0,
-          "ndcg@10": 0.644824486427155,
+          "ndcg@10": 0.7751482523375255,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4151.0
+          "tokens_contexte@5": 4253.0
         },
         {
           "id": "EI-040",
@@ -4235,15 +4234,15 @@
           "id": "EI-042",
           "type": "effets_indesirables",
           "nb_pertinents": 2,
-          "hit@5": 0.0,
+          "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
           "recall@10": 0.5,
-          "mrr": 0.14285714285714285,
-          "ndcg@10": 0.20438239758848611,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4154.0
+          "tokens_contexte@5": 4166.0
         },
         {
           "id": "EI-043",
@@ -4255,7 +4254,7 @@
           "recall@5": 0.8,
           "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.7059054020403313,
+          "ndcg@10": 0.7019727018777485,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 4096.0
         },
@@ -4269,7 +4268,7 @@
           "recall@5": 0.0,
           "recall@10": 0.3,
           "mrr": 0.14285714285714285,
-          "ndcg@10": 0.20904936749052638,
+          "ndcg@10": 0.2032389337527008,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2628.0
         },
@@ -4281,9 +4280,9 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.4,
+          "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.5271064966405455,
+          "ndcg@10": 0.6678262889110271,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 4392.0
         },
@@ -4299,7 +4298,7 @@
           "mrr": 0.14285714285714285,
           "ndcg@10": 0.13961814555374907,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2288.0
+          "tokens_contexte@5": 2155.0
         },
         {
           "id": "EI-047",
@@ -4349,20 +4348,19 @@
           "nb_pertinents": 11,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
           "recall@10": 0.2,
           "mrr": 0.3333333333333333,
-          "ndcg@10": 0.19518900079066107,
+          "ndcg@10": 0.1884441521277154,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3581.0
+          "tokens_contexte@5": 3648.0
         }
       ],
       "index": {
         "nb_passages": 13589,
-        "passages_encodes": 8439,
-        "encodage_s": 405.4,
-        "passages_par_s": 20.8,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 1024,
         "taille_mo": 53.1
       }
@@ -4403,7 +4401,7 @@
           "tokens_contexte@5": 2611.44
         }
       },
-      "secondes_par_question": 0.02078286100000696,
+      "secondes_par_question": 0.04308927500000209,
       "details": [
         {
           "id": "IG-001",
@@ -5808,50 +5806,49 @@
       ],
       "index": {
         "nb_passages": 13589,
-        "passages_encodes": 13589,
-        "encodage_s": 131.3,
-        "passages_par_s": 103.5,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 768,
         "taille_mo": 39.8
       }
     },
     "section · e5-base · hybride": {
       "moyennes": {
-        "hit@5": 0.84,
-        "hit@10": 0.93,
-        "precision@5": 0.5240000000000005,
-        "recall@5": 0.5285000000000004,
-        "recall@10": 0.47098809523809526,
-        "mrr": 0.7219404761904765,
-        "ndcg@10": 0.5018461008805206,
+        "hit@5": 0.86,
+        "hit@10": 0.94,
+        "precision@5": 0.5360000000000003,
+        "recall@5": 0.5453333333333336,
+        "recall@10": 0.500404761904762,
+        "mrr": 0.7302976190476191,
+        "ndcg@10": 0.522585147930709,
         "filtre_molecule@5": 0.9540000000000001,
-        "tokens_contexte@5": 3099.97
+        "tokens_contexte@5": 3024.41
       },
       "par_type": {
         "effets_indesirables": {
           "hit@5": 0.78,
           "hit@10": 0.92,
-          "precision@5": 0.41599999999999987,
-          "recall@5": 0.4249999999999999,
-          "recall@10": 0.4317222222222221,
-          "mrr": 0.602047619047619,
-          "ndcg@10": 0.4300668973836836,
+          "precision@5": 0.4319999999999999,
+          "recall@5": 0.4479999999999999,
+          "recall@10": 0.4805555555555555,
+          "mrr": 0.6179285714285714,
+          "ndcg@10": 0.4651481337710961,
           "filtre_molecule@5": 0.924,
-          "tokens_contexte@5": 3440.8
+          "tokens_contexte@5": 3372.16
         },
         "info_generale": {
-          "hit@5": 0.9,
-          "hit@10": 0.94,
-          "precision@5": 0.6320000000000001,
-          "recall@5": 0.6320000000000001,
-          "recall@10": 0.5102539682539683,
-          "mrr": 0.8418333333333333,
-          "ndcg@10": 0.5736253043773577,
+          "hit@5": 0.94,
+          "hit@10": 0.96,
+          "precision@5": 0.64,
+          "recall@5": 0.6426666666666666,
+          "recall@10": 0.5202539682539682,
+          "mrr": 0.8426666666666668,
+          "ndcg@10": 0.5800221620903222,
           "filtre_molecule@5": 0.9840000000000001,
-          "tokens_contexte@5": 2759.14
+          "tokens_contexte@5": 2676.66
         }
       },
-      "secondes_par_question": 0.0514776990000064,
+      "secondes_par_question": 0.07385347700001148,
       "details": [
         {
           "id": "IG-001",
@@ -5859,13 +5856,13 @@
           "nb_pertinents": 95,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
-          "recall@10": 0.8,
+          "precision@5": 0.8,
+          "recall@5": 0.8,
+          "recall@10": 0.7,
           "mrr": 1.0,
-          "ndcg@10": 0.7663491917568946,
+          "ndcg@10": 0.7183424120903081,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 1928.0
+          "tokens_contexte@5": 2150.0
         },
         {
           "id": "IG-002",
@@ -5877,7 +5874,7 @@
           "recall@5": 0.4,
           "recall@10": 0.4,
           "mrr": 1.0,
-          "ndcg@10": 0.5009732673492616,
+          "ndcg@10": 0.5036067026046991,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 1653.0
         },
@@ -5893,7 +5890,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.7909506325094737,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3297.0
+          "tokens_contexte@5": 3444.0
         },
         {
           "id": "IG-004",
@@ -5917,11 +5914,11 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.5,
+          "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.5957616317188126,
+          "ndcg@10": 0.67175898907361,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 1181.0
+          "tokens_contexte@5": 971.0
         },
         {
           "id": "IG-006",
@@ -5943,13 +5940,13 @@
           "nb_pertinents": 29,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
-          "recall@10": 0.4,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
+          "recall@10": 0.5,
           "mrr": 0.5,
-          "ndcg@10": 0.35705757165090446,
+          "ndcg@10": 0.4115325995630326,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 1959.0
+          "tokens_contexte@5": 1173.0
         },
         {
           "id": "IG-008",
@@ -5973,9 +5970,9 @@
           "hit@10": 1.0,
           "precision@5": 0.8,
           "recall@5": 0.8,
-          "recall@10": 0.7,
+          "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.7721596254947203,
+          "ndcg@10": 0.7059054020403313,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2946.0
         },
@@ -5997,15 +5994,15 @@
           "id": "IG-011",
           "type": "info_generale",
           "nb_pertinents": 100,
-          "hit@5": 0.0,
-          "hit@10": 0.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
-          "recall@10": 0.0,
-          "mrr": 0.0,
-          "ndcg@10": 0.0,
+          "hit@5": 1.0,
+          "hit@10": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
+          "recall@10": 0.1,
+          "mrr": 0.5,
+          "ndcg@10": 0.13886244387355454,
           "filtre_molecule@5": 0.8,
-          "tokens_contexte@5": 2713.0
+          "tokens_contexte@5": 2209.0
         },
         {
           "id": "IG-012",
@@ -6013,13 +6010,13 @@
           "nb_pertinents": 44,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
           "recall@10": 0.3,
           "mrr": 1.0,
-          "ndcg@10": 0.4690000933206748,
+          "ndcg@10": 0.42520843362602373,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3644.0
+          "tokens_contexte@5": 3379.0
         },
         {
           "id": "IG-013",
@@ -6031,7 +6028,7 @@
           "recall@5": 1.0,
           "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.727329844310522,
+          "ndcg@10": 0.7183627972686238,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2459.0
         },
@@ -6047,7 +6044,7 @@
           "mrr": 1.0,
           "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2272.0
+          "tokens_contexte@5": 2148.0
         },
         {
           "id": "IG-015",
@@ -6073,7 +6070,7 @@
           "recall@5": 0.6,
           "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.6086182388744239,
+          "ndcg@10": 0.6117952373568122,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3624.0
         },
@@ -6103,7 +6100,7 @@
           "mrr": 1.0,
           "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2895.0
+          "tokens_contexte@5": 2836.0
         },
         {
           "id": "IG-019",
@@ -6115,7 +6112,7 @@
           "recall@5": 0.6,
           "recall@10": 0.4,
           "mrr": 1.0,
-          "ndcg@10": 0.5384313152574521,
+          "ndcg@10": 0.5423640154200349,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 1619.0
         },
@@ -6127,9 +6124,9 @@
           "hit@10": 1.0,
           "precision@5": 0.8,
           "recall@5": 0.8,
-          "recall@10": 0.8,
+          "recall@10": 0.7,
           "mrr": 1.0,
-          "ndcg@10": 0.8364586133797037,
+          "ndcg@10": 0.7702043899253147,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 4028.0
         },
@@ -6139,13 +6136,13 @@
           "nb_pertinents": 11,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
-          "recall@10": 0.3,
+          "precision@5": 0.6,
+          "recall@5": 0.6,
+          "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.43231813227099475,
+          "ndcg@10": 0.6020521034564038,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3016.0
+          "tokens_contexte@5": 2776.0
         },
         {
           "id": "IG-022",
@@ -6201,7 +6198,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.3589542101716347,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3978.0
+          "tokens_contexte@5": 4225.0
         },
         {
           "id": "IG-026",
@@ -6213,7 +6210,7 @@
           "recall@5": 0.8,
           "recall@10": 0.6,
           "mrr": 1.0,
-          "ndcg@10": 0.696162268139923,
+          "ndcg@10": 0.6911279212606076,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3172.0
         },
@@ -6251,13 +6248,13 @@
           "nb_pertinents": 19,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
           "recall@10": 0.3,
-          "mrr": 1.0,
-          "ndcg@10": 0.424926013816671,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.2735872697693364,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2552.0
+          "tokens_contexte@5": 1885.0
         },
         {
           "id": "IG-030",
@@ -6293,13 +6290,13 @@
           "nb_pertinents": 35,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
-          "recall@10": 0.4,
-          "mrr": 1.0,
-          "ndcg@10": 0.5009732673492616,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
+          "recall@10": 0.2,
+          "mrr": 0.5,
+          "ndcg@10": 0.20248323207250624,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3091.0
+          "tokens_contexte@5": 2535.0
         },
         {
           "id": "IG-033",
@@ -6307,13 +6304,13 @@
           "nb_pertinents": 6,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
+          "precision@5": 0.2,
+          "recall@5": 0.2,
           "recall@10": 0.5,
           "mrr": 0.3333333333333333,
-          "ndcg@10": 0.3761529544118812,
+          "ndcg@10": 0.35995783244018875,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2472.0
+          "tokens_contexte@5": 3116.0
         },
         {
           "id": "IG-034",
@@ -6323,9 +6320,9 @@
           "hit@10": 1.0,
           "precision@5": 0.8,
           "recall@5": 0.8,
-          "recall@10": 0.6,
+          "recall@10": 0.7,
           "mrr": 1.0,
-          "ndcg@10": 0.715550648768261,
+          "ndcg@10": 0.7791714369672127,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3217.0
         },
@@ -6352,8 +6349,8 @@
           "precision@5": 0.2,
           "recall@5": 0.2,
           "recall@10": 0.2,
-          "mrr": 0.2,
-          "ndcg@10": 0.1487639058405727,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.17947710508581735,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3683.0
         },
@@ -6405,13 +6402,13 @@
           "nb_pertinents": 15,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.2,
-          "recall@10": 0.2,
-          "mrr": 0.5,
-          "ndcg@10": 0.20248323207250624,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
+          "recall@10": 0.3,
+          "mrr": 1.0,
+          "ndcg@10": 0.40853591842579556,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2902.0
+          "tokens_contexte@5": 2962.0
         },
         {
           "id": "IG-041",
@@ -6433,13 +6430,13 @@
           "nb_pertinents": 14,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
           "recall@10": 0.3,
           "mrr": 1.0,
-          "ndcg@10": 0.4537425745411855,
+          "ndcg@10": 0.43231813227099475,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 1508.0
+          "tokens_contexte@5": 1196.0
         },
         {
           "id": "IG-043",
@@ -6447,13 +6444,13 @@
           "nb_pertinents": 127,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
-          "recall@10": 0.7,
+          "precision@5": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.750637296052051,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4409.0
+          "tokens_contexte@5": 3405.0
         },
         {
           "id": "IG-044",
@@ -6489,13 +6486,13 @@
           "nb_pertinents": 8,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
+          "precision@5": 0.8,
+          "recall@5": 0.8,
           "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.6233173655322678,
+          "ndcg@10": 0.6368547259115425,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2947.0
+          "tokens_contexte@5": 2923.0
         },
         {
           "id": "IG-047",
@@ -6543,15 +6540,15 @@
           "id": "IG-050",
           "type": "info_generale",
           "nb_pertinents": 3,
-          "hit@5": 0.0,
+          "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
           "recall@10": 0.3333333333333333,
-          "mrr": 0.125,
-          "ndcg@10": 0.1480409554829326,
+          "mrr": 0.2,
+          "ndcg@10": 0.18154179253735267,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3130.0
+          "tokens_contexte@5": 2437.0
         },
         {
           "id": "EI-001",
@@ -6565,7 +6562,7 @@
           "mrr": 1.0,
           "ndcg@10": 0.933745776545611,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3171.0
+          "tokens_contexte@5": 2580.0
         },
         {
           "id": "EI-002",
@@ -6591,7 +6588,7 @@
           "recall@5": 0.2,
           "recall@10": 0.3,
           "mrr": 0.3333333333333333,
-          "ndcg@10": 0.23992089480238082,
+          "ndcg@10": 0.24309789328476902,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3837.0
         },
@@ -6603,11 +6600,11 @@
           "hit@10": 1.0,
           "precision@5": 0.4,
           "recall@5": 0.4,
-          "recall@10": 0.625,
+          "recall@10": 0.75,
           "mrr": 1.0,
-          "ndcg@10": 0.6079170833176124,
+          "ndcg@10": 0.6699490237789267,
           "filtre_molecule@5": 0.4,
-          "tokens_contexte@5": 4102.0
+          "tokens_contexte@5": 4031.0
         },
         {
           "id": "EI-005",
@@ -6621,7 +6618,7 @@
           "mrr": 0.0,
           "ndcg@10": 0.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2916.0
+          "tokens_contexte@5": 2912.0
         },
         {
           "id": "EI-006",
@@ -6659,9 +6656,9 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.9,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.9363792118010483,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3352.0
         },
@@ -6677,7 +6674,7 @@
           "mrr": 1.0,
           "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3722.0
+          "tokens_contexte@5": 3096.0
         },
         {
           "id": "EI-010",
@@ -6689,7 +6686,7 @@
           "recall@5": 0.6,
           "recall@10": 0.7,
           "mrr": 1.0,
-          "ndcg@10": 0.7264127302306637,
+          "ndcg@10": 0.7314470771099789,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3127.0
         },
@@ -6699,13 +6696,13 @@
           "nb_pertinents": 35,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
           "recall@10": 0.3,
           "mrr": 1.0,
-          "ndcg@10": 0.40002324830925196,
+          "ndcg@10": 0.36885567213865283,
           "filtre_molecule@5": 0.8,
-          "tokens_contexte@5": 3944.0
+          "tokens_contexte@5": 4046.0
         },
         {
           "id": "EI-012",
@@ -6713,13 +6710,13 @@
           "nb_pertinents": 17,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.8,
-          "recall@5": 0.8,
+          "precision@5": 0.6,
+          "recall@5": 0.6,
           "recall@10": 0.6,
-          "mrr": 0.5,
-          "ndcg@10": 0.5645252544249327,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.5111707781750245,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3526.0
+          "tokens_contexte@5": 2205.0
         },
         {
           "id": "EI-013",
@@ -6727,13 +6724,13 @@
           "nb_pertinents": 4,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.25,
-          "recall@10": 0.25,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
           "mrr": 0.3333333333333333,
-          "ndcg@10": 0.19519002499605084,
+          "ndcg@10": 0.36331756126716835,
           "filtre_molecule@5": 0.8,
-          "tokens_contexte@5": 4533.0
+          "tokens_contexte@5": 3980.0
         },
         {
           "id": "EI-014",
@@ -6757,9 +6754,9 @@
           "hit@10": 1.0,
           "precision@5": 0.2,
           "recall@5": 0.2,
-          "recall@10": 0.3,
+          "recall@10": 0.4,
           "mrr": 0.2,
-          "ndcg@10": 0.23690530871965634,
+          "ndcg@10": 0.3031595321740454,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3890.0
         },
@@ -6773,7 +6770,7 @@
           "recall@5": 0.2,
           "recall@10": 0.5,
           "mrr": 0.3333333333333333,
-          "ndcg@10": 0.39168308588041617,
+          "ndcg@10": 0.39486008436280445,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2721.0
         },
@@ -6783,13 +6780,13 @@
           "nb_pertinents": 33,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.8,
-          "recall@5": 0.8,
-          "recall@10": 0.7,
+          "precision@5": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 0.9,
           "mrr": 1.0,
-          "ndcg@10": 0.7721596254947203,
+          "ndcg@10": 0.9363792118010483,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2899.0
+          "tokens_contexte@5": 3422.0
         },
         {
           "id": "EI-018",
@@ -6811,13 +6808,13 @@
           "nb_pertinents": 12,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
+          "precision@5": 0.8,
+          "recall@5": 0.8,
           "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.6046855387118412,
+          "ndcg@10": 0.642186726668901,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3172.0
+          "tokens_contexte@5": 3832.0
         },
         {
           "id": "EI-020",
@@ -6841,9 +6838,9 @@
           "hit@10": 1.0,
           "precision@5": 0.0,
           "recall@5": 0.0,
-          "recall@10": 0.1,
-          "mrr": 0.125,
-          "ndcg@10": 0.06943122193677727,
+          "recall@10": 0.2,
+          "mrr": 0.14285714285714285,
+          "ndcg@10": 0.14279514403613733,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 1399.0
         },
@@ -6869,25 +6866,25 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.9,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.9363792118010483,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4256.0
+          "tokens_contexte@5": 4238.0
         },
         {
           "id": "EI-024",
           "type": "effets_indesirables",
           "nb_pertinents": 45,
-          "hit@5": 1.0,
+          "hit@5": 0.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.2,
+          "precision@5": 0.0,
+          "recall@5": 0.0,
           "recall@10": 0.5,
-          "mrr": 0.25,
-          "ndcg@10": 0.37249286693834416,
+          "mrr": 0.16666666666666666,
+          "ndcg@10": 0.3510684246681534,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3986.0
+          "tokens_contexte@5": 3355.0
         },
         {
           "id": "EI-025",
@@ -6897,9 +6894,9 @@
           "hit@10": 1.0,
           "precision@5": 0.4,
           "recall@5": 0.4,
-          "recall@10": 0.4,
+          "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.5067837010870873,
+          "ndcg@10": 0.5653701424067237,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2668.0
         },
@@ -6912,8 +6909,8 @@
           "precision@5": 0.2,
           "recall@5": 0.2,
           "recall@10": 0.2,
-          "mrr": 0.3333333333333333,
-          "ndcg@10": 0.17630010660342912,
+          "mrr": 1.0,
+          "ndcg@10": 0.28371255449703187,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3628.0
         },
@@ -6925,11 +6922,11 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.375,
+          "recall@10": 0.625,
           "mrr": 1.0,
-          "ndcg@10": 0.5390031312763821,
+          "ndcg@10": 0.6882633104376755,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3569.0
+          "tokens_contexte@5": 3902.0
         },
         {
           "id": "EI-028",
@@ -6940,10 +6937,10 @@
           "precision@5": 0.2,
           "recall@5": 0.2,
           "recall@10": 0.2,
-          "mrr": 0.2,
-          "ndcg@10": 0.1487639058405727,
+          "mrr": 0.25,
+          "ndcg@10": 0.1731866333482261,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2152.0
+          "tokens_contexte@5": 1945.0
         },
         {
           "id": "EI-029",
@@ -6953,9 +6950,9 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.3,
+          "recall@10": 0.4,
           "mrr": 1.0,
-          "ndcg@10": 0.4690000933206748,
+          "ndcg@10": 0.5384313152574521,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3940.0
         },
@@ -6995,9 +6992,9 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.8,
+          "recall@10": 0.7,
           "mrr": 1.0,
-          "ndcg@10": 0.8572048559638628,
+          "ndcg@10": 0.793584067764911,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3714.0
         },
@@ -7007,13 +7004,13 @@
           "nb_pertinents": 8,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.4,
-          "recall@5": 0.4,
+          "precision@5": 0.6,
+          "recall@5": 0.6,
           "recall@10": 0.375,
           "mrr": 0.5,
-          "ndcg@10": 0.35917726695263485,
+          "ndcg@10": 0.39499692112648077,
           "filtre_molecule@5": 0.8,
-          "tokens_contexte@5": 3743.0
+          "tokens_contexte@5": 3572.0
         },
         {
           "id": "EI-034",
@@ -7065,11 +7062,11 @@
           "hit@10": 1.0,
           "precision@5": 1.0,
           "recall@5": 1.0,
-          "recall@10": 0.7,
+          "recall@10": 1.0,
           "mrr": 1.0,
-          "ndcg@10": 0.800693766409882,
+          "ndcg@10": 1.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2640.0
+          "tokens_contexte@5": 2022.0
         },
         {
           "id": "EI-038",
@@ -7091,13 +7088,13 @@
           "nb_pertinents": 6,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.6,
-          "recall@5": 0.6,
-          "recall@10": 0.5,
+          "precision@5": 0.8,
+          "recall@5": 0.8,
+          "recall@10": 0.6666666666666666,
           "mrr": 1.0,
-          "ndcg@10": 0.5842273861585908,
+          "ndcg@10": 0.7012899792965542,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 4151.0
+          "tokens_contexte@5": 4005.0
         },
         {
           "id": "EI-040",
@@ -7121,9 +7118,9 @@
           "hit@10": 1.0,
           "precision@5": 0.4,
           "recall@5": 0.5,
-          "recall@10": 0.75,
+          "recall@10": 1.0,
           "mrr": 0.25,
-          "ndcg@10": 0.4366632592553499,
+          "ndcg@10": 0.555143490218223,
           "filtre_molecule@5": 0.4,
           "tokens_contexte@5": 3491.0
         },
@@ -7131,15 +7128,15 @@
           "id": "EI-042",
           "type": "effets_indesirables",
           "nb_pertinents": 2,
-          "hit@5": 0.0,
+          "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.0,
-          "recall@5": 0.0,
-          "recall@10": 0.5,
-          "mrr": 0.16666666666666666,
-          "ndcg@10": 0.21840743681816419,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.5912352048230277,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3405.0
+          "tokens_contexte@5": 3875.0
         },
         {
           "id": "EI-043",
@@ -7149,11 +7146,11 @@
           "hit@10": 1.0,
           "precision@5": 0.6,
           "recall@5": 0.6,
-          "recall@10": 0.6,
+          "recall@10": 0.5,
           "mrr": 1.0,
-          "ndcg@10": 0.6683063269107928,
+          "ndcg@10": 0.6020521034564038,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3884.0
+          "tokens_contexte@5": 3468.0
         },
         {
           "id": "EI-044",
@@ -7164,8 +7161,8 @@
           "precision@5": 0.0,
           "recall@5": 0.0,
           "recall@10": 0.4,
-          "mrr": 0.16666666666666666,
-          "ndcg@10": 0.27770450256879337,
+          "mrr": 0.14285714285714285,
+          "ndcg@10": 0.2726701556894781,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 2633.0
         },
@@ -7179,7 +7176,7 @@
           "recall@5": 0.4,
           "recall@10": 0.4,
           "mrr": 0.5,
-          "ndcg@10": 0.3538805731685163,
+          "ndcg@10": 0.36352581989644606,
           "filtre_molecule@5": 1.0,
           "tokens_contexte@5": 3116.0
         },
@@ -7195,7 +7192,7 @@
           "mrr": 0.0,
           "ndcg@10": 0.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 1934.0
+          "tokens_contexte@5": 1275.0
         },
         {
           "id": "EI-047",
@@ -7223,7 +7220,7 @@
           "mrr": 0.0,
           "ndcg@10": 0.0,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 2603.0
+          "tokens_contexte@5": 3378.0
         },
         {
           "id": "EI-049",
@@ -7231,13 +7228,13 @@
           "nb_pertinents": 6,
           "hit@5": 1.0,
           "hit@10": 1.0,
-          "precision@5": 0.2,
-          "recall@5": 0.2,
+          "precision@5": 0.4,
+          "recall@5": 0.4,
           "recall@10": 0.3333333333333333,
           "mrr": 1.0,
-          "ndcg@10": 0.4103915680233244,
+          "ndcg@10": 0.4329261794091841,
           "filtre_molecule@5": 1.0,
-          "tokens_contexte@5": 3330.0
+          "tokens_contexte@5": 3067.0
         },
         {
           "id": "EI-050",
@@ -7256,9 +7253,8 @@
       ],
       "index": {
         "nb_passages": 13589,
-        "passages_encodes": 13589,
-        "encodage_s": 131.3,
-        "passages_par_s": 103.5,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 768,
         "taille_mo": 39.8
       }
@@ -7299,7 +7295,7 @@
           "tokens_contexte@5": 1635.36
         }
       },
-      "secondes_par_question": 0.04237736699999914,
+      "secondes_par_question": 0.06167038199999297,
       "details": [
         {
           "id": "IG-001",
@@ -8742,7 +8738,7 @@
           "tokens_contexte@5": 1849.3
         }
       },
-      "secondes_par_question": 0.03914588999999978,
+      "secondes_par_question": 0.06133869100000083,
       "details": [
         {
           "id": "IG-001",
@@ -10147,9 +10143,8 @@
       ],
       "index": {
         "nb_passages": 21285,
-        "passages_encodes": 21285,
-        "encodage_s": 636.0,
-        "passages_par_s": 33.5,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 1024,
         "taille_mo": 83.1
       }
@@ -10190,7 +10185,7 @@
           "tokens_contexte@5": 1747.66
         }
       },
-      "secondes_par_question": 0.07903616499999772,
+      "secondes_par_question": 0.10962521599998581,
       "details": [
         {
           "id": "IG-001",
@@ -11595,9 +11590,8 @@
       ],
       "index": {
         "nb_passages": 21285,
-        "passages_encodes": 21285,
-        "encodage_s": 636.0,
-        "passages_par_s": 33.5,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 1024,
         "taille_mo": 83.1
       }
@@ -11638,7 +11632,7 @@
           "tokens_contexte@5": 1717.26
         }
       },
-      "secondes_par_question": 0.032956091000005475,
+      "secondes_par_question": 0.041579983999999966,
       "details": [
         {
           "id": "IG-001",
@@ -13043,9 +13037,8 @@
       ],
       "index": {
         "nb_passages": 21285,
-        "passages_encodes": 21285,
-        "encodage_s": 203.7,
-        "passages_par_s": 104.5,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 768,
         "taille_mo": 62.4
       }
@@ -13086,7 +13079,7 @@
           "tokens_contexte@5": 1695.2
         }
       },
-      "secondes_par_question": 0.06080065000000104,
+      "secondes_par_question": 0.0998869299999933,
       "details": [
         {
           "id": "IG-001",
@@ -14491,9 +14484,8 @@
       ],
       "index": {
         "nb_passages": 21285,
-        "passages_encodes": 21285,
-        "encodage_s": 203.7,
-        "passages_par_s": 104.5,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 768,
         "taille_mo": 62.4
       }
@@ -14534,7 +14526,7 @@
           "tokens_contexte@5": 3594.52
         }
       },
-      "secondes_par_question": 0.021294492000006358,
+      "secondes_par_question": 0.02374940499999866,
       "details": [
         {
           "id": "IG-001",
@@ -15977,7 +15969,7 @@
           "tokens_contexte@5": 3810.9
         }
       },
-      "secondes_par_question": 0.030078253000001495,
+      "secondes_par_question": 0.04516902999999729,
       "details": [
         {
           "id": "IG-001",
@@ -17382,9 +17374,8 @@
       ],
       "index": {
         "nb_passages": 8676,
-        "passages_encodes": 8676,
-        "encodage_s": 646.5,
-        "passages_par_s": 13.4,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 1024,
         "taille_mo": 33.9
       }
@@ -17425,7 +17416,7 @@
           "tokens_contexte@5": 3650.98
         }
       },
-      "secondes_par_question": 0.05378980099999353,
+      "secondes_par_question": 0.0740661800000089,
       "details": [
         {
           "id": "IG-001",
@@ -18830,9 +18821,8 @@
       ],
       "index": {
         "nb_passages": 8676,
-        "passages_encodes": 8676,
-        "encodage_s": 646.5,
-        "passages_par_s": 13.4,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 1024,
         "taille_mo": 33.9
       }
@@ -18873,7 +18863,7 @@
           "tokens_contexte@5": 3401.68
         }
       },
-      "secondes_par_question": 0.018914978999991946,
+      "secondes_par_question": 0.03192020599999523,
       "details": [
         {
           "id": "IG-001",
@@ -20278,9 +20268,8 @@
       ],
       "index": {
         "nb_passages": 8676,
-        "passages_encodes": 8676,
-        "encodage_s": 117.1,
-        "passages_par_s": 74.1,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 768,
         "taille_mo": 25.4
       }
@@ -20321,7 +20310,7 @@
           "tokens_contexte@5": 3475.24
         }
       },
-      "secondes_par_question": 0.03646205199999713,
+      "secondes_par_question": 0.05367611300000135,
       "details": [
         {
           "id": "IG-001",
@@ -21726,9 +21715,8 @@
       ],
       "index": {
         "nb_passages": 8676,
-        "passages_encodes": 8676,
-        "encodage_s": 117.1,
-        "passages_par_s": 74.1,
+        "passages_encodes": 0,
+        "encodage_s": 0.0,
         "dimension": 768,
         "taille_mo": 25.4
       }
