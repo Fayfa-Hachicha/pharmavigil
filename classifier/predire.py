@@ -5,8 +5,9 @@ Utilisé par extract_side_effects (outil MCP et API) :
     classifieur = charger_classifieur()                 # None tant qu'aucun modèle valable n'est entraîné
     gravites = graduer(effets, classifieur)             # [(gravité, "regles" | "classifieur"), …]
 
-Quel modèle est accepté : classifier/model/ doit contenir metriques.json avec `etiquettes = "gravite"`
-(entraîné sur l'annotation manuelle). Un modèle d'essai entraîné sur les suggestions du LLM
+Quel modèle est accepté : classifier/model/ doit contenir metriques.json avec `etiquettes` = « gravite »
+(annotation humaine) ou « gravite_claude » (annotation par l'assistant IA Claude, documentée dans
+docs/classifier.md, en attendant la relecture humaine). Un modèle d'essai entraîné sur les suggestions du LLM
 (`--etiquettes gravite_llm`) est refusé, sauf avec PHARMAVIGIL_CLASSIFIEUR=essai. PHARMAVIGIL_CLASSIFIEUR=0
 désactive le modèle ; PHARMAVIGIL_CLASSIFIEUR_DOSSIER change le dossier.
 
@@ -39,7 +40,7 @@ def modele_utilisable(dossier: Path = DOSSIER, mode: str | None = None) -> bool:
         etiquettes = json.loads(fiche.read_text(encoding="utf-8")).get("meta", {}).get("etiquettes")
     except (OSError, ValueError):
         return False
-    return etiquettes == "gravite" or (mode == "essai" and etiquettes == "gravite_llm")
+    return etiquettes in ("gravite", "gravite_claude") or (mode == "essai" and etiquettes == "gravite_llm")
 
 
 @lru_cache(maxsize=1)

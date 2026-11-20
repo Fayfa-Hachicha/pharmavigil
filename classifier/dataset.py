@@ -23,8 +23,10 @@ from classifier.regles import GRAVITES, normaliser
 
 SORTIE = Path(__file__).resolve().parent / "data" / "effets_a_annoter.csv"
 ANNOTATEURS = ("yosra", "fayfa", "anas")
-COLONNES = ["id", "effet", "classe_organe", "frequence", "molecule", "gravite_regles", "gravite_llm", "gravite",
-            "annotateur"]
+# gravite_claude_1er_passage / gravite_claude : annotation par l'assistant IA Claude (passage à l'aveugle, puis
+# arbitrage des désaccords sur « grave »), voir docs/classifier.md ; `gravite` reste la colonne des humains.
+COLONNES = ["id", "effet", "classe_organe", "frequence", "molecule", "gravite_regles", "gravite_llm",
+            "gravite_claude_1er_passage", "gravite_claude", "gravite", "annotateur"]
 
 
 def effets_uniques(resultats: dict[str, list]) -> list[dict]:

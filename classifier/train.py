@@ -1,6 +1,7 @@
 """Entraînement du classifieur de gravité (plan, section 9) et comparaison aux baselines.
 
     python -m classifier.train                          # étiquettes : colonne `gravite` (annotation manuelle)
+    python -m classifier.train --etiquettes gravite_claude  # annotation de Claude (en attendant la relecture humaine)
     python -m classifier.train --etiquettes gravite_llm # essai du pipeline sur les suggestions du LLM
     python -m classifier.train --epoques 8 --modele almanach/camembert-bio-base
 
@@ -16,7 +17,8 @@ Comparés sur le même jeu de test : règles de mots-clés (classifier/regles.py
 `gravite_llm`), modèle fine-tuné. Métriques : F1 macro, rappel sur « grave », matrice de confusion.
 
 Sorties : classifier/model/ (poids + tokenizer + metriques.json, non versionné) et, avec les étiquettes
-manuelles, eval/results/classifier_<date>_<commit>.json (+ .csv) au format de la page Benchmarks. Avec
+de référence (`gravite` humaine, ou `gravite_claude`), eval/results/classifier_<date>_<commit>.json (+ .csv) au
+format de la page Benchmarks ; le champ meta.etiquettes dit lesquelles. Avec
 `--etiquettes gravite_llm` rien n'est écrit dans eval/results/ : le score mesure l'accord avec le LLM, pas
 la qualité du classifieur.
 """
@@ -39,6 +41,8 @@ MODELE_SORTIE = RACINE / "classifier" / "model"
 RESULTATS = RACINE / "eval" / "results"
 MODELE_BASE = "cmarkea/distilcamembert-base"
 MAX_TOKENS = 64
+# colonnes d'étiquettes qui servent de référence (écrites dans eval/results/, modèle accepté par predire.py)
+ETIQUETTES_REFERENCE = ("gravite", "gravite_claude")
 
 
 def exemples_etiquetes(lignes: list[dict], colonne: str = "gravite") -> list[dict]:
@@ -195,7 +199,7 @@ def enregistrer(resultats: dict, meta: dict, dossier: Path = RESULTATS) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fine-tuning du classifieur de gravité")
     parser.add_argument("--donnees", type=Path, default=DONNEES)
-    parser.add_argument("--etiquettes", default="gravite", choices=["gravite", "gravite_llm"])
+    parser.add_argument("--etiquettes", default="gravite", choices=[*ETIQUETTES_REFERENCE, "gravite_llm"])
     parser.add_argument("--modele", default=MODELE_BASE)
     parser.add_argument("--epoques", type=int, default=6)
     parser.add_argument("--taux", type=float, default=5e-5)
@@ -209,7 +213,7 @@ def main() -> None:
     exemples = exemples_etiquetes(lire(args.donnees), args.etiquettes)
     if len(exemples) < 30:
         raise SystemExit(f"{len(exemples)} lignes étiquetées dans la colonne « {args.etiquettes} » de "
-                         f"{args.donnees.name} : annoter d'abord (ou --etiquettes gravite_llm pour un essai)")
+                         f"{args.donnees.name} : annoter d'abord (ou --etiquettes gravite_claude / gravite_llm)")
     train, val, test = decouper(exemples, args.graine)
     print(f"{len(exemples)} exemples ({dict(Counter(ex['etiquette'] for ex in exemples))}) : "
           f"{len(train)} entraînement, {len(val)} validation, {len(test)} test")
@@ -232,7 +236,7 @@ def main() -> None:
             "taux_apprentissage": args.taux, "taille_lot": args.taille_lot, "graine": args.graine, **suivi}
     (args.sortie / "metriques.json").write_text(json.dumps({"meta": meta, **resultats}, ensure_ascii=False, indent=2),
                                                 encoding="utf-8")
-    if args.etiquettes == "gravite":
+    if args.etiquettes in ETIQUETTES_REFERENCE:
         print(f"résultats : {enregistrer(resultats, meta).relative_to(RACINE)}")
     else:
         print(f"essai sur les suggestions du LLM : métriques dans {args.sortie / 'metriques.json'} seulement")
