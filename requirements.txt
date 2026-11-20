@@ -1,0 +1,26 @@
+# --- Ingestion ---
+pandas
+requests
+beautifulsoup4
+xlrd
+openpyxl
+pymupdf
+pydantic>=2
+tqdm
+numpy
+
+# --- Embeddings et index ---
+# torch : à installer à part, avec CUDA :
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+sentence-transformers>=3
+transformers
+qdrant-client>=1.10
+rank_bm25
+unidecode
+
+# --- Qualité ---
+pytest
+ruff
+
+# --- Documentation (figures de la data card) ---
+matplotlib

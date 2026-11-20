@@ -1,0 +1,263 @@
+"""Tests du redécoupage.
+
+- Tests unitaires avec un faux tokenizer (1 mot = 1 token) : ne dépendent ni de data/ ni du réseau.
+- Contrôles sur data/processed/chunks_{mode}.jsonl : ignorés si les fichiers n'existent pas
+  (lancer d'abord `python -m ingestion.rechunk`).
+"""
+import itertools
+import re
+from collections import defaultdict
+
+import pytest
+
+from ingestion.dci_cibles import DCI_CIBLES, cibles_de
+from ingestion.rechunk import LIMITES, PROCESSED, REGROUPEMENT, est_vide, redecouper, regrouper_document
+from ingestion.schema import Chunk, assembler, entete, lire_jsonl, texte_pour_embedding
+
+
+class TokeniseurMots:
+    """Faux tokenizer : un token par mot, plus 2 tokens spéciaux."""
+
+    def compter(self, texte: str) -> int:
+        return len(texte.split()) + 2
+
+    def positions(self, texte: str) -> list[tuple[int, int]]:
+        return [m.span() for m in re.finditer(r"\S+", texte)]
+
+
+TOK = TokeniseurMots()
+PHRASE = "Les patients traités ont présenté une baisse nette du taux mesuré après douze semaines."  # 14 mots
+TEXTE = "\n".join([
+    "Mécanisme d'action",
+    " ".join([PHRASE] * 6),
+    "Effets pharmacodynamiques",
+    " ".join([PHRASE] * 6),
+    "Population pédiatrique",
+    PHRASE,
+])
+
+
+def _parent(texte=TEXTE, **surcharges):
+    debut = 500
+    page_map = [(0, 15), (texte.index("Effets"), 16)] if "Effets" in texte else [(0, 15)]
+    champs = {
+        "drug_name": "Forxiga", "dci": "DAPAGLIFLOZINE", "atc_code": "A10BK01", "source": "EMA",
+        "doc_type": "rcp", "section": "5.1. Propriétés pharmacodynamiques", "lang": "fr",
+        "revision_date": "11/06/2026", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/forxiga",
+        "page": 15, "char_start": debut, "char_end": debut + len(texte), "text": texte,
+        "doc_id": "EMA:forxiga:fr:rcp:1", "section_num": "5.1", "variants": ["Forxiga 5 mg", "Forxiga 10 mg"],
+        "page_map": page_map,
+    }
+    champs.update(surcharges)
+    return Chunk.creer(**champs)
+
+
+def test_est_vide():
+    for texte in ["Sans objet.", "  sans objet ", "Non applicable.", "Not applicable", "", " . "]:
+        assert est_vide(texte), texte
+    assert not est_vide("Sans objet particulier signalé.")
+    for formule in ["[à compléter ultérieurement par le titulaire]", "[A compléter ultérieurement par le titulaire].",
+                    " [à compléter par le titulaire] "]:
+        assert est_vide(formule), formule
+    assert not est_vide("Laboratoire X [à compléter ultérieurement par le titulaire]")   # vrai contenu autour
+    assert not est_vide("[1] Étude A. [2] Étude B.")
+
+
+def test_entete_et_texte_pour_embedding():
+    p = _parent()
+    assert entete(p) == "Forxiga · RCP · 5.1. Propriétés pharmacodynamiques\n"  # numéro non répété
+    assert texte_pour_embedding(p) == entete(p) + p.text
+    assert entete(_parent(section="Préambule", section_num=None, doc_type="notice")) == "Forxiga · Notice · Préambule\n"
+
+
+def test_rubrique_courte_gardee_entiere():
+    p = _parent(texte="Hypersensibilité à la substance active.", page_map=[(0, 15)])
+    (enfant,) = redecouper(p, 512, TOK)
+    assert enfant.text == p.text and enfant.chunk_id == p.chunk_id and enfant.parent_id == p.chunk_id
+    assert enfant.n_tokens == TOK.compter(texte_pour_embedding(enfant))
+
+
+@pytest.fixture(scope="module")
+def enfants():
+    return redecouper(_parent(), 60, TOK)
+
+
+def test_limite_respectee_en_tete_compris(enfants):
+    assert len(enfants) > 2
+    for e in enfants:
+        assert e.n_tokens == TOK.compter(texte_pour_embedding(e)) <= 60
+
+
+def test_sous_chaines_exactes_et_champs_recopies(enfants):
+    p = _parent()
+    for i, e in enumerate(enfants):
+        assert e.text == p.text[e.char_start - p.char_start:e.char_end - p.char_start]
+        assert e.text == e.text.strip()
+        assert (e.position, e.parent_id, e.page_map) == (i, p.chunk_id, None)
+        for champ in ["drug_name", "dci", "atc_code", "section", "section_num", "url", "revision_date",
+                      "variants", "doc_id", "lang", "source", "doc_type"]:
+            assert getattr(e, champ) == getattr(p, champ), champ
+
+
+def test_coupe_aux_intertitres_et_page_du_sous_passage(enfants):
+    debuts = [e.text.split("\n")[0] for e in enfants]
+    assert "Effets pharmacodynamiques" in debuts       # coupe préférée : avant l'intertitre
+    e = next(e for e in enfants if e.text.startswith("Effets pharmacodynamiques"))
+    assert e.page == 16                                 # page où commence le sous-passage
+    assert enfants[0].page == 15
+
+
+def test_chevauchement_en_phrases_entieres(enfants):
+    for prec, suiv in itertools.pairwise(enfants):
+        if suiv.char_start < prec.char_end:              # chevauchement
+            partage = suiv.text[:prec.char_end - suiv.char_start]
+            assert partage.startswith("Les patients") and partage.rstrip().endswith(".")
+            assert len(partage.split()) <= 0.1 * 60 + 1
+
+
+def test_identifiants_stables_et_uniques(enfants):
+    encore = redecouper(_parent(), 60, TOK)
+    assert [e.chunk_id for e in encore] == [e.chunk_id for e in enfants]
+    assert len({e.chunk_id for e in enfants}) == len(enfants)
+
+
+def test_dernier_recours_au_milieu_d_un_mot():
+    long_mot = "x" * 300
+    p = _parent(texte=long_mot, page_map=[(0, 15)])
+
+    class ParCaracteres(TokeniseurMots):  # 10 caractères = 1 token
+        def compter(self, texte):
+            return len(texte) // 10 + 2
+
+        def positions(self, texte):
+            return [(i, min(i + 10, len(texte))) for i in range(0, len(texte), 10)]
+
+    tok = ParCaracteres()
+    enfants = redecouper(p, len(entete(p)) // 10 + 2 + 10, tok)
+    assert len(enfants) > 1 and "".join(e.text for e in enfants).count("x") >= 300
+
+
+# ------------------------------------------------------------- mode 1024 : regroupement de rubriques
+def _document(rubriques, variants_derniere=None):
+    """Rubriques (titre, texte) d'un même document, positions calculées par assembler()."""
+    _, positions = assembler(rubriques)
+    chunks = []
+    for k, ((titre, texte), (debut, fin)) in enumerate(zip(rubriques, positions, strict=True)):
+        variants = variants_derniere if k == len(rubriques) - 1 else None
+        chunks.append(Chunk.creer(
+            drug_name="Testix" if variants else "Testix 5 mg", dci="PARACETAMOL", source="ANSM", doc_type="rcp",
+            section=titre, section_num=titre.split(". ")[0], lang="fr", url="https://exemple.org/testix",
+            char_start=debut, char_end=fin, text=texte, doc_id="ANSM:00000001:rcp", variants=variants))
+    return chunks
+
+
+def test_regroupement_des_rubriques_voisines():
+    rubriques = [("4.1. Indications", "Douleur légère."), ("4.2. Posologie", "Un comprimé par jour."),
+                 ("6.2. Incompatibilités", "Sans objet."), ("6.3. Durée de conservation", "3 ans."),
+                 ("6.4. Conservation", "Pas de précaution.")]
+    document, _ = assembler(rubriques)
+    passages, redecoupees = regrouper_document(_document(rubriques), 1024, TOK)
+    assert redecoupees == 0 and len(passages) == 1
+    (p,) = passages
+    assert (p.section, p.section_num) == ("4.1. Indications", "4.1")   # rubrique de départ
+    assert p.sections == [r[0] for r in rubriques]                      # « Sans objet » au milieu gardé
+    assert p.text == document[p.char_start:p.char_end]                  # extrait exact du document
+    assert p.char_end == len(document) and p.text.startswith("Douleur légère.\n\n4.2. Posologie\n")
+    assert entete(p) == "Testix 5 mg · RCP · 4.1. Indications\n"
+    assert p.n_tokens == TOK.compter(texte_pour_embedding(p)) <= 1024
+
+
+def test_regroupement_limite_et_rubrique_trop_longue():
+    longue = " ".join([PHRASE] * 8)                                      # ~112 mots
+    rubriques = [("4.1. Indications", "Douleur légère et fièvre."), ("4.2. Posologie", longue),
+                 ("4.3. Contre-indications", "Insuffisance hépatique."), ("4.4. Mises en garde", "Aucune."),
+                 ("6.2. Incompatibilités", "Sans objet.")]
+    document, _ = assembler(rubriques)
+    passages, redecoupees = regrouper_document(_document(rubriques), 60, TOK)
+    assert redecoupees == 1
+    assert all(p.n_tokens <= 60 for p in passages)
+    assert all(p.text == document[p.char_start:p.char_end] for p in passages)
+    assert passages[0].sections is None and passages[0].section_num == "4.1"   # seule : 4.2 ne tient pas avec
+    assert {p.parent_id for p in passages[1:-1]} == {_document(rubriques)[1].chunk_id}  # 4.2 redécoupée
+    dernier = passages[-1]
+    assert dernier.sections == ["4.3. Contre-indications", "4.4. Mises en garde"]  # « Sans objet » final retiré
+    bornes = sorted((p.char_start, p.char_end, p.parent_id) for p in passages)
+    for (a1, b1, id1), (a2, _, id2) in itertools.pairwise(bornes):
+        assert a2 >= b1 or id1 == id2                                     # pas de chevauchement entre passages
+
+
+def test_regroupement_respecte_les_presentations():
+    """Une rubrique fusionnée entre présentations (variants) n'est pas regroupée avec une rubrique propre."""
+    rubriques = [("4.1. Indications", "Douleur."), ("4.3. Contre-indications", "Grossesse.")]
+    passages, _ = regrouper_document(_document(rubriques, variants_derniere=["Testix 5 mg", "Testix 10 mg"]),
+                                     1024, TOK)
+    assert len(passages) == 2 and passages[1].variants == ["Testix 5 mg", "Testix 10 mg"]
+
+
+# ------------------------------------------------------------- contrôles sur les fichiers produits
+@pytest.fixture(scope="module", params=list(LIMITES))
+def produits(request):
+    chemin = PROCESSED / f"chunks_{request.param}.jsonl"
+    if not chemin.exists():
+        pytest.skip(f"{chemin} absent : lancer python -m ingestion.rechunk")
+    parents = {c.chunk_id: c for nom in ["chunks_ansm.jsonl", "chunks_ema.jsonl"]
+               for c in lire_jsonl(PROCESSED / nom)}
+    return LIMITES[request.param], lire_jsonl(chemin), parents
+
+
+def test_fichiers_limite_et_sous_chaines(produits):
+    limite, chunks, parents = produits
+    par_doc = defaultdict(list)
+    for p in parents.values():
+        par_doc[p.doc_id].append(p)
+    for c in chunks:
+        assert c.n_tokens is not None and c.n_tokens <= limite, c.chunk_id
+        assert c.page_map is None and (c.page is not None) == (c.source == "EMA")
+        if c.sections:  # passage regroupé : reconstitué à partir des rubriques qu'il couvre
+            couvertes = sorted((p for p in par_doc[c.doc_id]
+                                if c.char_start <= p.char_start and p.char_end <= c.char_end),
+                               key=lambda p: p.char_start)
+            assert [p.section for p in couvertes] == c.sections, c.chunk_id
+            assert c.text == couvertes[0].text + "".join(
+                "\n\n" + p.section + "\n" + p.text for p in couvertes[1:]), c.chunk_id
+        else:
+            p = parents[c.parent_id]
+            assert c.text == p.text[c.char_start - p.char_start:c.char_end - p.char_start], c.chunk_id
+
+
+def test_fichiers_regroupement_seulement_en_mode_taille_fixe(produits):
+    limite, chunks, _ = produits
+    regroupes = [c for c in chunks if c.sections]
+    mode_fixe = any(LIMITES[m] == limite and m in REGROUPEMENT for m in LIMITES) and len(regroupes) > 0
+    assert mode_fixe or not regroupes
+
+
+def test_fichiers_toujours_une_rubrique(produits):
+    """Aucun passage indexé sans rubrique (section « - ») ni sommaire de notice."""
+    _, chunks, _ = produits
+    assert all(c.section_num for c in chunks)
+    assert not any("Que contient cette notice" in c.section for c in chunks)
+
+
+def test_fichiers_sans_objet_ni_doublon(produits):
+    _, chunks, _ = produits
+    assert not any(est_vide(c.text) for c in chunks)
+    assert len({c.chunk_id for c in chunks}) == len(chunks)
+
+
+def test_fichiers_chevauchement_dans_la_rubrique_seulement(produits):
+    _, chunks, _ = produits
+    par_doc = defaultdict(list)
+    for c in chunks:
+        par_doc[c.doc_id].append(c)
+    for cs in par_doc.values():
+        cs.sort(key=lambda c: c.char_start)
+        for x, y in itertools.pairwise(cs):
+            if y.char_start < x.char_end:
+                assert x.parent_id == y.parent_id, (x.chunk_id, y.chunk_id)
+
+
+def test_fichiers_toutes_les_molecules(produits):
+    _, chunks, _ = produits
+    couvertes = {k for c in chunks for k in cibles_de(c.dci)}
+    assert set(DCI_CIBLES) <= couvertes, sorted(set(DCI_CIBLES) - couvertes)

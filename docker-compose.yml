@@ -1,0 +1,11 @@
+services:
+  qdrant:
+    # version alignée sur qdrant-client (requirements.txt)
+    image: qdrant/qdrant:v1.20.0
+    container_name: pharmavigil-qdrant
+    ports:
+      - "6333:6333"   # API REST (et tableau de bord : http://localhost:6333/dashboard)
+      - "6334:6334"   # API gRPC
+    volumes:
+      - ./qdrant_storage:/qdrant/storage   # données persistantes, non versionnées (.gitignore)
+    restart: unless-stopped

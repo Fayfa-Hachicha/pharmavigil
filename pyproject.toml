@@ -1,0 +1,15 @@
+[project]
+name = "pharmavigil"
+version = "0.1.0"
+description = "Assistant RAG de pharmacovigilance sur les notices de médicaments (ANSM, EMA, DPM Tunisie)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+# permet `import ingestion` depuis les tests, que l'on lance `pytest` ou `python -m pytest`
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["qdrant: utilise le serveur Qdrant local (sauté s'il ne répond pas)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

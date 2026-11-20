@@ -27,3 +27,6 @@ qdrant_storage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Archives (jeux de données compressés, sauvegardes)
+*.zip
