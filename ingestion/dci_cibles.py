@@ -2,6 +2,7 @@
 
 Clé  : nom français SANS accents, tel qu'il apparaît dans CIS_COMPO_bdpm.txt.
 Valeur : nom anglais utilisé par SIDER (drug_names.tsv) et DDInter (Drug_A / Drug_B).
+NOMS_FR : nom français avec accents, en minuscules, pour chaque clé (« PARACETAMOL » -> « paracétamol »).
 
 La recherche se fait par MOT ENTIER (`cibles_de`) : « MORPHINE » trouve « SULFATE DE MORPHINE » mais
 pas « ETHYLMORPHINE » ni « APOMORPHINE », qui sont d'autres molécules. Quand une même substance
@@ -83,6 +84,34 @@ DCI_CIBLES = {
     "CETIRIZINE": "cetirizine",
     "DESLORATADINE": "desloratadine",
     "SILDENAFIL": "sildenafil",
+}
+
+# Nom français avec accents, en minuscules (en-tête d'embedding, affichage)
+NOMS_FR = {
+    "PARACETAMOL": "paracétamol", "IBUPROFENE": "ibuprofène", "KETOPROFENE": "kétoprofène",
+    "DICLOFENAC": "diclofénac", "NAPROXENE": "naproxène", "ACIDE ACETYLSALICYLIQUE": "acide acétylsalicylique",
+    "CODEINE": "codéine", "TRAMADOL": "tramadol", "MORPHINE": "morphine",
+    "AMOXICILLINE": "amoxicilline", "CLARITHROMYCINE": "clarithromycine", "AZITHROMYCINE": "azithromycine",
+    "CIPROFLOXACINE": "ciprofloxacine", "DOXYCYCLINE": "doxycycline", "METRONIDAZOLE": "métronidazole",
+    "SULFAMETHOXAZOLE": "sulfaméthoxazole", "FLUCONAZOLE": "fluconazole",
+    "WARFARINE": "warfarine", "ACENOCOUMAROL": "acénocoumarol", "FLUINDIONE": "fluindione",
+    "APIXABAN": "apixaban", "RIVAROXABAN": "rivaroxaban", "DABIGATRAN": "dabigatran", "EDOXABAN": "édoxaban",
+    "CLOPIDOGREL": "clopidogrel",
+    "AMLODIPINE": "amlodipine", "BISOPROLOL": "bisoprolol", "RAMIPRIL": "ramipril", "PERINDOPRIL": "périndopril",
+    "LOSARTAN": "losartan", "VALSARTAN": "valsartan", "HYDROCHLOROTHIAZIDE": "hydrochlorothiazide",
+    "FUROSEMIDE": "furosémide", "SPIRONOLACTONE": "spironolactone", "AMIODARONE": "amiodarone",
+    "DIGOXINE": "digoxine", "ATORVASTATINE": "atorvastatine", "SIMVASTATINE": "simvastatine",
+    "ROSUVASTATINE": "rosuvastatine",
+    "METFORMINE": "metformine", "GLICLAZIDE": "gliclazide", "SITAGLIPTINE": "sitagliptine",
+    "DAPAGLIFLOZINE": "dapagliflozine", "EMPAGLIFLOZINE": "empagliflozine", "SEMAGLUTIDE": "sémaglutide",
+    "OMEPRAZOLE": "oméprazole", "ESOMEPRAZOLE": "ésoméprazole", "PANTOPRAZOLE": "pantoprazole",
+    "METOCLOPRAMIDE": "métoclopramide", "DOMPERIDONE": "dompéridone",
+    "LEVOTHYROXINE": "lévothyroxine", "PREDNISOLONE": "prednisolone",
+    "SERTRALINE": "sertraline", "PAROXETINE": "paroxétine", "FLUOXETINE": "fluoxétine",
+    "ESCITALOPRAM": "escitalopram", "ALPRAZOLAM": "alprazolam", "ZOLPIDEM": "zolpidem",
+    "CARBAMAZEPINE": "carbamazépine", "VALPROATE": "valproate",
+    "SALBUTAMOL": "salbutamol", "CETIRIZINE": "cétirizine", "DESLORATADINE": "desloratadine",
+    "SILDENAFIL": "sildénafil",
 }
 
 # Autres écritures d'une même substance active, rattachées à la clé de DCI_CIBLES

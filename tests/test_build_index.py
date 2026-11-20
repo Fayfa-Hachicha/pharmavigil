@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 from ingestion.build_index import (
+    CHAMPS_INDEXES,
     MOTS_MOLECULES,
     MOTS_VIDES,
     ecrire_cache,
@@ -18,9 +19,10 @@ from ingestion.build_index import (
     payload,
     point_id,
     qdrant_disponible,
+    texte_bm25,
     tokeniser_bm25,
 )
-from ingestion.schema import Chunk
+from ingestion.schema import Chunk, texte_pour_embedding
 
 
 def _chunk(k=0, dci="CHLORHYDRATE DE TRAMADOL", texte="Un comprimé toutes les 6 heures."):
@@ -41,6 +43,19 @@ def test_tokenisation_bm25(texte, attendu):
     assert tokeniser_bm25(texte) == attendu
 
 
+def test_bm25_indexe_le_meme_texte_que_les_embeddings():
+    texte = "+ AINS\nAugmentation du risque hémorragique de l'anticoagulant oral."
+    c = Chunk.creer(drug_name="COUMADINE 2 mg, comprimé sécable", dci="WARFARINE SODIQUE CLATHRATE",
+                    source="ANSM", doc_type="rcp", section="4.5. Interactions avec d'autres médicaments",
+                    section_num="4.5", lang="fr", url="https://exemple.org/coumadine", char_start=0,
+                    char_end=len(texte), text=texte, doc_id="ANSM:00000009:rcp", niveau="déconseillée",
+                    interaction_avec="AINS")
+    assert texte_bm25(c) == texte_pour_embedding(c)
+    mots = tokeniser_bm25(texte_bm25(c))
+    assert "warfarine" not in tokeniser_bm25(c.text)        # le texte seul ne nomme pas la molécule…
+    assert {"warfarine", "deconseillees", "ains", "coumadine"} <= set(mots)   # …l'en-tête, si
+
+
 def test_noms_de_molecules_jamais_retires():
     assert not MOTS_MOLECULES & MOTS_VIDES
     assert {"paracetamol", "acetaminophen", "valproique", "esomeprazole"} <= MOTS_MOLECULES
@@ -58,6 +73,15 @@ def test_payload():
     assert p["text"] == "Un comprimé toutes les 6 heures." and p["chunk_id"] == _chunk().chunk_id
     assert p["molecules"] == ["TRAMADOL"]          # filtre possible malgré « CHLORHYDRATE DE TRAMADOL »
     assert "page_map" not in p and p["section_num"] == "4.2"
+    assert p["niveau"] is None and p["interaction_avec_norm"] is None
+
+
+def test_payload_entree_d_interaction_indexee():
+    c = _chunk().model_copy(update={"niveau": "déconseillée", "interaction_avec": "Anticoagulants oraux",
+                                    "interaction_avec_norm": "ANTICOAGULANTS ORAUX"})
+    p = payload(c)
+    assert p["niveau"] == "déconseillée" and p["interaction_avec_norm"] == "ANTICOAGULANTS ORAUX"
+    assert {"niveau", "interaction_avec_norm"} <= set(CHAMPS_INDEXES)
 
 
 # ----------------------------------------------------------------------------- cache

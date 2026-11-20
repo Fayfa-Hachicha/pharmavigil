@@ -2,8 +2,9 @@
 import re
 
 import pytest
+from unidecode import unidecode
 
-from ingestion.dci_cibles import DCI_CIBLES, SYNONYMES, cibles_de
+from ingestion.dci_cibles import DCI_CIBLES, NOMS_FR, SYNONYMES, cibles_de
 
 
 def test_cles_en_majuscules_sans_accents():
@@ -15,6 +16,14 @@ def test_cles_en_majuscules_sans_accents():
 def test_noms_anglais_renseignes():
     for cle, en in DCI_CIBLES.items():
         assert en and en == en.lower(), (cle, en)
+
+
+def test_noms_francais_avec_accents():
+    # un nom par clé, en minuscules, qui redonne la clé une fois les accents retirés
+    assert set(NOMS_FR) == set(DCI_CIBLES)
+    for cle, nom in NOMS_FR.items():
+        assert nom == nom.lower() and unidecode(nom).upper() == cle, (cle, nom)
+    assert NOMS_FR["PARACETAMOL"] == "paracétamol" and NOMS_FR["ACIDE ACETYLSALICYLIQUE"] == "acide acétylsalicylique"
 
 
 def test_pas_de_doublon_de_nom_anglais():

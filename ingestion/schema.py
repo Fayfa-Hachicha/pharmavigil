@@ -19,10 +19,24 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from unidecode import unidecode
+
+from ingestion.dci_cibles import NOMS_FR, cibles_de
 
 SEPARATEUR_SECTIONS = "\n\n"
 # Code ATC complet (B01AC06) ou partiel (N, N02, N02B, N02BE) tel qu'écrit dans certains RCP
 ATC_MOTIF = r"^[A-Z](\d{2}([A-Z]([A-Z](\d{2})?)?)?)?$"
+
+
+NIVEAUX_INTERACTION = ("contre-indiquée", "déconseillée", "précaution d'emploi", "à prendre en compte")
+LIBELLES_NIVEAU = {"contre-indiquée": "Associations contre-indiquées", "déconseillée": "Associations déconseillées",
+                   "précaution d'emploi": "Précautions d'emploi", "à prendre en compte": "À prendre en compte"}
+
+
+def normaliser_nom(nom: str) -> str:
+    """Majuscules sans accents, espaces réduits, apostrophes droites : « Acide acétylsalicylique » -> « ACIDE
+    ACETYLSALICYLIQUE »."""
+    return " ".join(unidecode(nom.replace("’", "'")).upper().split())
 
 
 def empreinte_texte(texte: str) -> str:
@@ -83,11 +97,23 @@ class Chunk(BaseModel):
         description="sha1 du texte normalisé (minuscules, espaces réduits) : repère les textes identiques "
                     "entre génériques. Toujours recalculé à partir de text.")
 
+    # Rubriques 4.5 ANSM au format du thésaurus : un passage par entrée « + … » (ingestion.interactions_45)
+    niveau: Literal[NIVEAUX_INTERACTION] | None = Field(
+        default=None, description="Niveau du sous-titre qui précède l'entrée, ex. « déconseillée »")
+    interaction_avec: str | None = Field(
+        default=None, min_length=1, description="Partenaire de l'entrée, tel qu'écrit : « AINS », « Miconazole »")
+    interaction_avec_norm: str | None = Field(
+        default=None, description="interaction_avec en majuscules sans accents (« AINS », « MICONAZOLE ») ; "
+                                  "toujours recalculé, sert de filtre exact.")
+
     @model_validator(mode="before")
     @classmethod
     def _calculer_text_hash(cls, data):
         if isinstance(data, dict) and isinstance(data.get("text"), str):
             data = {**data, "text_hash": empreinte_texte(data["text"])}
+        if isinstance(data, dict):
+            data = {**data, "interaction_avec_norm": normaliser_nom(data["interaction_avec"])
+                    if data.get("interaction_avec") else None}
         return data
 
     @field_validator("revision_date", mode="before")
@@ -116,16 +142,36 @@ class Chunk(BaseModel):
         return cls(**champs)
 
 
+def molecules_absentes_du_nom(chunk: Chunk) -> list[str]:
+    """Molécules cibles de la DCI que le nom de spécialité ne cite pas (« COUMADINE » -> [WARFARINE]).
+
+    Comparaison par mot entier, sans accents ni casse, synonymes compris (voir dci_cibles.cibles_de).
+    """
+    nommees = set(cibles_de(unidecode(chunk.drug_name).upper()))
+    return [m for m in cibles_de(chunk.dci) if m not in nommees]
+
+
 def entete(chunk: Chunk) -> str:
     """En-tête de contexte ajouté devant le texte pour le calcul des embeddings.
 
-    « {drug_name} · {RCP|Notice} · {section_num} {section} » ; le numéro n'est pas répété quand le titre
-    de section le contient déjà (« 4.8. Effets indésirables »).
+    « {drug_name} ({molécules}) · {RCP|Notice} · {section_num} {section} ». Les molécules cibles (nom français
+    avec accents, en minuscules, NOMS_FR) ne sont ajoutées que si le nom de spécialité ne les cite pas :
+    « DOLIPRANE 1000 mg, comprimé (paracétamol) », mais « RAMIPRIL ALMUS 1,25 mg, comprimé » reste tel quel.
+    Le numéro de rubrique n'est pas répété quand le titre le contient déjà (« 4.8. Effets indésirables »).
+    Entrée d'interaction : « … · 4.5. Interactions … · Associations déconseillées · + AINS ».
     """
     titre = chunk.section
     if chunk.section_num and not titre.startswith(chunk.section_num):
         titre = f"{chunk.section_num} {titre}"
-    return f"{chunk.drug_name} · {'RCP' if chunk.doc_type == 'rcp' else 'Notice'} · {titre}\n"
+    nom = chunk.drug_name
+    if absentes := molecules_absentes_du_nom(chunk):
+        nom = f"{nom} ({', '.join(NOMS_FR[m] for m in absentes)})"
+    parties = [nom, "RCP" if chunk.doc_type == "rcp" else "Notice", titre]
+    if chunk.niveau:
+        parties.append(LIBELLES_NIVEAU[chunk.niveau])
+    if chunk.interaction_avec:
+        parties.append(f"+ {chunk.interaction_avec}")
+    return " · ".join(parties) + "\n"
 
 
 def texte_pour_embedding(chunk: Chunk) -> str:

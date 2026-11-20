@@ -1,0 +1,1185 @@
+{
+ "graine": 20261112,
+ "source": "thesaurus_interactions_2023.pdf",
+ "paires": [
+  {
+   "id": "P01",
+   "molecule_a": "IBUPROFENE",
+   "molecule_b": "WARFARINE",
+   "groupe": "reglage",
+   "niveau": "déconseillée",
+   "niveaux_thesaurus": [
+    "déconseillée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 24,
+   "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTICOAGULANTS ORAUX",
+   "extrait": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTICOAGULANTS ORAUX : Si l'association ne peut être évitée, surveillance clinique étroite, voire biologique . Augmentation du risque hémorragique de l'anticoagulant oral (agression de …",
+   "valide": "oui",
+   "commentaire": "vérifié p21",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTICOAGULANTS ORAUX + ANTI-INFLAMMATOIRES NON STÉROÏDIENS",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 21
+    },
+    {
+     "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTICOAGULANTS ORAUX",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 24
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "molecule_a": "ACIDE ACETYLSALICYLIQUE",
+   "molecule_b": "WARFARINE",
+   "groupe": "reglage",
+   "niveau": "contre-indiquée",
+   "niveaux_thesaurus": [
+    "contre-indiquée",
+    "déconseillée",
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 4,
+   "entree": "ACIDE ACETYLSALICYLIQUE + ANTICOAGULANTS ORAUX",
+   "extrait": "ACIDE ACETYLSALICYLIQUE + ANTICOAGULANTS ORAUX : Contre-indication avec : - des doses anti-inflammatoires d'acide acétylsalicylique (>=1g par prise et/ou >=3g par jour) - des doses antalgiques ou antipyrétiques …",
+   "valide": "oui",
+   "commentaire": "niveau selon la dose (CI / ASDEC / APEC) : CI retenu = le plus grave",
+   "entrees_thesaurus": [
+    {
+     "entree": "ACIDE ACETYLSALICYLIQUE + ANTICOAGULANTS ORAUX",
+     "niveaux": [
+      "contre-indiquée",
+      "déconseillée",
+      "à prendre en compte"
+     ],
+     "page": 4
+    },
+    {
+     "entree": "ANTICOAGULANTS ORAUX + ACIDE ACETYLSALICYLIQUE",
+     "niveaux": [
+      "contre-indiquée",
+      "déconseillée",
+      "à prendre en compte"
+     ],
+     "page": 21
+    },
+    {
+     "entree": "ANTIAGRÉGANTS PLAQUETTAIRES + ANTICOAGULANTS ORAUX",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 19
+    },
+    {
+     "entree": "ANTICOAGULANTS ORAUX + ANTIAGRÉGANTS PLAQUETTAIRES",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 21
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "molecule_a": "FLUCONAZOLE",
+   "molecule_b": "WARFARINE",
+   "groupe": "reglage",
+   "niveau": "précaution d'emploi",
+   "niveaux_thesaurus": [
+    "précaution d'emploi"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 100,
+   "entree": "FLUCONAZOLE + ANTIVITAMINES K",
+   "extrait": "FLUCONAZOLE + ANTIVITAMINES K : Contrôle plus fréquent de l'INR. Adaptation éventuelle de la posologie de l'antivitamine K pendant le traitement par le fluconazole et 8 jours après …",
+   "valide": "oui",
+   "commentaire": "vérifié p31",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTIVITAMINES K + FLUCONAZOLE",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 31
+    },
+    {
+     "entree": "FLUCONAZOLE + ANTIVITAMINES K",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 100
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "molecule_a": "CLARITHROMYCINE",
+   "molecule_b": "SIMVASTATINE",
+   "groupe": "reglage",
+   "niveau": "contre-indiquée",
+   "niveaux_thesaurus": [
+    "contre-indiquée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 142,
+   "entree": "INHIBITEURS PUISSANTS DU CYP3A4 + SIMVASTATINE",
+   "extrait": "INHIBITEURS PUISSANTS DU CYP3A4 + SIMVASTATINE : Risque majoré d'effets indésirables (concentration-dépendants) à type de rhabdomyolyse par diminution du métabolisme de la simvastatine.",
+   "valide": "oui",
+   "commentaire": "vérifié p142",
+   "entrees_thesaurus": [
+    {
+     "entree": "INHIBITEURS PUISSANTS DU CYP3A4 + SIMVASTATINE",
+     "niveaux": [
+      "contre-indiquée"
+     ],
+     "page": 142
+    },
+    {
+     "entree": "SIMVASTATINE + INHIBITEURS PUISSANTS DU CYP3A4",
+     "niveaux": [
+      "contre-indiquée"
+     ],
+     "page": 223
+    },
+    {
+     "entree": "INHIBITEURS PUISSANTS DU CYP3A4 + SUBSTRATS À RISQUE DU CYP3A4",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 143
+    },
+    {
+     "entree": "SUBSTRATS À RISQUE DU CYP3A4 + INHIBITEURS PUISSANTS DU CYP3A4",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 231
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "molecule_a": "AMIODARONE",
+   "molecule_b": "DIGOXINE",
+   "groupe": "reglage",
+   "niveau": "précaution d'emploi",
+   "niveaux_thesaurus": [
+    "précaution d'emploi"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 13,
+   "entree": "AMIODARONE + DIGOXINE",
+   "extrait": "AMIODARONE + DIGOXINE : Surveillance clinique, ECG et, s'il y a lieu, contrôle de la digoxinémie et adaptation de la posologie de la digoxine. Dépression de l'automatisme (bradycardie …",
+   "valide": "oui",
+   "commentaire": "vérifié p13",
+   "entrees_thesaurus": [
+    {
+     "entree": "AMIODARONE + DIGOXINE",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 13
+    },
+    {
+     "entree": "BRADYCARDISANTS + SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 44
+    },
+    {
+     "entree": "DIGOXINE + AMIODARONE",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 76
+    },
+    {
+     "entree": "SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + BRADYCARDISANTS",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 229
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "molecule_a": "RAMIPRIL",
+   "molecule_b": "SPIRONOLACTONE",
+   "groupe": "reglage",
+   "niveau": "précaution d'emploi",
+   "niveaux_thesaurus": [
+    "déconseillée",
+    "précaution d'emploi"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 133,
+   "entree": "INHIBITEURS DE L'ENZYME DE CONVERSION + SPIRONOLACTONE",
+   "extrait": "INHIBITEURS DE L'ENZYME DE CONVERSION + SPIRONOLACTONE : Vérifier au préalable l’absence d’hyperkaliémie et d’insuffisance rénale. Surveillance biologique étroite de la kaliémie et de la créatininémie (1 fois …",
+   "valide": "oui",
+   "commentaire": "PE seulement pour spironolactone 12,5-50 mg/j dans l'insuffisance cardiaque (p133), sinon IEC + épargneurs de potassium = ASDEC (p132)",
+   "entrees_thesaurus": [
+    {
+     "entree": "DIURÉTIQUES ÉPARGNEURS DE POTASSIUM (SEULS OU ASSOCIÉS) + INHIBITEURS DE L'ENZYME DE CONVERSION",
+     "niveaux": [
+      "déconseillée",
+      "précaution d'emploi"
+     ],
+     "page": 83
+    },
+    {
+     "entree": "INHIBITEURS DE L'ENZYME DE CONVERSION + DIURÉTIQUES ÉPARGNEURS DE POTASSIUM (SEULS OU ASSOCIÉS)",
+     "niveaux": [
+      "déconseillée",
+      "précaution d'emploi"
+     ],
+     "page": 132
+    },
+    {
+     "entree": "INHIBITEURS DE L'ENZYME DE CONVERSION + SPIRONOLACTONE",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 133
+    },
+    {
+     "entree": "SPIRONOLACTONE + INHIBITEURS DE L'ENZYME DE CONVERSION",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 226
+    }
+   ],
+   "niveau_thesaurus_max": "déconseillée",
+   "note": "Niveau de l'entrée spécifique IEC + SPIRONOLACTONE (p. 133). L'entrée de classe IEC + DIURÉTIQUES ÉPARGNEURS DE POTASSIUM (p. 132) donne « déconseillée » hors insuffisance cardiaque."
+  },
+  {
+   "id": "P07",
+   "molecule_a": "ACIDE ACETYLSALICYLIQUE",
+   "molecule_b": "EDOXABAN",
+   "groupe": "test",
+   "niveau": "contre-indiquée",
+   "niveaux_thesaurus": [
+    "contre-indiquée",
+    "déconseillée",
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 4,
+   "entree": "ACIDE ACETYLSALICYLIQUE + ANTICOAGULANTS ORAUX",
+   "extrait": "ACIDE ACETYLSALICYLIQUE + ANTICOAGULANTS ORAUX : Contre-indication avec : - des doses anti-inflammatoires d'acide acétylsalicylique (>=1g par prise et/ou >=3g par jour) - des doses antalgiques ou antipyrétiques …",
+   "valide": "oui",
+   "commentaire": "niveau selon la dose (CI / ASDEC / APEC) : CI retenu = le plus grave",
+   "entrees_thesaurus": [
+    {
+     "entree": "ACIDE ACETYLSALICYLIQUE + ANTICOAGULANTS ORAUX",
+     "niveaux": [
+      "contre-indiquée",
+      "déconseillée",
+      "à prendre en compte"
+     ],
+     "page": 4
+    },
+    {
+     "entree": "ANTICOAGULANTS ORAUX + ACIDE ACETYLSALICYLIQUE",
+     "niveaux": [
+      "contre-indiquée",
+      "déconseillée",
+      "à prendre en compte"
+     ],
+     "page": 21
+    },
+    {
+     "entree": "ANTIAGRÉGANTS PLAQUETTAIRES + ANTICOAGULANTS ORAUX",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 19
+    },
+    {
+     "entree": "ANTICOAGULANTS ORAUX + ANTIAGRÉGANTS PLAQUETTAIRES",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 21
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "molecule_a": "CLARITHROMYCINE",
+   "molecule_b": "DOMPERIDONE",
+   "groupe": "test",
+   "niveau": "contre-indiquée",
+   "niveaux_thesaurus": [
+    "contre-indiquée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 140,
+   "entree": "INHIBITEURS PUISSANTS DU CYP3A4 + DOMPERIDONE",
+   "extrait": "INHIBITEURS PUISSANTS DU CYP3A4 + DOMPERIDONE : Augmentation des concentrations plasmatiques de dompéridone par diminution de son métabolisme hépatique par l’inhibiteur.",
+   "valide": "oui",
+   "commentaire": "niveau CI correct mais page/extrait à corriger : p140 INHIBITEURS PUISSANTS DU CYP3A4 + DOMPERIDONE (CI). L'entrée p60 citée est une PE (torsades)",
+   "entrees_thesaurus": [
+    {
+     "entree": "DOMPERIDONE + INHIBITEURS PUISSANTS DU CYP3A4",
+     "niveaux": [
+      "contre-indiquée"
+     ],
+     "page": 85
+    },
+    {
+     "entree": "INHIBITEURS PUISSANTS DU CYP3A4 + DOMPERIDONE",
+     "niveaux": [
+      "contre-indiquée"
+     ],
+     "page": 140
+    },
+    {
+     "entree": "CLARITHROMYCINE + SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 60
+    },
+    {
+     "entree": "SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + CLARITHROMYCINE",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 229
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "molecule_a": "FLUCONAZOLE",
+   "molecule_b": "DOMPERIDONE",
+   "groupe": "test",
+   "niveau": "contre-indiquée",
+   "niveaux_thesaurus": [
+    "contre-indiquée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 100,
+   "entree": "FLUCONAZOLE + DOMPERIDONE",
+   "extrait": "FLUCONAZOLE + DOMPERIDONE : Risque de troubles du rythme ventriculaire, notamment de torsades de pointes.",
+   "valide": "oui",
+   "commentaire": "vérifié p85",
+   "entrees_thesaurus": [
+    {
+     "entree": "DOMPERIDONE + FLUCONAZOLE",
+     "niveaux": [
+      "contre-indiquée"
+     ],
+     "page": 85
+    },
+    {
+     "entree": "FLUCONAZOLE + DOMPERIDONE",
+     "niveaux": [
+      "contre-indiquée"
+     ],
+     "page": 100
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "molecule_a": "AMIODARONE",
+   "molecule_b": "DOMPERIDONE",
+   "groupe": "test",
+   "niveau": "contre-indiquée",
+   "niveaux_thesaurus": [
+    "contre-indiquée",
+    "déconseillée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 230,
+   "entree": "SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + TORSADOGÈNES (SAUF ARSÉNIEUX, ANTIPARASITAIRES, NEUROLEPTIQUES, MÉTHADONE...)",
+   "extrait": "SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + TORSADOGÈNES (SAUF ARSÉNIEUX, ANTIPARASITAIRES, NEUROLEPTIQUES, MÉTHADONE...) : Contre-indication: - Pour l'érythromycine et la vincamine, seules les formes administrées par …",
+   "valide": "oui",
+   "commentaire": "niveau CI correct mais page/extrait à corriger : p230 SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES + TORSADOGENES (dompéridone CI quel que soit le torsadogène). L'entrée p44 citée est une PE",
+   "entrees_thesaurus": [
+    {
+     "entree": "SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + TORSADOGÈNES (SAUF ARSÉNIEUX, ANTIPARASITAIRES, NEUROLEPTIQUES, MÉTHADONE...)",
+     "niveaux": [
+      "contre-indiquée",
+      "déconseillée"
+     ],
+     "page": 230
+    },
+    {
+     "entree": "TORSADOGÈNES (SAUF ARSÉNIEUX, ANTIPARASITAIRES, NEUROLEPTIQUES, MÉTHADONE...) + SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES",
+     "niveaux": [
+      "contre-indiquée",
+      "déconseillée"
+     ],
+     "page": 248
+    },
+    {
+     "entree": "BRADYCARDISANTS + SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 44
+    },
+    {
+     "entree": "SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + BRADYCARDISANTS",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 229
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "molecule_a": "SULFAMETHOXAZOLE",
+   "molecule_b": "FLUINDIONE",
+   "groupe": "test",
+   "niveau": "déconseillée",
+   "niveaux_thesaurus": [
+    "déconseillée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 231,
+   "entree": "SULFAMETHOXAZOLE + ANTIVITAMINES K",
+   "extrait": "SULFAMETHOXAZOLE + ANTIVITAMINES K : Si l’association ne peut être évitée, contrôle plus fréquent de l’INR et adaptation de la posologie de l’antivitamine K pendant le traitement par …",
+   "valide": "oui",
+   "commentaire": "vérifié p32",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTIVITAMINES K + SULFAMETHOXAZOLE",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 32
+    },
+    {
+     "entree": "SULFAMETHOXAZOLE + ANTIVITAMINES K",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 231
+    }
+   ]
+  },
+  {
+   "id": "P12",
+   "molecule_a": "SERTRALINE",
+   "molecule_b": "CARBAMAZEPINE",
+   "groupe": "reglage",
+   "niveau": "déconseillée",
+   "niveaux_thesaurus": [
+    "déconseillée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 222,
+   "entree": "SERTRALINE + INDUCTEURS ENZYMATIQUES",
+   "extrait": "SERTRALINE + INDUCTEURS ENZYMATIQUES : Risque d’inefficacité du traitement antidépresseur.",
+   "valide": "oui",
+   "commentaire": "vérifié p126",
+   "entrees_thesaurus": [
+    {
+     "entree": "INDUCTEURS ENZYMATIQUES + SERTRALINE",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 126
+    },
+    {
+     "entree": "SERTRALINE + INDUCTEURS ENZYMATIQUES",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 222
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "molecule_a": "DICLOFENAC",
+   "molecule_b": "EDOXABAN",
+   "groupe": "test",
+   "niveau": "déconseillée",
+   "niveaux_thesaurus": [
+    "déconseillée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 24,
+   "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTICOAGULANTS ORAUX",
+   "extrait": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTICOAGULANTS ORAUX : Si l'association ne peut être évitée, surveillance clinique étroite, voire biologique . Augmentation du risque hémorragique de l'anticoagulant oral (agression de …",
+   "valide": "oui",
+   "commentaire": "vérifié p21",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTICOAGULANTS ORAUX + ANTI-INFLAMMATOIRES NON STÉROÏDIENS",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 21
+    },
+    {
+     "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTICOAGULANTS ORAUX",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 24
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "molecule_a": "NAPROXENE",
+   "molecule_b": "ACIDE ACETYLSALICYLIQUE",
+   "groupe": "reglage",
+   "niveau": "déconseillée",
+   "niveaux_thesaurus": [
+    "déconseillée",
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 24,
+   "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ACIDE ACETYLSALICYLIQUE",
+   "extrait": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ACIDE ACETYLSALICYLIQUE : Association déconseillée avec : - des doses anti-inflammatoires d'acide acétylsalicylique (>=1g par prise et/ou >=3g par jour) - des doses antalgiques …",
+   "valide": "oui",
+   "commentaire": "niveau selon la dose (ASDEC / APEC) : ASDEC retenu = le plus grave",
+   "entrees_thesaurus": [
+    {
+     "entree": "ACIDE ACETYLSALICYLIQUE + ANTI-INFLAMMATOIRES NON STÉROÏDIENS",
+     "niveaux": [
+      "déconseillée",
+      "à prendre en compte"
+     ],
+     "page": 4
+    },
+    {
+     "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ACIDE ACETYLSALICYLIQUE",
+     "niveaux": [
+      "déconseillée",
+      "à prendre en compte"
+     ],
+     "page": 24
+    },
+    {
+     "entree": "ANTIAGRÉGANTS PLAQUETTAIRES + ANTI-INFLAMMATOIRES NON STÉROÏDIENS",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 19
+    },
+    {
+     "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTIAGRÉGANTS PLAQUETTAIRES",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 24
+    }
+   ]
+  },
+  {
+   "id": "P15",
+   "molecule_a": "CLARITHROMYCINE",
+   "molecule_b": "RIVAROXABAN",
+   "groupe": "reglage",
+   "niveau": "déconseillée",
+   "niveaux_thesaurus": [
+    "déconseillée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 142,
+   "entree": "INHIBITEURS PUISSANTS DU CYP3A4 + RIVAROXABAN",
+   "extrait": "INHIBITEURS PUISSANTS DU CYP3A4 + RIVAROXABAN : Augmentation des concentrations plasmatiques de rivaroxaban, avec majoration du risque de saignement.",
+   "valide": "oui",
+   "commentaire": "vérifié p142",
+   "entrees_thesaurus": [
+    {
+     "entree": "INHIBITEURS PUISSANTS DU CYP3A4 + RIVAROXABAN",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 142
+    },
+    {
+     "entree": "RIVAROXABAN + INHIBITEURS PUISSANTS DU CYP3A4",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 218
+    },
+    {
+     "entree": "INHIBITEURS PUISSANTS DU CYP3A4 + SUBSTRATS À RISQUE DU CYP3A4",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 143
+    },
+    {
+     "entree": "SUBSTRATS À RISQUE DU CYP3A4 + INHIBITEURS PUISSANTS DU CYP3A4",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 231
+    }
+   ]
+  },
+  {
+   "id": "P16",
+   "molecule_a": "SULFAMETHOXAZOLE",
+   "molecule_b": "ACENOCOUMAROL",
+   "groupe": "test",
+   "niveau": "déconseillée",
+   "niveaux_thesaurus": [
+    "déconseillée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 231,
+   "entree": "SULFAMETHOXAZOLE + ANTIVITAMINES K",
+   "extrait": "SULFAMETHOXAZOLE + ANTIVITAMINES K : Si l’association ne peut être évitée, contrôle plus fréquent de l’INR et adaptation de la posologie de l’antivitamine K pendant le traitement par …",
+   "valide": "oui",
+   "commentaire": "vérifié p32",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTIVITAMINES K + SULFAMETHOXAZOLE",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 32
+    },
+    {
+     "entree": "SULFAMETHOXAZOLE + ANTIVITAMINES K",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 231
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "molecule_a": "TRAMADOL",
+   "molecule_b": "FLUOXETINE",
+   "groupe": "test",
+   "niveau": "déconseillée",
+   "niveaux_thesaurus": [
+    "déconseillée"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 248,
+   "entree": "TRAMADOL + FLUOXETINE",
+   "extrait": "TRAMADOL + FLUOXETINE : Diminution de l’efficacité de l’opiacé par inhibition de son métabolisme par l’inhibiteur.",
+   "valide": "oui",
+   "commentaire": "vérifié p103",
+   "entrees_thesaurus": [
+    {
+     "entree": "FLUOXETINE + TRAMADOL",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 103
+    },
+    {
+     "entree": "TRAMADOL + FLUOXETINE",
+     "niveaux": [
+      "déconseillée"
+     ],
+     "page": 248
+    },
+    {
+     "entree": "INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE + TRAMADOL",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 144
+    },
+    {
+     "entree": "TRAMADOL + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 249
+    }
+   ]
+  },
+  {
+   "id": "P18",
+   "molecule_a": "LEVOTHYROXINE",
+   "molecule_b": "CARBAMAZEPINE",
+   "groupe": "test",
+   "niveau": "précaution d'emploi",
+   "niveaux_thesaurus": [
+    "précaution d'emploi"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 113,
+   "entree": "HORMONES THYROÏDIENNES + INDUCTEURS ENZYMATIQUES PUISSANTS",
+   "extrait": "HORMONES THYROÏDIENNES + INDUCTEURS ENZYMATIQUES PUISSANTS : Surveillance clinique et biologique. Adaptation, si besoin, de la posologie des hormones thyroïdiennes pendant le traitement par l'inducteur et après son …",
+   "valide": "oui",
+   "commentaire": "vérifié p113",
+   "entrees_thesaurus": [
+    {
+     "entree": "HORMONES THYROÏDIENNES + INDUCTEURS ENZYMATIQUES PUISSANTS",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 113
+    },
+    {
+     "entree": "INDUCTEURS ENZYMATIQUES PUISSANTS + HORMONES THYROÏDIENNES",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 128
+    }
+   ]
+  },
+  {
+   "id": "P19",
+   "molecule_a": "GLICLAZIDE",
+   "molecule_b": "SALBUTAMOL",
+   "groupe": "test",
+   "niveau": "précaution d'emploi",
+   "niveaux_thesaurus": [
+    "précaution d'emploi"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 232,
+   "entree": "SULFAMIDES HYPOGLYCÉMIANTS + BÊTA-2 MIMÉTIQUES",
+   "extrait": "SULFAMIDES HYPOGLYCÉMIANTS + BÊTA-2 MIMÉTIQUES : Renforcer la surveillance sanguine et urinaire. Passer éventuellement à l'insuline, le cas échéant. Elévation de la glycémie par le bêta-2 mimétique.",
+   "valide": "oui",
+   "commentaire": "vérifié p39",
+   "entrees_thesaurus": [
+    {
+     "entree": "BÊTA-2 MIMÉTIQUES + SULFAMIDES HYPOGLYCÉMIANTS",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 39
+    },
+    {
+     "entree": "SULFAMIDES HYPOGLYCÉMIANTS + BÊTA-2 MIMÉTIQUES",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 232
+    }
+   ]
+  },
+  {
+   "id": "P20",
+   "molecule_a": "CLARITHROMYCINE",
+   "molecule_b": "FLUINDIONE",
+   "groupe": "test",
+   "niveau": "précaution d'emploi",
+   "niveaux_thesaurus": [
+    "précaution d'emploi"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 158,
+   "entree": "MACROLIDES (SAUF SPIRAMYCINE) + ANTIVITAMINES K",
+   "extrait": "MACROLIDES (SAUF SPIRAMYCINE) + ANTIVITAMINES K : Contrôle plus fréquent de l'INR. Adaptation éventuelle de la posologie de l'antivitamine K pendant le traitement par le macrolide et après …",
+   "valide": "oui",
+   "commentaire": "vérifié p31",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTIVITAMINES K + MACROLIDES (SAUF SPIRAMYCINE)",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 31
+    },
+    {
+     "entree": "MACROLIDES (SAUF SPIRAMYCINE) + ANTIVITAMINES K",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 158
+    }
+   ]
+  },
+  {
+   "id": "P21",
+   "molecule_a": "NAPROXENE",
+   "molecule_b": "VALSARTAN",
+   "groupe": "test",
+   "niveau": "précaution d'emploi",
+   "niveaux_thesaurus": [
+    "précaution d'emploi"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 24,
+   "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTAGONISTES DES RÉCEPTEURS DE L'ANGIOTENSINE II",
+   "extrait": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTAGONISTES DES RÉCEPTEURS DE L'ANGIOTENSINE II : Hydrater le malade et surveiller la fonction rénale en début de traitement et régulièrement pendant l’association. Insuffisance …",
+   "valide": "oui",
+   "commentaire": "vérifié p18",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTAGONISTES DES RÉCEPTEURS DE L'ANGIOTENSINE II + ANTI-INFLAMMATOIRES NON STÉROÏDIENS",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 18
+    },
+    {
+     "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTAGONISTES DES RÉCEPTEURS DE L'ANGIOTENSINE II",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 24
+    }
+   ]
+  },
+  {
+   "id": "P22",
+   "molecule_a": "RIVAROXABAN",
+   "molecule_b": "PREDNISOLONE",
+   "groupe": "test",
+   "niveau": "précaution d'emploi",
+   "niveaux_thesaurus": [
+    "précaution d'emploi"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 21,
+   "entree": "ANTICOAGULANTS ORAUX + GLUCOCORTICOÏDES (SAUF HYDROCORTISONE)",
+   "extrait": "ANTICOAGULANTS ORAUX + GLUCOCORTICOÏDES (SAUF HYDROCORTISONE) : Lorsque l'association est justifiée, renforcer la surveillance : le cas échéant, avec les antivitamines K, contrôle biologique au 8e jour, puis …",
+   "valide": "oui",
+   "commentaire": "vérifié p21",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTICOAGULANTS ORAUX + GLUCOCORTICOÏDES (SAUF HYDROCORTISONE)",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 21
+    },
+    {
+     "entree": "GLUCOCORTICOÏDES (SAUF HYDROCORTISONE) + ANTICOAGULANTS ORAUX",
+     "niveaux": [
+      "précaution d'emploi"
+     ],
+     "page": 109
+    }
+   ]
+  },
+  {
+   "id": "P23",
+   "molecule_a": "CLOPIDOGREL",
+   "molecule_b": "PAROXETINE",
+   "groupe": "test",
+   "niveau": "à prendre en compte",
+   "niveaux_thesaurus": [
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 19,
+   "entree": "ANTIAGRÉGANTS PLAQUETTAIRES + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE",
+   "extrait": "ANTIAGRÉGANTS PLAQUETTAIRES + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE : Augmentation du risque hémorragique.",
+   "valide": "oui",
+   "commentaire": "vérifié p19",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTIAGRÉGANTS PLAQUETTAIRES + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 19
+    },
+    {
+     "entree": "INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE + ANTIAGRÉGANTS PLAQUETTAIRES",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 143
+    }
+   ]
+  },
+  {
+   "id": "P24",
+   "molecule_a": "CODEINE",
+   "molecule_b": "MORPHINE",
+   "groupe": "test",
+   "niveau": "à prendre en compte",
+   "niveaux_thesaurus": [
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 16,
+   "entree": "ANALGÉSIQUES MORPHINIQUES AGONISTES + ANTITUSSIFS MORPHINIQUES VRAIS",
+   "extrait": "ANALGÉSIQUES MORPHINIQUES AGONISTES + ANTITUSSIFS MORPHINIQUES VRAIS : Risque majoré de dépression respiratoire, pouvant être fatale en cas de surdosage.",
+   "valide": "oui",
+   "commentaire": "vérifié p16",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANALGÉSIQUES MORPHINIQUES AGONISTES + ANTITUSSIFS MORPHINIQUES VRAIS",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 16
+    },
+    {
+     "entree": "ANTITUSSIFS MORPHINIQUES VRAIS + ANALGÉSIQUES MORPHINIQUES AGONISTES",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 29
+    }
+   ]
+  },
+  {
+   "id": "P25",
+   "molecule_a": "IBUPROFENE",
+   "molecule_b": "PREDNISOLONE",
+   "groupe": "test",
+   "niveau": "à prendre en compte",
+   "niveaux_thesaurus": [
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 24,
+   "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + GLUCOCORTICOÏDES (SAUF HYDROCORTISONE)",
+   "extrait": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + GLUCOCORTICOÏDES (SAUF HYDROCORTISONE) : Augmentation du risque d’ulcération et d’hémorragie gastro- intestinale.",
+   "valide": "oui",
+   "commentaire": "vérifié p24",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + GLUCOCORTICOÏDES (SAUF HYDROCORTISONE)",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 24
+    },
+    {
+     "entree": "GLUCOCORTICOÏDES (SAUF HYDROCORTISONE) + ANTI-INFLAMMATOIRES NON STÉROÏDIENS",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 109
+    }
+   ]
+  },
+  {
+   "id": "P26",
+   "molecule_a": "FLUINDIONE",
+   "molecule_b": "SERTRALINE",
+   "groupe": "test",
+   "niveau": "à prendre en compte",
+   "niveaux_thesaurus": [
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 21,
+   "entree": "ANTICOAGULANTS ORAUX + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE",
+   "extrait": "ANTICOAGULANTS ORAUX + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE : Augmentation du risque hémorragique.",
+   "valide": "oui",
+   "commentaire": "vérifié p21",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTICOAGULANTS ORAUX + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 21
+    },
+    {
+     "entree": "INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE + ANTICOAGULANTS ORAUX",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 144
+    }
+   ]
+  },
+  {
+   "id": "P27",
+   "molecule_a": "ACENOCOUMAROL",
+   "molecule_b": "PAROXETINE",
+   "groupe": "reglage",
+   "niveau": "à prendre en compte",
+   "niveaux_thesaurus": [
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 21,
+   "entree": "ANTICOAGULANTS ORAUX + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE",
+   "extrait": "ANTICOAGULANTS ORAUX + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE : Augmentation du risque hémorragique.",
+   "valide": "oui",
+   "commentaire": "vérifié p21",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTICOAGULANTS ORAUX + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 21
+    },
+    {
+     "entree": "INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE + ANTICOAGULANTS ORAUX",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 144
+    }
+   ]
+  },
+  {
+   "id": "P28",
+   "molecule_a": "KETOPROFENE",
+   "molecule_b": "CLOPIDOGREL",
+   "groupe": "test",
+   "niveau": "à prendre en compte",
+   "niveaux_thesaurus": [
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 24,
+   "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTIAGRÉGANTS PLAQUETTAIRES",
+   "extrait": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTIAGRÉGANTS PLAQUETTAIRES : Augmentation du risque hémorragique, notamment gastro-intestinal.",
+   "valide": "oui",
+   "commentaire": "vérifié p19",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTIAGRÉGANTS PLAQUETTAIRES + ANTI-INFLAMMATOIRES NON STÉROÏDIENS",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 19
+    },
+    {
+     "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTIAGRÉGANTS PLAQUETTAIRES",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 24
+    }
+   ]
+  },
+  {
+   "id": "P29",
+   "molecule_a": "DICLOFENAC",
+   "molecule_b": "CLOPIDOGREL",
+   "groupe": "test",
+   "niveau": "à prendre en compte",
+   "niveaux_thesaurus": [
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 24,
+   "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTIAGRÉGANTS PLAQUETTAIRES",
+   "extrait": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTIAGRÉGANTS PLAQUETTAIRES : Augmentation du risque hémorragique, notamment gastro-intestinal.",
+   "valide": "oui",
+   "commentaire": "vérifié p19",
+   "entrees_thesaurus": [
+    {
+     "entree": "ANTIAGRÉGANTS PLAQUETTAIRES + ANTI-INFLAMMATOIRES NON STÉROÏDIENS",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 19
+    },
+    {
+     "entree": "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + ANTIAGRÉGANTS PLAQUETTAIRES",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 24
+    }
+   ]
+  },
+  {
+   "id": "P30",
+   "molecule_a": "AMLODIPINE",
+   "molecule_b": "SILDENAFIL",
+   "groupe": "test",
+   "niveau": "à prendre en compte",
+   "niveaux_thesaurus": [
+    "à prendre en compte"
+   ],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": 161,
+   "entree": "MÉDICAMENTS ABAISSANT LA PRESSION ARTÉRIELLE + MÉDICAMENTS À L'ORIGINE D'UNE HYPOTENSION ORTHOSTATIQUE",
+   "extrait": "MÉDICAMENTS ABAISSANT LA PRESSION ARTÉRIELLE + MÉDICAMENTS À L'ORIGINE D'UNE HYPOTENSION ORTHOSTATIQUE : Risque de majoration d’une hypotension, notamment orthostatique.",
+   "valide": "oui",
+   "commentaire": "vérifié p160",
+   "entrees_thesaurus": [
+    {
+     "entree": "MÉDICAMENTS À L'ORIGINE D'UNE HYPOTENSION ORTHOSTATIQUE + MÉDICAMENTS ABAISSANT LA PRESSION ARTÉRIELLE",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 160
+    },
+    {
+     "entree": "MÉDICAMENTS ABAISSANT LA PRESSION ARTÉRIELLE + MÉDICAMENTS À L'ORIGINE D'UNE HYPOTENSION ORTHOSTATIQUE",
+     "niveaux": [
+      "à prendre en compte"
+     ],
+     "page": 161
+    }
+   ]
+  },
+  {
+   "id": "P31",
+   "molecule_a": "PERINDOPRIL",
+   "molecule_b": "PANTOPRAZOLE",
+   "groupe": "negatif",
+   "niveau": "aucune",
+   "niveaux_thesaurus": [],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": null,
+   "entree": null,
+   "extrait": "aucune entrée dans le thésaurus",
+   "valide": "oui",
+   "commentaire": "aucune entrée trouvée (vérifié)"
+  },
+  {
+   "id": "P32",
+   "molecule_a": "DOMPERIDONE",
+   "molecule_b": "ZOLPIDEM",
+   "groupe": "negatif",
+   "niveau": "aucune",
+   "niveaux_thesaurus": [],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": null,
+   "entree": null,
+   "extrait": "aucune entrée dans le thésaurus",
+   "valide": "oui",
+   "commentaire": "aucune entrée trouvée (vérifié)"
+  },
+  {
+   "id": "P33",
+   "molecule_a": "ZOLPIDEM",
+   "molecule_b": "VALPROATE",
+   "groupe": "negatif",
+   "niveau": "aucune",
+   "niveaux_thesaurus": [],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": null,
+   "entree": null,
+   "extrait": "aucune entrée dans le thésaurus",
+   "valide": "oui",
+   "commentaire": "aucune entrée trouvée (vérifié)"
+  },
+  {
+   "id": "P34",
+   "molecule_a": "AZITHROMYCINE",
+   "molecule_b": "SALBUTAMOL",
+   "groupe": "negatif",
+   "niveau": "aucune",
+   "niveaux_thesaurus": [],
+   "fichier": "thesaurus_interactions_2023.pdf",
+   "page": null,
+   "entree": null,
+   "extrait": "aucune entrée dans le thésaurus",
+   "valide": "oui",
+   "commentaire": "aucune entrée trouvée (vérifié)"
+  }
+ ]
+}

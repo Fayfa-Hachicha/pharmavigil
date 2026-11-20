@@ -32,13 +32,19 @@ Autres sources du projet, non indexées dans ce corpus : thésaurus ANSM des int
 | Découpage EMA | `ingest_ema` | annexes I et IIIB, rubriques vérifiées sur les intitulés du gabarit QRD, page de chaque rubrique |
 | Fusion EMA | `ingest_ema` | une rubrique identique dans plusieurs présentations devient un seul passage (`variants`) |
 | Redécoupage | `rechunk` | filtrage des « Sans objet », découpage sous la limite de tokens bge-m3, chevauchement ~10 % ; en mode 1024, regroupement des rubriques voisines |
+| Entrées d'interaction | `rechunk` (`interactions_45`) | modes section et 512 : rubriques 4.5 ANSM au format du thésaurus découpées par entrée « + … », avec `niveau` et `interaction_avec` |
 
 Chaque passage suit le schéma `ingestion/schema.py` : `chunk_id` stable, `drug_name`, `dci`, `atc_code`,
 `source`, `doc_type`, `section`, `section_num`, `lang`, `revision_date`, `url`, `page` (PDF), `char_start` /
 `char_end` (le texte est une sous-chaîne exacte du document reconstitué), `variants`, `parent_id`, `n_tokens`,
-`sections` (mode 1024), `text_hash` (empreinte du texte normalisé).
-Le texte donné au modèle d'embeddings est `texte_pour_embedding()` : un en-tête (médicament · RCP/Notice ·
-rubrique) suivi du texte ; `n_tokens` et les limites portent sur ce texte complet.
+`sections` (mode 1024), `text_hash` (empreinte du texte normalisé), et pour les entrées d'interaction `niveau`,
+`interaction_avec` et `interaction_avec_norm` (majuscules sans accents).
+Le texte donné au modèle d'embeddings est `texte_pour_embedding()` : un en-tête (médicament (molécules) ·
+RCP/Notice · rubrique) suivi du texte ; `n_tokens` et les limites portent sur ce texte complet. Les molécules
+cibles (nom français avec accents, en minuscules) ne sont ajoutées entre parenthèses que si le nom de
+spécialité ne les cite pas (« DOLIPRANE 1000 mg, comprimé (paracétamol) »). Pour une entrée d'interaction,
+l'en-tête se termine par le niveau et le partenaire (« … · 4.5 … · Associations déconseillées · + AINS »).
+Le BM25 indexe ce même texte.
 
 ## Passages après redécoupage
 
@@ -48,22 +54,25 @@ par le titulaire (« [à compléter ultérieurement par le titulaire] » et vari
 
 | | mode section | mode 512 | mode 1024 |
 |---|---:|---:|---:|
-| Passages | 13 114 | 20 810 | 8 676 |
-| ANSM RCP | 8 629 | 12 779 | 4 870 |
-| ANSM notice | 3 242 | 5 758 | 2 711 |
-| EMA RCP | 950 | 1 722 | 822 |
-| EMA notice | 293 | 551 | 273 |
-| n_tokens min | 17 | 17 | 17 |
-| n_tokens médiane | 432 | 352 | 761 |
-| n_tokens p95 | 973 | 488 | 996 |
-| n_tokens max | 1 024 | 512 | 1 024 |
-| Rubriques redécoupées | 1 695 | 2 722 | 1 695 |
-| Passages regroupant plusieurs rubriques | 0 | 0 | 1 604 |
-| Groupes de textes identiques (`text_hash`) | 631 | 1 378 | 303 |
+| Passages | 16 317 | 23 643 | 8 728 |
+| ANSM RCP | 11 815 | 15 541 | 4 902 |
+| ANSM notice | 3 252 | 5 802 | 2 724 |
+| EMA RCP | 953 | 1 736 | 825 |
+| EMA notice | 297 | 564 | 277 |
+| n_tokens min | 22 | 22 | 22 |
+| n_tokens médiane | 234 | 301 | 760 |
+| n_tokens p95 | 958 | 484 | 995 |
+| n_tokens max | 1 023 | 512 | 1 024 |
+| Rubriques redécoupées (rubriques 4.5 découpées par entrée comprises) | 1 745 | 2 748 | 1 704 |
+| Rubriques 4.5 ANSM découpées par entrée (passages produits) | 170 (3 716) | 170 (3 777) | 0 |
+| Passages regroupant plusieurs rubriques | 0 | 0 | 1 598 |
+| Groupes de textes identiques (`text_hash`) | 1 342 | 2 035 | 307 |
 | Molécules sans passage | 0 | 0 | 0 |
 
-- **section** : une rubrique par passage, redécoupée seulement si elle dépasse 1 024 tokens.
-- **512** : même principe avec une limite de 512 tokens.
+- **section** : une rubrique par passage, redécoupée seulement si elle dépasse 1 024 tokens ; exception : une
+  rubrique 4.5 ANSM au format du thésaurus donne un passage par entrée « + … » (voir
+  [`interaction_chunks.md`](interaction_chunks.md)).
+- **512** : même principe avec une limite de 512 tokens (4.5 ANSM découpées par entrée aussi).
 - **1024** (taille fixe) : dans un même document, les rubriques voisines sont regroupées jusqu'à 1 024 tokens
   (sans chevauchement entre passages regroupés) ; `section` et `section_num` sont ceux de la rubrique de départ
   et `sections` liste toutes les rubriques couvertes. Un filtre sur `section_num` ne voit donc que la rubrique
@@ -96,13 +105,20 @@ renforcée) forment un seul passage « Préambule » (`section_num` « 0 ») ; a
   « N »), tel qu'écrit dans leur RCP, et 6 ont repris le code d'une spécialité aux mêmes substances et même voie.
 - **Langue** : tout le corpus est en français ; la notice Eliquis en anglais, prévue pour tester le
   multilingue, n'est pas encore téléchargée.
-- **Textes identiques entre génériques** : en mode section, 631 groupes réunissent 2 402 passages au texte
-  identique (`text_hash`). Les plus gros sont des contenus courts répétés (« Pas d'exigences particulières. »
-  × 100, « 3 ans. » × 96, conditions de prescription en rubrique 12) ; rien n'est supprimé, le retriever peut
-  dédupliquer par `text_hash`.
-- **Interactions (rubrique 4.5)** : le thésaurus ANSM nomme souvent des classes (« + AINS ») et
-  « l'anticoagulant oral » plutôt que les molécules ; une requête « warfarine ibuprofène » sans filtre ne
-  retrouve pas l'entrée « + AINS » du RCP de la warfarine (voir la proposition dans la PR d'ingestion).
+- **Textes identiques entre génériques** : en mode section, 1 342 groupes réunissent 4 699 passages au texte
+  identique (`text_hash`), dont 729 groupes d'entrées d'interaction recopiées du thésaurus d'un générique à
+  l'autre. Les plus gros sont des contenus courts répétés (« Pas d'exigences particulières. » × 100, « 3 ans. »
+  × 96, conditions de prescription en rubrique 12) ; rien n'est supprimé, le retriever peut dédupliquer par
+  `text_hash`.
+- **Interactions (rubrique 4.5)** : le thésaurus ANSM nomme souvent des classes (« + AINS ») plutôt que les
+  molécules ; une entrée courte « + AINS » d'un RCP de la warfarine ne contient donc pas « ibuprofène »
+  (l'expansion molécule -> classe reviendra à `check_interaction` et au retriever). 35 rubriques 4.5 ANSM ont des
+  sous-titres de niveau sans entrées « + » et ne sont pas découpées par entrée. Détails et mesures :
+  [`interaction_chunks.md`](interaction_chunks.md).
+- **Molécules absentes du thésaurus des interactions** (ANSM, 2023) : dapagliflozine, empagliflozine,
+  sémaglutide, cétirizine et desloratadine n'y figurent ni en propre ni par une classe ; elles n'ont donc
+  aucune paire dans le jeu d'évaluation des interactions et `check_interaction` ne pourra s'appuyer que sur
+  leurs RCP.
 - **Fusion des présentations** (EMA) : un passage fusionné porte la page et les positions de la première
   présentation qui contient le texte ; `variants` liste toutes les présentations concernées.
 - **Ancienneté** : instantané de novembre 2026 ; les notices évoluent et le corpus doit être régénéré pour

@@ -13,6 +13,10 @@ Sorties : data/processed/chunks_{mode}.jsonl, pour --mode section, 512 et/ou 102
               (section / section_num = rubrique de départ, sections = toutes les rubriques couvertes).
 La limite s'applique au texte réellement donné au modèle : en-tête de contexte + text, tokens spéciaux compris.
 
+Modes section et 512 : une rubrique 4.5 ANSM rédigée au format du thésaurus des interactions (entrées
+« + … ») donne un passage par entrée, avec les champs niveau et interaction_avec (ingestion.interactions_45) ;
+les autres rubriques 4.5 sont traitées comme les autres rubriques. Le mode 1024 n'est pas concerné.
+
 Découpage d'une rubrique trop longue, par ordre de préférence des points de coupe : intertitres (lignes
 courtes isolées), paragraphes, phrases, mots ; en dernier recours, au milieu d'un mot. Les morceaux voisins
 sont regroupés jusqu'à la limite. Entre deux sous-passages d'une même rubrique, environ 10 % de
@@ -34,6 +38,7 @@ from pathlib import Path
 from typing import Protocol
 
 from ingestion.dci_cibles import DCI_CIBLES, cibles_de
+from ingestion.interactions_45 import est_format_thesaurus, segments
 from ingestion.schema import (
     SEPARATEUR_SECTIONS,
     Chunk,
@@ -288,6 +293,32 @@ def redecouper(parent: Chunk, limite: int, tok: Tokeniseur, garder_entier: bool 
     return enfants
 
 
+def decoupe_par_entree(parent: Chunk) -> bool:
+    """Rubrique 4.5 ANSM rédigée au format du thésaurus (entrées « + … »)."""
+    return parent.source == "ANSM" and parent.section_num == "4.5" and est_format_thesaurus(parent.text)
+
+
+def decouper_interactions(parent: Chunk, limite: int, tok: Tokeniseur) -> list[Chunk]:
+    """Un passage par entrée « + … » (plus l'introduction et les compléments), avec niveau et interaction_avec ;
+    une entrée trop longue est redécoupée comme une rubrique, chaque morceau gardant ces champs."""
+    base = parent.model_dump(exclude={"chunk_id"})
+    enfants: list[Chunk] = []
+    for seg in segments(parent.text):
+        champs = base | {"niveau": seg.niveau, "interaction_avec": seg.partenaire, "page_map": None,
+                         "parent_id": parent.chunk_id, "n_tokens": None}
+        texte = parent.text[seg.debut:seg.fin]
+        modele = Chunk.creer(**champs | {"text": texte, "char_start": parent.char_start + seg.debut,
+                                        "char_end": parent.char_start + seg.fin})
+        for a, b in sous_passages(texte, entete(modele), limite, tok):
+            debut, fin = seg.debut + a, seg.debut + b
+            morceau = champs | {"text": parent.text[debut:fin], "char_start": parent.char_start + debut,
+                                "char_end": parent.char_start + fin, "position": len(enfants),
+                                "page": _page(parent, debut)}
+            morceau["n_tokens"] = tok.compter(texte_pour_embedding(Chunk.creer(**morceau)))
+            enfants.append(Chunk.creer(**morceau))
+    return enfants
+
+
 # ---------------------------------------------------------------- programme principal
 def lire_entrees() -> list[Chunk]:
     chunks = []
@@ -375,12 +406,16 @@ def regrouper_document(rubriques: list[Chunk], limite: int, tok: Tokeniseur) -> 
 def statistiques(chunks: list[Chunk], parents_redecoupes: int) -> dict:
     n = sorted(c.n_tokens for c in chunks)
     couvertes = {k for c in chunks for k in cibles_de(c.dci)}
+    parents_45 = {c.parent_id for c in chunks if c.interaction_avec}  # rubriques 4.5 découpées par entrée
     return {
         "passages": len(chunks),
         "par_type": Counter((c.source, c.doc_type) for c in chunks),
         "min": n[0], "mediane": int(statistics.median(n)), "p95": n[int(0.95 * (len(n) - 1))], "max": n[-1],
         "redecoupees": parents_redecoupes,
         "regroupes": sum(c.sections is not None for c in chunks),
+        "rubriques_45": len(parents_45),
+        "passages_45": sum(c.parent_id in parents_45 for c in chunks),
+        "avec_niveau": sum(c.niveau is not None for c in chunks),
         "sans_passage": [k for k in DCI_CIBLES if k not in couvertes],
     }
 
@@ -399,8 +434,11 @@ def traiter_mode(mode: str, rubriques: list[Chunk], tok: Tokeniseur) -> dict:
             redecoupees += n
     else:
         for parent in (r for r in rubriques if not est_vide(r.text)):
-            enfants = redecouper(parent, limite, tok)
-            redecoupees += len(enfants) > 1
+            if decoupe_par_entree(parent):
+                enfants = decouper_interactions(parent, limite, tok)
+            else:
+                enfants = redecouper(parent, limite, tok)
+                redecoupees += len(enfants) > 1
             sortie += enfants
     chemin = PROCESSED / f"chunks_{mode}.jsonl"
     ecrire_jsonl(sortie, chemin)
@@ -429,6 +467,8 @@ def main() -> None:
               ("EMA rcp", ("EMA", "rcp")), ("EMA notice", ("EMA", "notice")), ("n_tokens min", "min"),
               ("n_tokens médiane", "mediane"), ("n_tokens p95", "p95"), ("n_tokens max", "max"),
               ("rubriques redécoupées", "redecoupees"), ("passages regroupés", "regroupes"),
+              ("4.5 ANSM par entrée", "rubriques_45"), ("passages de ces 4.5", "passages_45"),
+              ("passages avec niveau", "avec_niveau"),
               ("molécules sans passage", "sans_passage")]
     print("\n" + f"{'':24}" + "".join(f"{m:>10}" for m in resultats))
     for libelle, cle in lignes:

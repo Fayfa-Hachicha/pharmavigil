@@ -24,3 +24,12 @@ ruff
 
 # --- Documentation (figures de la data card) ---
 matplotlib
+
+# --- Agent ---
+langgraph>=1.2
+openai>=1.40
+python-dotenv>=1.0
+
+# --- Serveur MCP ---
+# v1 : langchain-mcp-adapters (branchement de l'agent) demande mcp < 2
+mcp>=1.24,<2
