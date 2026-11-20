@@ -19,7 +19,7 @@ python -m mcp_server.server --transport streamable-http   # serveur MCP en HTTP 
 | POST | `/api/chat` | `{question}` → réponse citée de l'agent (JSON) |
 | POST | `/api/chat/stream` | idem en SSE : `event: etape` à chaque nœud du graphe, puis `event: reponse` (ou `erreur`) |
 | GET | `/api/side-effects?drug=…&tri=gravite\|frequence` | effets indésirables structurés |
-| GET | `/api/interactions` | 501 tant que `check_interaction` n'existe pas |
+| GET | `/api/interactions?drug_a=…&drug_b=…` | niveau d'interaction (thésaurus ANSM) et passages des notices : voir [`check_interaction.md`](check_interaction.md) |
 | GET | `/api/benchmarks`, `/api/benchmarks/{nom}` | résultats versionnés de `eval/results/` |
 
 Le chat demande une clé de LLM dans `.env` (voir `docs/agent.md`) ; les autres routes n'utilisent ni LLM ni

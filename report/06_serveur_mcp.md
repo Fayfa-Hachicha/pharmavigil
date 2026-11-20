@@ -1,7 +1,9 @@
 # 6. Serveur MCP et outils
 
 *Section rédigée par Anas (squelette du serveur, `extract_side_effects`) ; `search_leaflets` est décrit par
-Yosra et `check_interaction` par Fayfa. Brouillon du 17/11/2026.*
+Yosra. `check_interaction` réutilise le lecteur du thésaurus et le jeu de paires de Fayfa ; l'outil lui-même a
+été branché par Anas le 20/11/2026 (intégration serveur MCP, API, interface). Brouillon du 17/11/2026, mis à
+jour le 20/11/2026.*
 
 ## 6.1 Pourquoi MCP
 
@@ -45,7 +47,7 @@ Configuration par variables d'environnement : `PHARMAVIGIL_RETRIEVER` (`hybride`
 |---|---|---|---|
 | `search_leaflets` | `query`, filtres `drug`, `section`, `source`, `lang`, `doc_type`, `k` | passages avec texte exact, score et métadonnées de citation | en service |
 | `extract_side_effects` | `drug`, filtres `source`, `doc_type`, `tri` | effets structurés : libellé, fréquence, classe d'organe, gravité, passage source | en service |
-| `check_interaction` | `drug_a`, `drug_b` | niveau, mécanisme, conduite à tenir, sources | à venir |
+| `check_interaction` | `drug_a`, `drug_b` | niveau, mécanisme, conduite à tenir, entrées du thésaurus, passages des notices | en service |
 
 ### `extract_side_effects`
 
@@ -68,6 +70,38 @@ molécules lues par tableaux et 28 par texte, 8 % de fréquences « non précis�
 Limites : extraction heuristique (environ une ligne extraite sur sept n'est pas un effet, d'après la
 pré-annotation du jeu de gravité), un seul document lu par molécule, pas encore de comparaison à une vérité
 terrain.
+
+### `check_interaction`
+
+L'outil donne le niveau d'interaction entre deux médicaments tel que le publie le **Thésaurus des
+interactions médicamenteuses de l'ANSM** (septembre 2023), sans LLM ni similarité vectorielle :
+
+1. les deux noms (substance ou nom commercial) sont résolus en molécules du corpus, comme pour
+   `search_leaflets` ;
+2. le lecteur du thésaurus (`eval/thesaurus.py`, écrit par Fayfa) trouve les entrées qui relient la paire,
+   directement ou par une classe (« ANTICOAGULANTS ORAUX + ANTI-INFLAMMATOIRES NON STÉROÏDIENS ») ;
+3. l'entrée retenue est **la plus spécifique**, puis la plus grave : « IEC + SPIRONOLACTONE » (précaution
+   d'emploi) l'emporte sur « IEC + DIURÉTIQUES ÉPARGNEURS DE POTASSIUM » (déconseillée). Sur les 30 paires
+   validées à la main, cette règle donne 30 niveaux justes sur 30, contre 29 pour « la plus grave d'abord » ;
+4. les rubriques 4.5, 4.3 et 4.4 des RCP et notices qui nomment l'autre médicament (ou sa classe, ou un
+   sigle usuel : AINS, AVK, IEC…) sont jointes comme sources, et servent de repli quand la paire est absente
+   du thésaurus.
+
+« aucune trouvée » n'affirme pas l'absence d'interaction, et la réponse le dit. Détails :
+`docs/check_interaction.md`. Exemple par le protocole MCP (`mcp_server.demo_client --interaction ibuprofène
+warfarine`) : « Association déconseillée », thésaurus p. 21 et 24, rubriques 4.5 d'Advil et de Coumadine,
+en 1,5 s.
+
+Limite : l'agent n'appelle pas encore cet outil ; une question d'interaction posée au chat passe par la
+recherche dans les notices.
+
+### Chargement et transport stdio
+
+Au démarrage, `charger()` précharge les passages, le retriever et le classifieur de gravité. Le classifieur
+était d'abord chargé au premier appel d'`extract_side_effects` : sur le transport stdio sous Windows, l'import
+de torch dans le thread de travail du serveur bloquait l'appel indéfiniment (le client attendait sans
+erreur). Le préchargement dans le thread principal a supprimé le blocage ; tout ce que le chargement écrit
+est redirigé vers stderr, puisque stdout porte le protocole.
 
 ## 6.4 Branchement de l'agent
 

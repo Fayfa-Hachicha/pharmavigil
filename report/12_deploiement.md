@@ -82,9 +82,9 @@ GitHub Actions lance trois tâches à chaque Pull Request et à chaque poussée 
 
 Les tests n'ont besoin ni des données, ni de Qdrant, ni d'une clé de LLM : les dépendances lourdes sont
 injectées et remplacées par des faux (LLM, retriever, modèle d'embeddings, classifieur) ; ceux qui demandent
-un service réel sont sautés quand il ne répond pas. État (17/11) : 326 tests passent sur 328 ; deux tests de cohérence des
-fichiers d'ingestion échouent sur les données locales actuelles (passages vides) et sont à corriger côté
-ingestion.
+un service réel sont sautés quand il ne répond pas. État (20/11) : 336 tests passent, 1 est sauté
+(Qdrant non démarré). Les deux échecs du 17/11 (cohérence des fichiers d'ingestion) venaient d'une copie
+locale périmée des passages : elle a été régénérée.
 
 ## Workflow Git
 

@@ -29,7 +29,7 @@ autres :
                   │  Serveur MCP (FastMCP)  │
                   │  search_leaflets        │──► retriever hybride (bge-m3 + BM25, RRF) [+ reranker]
                   │  extract_side_effects   │──► tableaux HTML / texte + gravité (règles ou classifieur)
-                  │  check_interaction      │──► thésaurus ANSM + repli RAG (à venir)
+                  │  check_interaction      │──► thésaurus ANSM + rubriques 4.3 / 4.4 / 4.5
                   └───────────▲─────────────┘
                               │
    Ingestion : pages ANSM / PDF EMA → rubriques → passages + métadonnées → embeddings (Qdrant, cache numpy) + BM25
@@ -41,7 +41,7 @@ autres :
 | Ingestion | télécharger, découper par rubrique, attacher les métadonnées, indexer | `ingestion/` |
 | Recherche | retrievers BM25, dense, hybride (RRF), reranker ; même protocole `Retriever` | `rag/` |
 | Agent | graphe d'états : routage, recherche, tri des preuves, rédaction, vérification des citations, abstention | `agent/` |
-| Outils MCP | exposer la recherche et l'extraction d'effets à tout client MCP | `mcp_server/` |
+| Outils MCP | exposer la recherche, l'extraction d'effets et la vérification d'interactions à tout client MCP | `mcp_server/` |
 | API et interface | chat en flux, pages spécialisées, tableau de bord des benchmarks | `api/`, `frontend/` |
 
 ## 3.2 Trajet d'une question
@@ -82,7 +82,7 @@ Détails et tableaux complets : `docs/benchmark_retrieval.md`, `docs/experiences
 ## 3.4 Principes transverses
 
 - **Injection des dépendances** : le graphe reçoit son LLM et son retriever, l'API reçoit son graphe et ses
-  passages. Les 328 tests unitaires tournent sans données, sans modèle, sans Qdrant et sans clé de LLM, ce qui
+  passages. Les 337 tests unitaires tournent sans données, sans modèle, sans Qdrant et sans clé de LLM, ce qui
   permet à l'intégration continue de les lancer à chaque Pull Request.
 - **Un seul chemin de recherche** : l'agent, l'outil MCP et les benchmarks utilisent le même protocole
   `Retriever` et les mêmes fonctions de filtrage par rubrique ; ce qui est mesuré est ce qui est servi.
@@ -93,7 +93,8 @@ Détails et tableaux complets : `docs/benchmark_retrieval.md`, `docs/experiences
 
 ## 3.5 Limites de l'architecture actuelle
 
-- `check_interaction` et la route `/api/interactions` ne sont pas encore branchés (réponse 501).
+- `check_interaction` n'est pas appelé par l'agent : il sert l'outil MCP, la route `/api/interactions` et la
+  page Interactions, mais une question d'interaction posée au chat passe par la recherche dans les notices.
 - Le flux SSE transmet les étapes du graphe, pas les tokens de la réponse.
 - Le serveur MCP et l'API chargent chacun leur copie du retriever s'ils tournent dans deux processus.
 - Le reranker n'est pas activé par défaut : son coût sur CPU (image Docker) n'a pas été mesuré.
