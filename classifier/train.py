@@ -120,8 +120,12 @@ def predire(modele, tokenizer, exemples: list[dict], device: str, taille_lot: in
 
 
 def entrainer(train: list[dict], val: list[dict], modele_base: str = MODELE_BASE, epoques: int = 6,
-              taux: float = 5e-5, taille_lot: int = 16, graine: int = 0, sortie: Path = MODELE_SORTIE) -> dict:
-    """Fine-tuning ; garde dans `sortie` les poids de la meilleure époque (F1 macro de validation)."""
+              taux: float = 5e-5, taille_lot: int = 16, graine: int = 0, sortie: Path = MODELE_SORTIE,
+              tokenizer_source: str | None = None) -> dict:
+    """Fine-tuning ; garde dans `sortie` les poids de la meilleure époque (F1 macro de validation).
+
+    `tokenizer_source` : dossier contenant le tokenizer.json du modèle de base, quand le tokenizer ne peut pas
+    être lu depuis le modèle (sentencepiece indisponible, par exemple bloqué par une stratégie Windows)."""
     import torch
     from transformers import (
         AutoModelForSequenceClassification,
@@ -132,7 +136,7 @@ def entrainer(train: list[dict], val: list[dict], modele_base: str = MODELE_BASE
     torch.manual_seed(graine)
     alea = random.Random(graine)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    tokenizer = AutoTokenizer.from_pretrained(modele_base)
+    tokenizer = AutoTokenizer.from_pretrained(tokenizer_source or modele_base)
     modele = AutoModelForSequenceClassification.from_pretrained(
         modele_base, num_labels=len(CLASSES), id2label=dict(enumerate(CLASSES)),
         label2id={c: i for i, c in enumerate(CLASSES)}).to(device)
@@ -206,6 +210,8 @@ def main() -> None:
     parser.add_argument("--taille-lot", type=int, default=16)
     parser.add_argument("--graine", type=int, default=0)
     parser.add_argument("--sortie", type=Path, default=MODELE_SORTIE)
+    parser.add_argument("--tokenizer", default=None,
+                        help="dossier du tokenizer (tokenizer.json) du modèle de base, si sentencepiece est indisponible")
     args = parser.parse_args()
 
     from eval.run_retrieval import commit_courant
@@ -218,11 +224,15 @@ def main() -> None:
     print(f"{len(exemples)} exemples ({dict(Counter(ex['etiquette'] for ex in exemples))}) : "
           f"{len(train)} entraînement, {len(val)} validation, {len(test)} test")
 
-    suivi = entrainer(train, val, args.modele, args.epoques, args.taux, args.taille_lot, args.graine, args.sortie)
+    suivi = entrainer(train, val, args.modele, args.epoques, args.taux, args.taille_lot, args.graine, args.sortie,
+                      args.tokenizer)
     predictions = {"regles": [gravite_par_regles(ex["effet"]) for ex in test]}
     if args.etiquettes != "gravite_llm":
         predictions["llm_zero_shot"] = [ex["gravite_llm"] or "non classé" for ex in test]
     predictions["fine_tune"] = Classifieur(args.sortie).predire(test)
+    # combinaison utilisée par l'application (classifier/predire.py) : « grave » des règles prioritaire
+    predictions["fine_tune+regles"] = [r if r == "grave" else f
+                                       for r, f in zip(predictions["regles"], predictions["fine_tune"], strict=True)]
     resultats = comparer(test, predictions)
     for nom, r in resultats["configs"].items():
         m = r["moyennes"]
