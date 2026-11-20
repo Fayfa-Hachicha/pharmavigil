@@ -3,6 +3,7 @@
     python -m mcp_server.demo_client                       # amoxicilline, retriever BM25 (démarrage rapide)
     python -m mcp_server.demo_client --drug ibuprofène --retriever hybride
     python -m mcp_server.demo_client --url http://localhost:8001/mcp     # serveur HTTP déjà lancé (Docker)
+    python -m mcp_server.demo_client --interaction ibuprofène warfarine   # appelle aussi check_interaction
 
 Sert à vérifier le serveur depuis un client extérieur au projet (aucun import du code des outils : tout
 passe par le protocole MCP) et de secours pour la démo si Claude Desktop ou MCP Inspector ne sont pas
@@ -36,7 +37,7 @@ async def connexion(retriever: str, url: str | None):
         yield lecture, ecriture
 
 
-async def demo(drug: str, retriever: str, url: str | None = None) -> None:
+async def demo(drug: str, retriever: str, url: str | None = None, interaction: list[str] | None = None) -> None:
     debut = time.perf_counter()
     async with connexion(retriever, url) as (lecture, ecriture), ClientSession(lecture, ecriture) as session:
         infos = await session.initialize()
@@ -62,6 +63,21 @@ async def demo(drug: str, retriever: str, url: str | None = None) -> None:
         for p in recherche.get("passages", []):
             print(f"  [{p['rang']}] {p['reference']}")
 
+        if interaction:
+            a, b = interaction
+            debut = time.perf_counter()
+            reponse = await session.call_tool("check_interaction", {"drug_a": a, "drug_b": b})
+            r = reponse.structuredContent or {}
+            print(f"\ncheck_interaction({a!r}, {b!r}) : {r.get('libelle_niveau')} [{r.get('methode')}] "
+                  f"({time.perf_counter() - debut:.1f} s)")
+            for champ in ("conduite", "mecanisme", "message"):
+                if r.get(champ):
+                    print(f"  {champ} : {r[champ]}")
+            for e in r.get("entrees_thesaurus", [])[:3]:
+                print(f"  thésaurus : {e['sujet']} + {e['partenaire']} · {' / '.join(e['niveaux'])} · p. {e['page']}")
+            for p in r.get("passages", [])[:4]:
+                print(f"  [{p['rang']}] {p['reference']}")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Appeler le serveur MCP PharmaVigil depuis un client extérieur")
@@ -69,8 +85,10 @@ def main() -> None:
     parser.add_argument("--retriever", default="bm25", choices=["bm25", "dense", "hybride", "hybride+reranker"],
                         help="retriever du serveur lancé en stdio (sans effet avec --url)")
     parser.add_argument("--url", help="serveur HTTP déjà lancé, ex. http://localhost:8001/mcp")
+    parser.add_argument("--interaction", nargs=2, metavar=("DRUG_A", "DRUG_B"),
+                        help="appelle aussi check_interaction sur cette paire")
     args = parser.parse_args()
-    asyncio.run(demo(args.drug, args.retriever, args.url))
+    asyncio.run(demo(args.drug, args.retriever, args.url, args.interaction))
 
 
 if __name__ == "__main__":
