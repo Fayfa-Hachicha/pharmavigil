@@ -24,3 +24,8 @@ ruff
 
 # --- Documentation (figures de la data card) ---
 matplotlib
+
+# --- Agent ---
+langgraph>=1.2
+openai>=1.40
+python-dotenv>=1.0
