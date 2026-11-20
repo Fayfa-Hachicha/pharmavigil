@@ -91,19 +91,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Poser une question à l'agent PharmaVigil")
     parser.add_argument("question")
     parser.add_argument("--mode", default="section", choices=["section", "512", "1024"])
-    parser.add_argument("--retriever", default="bm25", choices=["bm25", "dense"],
-                        help="bm25 : sans modèle ni Qdrant ; dense : Qdrant + bge-m3")
+    parser.add_argument("--retriever", default="hybride", choices=["hybride", "bm25", "dense"],
+                        help="hybride : dense + BM25 fusionnés par RRF (défaut) ; bm25 : sans modèle d'embeddings")
+    parser.add_argument("--dense", default="local", choices=["local", "qdrant"],
+                        help="partie dense : cache numpy local (défaut, sans Docker) ou collection Qdrant")
     parser.add_argument("--llm", choices=["meta", "groq", "xai"],
                         help="fournisseur du LLM (défaut : PHARMAVIGIL_FOURNISSEUR, sinon groq)")
     parser.add_argument("--json", action="store_true", help="afficher l'état final complet en JSON")
     args = parser.parse_args()
 
-    if args.retriever == "dense":
-        from rag.dense import RetrieverDense
-        retriever = RetrieverDense(args.mode)
-    else:
-        from rag.bm25 import RetrieverBM25
-        retriever = RetrieverBM25(args.mode)
+    from rag.hybride import creer_retriever
+    retriever = creer_retriever(args.retriever, args.mode, args.dense)
     graphe = construire_graphe(LLMCompatibleOpenAI(args.llm), retriever)
     etat = repondre(graphe, args.question)
 
