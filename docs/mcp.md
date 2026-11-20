@@ -55,12 +55,24 @@ Dans *Configuration*, passer *Request Timeout* à 60000, puis relancer (un appel
 modèle chargé, plus si la machine manque de mémoire). Les cases laissées vides comptent comme « pas de
 filtre ».
 
-**Claude Desktop** (ou un autre client MCP), dans sa configuration `mcpServers` :
+**Claude Desktop** (ou un autre client MCP), dans `claude_desktop_config.json` (Windows :
+`%APPDATA%\Claude\`, macOS : `~/Library/Application Support/Claude/`). Claude Desktop ne prend pas de
+dossier de travail (`cwd`) : c'est `PYTHONPATH` qui rend le paquet `mcp_server` importable ; les données sont
+retrouvées à partir de l'emplacement des fichiers du projet, quel que soit le dossier courant.
 
 ```json
-{"pharmavigil": {"command": "/chemin/vers/pharmavigil/.venv/bin/python",
-                 "args": ["-m", "mcp_server.server"], "cwd": "/chemin/vers/pharmavigil"}}
+{"mcpServers": {"pharmavigil": {
+  "command": "C:\\chemin\\vers\\pharmavigil\\.venv\\Scripts\\python.exe",
+  "args": ["-m", "mcp_server.server"],
+  "env": {"PYTHONPATH": "C:\\chemin\\vers\\pharmavigil", "PYTHONIOENCODING": "utf-8",
+          "PHARMAVIGIL_RETRIEVER": "bm25"}}}}
 ```
+
+Sous Linux ou macOS : `"command": "/chemin/vers/pharmavigil/.venv/bin/python"` et le même `PYTHONPATH`.
+`PHARMAVIGIL_RETRIEVER=bm25` fait démarrer le serveur en quelques secondes (sans bge-m3) ; on peut le retirer
+pour le retriever hybride. Vérifié le 20/11/2026 sous Windows : serveur lancé depuis un autre dossier avec ces
+seules variables, deux outils listés, 39 effets pour l'amoxicilline. Redémarrer Claude Desktop après
+modification du fichier.
 
 **Client de démonstration** (`mcp_server/demo_client.py`) : lance le serveur en stdio comme un client
 externe, liste les outils et appelle `extract_side_effects` puis `search_leaflets`, uniquement par le
