@@ -9,7 +9,7 @@
 | POST    | /api/chat                  | question -> réponse citée de l'agent LangGraph (JSON)                |
 | POST    | /api/chat/stream           | idem en SSE : un événement par étape du graphe, puis la réponse      |
 | GET     | /api/side-effects?drug=…   | effets indésirables structurés (même logique que l'outil MCP)        |
-| GET     | /api/interactions?…        | 501 tant que check_interaction n'existe pas                          |
+| GET     | /api/interactions?drug_a=…&drug_b=… | niveau d'interaction (même logique que l'outil MCP check_interaction) |
 | GET     | /api/benchmarks            | résumé des résultats versionnés dans eval/results/                   |
 | GET     | /api/benchmarks/{nom}      | un fichier de résultats complet                                      |
 
@@ -40,6 +40,7 @@ from pydantic import BaseModel, Field
 
 from classifier.predire import charger_classifieur
 from ingestion.dci_cibles import DCI_CIBLES, NOMS_FR
+from mcp_server.tools.check_interaction import ResultatInteraction, check_interaction
 from mcp_server.tools.extract_side_effects import ResultatEffets, extract_side_effects
 from mcp_server.tools.search_leaflets import ErreurParametre
 
@@ -224,8 +225,12 @@ def creer_app(graphe=None, payloads: list[dict] | None = None,
             raise HTTPException(status_code=400, detail=str(e)) from e
 
     @app.get("/api/interactions")
-    def interactions(drug_a: str, drug_b: str) -> dict:
-        raise HTTPException(status_code=501, detail="check_interaction n'est pas encore disponible.")
+    def interactions(drug_a: str = Query(min_length=2, description="premier médicament (substance ou nom commercial)"),
+                     drug_b: str = Query(min_length=2, description="second médicament")) -> ResultatInteraction:
+        try:
+            return check_interaction(services.payloads(), drug_a, drug_b)
+        except ErreurParametre as e:
+            raise HTTPException(status_code=400, detail=str(e)) from e
 
     @app.get("/api/benchmarks")
     def benchmarks() -> list[ResumeBenchmark]:

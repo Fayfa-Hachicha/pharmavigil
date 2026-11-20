@@ -8,7 +8,7 @@ mcp_server/tools/ (testable sans serveur), ce fichier ne fait que les déclarer 
 |------------------------|------------------------------------------|-------------------------------------------|
 | search_leaflets        | query + filtres (drug, section…) + k     | tools/search_leaflets.py (retriever)      |
 | extract_side_effects   | drug + filtres (source, doc_type) + tri  | tools/extract_side_effects.py (payloads)  |
-| check_interaction      | drug_a, drug_b                           | à venir (thésaurus ANSM + repli RAG)      |
+| check_interaction      | drug_a, drug_b                           | tools/check_interaction.py (thésaurus ANSM + notices) |
 
 Transports :
 
@@ -39,6 +39,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BeforeValidator, Field
 
 from classifier.predire import charger_classifieur
+from mcp_server.tools import check_interaction as outil_interaction
 from mcp_server.tools import extract_side_effects as outil_effets
 from mcp_server.tools import search_leaflets as outil_recherche
 from rag.rubriques import RUBRIQUES
@@ -154,6 +155,24 @@ def extract_side_effects(
     try:
         return outil_effets.extract_side_effects(etat.obtenir_payloads(), drug, source=source, doc_type=doc_type,
                                                  tri=tri, classifieur=charger_classifieur())
+    except outil_recherche.ErreurParametre as e:
+        raise ToolError(str(e)) from e
+
+
+@mcp.tool(title="Vérifier une interaction entre deux médicaments")
+def check_interaction(
+    drug_a: Annotated[str, Field(description="premier médicament : substance (« warfarine ») ou nom commercial")],
+    drug_b: Annotated[str, Field(description="second médicament : substance (« ibuprofène ») ou nom commercial")],
+) -> outil_interaction.ResultatInteraction:
+    """Niveau d'interaction entre deux médicaments selon le Thésaurus des interactions médicamenteuses de
+    l'ANSM, complété par les rubriques 4.3, 4.4 et 4.5 de leurs RCP et notices.
+
+    Renvoie : niveau (contre-indiquée, déconseillée, précaution d'emploi, à prendre en compte, ou aucune
+    trouvée), mécanisme, conduite à tenir, entrées du thésaurus (page du PDF) et passages des notices à citer
+    (référence, URL). « aucune trouvée » n'est pas une preuve d'absence d'interaction.
+    """
+    try:
+        return outil_interaction.check_interaction(etat.obtenir_payloads(), drug_a, drug_b)
     except outil_recherche.ErreurParametre as e:
         raise ToolError(str(e)) from e
 

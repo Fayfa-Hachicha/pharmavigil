@@ -109,8 +109,18 @@ def test_side_effects(client):
     assert client.get("/api/side-effects", params={"drug": "paracétamol", "tri": "autre"}).status_code == 422
 
 
-def test_interactions_pas_encore(client):
-    assert client.get("/api/interactions", params={"drug_a": "a", "drug_b": "b"}).status_code == 501
+def test_interactions(monkeypatch):
+    from mcp_server.tools import check_interaction as ci
+    from tests.test_check_interaction import ENTREES, INDEX
+    from tests.test_check_interaction import PAYLOADS as PAYLOADS_INTERACTIONS
+
+    monkeypatch.setattr(ci, "thesaurus", lambda: (ENTREES, INDEX))
+    client = TestClient(main.creer_app(graphe=FauxGraphe(), payloads=PAYLOADS_INTERACTIONS))
+    corps = client.get("/api/interactions", params={"drug_a": "ibuprofène", "drug_b": "warfarine"}).json()
+    assert (corps["niveau"], corps["methode"]) == ("déconseillée", "thesaurus") and corps["passages"]
+    inconnu = client.get("/api/interactions", params={"drug_a": "Zorglub", "drug_b": "warfarine"}).json()
+    assert inconnu["niveau"] == "aucune trouvée" and "Zorglub" in inconnu["message"]
+    assert client.get("/api/interactions", params={"drug_a": "a", "drug_b": "warfarine"}).status_code == 422
 
 
 def test_benchmarks(client, tmp_path, monkeypatch):

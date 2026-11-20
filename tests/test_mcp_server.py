@@ -19,7 +19,8 @@ async def test_outils_declares_et_extract_side_effects():
     server.definir_retriever(Factice(PAYLOADS), PAYLOADS)
     async with create_connected_server_and_client_session(server.mcp._mcp_server) as client:
         outils = {o.name: o for o in (await client.list_tools()).tools}
-        assert set(outils) == {"search_leaflets", "extract_side_effects"}
+        assert set(outils) == {"search_leaflets", "extract_side_effects", "check_interaction"}
+        assert set(outils["check_interaction"].inputSchema["required"]) == {"drug_a", "drug_b"}
         assert outils["extract_side_effects"].outputSchema is not None
         assert set(outils["extract_side_effects"].inputSchema["properties"]) == {"drug", "source", "doc_type", "tri"}
 
@@ -34,6 +35,23 @@ async def test_outils_declares_et_extract_side_effects():
 
         erreur = await client.call_tool("extract_side_effects", {"drug": " "})
         assert erreur.isError
+
+
+@pytest.mark.anyio
+async def test_check_interaction_par_le_protocole(monkeypatch):
+    from mcp.shared.memory import create_connected_server_and_client_session
+
+    from mcp_server import server
+    from mcp_server.tools import check_interaction as ci
+    from tests.test_check_interaction import ENTREES, INDEX
+    from tests.test_check_interaction import PAYLOADS as PAYLOADS_INTERACTIONS
+
+    monkeypatch.setattr(ci, "thesaurus", lambda: (ENTREES, INDEX))
+    server.definir_retriever(Factice(PAYLOADS_INTERACTIONS), PAYLOADS_INTERACTIONS)
+    async with create_connected_server_and_client_session(server.mcp._mcp_server) as client:
+        r = await client.call_tool("check_interaction", {"drug_a": "ramipril", "drug_b": "spironolactone"})
+        assert not r.isError and r.structuredContent["niveau"] == "précaution d'emploi"
+        assert (await client.call_tool("check_interaction", {"drug_a": "", "drug_b": "warfarine"})).isError
 
 
 def test_hotes_http_pour_docker():
