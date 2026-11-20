@@ -1,0 +1,4 @@
+configuration,latence_moyenne_s,latence_p50_s,latence_p95_s,appels_llm,tokens_entree,tokens_sortie,cout_usd,taux_abstention,router_s,retrieve_s,grade_evidence_s,generate_s,verify_citations_s
+bm25,28.535115,29.842052,58.086724,4.25,8711.125,2799.5,0.0,0.5,0.48393,0.062715,15.173676,6.313124,6.501387
+hybride,32.589998,28.627679,72.202466,4.25,9711.625,2605.75,0.0,0.25,2.369744,0.129811,9.375621,12.570843,8.143668
+hybride+reranker,32.200146,26.741269,49.444094,4.125,9100.5,2617.0,0.0,0.25,2.851388,14.696927,5.674081,4.654105,4.323382
