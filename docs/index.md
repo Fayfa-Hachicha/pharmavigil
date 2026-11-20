@@ -26,7 +26,7 @@ L'URL de Qdrant peut être changée avec la variable d'environnement `QDRANT_URL
 Ces fichiers ne sont pas versionnés : chacun les reconstruit avec la commande ci-dessus.
 
 **Embeddings** : `BAAI/bge-m3` (sentence-transformers, fp16 sur GPU), `max_seq_length=1024`, vecteurs normalisés,
-calculés sur `texte_pour_embedding(chunk)` (en-tête « médicament · RCP/Notice · rubrique » + texte). Une requête
+calculés sur `texte_pour_embedding(chunk)` (en-tête « médicament (molécules absentes du nom) · RCP/Notice · rubrique » + texte). Une requête
 s'encode avec le même modèle, sans préfixe : `model.encode(requete, normalize_embeddings=True)`.
 
 **Identifiant de point** : `uuid5(NAMESPACE, chunk_id)` (voir `ingestion.build_index.point_id`) ; le `chunk_id`
@@ -54,14 +54,37 @@ Tous les champs du passage (schéma `ingestion/schema.py`), plus `molecules` :
 | `sections` | mode 1024 : toutes les rubriques regroupées (`section_num` = rubrique de départ) | |
 | `n_tokens` | taille en tokens bge-m3 du texte embarqué | |
 | `text_hash` | sha1 du texte en minuscules, espaces réduits | keyword |
+| `niveau` | entrée d'interaction (4.5 ANSM) : `"contre-indiquée"`, `"déconseillée"`, `"précaution d'emploi"`, `"à prendre en compte"` ; `null` ailleurs | keyword |
+| `interaction_avec` | partenaire de l'entrée tel qu'écrit : `"AINS (sauf AINS pyrazolés …)"`, `"Miconazole"` ; `null` ailleurs | |
+| `interaction_avec_norm` | le même en majuscules sans accents : `"AINS (SAUF AINS PYRAZOLES …)"` | keyword |
 
 Chaque passage a une rubrique : `section_num` vaut « 0 » pour le préambule d'un document (avertissements,
 dénomination, encadré) ; les sommaires de notice ne sont pas indexés.
 
+### Entrées d'interaction
+
+En modes `section` et `512`, une rubrique 4.5 ANSM rédigée au format du thésaurus donne un passage par entrée
+« + … » (3 716 passages en mode section), avec `niveau` et `interaction_avec` ; l'introduction de la rubrique et
+les compléments (« Interactions avec les examens paracliniques ») sont des passages sans ces champs. Les autres
+rubriques 4.5 (format libre, EMA) ne sont pas découpées. Méthode et mesures :
+[`interaction_chunks.md`](interaction_chunks.md).
+
+`interaction_avec_norm` contient le nom écrit dans le RCP, souvent une classe (« AINS », « ANTICOAGULANTS
+ORAUX ») : un filtre exact sur une molécule ne suffit pas, il faut d'abord passer de la molécule à ses classes.
+
+```python
+from qdrant_client import models
+
+filtre = models.Filter(must=[
+    models.FieldCondition(key="molecules", match=models.MatchValue(value="WARFARINE")),
+    models.FieldCondition(key="niveau", match=models.MatchAny(any=["contre-indiquée", "déconseillée"])),
+])
+```
+
 ### Dédupliquer par `text_hash`
 
-Beaucoup de génériques ont des rubriques mot pour mot identiques : en mode section, 631 groupes réunissent
-2 402 passages au même `text_hash` (le plus gros, « Pas d'exigences particulières. », compte 100 passages ;
+Beaucoup de génériques ont des rubriques mot pour mot identiques : en mode section, 1 342 groupes réunissent
+4 699 passages au même `text_hash`, dont 729 groupes d'entrées d'interaction (le plus gros, « Pas d'exigences particulières. », compte 100 passages ;
 les formules vides comme « [à compléter ultérieurement par le titulaire] » sont déjà retirées). Rien n'est supprimé à l'indexation, pour pouvoir citer chaque spécialité. Le retriever peut
 garder un seul passage par `text_hash` dans les résultats (le mieux classé), puis, s'il le souhaite, citer
 les autres spécialités concernées :
@@ -108,5 +131,6 @@ scores = index["bm25"].get_scores(tokeniser_bm25("interaction warfarine ibuprof�
 
 Tokenisation : minuscules, accents retirés (`unidecode`), découpage sur les caractères non alphanumériques,
 mots vides français retirés, sans racinisation (les noms de molécules restent entiers). Utiliser la même
-fonction `tokeniser_bm25` pour les requêtes. Indexé : `drug_name + section + text`.
+fonction `tokeniser_bm25` pour les requêtes. Indexé : `texte_pour_embedding(chunk)`, le même texte que les
+embeddings (en-tête avec médicament, molécules, rubrique, niveau et partenaire d'interaction, puis text).
 Le BM25 n'a pas de filtre intégré : filtrer les résultats après coup sur les métadonnées.

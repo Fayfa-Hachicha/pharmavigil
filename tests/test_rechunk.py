@@ -11,7 +11,16 @@ from collections import defaultdict
 import pytest
 
 from ingestion.dci_cibles import DCI_CIBLES, cibles_de
-from ingestion.rechunk import LIMITES, PROCESSED, REGROUPEMENT, est_vide, redecouper, regrouper_document
+from ingestion.rechunk import (
+    LIMITES,
+    PROCESSED,
+    REGROUPEMENT,
+    decoupe_par_entree,
+    decouper_interactions,
+    est_vide,
+    redecouper,
+    regrouper_document,
+)
 from ingestion.schema import Chunk, assembler, entete, lire_jsonl, texte_pour_embedding
 
 
@@ -65,9 +74,93 @@ def test_est_vide():
 
 def test_entete_et_texte_pour_embedding():
     p = _parent()
-    assert entete(p) == "Forxiga · RCP · 5.1. Propriétés pharmacodynamiques\n"  # numéro non répété
+    assert entete(p) == "Forxiga (dapagliflozine) · RCP · 5.1. Propriétés pharmacodynamiques\n"  # numéro non répété
     assert texte_pour_embedding(p) == entete(p) + p.text
-    assert entete(_parent(section="Préambule", section_num=None, doc_type="notice")) == "Forxiga · Notice · Préambule\n"
+    assert (entete(_parent(section="Préambule", section_num=None, doc_type="notice"))
+            == "Forxiga (dapagliflozine) · Notice · Préambule\n")
+
+
+@pytest.mark.parametrize(("drug_name", "dci", "attendu"), [
+    ("COUMADINE 2 mg, comprimé sécable", "WARFARINE SODIQUE CLATHRATE", "COUMADINE 2 mg, comprimé sécable (warfarine)"),
+    ("RAMIPRIL ALMUS 1,25 mg, comprimé", "RAMIPRIL", "RAMIPRIL ALMUS 1,25 mg, comprimé"),         # déjà dans le nom
+    ("PARACÉTAMOL BIOGARAN 1 g, comprimé", "PARACETAMOL", "PARACÉTAMOL BIOGARAN 1 g, comprimé"),   # accents
+    ("Paracetamol Arrow 500 mg", "PARACETAMOL", "Paracetamol Arrow 500 mg"),                      # casse
+    ("DAFALGAN CODEINE, comprimé", "CODEINE (PHOSPHATE DE) / PARACETAMOL",
+     "DAFALGAN CODEINE, comprimé (paracétamol)"),                                                # association
+    ("ASPIRINE UPSA 500 mg", "ACIDE ACETYLSALICYLIQUE", "ASPIRINE UPSA 500 mg (acide acétylsalicylique)"),
+    ("PROFENID 100 mg", "KETOPROFENE", "PROFENID 100 mg (kétoprofène)"),                           # nom accentué
+    ("ACIDE VALPROIQUE ARROW 500 mg", "VALPROATE DE SODIUM / ACIDE VALPROIQUE",
+     "ACIDE VALPROIQUE ARROW 500 mg"),                                                           # synonyme
+    ("ETHYLMORPHINE TEST 10 mg", "SULFATE DE MORPHINE", "ETHYLMORPHINE TEST 10 mg (morphine)"),   # mot entier
+    ("BACTRIM FORTE, comprimé", "SULFAMETHOXAZOLE / TRIMETHOPRIME", "BACTRIM FORTE, comprimé (sulfaméthoxazole)"),
+    ("Kétoprofène Biogaran 100 mg", "KETOPROFENE", "Kétoprofène Biogaran 100 mg"),               # nom accentué cité
+])
+def test_entete_ajoute_les_molecules_absentes_du_nom(drug_name, dci, attendu):
+    p = _parent(drug_name=drug_name, dci=dci, section="4.5. Interactions", section_num="4.5")
+    assert entete(p) == f"{attendu} · RCP · 4.5. Interactions\n"
+    assert p.drug_name == drug_name and p.dci == dci and p.text == TEXTE  # métadonnées et texte inchangés
+
+
+RUBRIQUE_45 = ("Les AVK interagissent avec de nombreux médicaments.\n"
+               "Associations déconseillées\n"
+               "+ AINS\nAugmentation du risque hémorragique de l'anticoagulant oral.\n"
+               "Associations faisant l'objet de précautions d'emploi\n"
+               "+ Fluconazole\n" + " ".join([PHRASE] * 8))
+
+
+def _rubrique_45(**surcharges):
+    champs = {"drug_name": "COUMADINE 2 mg, comprimé sécable", "dci": "WARFARINE SODIQUE CLATHRATE",
+              "source": "ANSM", "section": "4.5. Interactions avec d'autres médicaments", "section_num": "4.5",
+              "doc_id": "ANSM:64631925:rcp", "page": None, "page_map": None, "variants": None, "lang": "fr",
+              "url": "https://base-donnees-publique.medicaments.gouv.fr/", "char_start": 1000,
+              "char_end": 1000 + len(RUBRIQUE_45), "text": RUBRIQUE_45}
+    return _parent(**champs | surcharges)
+
+
+def test_decouper_interactions_un_passage_par_entree():
+    parent = _rubrique_45()
+    assert decoupe_par_entree(parent)
+    passages = decouper_interactions(parent, 1024, TOK)
+    assert [(p.niveau, p.interaction_avec) for p in passages] == [
+        (None, None), ("déconseillée", "AINS"), ("précaution d'emploi", "Fluconazole")]
+    assert [p.position for p in passages] == [0, 1, 2] and len({p.chunk_id for p in passages}) == 3
+    for p in passages:
+        assert p.parent_id == parent.chunk_id and p.dci == parent.dci and p.section == parent.section
+        assert p.text == RUBRIQUE_45[p.char_start - 1000:p.char_end - 1000]     # sous-chaîne exacte
+        assert p.n_tokens == TOK.compter(texte_pour_embedding(p))
+    ains = passages[1]
+    assert ains.text.startswith("+ AINS\n") and "Associations" not in ains.text
+    assert ains.interaction_avec_norm == "AINS"
+    assert entete(ains) == ("COUMADINE 2 mg, comprimé sécable (warfarine) · RCP · 4.5. Interactions avec d'autres "
+                            "médicaments · Associations déconseillées · + AINS\n")
+    assert entete(passages[0]).endswith("4.5. Interactions avec d'autres médicaments\n")   # introduction
+
+
+def test_decouper_interactions_entree_trop_longue_garde_ses_champs():
+    passages = decouper_interactions(_rubrique_45(), 60, TOK)
+    fluco = [p for p in passages if p.interaction_avec == "Fluconazole"]
+    assert len(fluco) > 1                                                     # entrée redécoupée
+    assert all(p.niveau == "précaution d'emploi" and p.n_tokens <= 60 for p in fluco)
+    assert [p.position for p in passages] == list(range(len(passages)))
+    assert len({p.chunk_id for p in passages}) == len(passages)
+
+
+def test_decoupe_par_entree_seulement_45_ansm_au_format():
+    assert not decoupe_par_entree(_rubrique_45(source="EMA", doc_id="EMA:x:fr:rcp:1", page=3))
+    assert not decoupe_par_entree(_rubrique_45(section="4.4. Mises en garde", section_num="4.4"))
+    texte = "Associations déconseillées\nDiurétiques épargneurs de potassium : hyperkaliémie."
+    assert not decoupe_par_entree(_rubrique_45(text=texte, char_end=1000 + len(texte)))
+
+
+def test_champs_interaction_du_schema():
+    p = _rubrique_45(niveau="déconseillée", interaction_avec="Acide acétylsalicylique")
+    assert p.interaction_avec_norm == "ACIDE ACETYLSALICYLIQUE"
+    assert p.model_copy(update={}).interaction_avec_norm == "ACIDE ACETYLSALICYLIQUE"
+    assert _rubrique_45().interaction_avec_norm is None and _rubrique_45().niveau is None
+    with pytest.raises(ValueError):
+        _rubrique_45(niveau="grave")
+    faux = _rubrique_45(interaction_avec="AINS").model_dump() | {"interaction_avec_norm": "AUTRE"}
+    assert Chunk(**faux).interaction_avec_norm == "AINS"                        # toujours recalculé
 
 
 def test_rubrique_courte_gardee_entiere():
@@ -163,7 +256,7 @@ def test_regroupement_des_rubriques_voisines():
     assert p.sections == [r[0] for r in rubriques]                      # « Sans objet » au milieu gardé
     assert p.text == document[p.char_start:p.char_end]                  # extrait exact du document
     assert p.char_end == len(document) and p.text.startswith("Douleur légère.\n\n4.2. Posologie\n")
-    assert entete(p) == "Testix 5 mg · RCP · 4.1. Indications\n"
+    assert entete(p) == "Testix 5 mg (paracétamol) · RCP · 4.1. Indications\n"
     assert p.n_tokens == TOK.compter(texte_pour_embedding(p)) <= 1024
 
 
@@ -255,6 +348,16 @@ def test_fichiers_chevauchement_dans_la_rubrique_seulement(produits):
         for x, y in itertools.pairwise(cs):
             if y.char_start < x.char_end:
                 assert x.parent_id == y.parent_id, (x.chunk_id, y.chunk_id)
+
+
+def test_fichiers_entrees_d_interaction(produits):
+    """niveau / interaction_avec : seulement en 4.5 ANSM, et pas en mode 1024 (regroupement)."""
+    _, chunks, parents = produits
+    entrees = [c for c in chunks if c.interaction_avec or c.niveau]
+    assert all(c.source == "ANSM" and c.section_num == "4.5" for c in entrees)
+    assert all(decoupe_par_entree(parents[c.parent_id]) for c in entrees)
+    if any(c.sections for c in chunks):          # mode à taille fixe : pas de découpage par entrée
+        assert not entrees
 
 
 def test_fichiers_toutes_les_molecules(produits):
