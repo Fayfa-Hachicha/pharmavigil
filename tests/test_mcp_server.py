@@ -66,3 +66,14 @@ def test_hotes_http_pour_docker():
     assert garde._validate_host("mcp:8001") and garde._validate_host("localhost:8001")
     assert not garde._validate_host("attaquant.example:8001")
     assert garde._validate_origin("http://localhost:8001") and not garde._validate_origin("http://attaquant.example")
+
+
+def test_charger_precharge_le_classifieur(monkeypatch):
+    """Le classifieur est chargé au démarrage : chargé au premier appel (thread de travail, stdio), torch bloquait."""
+    from mcp_server import server
+
+    appels = []
+    monkeypatch.setattr(server, "charger_classifieur", lambda: appels.append(1))
+    server.definir_retriever(Factice(PAYLOADS), PAYLOADS)
+    server.charger()
+    assert appels == [1]

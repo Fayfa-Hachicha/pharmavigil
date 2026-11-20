@@ -97,9 +97,16 @@ def definir_retriever(retriever: Retriever, payloads: list[dict]) -> None:
 
 
 def charger() -> None:
-    """Précharge le retriever et les payloads."""
+    """Précharge le retriever, les payloads et le classifieur de gravité.
+
+    Le classifieur doit être chargé ici, dans le thread principal : chargé paresseusement au premier appel
+    d'extract_side_effects (dans un thread de travail du serveur, transport stdio), l'import de torch bloquait
+    l'appel indéfiniment sous Windows.
+    """
     etat.obtenir_payloads()
     etat.obtenir_retriever()
+    with contextlib.redirect_stdout(sys.stderr):   # stdio : stdout porte le protocole
+        charger_classifieur()
 
 
 def _vide_vers_none(valeur):

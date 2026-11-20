@@ -31,7 +31,7 @@ d'interaction). Un paramètre invalide (section inconnue, k hors limites) renvoi
 ## Lancer et tester
 
 ```bash
-python -m mcp_server.server          # stdio ; charge le retriever au démarrage (~30-50 s sur CPU)
+python -m mcp_server.server          # stdio ; charge le retriever et le classifieur au démarrage (~30-50 s sur CPU)
 ```
 
 Retriever : `PHARMAVIGIL_RETRIEVER=hybride|bm25|dense` (défaut hybride), `PHARMAVIGIL_DENSE=local|qdrant`.
