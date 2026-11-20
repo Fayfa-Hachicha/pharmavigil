@@ -33,4 +33,4 @@ python -m mcp_server.server                    # serveur MCP (stdio) pour Claude
 ```
 
 Détails : [`docs/api.md`](docs/api.md) (API, effets indésirables, frontend), [`docs/mcp.md`](docs/mcp.md),
-[`docs/agent.md`](docs/agent.md). Tests et lint : `pytest` et `ruff check .`.
+[`docs/agent.md`](docs/agent.md), [`docs/demo_anas.md`](docs/demo_anas.md) (démo : effets indésirables, MCP, benchmarks). Tests et lint : `pytest` et `ruff check .`.
