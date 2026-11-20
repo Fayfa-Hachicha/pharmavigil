@@ -41,6 +41,56 @@ export interface ResultatEffets {
   message: string | null;
 }
 
+export type NiveauInteraction =
+  | "contre-indiquée"
+  | "déconseillée"
+  | "précaution d'emploi"
+  | "à prendre en compte"
+  | "aucune trouvée";
+
+export interface EntreeThesaurus {
+  sujet: string;
+  partenaire: string;
+  niveaux: string[];
+  conduite: string;
+  mecanisme: string;
+  page: number;
+  reference: string;
+}
+
+export interface PassageTrouve {
+  rang: number;
+  chunk_id: string;
+  texte: string;
+  reference: string;
+  drug_name: string;
+  source: string;
+  doc_type: string;
+  section: string;
+  url: string;
+  page: number | null;
+  niveau: string | null;
+  interaction_avec: string | null;
+  extrait: string;
+}
+
+export interface ResultatInteraction {
+  drug_a: string;
+  drug_b: string;
+  molecules_a: string[];
+  molecules_b: string[];
+  niveau: NiveauInteraction;
+  libelle_niveau: string;
+  methode: "thesaurus" | "notices" | "aucune";
+  mecanisme: string | null;
+  conduite: string | null;
+  entrees_thesaurus: EntreeThesaurus[];
+  passages: PassageTrouve[];
+  sources: string[];
+  avertissement: string;
+  message: string | null;
+}
+
 export interface ResumeBenchmark {
   nom: string;
   type: string;
@@ -80,6 +130,8 @@ async function lire<T>(chemin: string): Promise<T> {
 export const api = {
   medicaments: () => lire<Medicament[]>("/api/drugs"),
   effets: (drug: string) => lire<ResultatEffets>(`/api/side-effects?drug=${encodeURIComponent(drug)}`),
+  interaction: (a: string, b: string) =>
+    lire<ResultatInteraction>(`/api/interactions?drug_a=${encodeURIComponent(a)}&drug_b=${encodeURIComponent(b)}`),
   benchmarks: () => lire<ResumeBenchmark[]>("/api/benchmarks"),
 };
 
