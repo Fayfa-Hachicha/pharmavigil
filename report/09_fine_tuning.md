@@ -1,7 +1,8 @@
 # 9. Fine-tuning : classifieur de gravité des effets indésirables
 
-*Section rédigée par Anas. Brouillon du 17/11/2026. **Le modèle final n'est pas encore entraîné** :
-l'annotation manuelle est en cours. Les passages marqués « à compléter » attendent ses résultats.*
+*Section rédigée par Anas. Brouillon du 17/11/2026, complété le 20/11/2026 : le modèle est entraîné sur
+l'annotation de l'assistant IA Claude (colonne `gravite_claude`) ; la relecture humaine prévue reste à faire
+et remplacera cette référence.*
 
 ## 9.1 Tâche et motivation
 
@@ -21,19 +22,31 @@ classifieur doit combler.
 - **Pré-annotation** par deux méthodes : les règles (colonne `gravite_regles`) et un LLM
   (`openai/gpt-oss-120b`, colonne `gravite_llm`), qui reçoit la définition des classes et peut proposer
   d'écarter une ligne qui n'est pas un effet.
-- **Annotation manuelle** : trois lots de 500 lignes, un par membre, qui corrige la suggestion et remplit la
-  colonne `gravite`. Consigne en cas d'hésitation : choisir la classe la plus grave.
+- **Annotation manuelle prévue** : trois lots de 500 lignes, un par membre, qui corrige la suggestion et
+  remplit la colonne `gravite`. Consigne en cas d'hésitation : choisir la classe la plus grave. Elle n'avait
+  pas commencé le 20/11.
+- **Annotation par Claude** (20/11/2026, à la demande d'Anas) : un passage à l'aveugle sur les 1 500 lignes
+  (libellé et classe d'organe seulement, avec le guide d'annotation), puis l'arbitrage des 117 lignes
+  « modéré » pour Claude et « grave » pour le LLM, dont 34 passent en « grave » (ulcères digestifs,
+  hémorragies, ictères, troubles de conduction…). Ce n'est pas une annotation humaine.
 
 | | grave | modéré | bénin | non classé / écarter |
 |---|---|---|---|---|
 | Règles de mots-clés | 208 | 248 | 69 | 975 (65 %) |
 | LLM | 465 | 593 | 238 | 204 (14 %) |
-| Annotation manuelle | à compléter | | | |
+| Claude, passage à l'aveugle | 388 | 570 | 347 | 195 (13 %) |
+| **Claude après arbitrage (référence)** | **422** | **536** | **347** | **195 (13 %)** |
 
 Sur les 517 lignes classées par les deux méthodes automatiques, l'accord est de 75 %. Les désaccords vont
 surtout dans un sens : 74 effets « modéré » pour les règles sont « grave » pour le LLM (« Bradycardie
 marquée », « Hématome rachidien »), contre 13 dans l'autre sens. Les 204 lignes à écarter sont surtout des
 fragments de phrase produits par l'extraction (« Et du genou », « Parfois mortels »).
+
+Entre le passage à l'aveugle de Claude et le LLM, l'accord est de 75,5 % (kappa de Cohen 0,66 sur quatre
+classes ; 0,61 sur les trois classes). Les deux s'accordent sur 179 lignes à écarter. Le désaccord principal
+porte sur la frontière modéré / grave : le LLM classe « grave » les cytopénies isolées et la plupart des
+saignements, que le guide laisse « modéré ». Ce kappa mesure l'accord entre deux modèles de langage, pas
+entre humains.
 
 ## 9.3 Modèle et entraînement
 
@@ -68,12 +81,34 @@ Ces chiffres mesurent l'accord avec le LLM. Ils montrent que le modèle apprend 
 courts et dépasse les règles, et ils ont servi à fixer les réglages (le F1 de validation plafonne à partir
 de la cinquième époque). Ils ne disent rien de la qualité réelle.
 
-**Résultats sur l'annotation manuelle : à compléter** (tableau règles / LLM zero-shot / modèle fine-tuné,
-matrice de confusion, accord entre annotateurs sur un échantillon doublement annoté).
+**Résultats sur la référence `gravite_claude`** (`eval/results/classifier_20261120-1047_9a7e5ec.json`) :
+1 305 lignes gardées, 913 / 197 / 195 ; jeu de test : 63 grave, 80 modéré, 52 bénin ; meilleure époque : 5.
+
+| Jeu de test (195) | F1 macro | rappel « grave » | précision « grave » | exactitude |
+|---|---|---|---|---|
+| Règles de mots-clés | 0,42 | 0,41 | 0,96 | 0,30 |
+| LLM zero-shot (`gpt-oss-120b`) | 0,75 | 0,90 | 0,79 | 0,74 |
+| DistilCamemBERT fine-tuné | 0,70 | 0,78 | 0,70 | 0,70 |
+| **Fine-tuné + règles (application)** | **0,72** | **0,84** | **0,72** | **0,72** |
+
+- Les règles sont précises sur « grave » (0,96) mais laissent 60 % du jeu de test « non classé » : leur
+  exactitude n'est que de 0,30.
+- Le modèle fine-tuné comble l'essentiel de l'écart : F1 macro 0,70, et 0,72 avec la règle « un grave des
+  règles reste grave », qui fait passer le rappel sur « grave » de 0,78 à 0,84 sans perte de précision.
+  Matrice de confusion de cette combinaison (référence en ligne, grave / modéré / bénin) : 53 / 9 / 1,
+  15 / 52 / 13, 6 / 11 / 35. L'erreur la plus coûteuse (grave prédit bénin) ne touche qu'un effet sur 63.
+- Le LLM zero-shot reste devant (F1 0,75, rappel « grave » 0,90). Il est 1 700 fois plus gros, distant, payant
+  au-delà du quota gratuit, et ses suggestions ont servi à l'arbitrage, ce qui l'avantage. Le choix retenu
+  pour l'application est le modèle local : pas d'appel réseau à chaque affichage, résultat reproductible.
+
+**Environnement.** Le jour de l'entraînement, une stratégie Windows (contrôle des applications) bloquait la
+bibliothèque `sentencepiece` ; le tokenizer a été lu depuis le `tokenizer.json` du même modèle de base
+(option `--tokenizer` de `train.py`). Le résultat ne change pas : c'est le même vocabulaire.
 
 ## 9.6 Intégration
 
-`classifier/predire.py` charge le modèle s'il a été entraîné sur l'annotation manuelle, et l'outil
+`classifier/predire.py` charge le modèle s'il a été entraîné sur une référence (`gravite`, ou `gravite_claude`
+en attendant la relecture humaine), et l'outil
 `extract_side_effects` l'utilise alors à la place des règles (`gravite_methode = "classifieur"`). Deux
 garde-fous : un effet que les règles disent « grave » le reste quel que soit le modèle, et sans modèle
 valable l'outil retombe sur les règles. Le modèle d'essai entraîné sur les étiquettes du LLM est refusé par
@@ -85,15 +120,16 @@ défaut.
 |---|---|
 | Usage prévu | trier les effets indésirables affichés par gravité estimée, dans un outil d'information |
 | Usage exclu | toute décision médicale ; classer autre chose que des libellés d'effets en français |
-| Données | libellés d'effets des RCP et notices ANSM / EMA du corpus, annotés par les trois membres |
+| Données | 1 305 libellés d'effets des RCP et notices ANSM / EMA du corpus, annotés par Claude (relecture humaine à faire) |
 | Entrée / sortie | libellé (+ classe d'organe) → grave / modéré / bénin |
-| Métriques | à compléter |
+| Métriques (test, 195) | F1 macro 0,72, rappel « grave » 0,84, précision « grave » 0,72 (modèle + règles) |
 | Limites connues | libellés très courts et sans contexte ; gravité intrinsèque seulement (ni dose, ni terrain) ; annotateurs non médecins ; bruit de l'extraction en amont |
 
 ## 9.8 Limites
 
-- Les annotateurs ne sont pas des professionnels de santé : les étiquettes suivent une consigne écrite et le
-  principe « dans le doute, plus grave », pas un référentiel clinique.
+- Les étiquettes de référence viennent d'un modèle de langage (Claude), pas d'un professionnel de santé ni
+  des membres de l'équipe : elles suivent une consigne écrite et le principe « dans le doute, plus grave »,
+  pas un référentiel clinique. La relecture humaine d'un échantillon est la prochaine étape.
 - La gravité d'un effet dépend en réalité du patient et du contexte ; le modèle ne voit qu'un libellé.
-- 1 500 exemples, moins après retrait des lignes à écarter : les écarts de quelques points de F1 ne seront
+- 1 305 exemples après retrait des lignes à écarter, 195 en test : les écarts de 2 à 3 points de F1 ne sont
   pas significatifs.

@@ -1,0 +1,5 @@
+configuration,exactitude,f1_macro,precision_grave,rappel_grave,f1_grave,precision_modéré,rappel_modéré,f1_modéré,precision_bénin,rappel_bénin,f1_bénin
+regles,0.2974,0.4247,0.963,0.4127,0.5778,0.5122,0.2625,0.3471,1.0,0.2115,0.3492
+llm_zero_shot,0.7436,0.7457,0.7917,0.9048,0.8444,0.6778,0.7625,0.7176,0.9643,0.5192,0.675
+fine_tune,0.6974,0.6989,0.7,0.7778,0.7368,0.6842,0.65,0.6667,0.7143,0.6731,0.6931
+fine_tune+regles,0.7179,0.717,0.7162,0.8413,0.7737,0.7222,0.65,0.6842,0.7143,0.6731,0.6931

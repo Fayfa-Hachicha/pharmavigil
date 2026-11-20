@@ -1,8 +1,9 @@
 # Carte du modèle : classifieur de gravité des effets indésirables
 
 *Format inspiré de Mitchell et al., « Model Cards for Model Reporting » (2019). Détails techniques :
-[`classifier.md`](classifier.md). État au 17/11/2026 : **modèle d'essai seulement** ; les sections marquées
-« à compléter » attendent l'annotation manuelle.*
+[`classifier.md`](classifier.md). État au 20/11/2026 : **modèle entraîné sur l'annotation de l'assistant IA
+Claude** (colonne `gravite_claude`), en attendant la relecture humaine prévue par le plan (colonne
+`gravite`).*
 
 ## Résumé
 
@@ -14,7 +15,7 @@
 | Sortie | une classe ; sans modèle installé, les règles de mots-clés s'appliquent (« non classé » si aucune ne correspond) |
 | Code | `classifier/train.py` (entraînement), `classifier/predire.py` (inférence), `classifier/metriques.py` |
 | Utilisé par | outil MCP `extract_side_effects` et route `/api/side-effects` (champ `gravite`, `gravite_methode`) |
-| Responsable | Anas (entraînement, carte) ; annotation : Yosra, Fayfa, Anas (500 lignes chacun) |
+| Responsable | Anas (entraînement, carte) ; étiquettes : Claude (assistant IA), relecture humaine à faire par Yosra, Fayfa, Anas |
 | Licence | celle du modèle de base (MIT) ; données dérivées de documents publics ANSM / EMA (voir `data_card.md`) |
 
 ## Usage prévu
@@ -35,46 +36,57 @@
   notices et RCP du corpus (rubrique 4.8 du RCP, rubrique 4 de la notice), en trois lots de 500.
 - **Pré-annotation** : règles de mots-clés (`gravite_regles`) et LLM `openai/gpt-oss-120b`
   (`gravite_llm`, 17/11/2026), à titre de suggestion.
-- **Étiquettes de référence** : colonne `gravite`, remplie à la main. *À compléter : nombre de lignes
-  annotées, lignes écartées, répartition des classes, accord entre annotateurs (kappa de Cohen sur
-  l'échantillon en double annotation).*
-- **Découpage** : stratifié, graine 0 ; 70 % entraînement, 15 % validation, 15 % test.
-- **Biais connus du jeu** : libellés d'extraction heuristique (le LLM proposait d'en écarter 14 %, surtout
-  des fragments) ; surreprésentation des molécules qui ont de longues listes d'effets ; libellés en
-  français uniquement (les documents EMA sont aussi en français).
+- **Étiquettes de référence actuelles** : colonne `gravite_claude`, annotation par l'assistant IA Claude le
+  20/11/2026 : un passage à l'aveugle (sans voir les suggestions), puis l'arbitrage des 117 désaccords
+  « modéré / grave » avec le LLM (34 lignes passées en « grave »). Méthode détaillée dans `classifier.md`.
+  Répartition : 422 grave, 536 modéré, 347 bénin, 195 écartées (fragments d'extraction).
+- **Accord** : entre le passage à l'aveugle de Claude et le LLM, kappa de Cohen 0,66 (75,5 % d'accord brut,
+  4 classes). Ce n'est pas un accord entre annotateurs humains : ce sont deux modèles de langage.
+- **Découpage** : stratifié, graine 0 ; 70 % entraînement, 15 % validation, 15 % test (913 / 197 / 195
+  exemples ; test : 63 grave, 80 modéré, 52 bénin).
+- **Biais connus du jeu** : libellés d'extraction heuristique (13 % écartés, surtout des fragments) ;
+  surreprésentation des molécules qui ont de longues listes d'effets ; libellés en français uniquement (les
+  documents EMA sont aussi en français) ; étiquettes d'un seul annotateur, non médecin.
 
 ## Entraînement
 
 6 époques, taux 5e-5, lots de 16, entropie croisée pondérée par l'inverse de la fréquence des classes ; on
-garde l'époque de meilleur F1 macro de validation. Valeurs fixées par un essai sur les étiquettes du LLM
-(le F1 de validation plafonne à partir de la 5e époque). Moins d'une minute sur une RTX 2050 (4 Go).
+garde l'époque de meilleur F1 macro de validation (la 5e : 0,70). Valeurs fixées par un essai sur les
+étiquettes du LLM. 43 s sur une RTX 2050 (4 Go).
 
 ## Évaluation
 
 Métriques retenues (plan, section 9) : **F1 macro**, **rappel sur « grave »** (la classe la plus
-critique), précision sur « grave », exactitude, matrice de confusion. Comparaison sur le même jeu de test
-avec deux baselines : règles de mots-clés et LLM zero-shot.
+critique), précision sur « grave », exactitude, matrice de confusion. Résultat
+`eval/results/classifier_20261120-1047_9a7e5ec.json` (page Benchmarks).
 
-*À compléter après l'annotation manuelle* (`python -m classifier.train`, résultat dans
-`eval/results/classifier_<date>_<commit>.json`) :
-
-| Jeu de test, référence = annotation manuelle | F1 macro | rappel « grave » | précision « grave » | exactitude |
+| Jeu de test (195), référence = `gravite_claude` | F1 macro | rappel « grave » | précision « grave » | exactitude |
 |---|---|---|---|---|
-| Règles de mots-clés | | | | |
-| LLM zero-shot (`gravite_llm`) | | | | |
-| DistilCamemBERT fine-tuné | | | | |
+| Règles de mots-clés | 0,42 | 0,41 | 0,96 | 0,30 |
+| LLM zero-shot (`gravite_llm`) | 0,75 | 0,90 | 0,79 | 0,74 |
+| DistilCamemBERT fine-tuné | 0,70 | 0,78 | 0,70 | 0,70 |
+| **Fine-tuné + règles (utilisé par l'application)** | **0,72** | **0,84** | **0,72** | **0,72** |
 
-**Essai du pipeline (référence = LLM, pas une mesure de qualité).** Sur 195 libellés de test, le modèle
-d'essai atteint un F1 macro de 0,64 et un rappel « grave » de 0,79, contre 0,47 et 0,49 pour les règles.
-Cela montre que le modèle apprend la frontière proposée par le LLM ; ce n'est pas un résultat à citer.
+Matrice de confusion de la combinaison utilisée (lignes : référence ; colonnes : grave / modéré / bénin) :
+
+| | grave | modéré | bénin |
+|---|---|---|---|
+| grave (63) | 53 | 9 | 1 |
+| modéré (80) | 15 | 52 | 13 |
+| bénin (52) | 6 | 11 | 35 |
+
+Le LLM zero-shot reste meilleur, mais il est 1 700 fois plus gros, distant et soumis à un quota, et ses
+suggestions ont servi à l'arbitrage des étiquettes (référence qui l'avantage). Le modèle local dépasse
+largement les règles et tourne sans réseau.
 
 ## Modèle actuellement dans `classifier/model/`
 
-Le dossier contient le **modèle d'essai** entraîné sur `gravite_llm` (`metriques.json` :
-`"etiquettes": "gravite_llm"`). `charger_classifieur()` le **refuse** par défaut : l'outil applique alors les
-règles et indique `gravite_methode = "regles"`. Il n'est utilisé qu'avec `PHARMAVIGIL_CLASSIFIEUR=essai`
-(démonstration). Le dossier n'est pas versionné ; Docker le monte en lecture seule dans l'API et le serveur
-MCP.
+Le modèle entraîné sur `gravite_claude` (`metriques.json` : `"etiquettes": "gravite_claude"`).
+`charger_classifieur()` l'accepte : `extract_side_effects` renvoie `gravite_methode = "classifieur"` pour
+les effets que les règles ne disent pas « grave ». Le dossier n'est pas versionné (poids de 260 Mo) ; Docker
+le monte en lecture seule dans l'API et le serveur MCP. Pour le reproduire :
+`python -m classifier.train --etiquettes gravite_claude` (ajouter `--tokenizer
+data/tokenizers/distilcamembert-base` si `sentencepiece` est indisponible).
 
 ## Limites et risques
 
@@ -82,12 +94,13 @@ MCP.
   classifieur donne une gravité *typique*, pas celle d'un cas.
 - Les libellés rares ou mal extraits (fragments) sont mal classés ; le modèle ne sait pas répondre
   « ce n'est pas un effet » (les lignes « écarter » sont retirées de l'entraînement).
-- Jeu petit (environ 1 300 exemples attendus après exclusions) et annoté par des non-spécialistes, avec un
-  guide écrit (`classifier.md`) : l'accord entre annotateurs borne la qualité atteignable.
+- Les étiquettes viennent d'un modèle de langage, pas d'un professionnel de santé. Catégories les plus
+  incertaines : cytopénies isolées et saignements de site mineur (classés « modéré »).
+- 195 exemples de test : un écart de 2 à 3 points de F1 n'est pas significatif.
 - Pas d'évaluation sur des libellés d'autres sources (autres pays, langage des patients).
 
 ## Mise à jour de cette carte
 
-Après l'annotation : remplir la section « Données » (comptes, kappa), le tableau d'évaluation et la
-matrice de confusion à partir du fichier `eval/results/classifier_*.json`, puis retirer la mention
-« modèle d'essai ».
+Après la relecture humaine (colonne `gravite`) : mesurer l'accord humain / Claude sur un échantillon,
+relancer `python -m classifier.train` (colonne `gravite` par défaut), remplacer les chiffres ci-dessus et
+la mention de l'annotation par Claude.
