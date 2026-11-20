@@ -25,7 +25,12 @@ def encodeur_bge_m3() -> Encodeur:
     from ingestion.build_index import charger_modele
 
     modele, _ = charger_modele()
-    return lambda texte: modele.encode(texte, normalize_embeddings=True, convert_to_numpy=True).astype(np.float32)
+    def encoder(texte: str) -> np.ndarray:
+        return modele.encode(texte, normalize_embeddings=True, convert_to_numpy=True,
+                             show_progress_bar=False).astype(np.float32)
+
+    encoder("échauffement")   # le premier encodage est lent (~10 s sur CPU) : on le fait au chargement
+    return encoder
 
 
 def aligner_cache(mode: str) -> tuple[list[str], np.ndarray]:

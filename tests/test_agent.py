@@ -178,4 +178,4 @@ def test_substance_seule_d_abord():
 def test_fusion_alterne_et_deduplique():
     a = [passage("1" * 16, "x", text_hash="h1"), passage("2" * 16, "y", text_hash="h2")]
     b = [passage("3" * 16, "x bis", text_hash="h1"), passage("4" * 16, "z", text_hash="h4")]
-    assert [p.chunk_id for p in fusionner([a, b])] == ["1" * 16, "2" * 16, "4" * 16]
+    assert [p.chunk_id for p in fusionner([a, b], 8)] == ["1" * 16, "2" * 16, "4" * 16]
