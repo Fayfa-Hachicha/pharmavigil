@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "date": "2026-11-20T11:00:53",
+    "commit": "9a7e5ec",
+    "mode": "512",
+    "nb_questions": 8,
+    "type": null,
+    "fournisseur": "Groq",
+    "modele": "openai/gpt-oss-20b",
+    "prix_entree_usd_par_million": 0.0,
+    "prix_sortie_usd_par_million": 0.0,
+    "nb_cles": 3,
+    "note": "la latence inclut les attentes après une erreur 429 (quota par minute du fournisseur)"
+  },
+  "configs": {
+    "bm25": {
+      "moyennes": {
+        "latence_moyenne_s": 28.535114612500024,
+        "latence_p50_s": 29.84205170000041,
+        "latence_p95_s": 58.08672409999963,
+        "appels_llm": 4.25,
+        "tokens_entree": 8711.125,
+        "tokens_sortie": 2799.5,
+        "cout_usd": 0.0,
+        "taux_abstention": 0.5,
+        "router_s": 0.48393043750002107,
+        "retrieve_s": 0.06271524999999656,
+        "grade_evidence_s": 15.173676099999966,
+        "generate_s": 6.313123674999815,
+        "verify_citations_s": 6.501386737500184
+      },
+      "details": [
+        {
+          "id": "IG-001",
+          "total_s": 2.7166784000000916,
+          "noeuds_s": {
+            "router": 0.5579115000000456,
+            "retrieve": 0.0429721000000427,
+            "grade_evidence": 0.7692950999999084,
+            "generate": 0.542083499999535,
+            "verify_citations": 0.8041006000003108,
+            "finaliser": 0.0002855000002455199
+          },
+          "appels_llm": 4,
+          "tokens_entree": 6715,
+          "tokens_sortie": 1319,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-001",
+          "total_s": 4.687047999999777,
+          "noeuds_s": {
+            "router": 0.35090500000023894,
+            "retrieve": 0.042985699999917415,
+            "grade_evidence": 0.5102890999996816,
+            "generate": 1.5600832000000082,
+            "verify_citations": 2.2224865999996837,
+            "finaliser": 0.0002675000005183392
+          },
+          "appels_llm": 4,
+          "tokens_entree": 9947,
+          "tokens_sortie": 3345,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "IG-002",
+          "total_s": 15.966860599999563,
+          "noeuds_s": {
+            "router": 0.3907333999995899,
+            "retrieve": 0.10838460000013583,
+            "grade_evidence": 15.467435399999886,
+            "abstain": 0.0002835000004779431
+          },
+          "appels_llm": 2,
+          "tokens_entree": 4072,
+          "tokens_sortie": 1293,
+          "abstention": "preuves_insuffisantes",
+          "erreur": null,
+          "tentatives": 0
+        },
+        {
+          "id": "EI-002",
+          "total_s": 58.08672409999963,
+          "noeuds_s": {
+            "router": 0.28900179999982356,
+            "retrieve": 0.05819519999931799,
+            "grade_evidence": 0.716627900000276,
+            "generate": 27.098372700000255,
+            "verify_citations": 29.924234199999773,
+            "abstain": 0.0002629000000524684
+          },
+          "appels_llm": 5,
+          "tokens_entree": 13182,
+          "tokens_sortie": 6461,
+          "abstention": "erreur_llm",
+          "erreur": "Groq : requête rejetée ou service indisponible (HTTP 400).",
+          "tentatives": 2
+        },
+        {
+          "id": "IG-003",
+          "total_s": 29.84205170000041,
+          "noeuds_s": {
+            "router": 0.6165325000001758,
+            "retrieve": 0.05294159999994008,
+            "grade_evidence": 18.25885350000044,
+            "generate": 10.14898649999941,
+            "verify_citations": 0.7644494000005579,
+            "finaliser": 0.00025740000000951113
+          },
+          "appels_llm": 4,
+          "tokens_entree": 11238,
+          "tokens_sortie": 1898,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-003",
+          "total_s": 46.069960300000275,
+          "noeuds_s": {
+            "router": 0.48832430000038585,
+            "retrieve": 0.055924100000083854,
+            "grade_evidence": 27.16029019999951,
+            "generate": 2.7665397000000667,
+            "verify_citations": 15.598620599999776,
+            "abstain": 0.00023240000064106425
+          },
+          "appels_llm": 6,
+          "tokens_entree": 9974,
+          "tokens_sortie": 3352,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "IG-004",
+          "total_s": 39.11365680000017,
+          "noeuds_s": {
+            "router": 0.7579236000001401,
+            "retrieve": 0.06772920000003069,
+            "grade_evidence": 28.947019799999907,
+            "generate": 7.450540699999692,
+            "verify_citations": 1.8902632000008452,
+            "finaliser": 0.00016039999991335208
+          },
+          "appels_llm": 6,
+          "tokens_entree": 7751,
+          "tokens_sortie": 3111,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 2
+        },
+        {
+          "id": "EI-004",
+          "total_s": 31.797937000000275,
+          "noeuds_s": {
+            "router": 0.42011139999976876,
+            "retrieve": 0.0725895000005039,
+            "grade_evidence": 29.55959780000012,
+            "generate": 0.9383830999995553,
+            "verify_citations": 0.806939300000522,
+            "abstain": 0.00028479999946284806
+          },
+          "appels_llm": 3,
+          "tokens_entree": 6810,
+          "tokens_sortie": 1617,
+          "abstention": "erreur_llm",
+          "erreur": "Groq : requête rejetée ou service indisponible (HTTP 400).",
+          "tentatives": 1
+        }
+      ]
+    },
+    "hybride": {
+      "moyennes": {
+        "latence_moyenne_s": 32.589998462500034,
+        "latence_p50_s": 28.627678700000615,
+        "latence_p95_s": 72.20246560000032,
+        "appels_llm": 4.25,
+        "tokens_entree": 9711.625,
+        "tokens_sortie": 2605.75,
+        "cout_usd": 0.0,
+        "taux_abstention": 0.25,
+        "router_s": 2.3697438875001353,
+        "retrieve_s": 0.1298111624997773,
+        "grade_evidence_s": 9.3756214,
+        "generate_s": 12.57084311250037,
+        "verify_citations_s": 8.143668137499503
+      },
+      "details": [
+        {
+          "id": "IG-001",
+          "total_s": 9.266768899999988,
+          "noeuds_s": {
+            "router": 0.4133371999996598,
+            "retrieve": 0.11325839999972231,
+            "grade_evidence": 0.8455599000008078,
+            "generate": 0.8918527999994694,
+            "verify_citations": 7.002450599999975,
+            "finaliser": 0.00028329999986453913
+          },
+          "appels_llm": 4,
+          "tokens_entree": 7027,
+          "tokens_sortie": 1342,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-001",
+          "total_s": 42.12551609999991,
+          "noeuds_s": {
+            "router": 0.5038163999997778,
+            "retrieve": 0.11183450000044104,
+            "grade_evidence": 3.694197799999529,
+            "generate": 12.416291300000921,
+            "verify_citations": 25.399067299998933,
+            "abstain": 0.000274800000624964
+          },
+          "appels_llm": 5,
+          "tokens_entree": 9876,
+          "tokens_sortie": 4420,
+          "abstention": "erreur_llm",
+          "erreur": "Groq : requête rejetée ou service indisponible (HTTP 400).",
+          "tentatives": 2
+        },
+        {
+          "id": "IG-002",
+          "total_s": 15.180534500000249,
+          "noeuds_s": {
+            "router": 0.5071870000001582,
+            "retrieve": 0.20785009999963222,
+            "grade_evidence": 3.313760000000002,
+            "generate": 10.853503000000273,
+            "verify_citations": 0.29790439999942464,
+            "finaliser": 0.00029720000020461157
+          },
+          "appels_llm": 4,
+          "tokens_entree": 6300,
+          "tokens_sortie": 1461,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-002",
+          "total_s": 28.627678700000615,
+          "noeuds_s": {
+            "router": 8.462801600000603,
+            "retrieve": 0.11961999999948603,
+            "grade_evidence": 15.848095999999714,
+            "generate": 1.5890780000008817,
+            "verify_citations": 2.6077675999995336,
+            "finaliser": 0.00027630000022327295
+          },
+          "appels_llm": 4,
+          "tokens_entree": 10135,
+          "tokens_sortie": 3738,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "IG-003",
+          "total_s": 72.20246560000032,
+          "noeuds_s": {
+            "router": 2.3117904000000635,
+            "retrieve": 0.10963460000039049,
+            "grade_evidence": 14.300449200000003,
+            "generate": 29.827299000000494,
+            "verify_citations": 25.653013799998917,
+            "finaliser": 0.0002426999999443069
+          },
+          "appels_llm": 6,
+          "tokens_entree": 17894,
+          "tokens_sortie": 4078,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 2
+        },
+        {
+          "id": "EI-003",
+          "total_s": 26.550112799999624,
+          "noeuds_s": {
+            "router": 0.4255572000001848,
+            "retrieve": 0.119358299999476,
+            "grade_evidence": 9.995428100000026,
+            "generate": 14.916852600000311,
+            "verify_citations": 1.09260119999999,
+            "finaliser": 0.00028029999975842657
+          },
+          "appels_llm": 4,
+          "tokens_entree": 9099,
+          "tokens_sortie": 1341,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "IG-004",
+          "total_s": 30.320928399999502,
+          "noeuds_s": {
+            "router": 0.6448976000001494,
+            "retrieve": 0.11944779999976163,
+            "grade_evidence": 25.82387579999977,
+            "generate": 1.8007912000002761,
+            "verify_citations": 1.9316057999994882,
+            "abstain": 0.0002751000001808279
+          },
+          "appels_llm": 3,
+          "tokens_entree": 7549,
+          "tokens_sortie": 1941,
+          "abstention": "erreur_llm",
+          "erreur": "Groq : requête rejetée ou service indisponible (HTTP 400).",
+          "tentatives": 1
+        },
+        {
+          "id": "EI-004",
+          "total_s": 36.44598270000006,
+          "noeuds_s": {
+            "router": 5.688563700000486,
+            "retrieve": 0.13748559999930876,
+            "grade_evidence": 1.1836044000001493,
+            "generate": 28.271077000000332,
+            "verify_citations": 1.1649343999997654,
+            "finaliser": 0.00028050000037183054
+          },
+          "appels_llm": 4,
+          "tokens_entree": 9813,
+          "tokens_sortie": 2525,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        }
+      ]
+    },
+    "hybride+reranker": {
+      "moyennes": {
+        "latence_moyenne_s": 32.200146149999796,
+        "latence_p50_s": 26.741268599999785,
+        "latence_p95_s": 49.44409429999996,
+        "appels_llm": 4.125,
+        "tokens_entree": 9100.5,
+        "tokens_sortie": 2617.0,
+        "cout_usd": 0.0,
+        "taux_abstention": 0.25,
+        "router_s": 2.8513877374999765,
+        "retrieve_s": 14.696927100000039,
+        "grade_evidence_s": 5.674080649999951,
+        "generate_s": 4.654105237500062,
+        "verify_citations_s": 4.3233815249998315
+      },
+      "details": [
+        {
+          "id": "IG-001",
+          "total_s": 19.217374399999244,
+          "noeuds_s": {
+            "router": 0.49412569999913103,
+            "retrieve": 16.381165800000417,
+            "grade_evidence": 0.9136832000003778,
+            "generate": 0.6459369999993214,
+            "verify_citations": 0.7821700000004057,
+            "finaliser": 0.0002578000003268244
+          },
+          "appels_llm": 4,
+          "tokens_entree": 6385,
+          "tokens_sortie": 1306,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-001",
+          "total_s": 43.142291499999374,
+          "noeuds_s": {
+            "router": 0.34608419999949547,
+            "retrieve": 15.967239900000095,
+            "grade_evidence": 1.2698380000001634,
+            "generate": 2.267488200000116,
+            "verify_citations": 23.291321199999402,
+            "abstain": 0.0002868000001399196
+          },
+          "appels_llm": 3,
+          "tokens_entree": 8170,
+          "tokens_sortie": 2295,
+          "abstention": "erreur_llm",
+          "erreur": "Groq : requête rejetée ou service indisponible (HTTP 400).",
+          "tentatives": 1
+        },
+        {
+          "id": "IG-002",
+          "total_s": 23.949960300000384,
+          "noeuds_s": {
+            "router": 0.45297540000046865,
+            "retrieve": 15.414381499999763,
+            "grade_evidence": 1.602224600000227,
+            "generate": 6.062131399999998,
+            "verify_citations": 0.4180734000001394,
+            "finaliser": 0.000152900000102818
+          },
+          "appels_llm": 4,
+          "tokens_entree": 7456,
+          "tokens_sortie": 2150,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-002",
+          "total_s": 39.425066399999196,
+          "noeuds_s": {
+            "router": 0.2961859999995795,
+            "retrieve": 15.320815000000039,
+            "grade_evidence": 18.960567199999787,
+            "generate": 2.3542192000004434,
+            "verify_citations": 2.4929969999993773,
+            "finaliser": 0.0002508000006855582
+          },
+          "appels_llm": 4,
+          "tokens_entree": 10397,
+          "tokens_sortie": 4121,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "IG-003",
+          "total_s": 23.338642900000195,
+          "noeuds_s": {
+            "router": 0.579851200000121,
+            "retrieve": 15.612128300000222,
+            "grade_evidence": 4.490656199999648,
+            "generate": 1.3529035000001386,
+            "verify_citations": 1.3028178000004118,
+            "finaliser": 0.0002521999995224178
+          },
+          "appels_llm": 4,
+          "tokens_entree": 10610,
+          "tokens_sortie": 2669,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-003",
+          "total_s": 49.44409429999996,
+          "noeuds_s": {
+            "router": 4.592405100000178,
+            "retrieve": 17.43757370000003,
+            "grade_evidence": 2.077308500000072,
+            "generate": 21.61851569999999,
+            "verify_citations": 3.7181016999993517,
+            "abstain": 0.0001650000003792229
+          },
+          "appels_llm": 6,
+          "tokens_entree": 13922,
+          "tokens_sortie": 3525,
+          "abstention": "erreur_llm",
+          "erreur": "Groq : requête rejetée ou service indisponible (HTTP 400).",
+          "tentatives": 3
+        },
+        {
+          "id": "IG-004",
+          "total_s": 32.34247080000023,
+          "noeuds_s": {
+            "router": 11.51390530000026,
+            "retrieve": 16.368292699999984,
+            "grade_evidence": 1.5373995999998442,
+            "generate": 1.6928729999999632,
+            "verify_citations": 1.2297319999997853,
+            "finaliser": 0.0002376000002186629
+          },
+          "appels_llm": 4,
+          "tokens_entree": 6572,
+          "tokens_sortie": 2407,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-004",
+          "total_s": 26.741268599999785,
+          "noeuds_s": {
+            "router": 4.535569000000578,
+            "retrieve": 5.073819899999762,
+            "grade_evidence": 14.540967899999487,
+            "generate": 1.238773900000524,
+            "verify_citations": 1.3518390999997791,
+            "finaliser": 0.000263200000517827
+          },
+          "appels_llm": 4,
+          "tokens_entree": 9292,
+          "tokens_sortie": 2463,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,3 +1,8 @@
+# docker compose up -d qdrant        # seulement Qdrant (développement : API et frontend lancés à la main)
+# docker compose up --build          # tout : Qdrant + API (http://localhost:8000) + interface (http://localhost:8080)
+# docker compose --profile mcp up    # idem + serveur MCP en HTTP (http://localhost:8001/mcp)
+#
+# L'API lit les données dans ./data (non versionné, voir data/README.md) et la clé du LLM dans .env.
 services:
   qdrant:
     # version alignée sur qdrant-client (requirements.txt)
@@ -9,3 +14,73 @@ services:
     volumes:
       - ./qdrant_storage:/qdrant/storage   # données persistantes, non versionnées (.gitignore)
     restart: unless-stopped
+
+  api:
+    build: .
+    image: pharmavigil-api
+    container_name: pharmavigil-api
+    env_file:
+      - path: .env
+        required: false          # sans clé de LLM, tout fonctionne sauf le chat
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      PHARMAVIGIL_CORS: http://localhost:8080
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro                 # passages, index et pages brutes
+      - ./eval/results:/app/eval/results:ro # résultats de benchmark (page Benchmarks)
+      - ./classifier/model:/app/classifier/model:ro   # classifieur de gravité fine-tuné, s'il existe
+      - modeles:/cache/huggingface          # modèle d'embeddings, téléchargé une seule fois
+    depends_on:
+      - qdrant
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s          # chargement du retriever et du modèle d'embeddings sur CPU
+      retries: 3
+    restart: unless-stopped
+
+  # Serveur MCP en HTTP, pour un client extérieur (MCP Inspector, Claude Desktop, mcp_server/demo_client.py) :
+  #   docker compose --profile mcp up -d mcp        -> http://localhost:8001/mcp
+  # Même image que l'API. Pour que l'agent de l'API passe par ce serveur, ajouter dans .env :
+  #   PHARMAVIGIL_AGENT_RETRIEVER=mcp et PHARMAVIGIL_MCP_URL=http://mcp:8001/mcp
+  mcp:
+    build: .
+    image: pharmavigil-api
+    container_name: pharmavigil-mcp
+    profiles: [mcp]
+    command: ["python", "-m", "mcp_server.server", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      PHARMAVIGIL_RETRIEVER: ${PHARMAVIGIL_MCP_RETRIEVER:-hybride}
+      # en-têtes Host acceptés : le nom du service (appel depuis l'API) et localhost (port publié)
+      PHARMAVIGIL_MCP_HOTES: "mcp:*,localhost:*,127.0.0.1:*"
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/data:ro
+      - ./classifier/model:/app/classifier/model:ro
+      - modeles:/cache/huggingface
+    depends_on:
+      - qdrant
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8001), 5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: pharmavigil-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  modeles:

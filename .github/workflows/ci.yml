@@ -1,0 +1,91 @@
+# Intégration continue : lint (ruff) + tests (pytest) à chaque push et à chaque Pull Request.
+# Les tests n'ont besoin ni des données (data/ n'est pas versionné), ni de Qdrant, ni d'une clé de LLM :
+# ceux qui en dépendent sont sautés automatiquement (pytest.skip).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (ruff + pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          # torch CPU (la roue par défaut embarque CUDA : plusieurs Go inutiles en CI)
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Ruff
+        run: ruff check .
+
+      - name: Pytest
+        run: pytest -q
+
+  frontend:
+    name: Frontend (lint + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  docker:
+    name: Docker (compose + images)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Valider docker-compose.yml (tous les profils)
+        run: docker compose --profile mcp config -q
+
+      - uses: docker/setup-buildx-action@v3
+
+      # Construction seule (pas de push) ; le cache GitHub Actions évite de réinstaller torch à chaque PR.
+      - name: Image de l'API (et du serveur MCP)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: pharmavigil-api:ci
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+
+      - name: Image du frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          push: false
+          tags: pharmavigil-frontend:ci
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend

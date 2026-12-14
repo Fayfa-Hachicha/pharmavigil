@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plan: #f9f9f7;
+  --color-surface: #fcfcfb;
+  --color-encre: #0b0b0b;
+  --color-encre-2: #52514e;
+  --color-trait: #e4e3de;
+  --color-marque: #0d366b;
+}
+
+body {
+  background: var(--color-plan);
+  color: var(--color-encre);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}

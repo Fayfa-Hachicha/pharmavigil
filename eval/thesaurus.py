@@ -51,10 +51,25 @@ class Entree:
     niveaux: list[str]
     page: int               # numéro de page du PDF (1 = première page)
     texte: list[str] = field(default_factory=list)
+    conduite: list[str] = field(default_factory=list)   # colonne de droite : conduite à tenir
+    mecanisme: list[str] = field(default_factory=list)  # colonne de gauche : mécanisme, risque
 
     @property
     def extrait(self) -> str:
         return " ".join(" ".join(self.texte).split())
+
+    @staticmethod
+    def _joindre(lignes: list[str]) -> str:
+        texte = " ".join(" ".join(lignes).split()).replace(" .", ".")
+        return re.sub(r"(\w)- (\w)", r"\g<1>-\g<2>", texte)      # « anti- inflammatoires » coupé en fin de ligne
+
+    @property
+    def texte_conduite(self) -> str:
+        return self._joindre(self.conduite)
+
+    @property
+    def texte_mecanisme(self) -> str:
+        return self._joindre(self.mecanisme)
 
 
 def lire_thesaurus(chemin: Path = THESAURUS) -> tuple[list[Entree], dict[str, list[str]]]:
@@ -89,6 +104,7 @@ def lire_thesaurus(chemin: Path = THESAURUS) -> tuple[list[Entree], dict[str, li
                         courante.niveaux = niveaux_de(texte)
                     elif courante is not None and not gras and len(texte) > 1 and not texte.isdigit():
                         courante.texte.append(texte)
+                        (courante.conduite if x > 250 else courante.mecanisme).append(texte)
     return entrees, classes
 
 

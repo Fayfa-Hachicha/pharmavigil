@@ -91,10 +91,10 @@ async def test_appel_par_le_protocole_mcp():
 
     server.definir_retriever(Factice(), PAYLOADS)
     async with create_connected_server_and_client_session(server.mcp._mcp_server) as client:
-        outils = (await client.list_tools()).tools
-        assert [o.name for o in outils] == ["search_leaflets"]
-        assert outils[0].outputSchema is not None
-        assert set(outils[0].inputSchema["properties"]) >= {"query", "drug", "section", "source", "k"}
+        outils = {o.name: o for o in (await client.list_tools()).tools}
+        assert "search_leaflets" in outils
+        assert outils["search_leaflets"].outputSchema is not None
+        assert set(outils["search_leaflets"].inputSchema["properties"]) >= {"query", "drug", "section", "source", "k"}
 
         resultat = await client.call_tool("search_leaflets", {"query": "posologie", "drug": "paracétamol",
                                                               "section": "posologie", "k": 2})

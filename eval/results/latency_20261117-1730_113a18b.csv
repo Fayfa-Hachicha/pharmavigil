@@ -1,0 +1,2 @@
+configuration,latence_moyenne_s,latence_p50_s,latence_p95_s,appels_llm,tokens_entree,tokens_sortie,cout_usd,taux_abstention,router_s,retrieve_s,grade_evidence_s,generate_s,verify_citations_s
+bm25,9.940281,6.597843,16.997996,4.625,9754.625,384.125,0.0,1.0,1.426045,0.054436,1.303918,6.465318,0.690361

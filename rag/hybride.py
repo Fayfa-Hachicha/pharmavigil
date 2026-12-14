@@ -44,7 +44,8 @@ class RetrieverHybride:
 
 
 def creer_retriever(nom: str = "hybride", mode: str = "section", dense: str = "local") -> Retriever:
-    """« bm25 », « dense » ou « hybride » ; dense = « local » (cache numpy) ou « qdrant »."""
+    """« bm25 », « dense », « hybride » ou « hybride+reranker » (rag.reranker) ; dense = « local » (cache numpy)
+    ou « qdrant »."""
     from rag.bm25 import RetrieverBM25
 
     def retriever_dense() -> Retriever:
@@ -60,4 +61,7 @@ def creer_retriever(nom: str = "hybride", mode: str = "section", dense: str = "l
         return retriever_dense()
     if nom == "hybride":
         return RetrieverHybride(retriever_dense(), RetrieverBM25(mode))
+    if nom == "hybride+reranker":
+        from rag.reranker import RetrieverRerank
+        return RetrieverRerank(RetrieverHybride(retriever_dense(), RetrieverBM25(mode)))
     raise ValueError(f"retriever inconnu : {nom}")

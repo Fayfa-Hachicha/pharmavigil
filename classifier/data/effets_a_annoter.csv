@@ -1,0 +1,1501 @@
+﻿id,effet,classe_organe,frequence,molecule,gravite_regles,gravite_llm,gravite_claude_1er_passage,gravite_claude,gravite,annotateur
+G-0001,Sécrétion sanglante,,rare,DABIGATRAN,non classé,grave,modéré,modéré,,yosra
+G-0002,Encéphalopathie,,non précisée,METRONIDAZOLE,non classé,grave,grave,grave,,fayfa
+G-0003,Uvéite,Affections oculaires,très rare,SULFAMETHOXAZOLE,non classé,grave,modéré,modéré,,anas
+G-0004,Pancréatite aiguë,Affections hépatobiliaires,fréquence indéterminée,CLARITHROMYCINE,grave,grave,grave,grave,,yosra
+G-0005,Réactions indésirables cutanées sévères,Affections de la peau et troubles du tissu sous-cutané,très rare,IBUPROFENE,grave,grave,grave,grave,,fayfa
+G-0006,Comportement anormal,Affections psychiatriques,rare,VALPROATE,non classé,modéré,modéré,modéré,,anas
+G-0007,Vasodilation,Affections vasculaires,fréquent,CLARITHROMYCINE,non classé,modéré,bénin,bénin,,yosra
+G-0008,Infarctus du myocarde,Troubles cardiaques,très rare,IBUPROFENE,grave,grave,grave,grave,,fayfa
+G-0009,Trouble extrapyramidal,Affections du système nerveux,fréquence indéterminée,AMLODIPINE,non classé,modéré,modéré,modéré,,anas
+G-0010,Obturation du canal artériel,,très rare,NAPROXENE,non classé,écarter,grave,grave,,yosra
+G-0011,Syndrome de Cushing,Affections endocriniennes,fréquence indéterminée,PREDNISOLONE,non classé,grave,modéré,modéré,,fayfa
+G-0012,Thrombocyto-pénie,Affections hématologiques et du système lymphatique,peu fréquent,FUROSEMIDE,non classé,grave,modéré,modéré,,anas
+G-0013,Métrorragie ménorragie,Affections des organes de reproduction et du sein,peu fréquent,ESCITALOPRAM,non classé,modéré,modéré,modéré,,yosra
+G-0014,Papillite,,très rare,NAPROXENE,non classé,bénin,grave,grave,,fayfa
+G-0015,Myopathie nécrosante à médiation auto-immune (IMNM),Affections musculo-squelettiques et systémiques,fréquence indéterminée,SIMVASTATINE,non classé,grave,grave,grave,,anas
+G-0016,Ulcère,Affections gastro-intestinales,fréquence indéterminée,DABIGATRAN,grave,modéré,modéré,grave,,yosra
+G-0017,Augmente avec la dose et la fréquence des injections,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,non classé,écarter,écarter,écarter,,fayfa
+G-0018,Réactions au site d’administration,Affections de la peau et du tissu sous-cutané,fréquent,ESOMEPRAZOLE,non classé,bénin,bénin,bénin,,anas
+G-0019,Syndrome de Stevens-Johnson et syndrome de Lyell,Affections de la peau et du tissu sous cutané,fréquence indéterminée,KETOPROFENE,grave,grave,grave,grave,,yosra
+G-0020,Céphalée (en particulier au début du traitement),Affections du système nerveux,fréquent,AMLODIPINE,bénin,bénin,bénin,bénin,,fayfa
+G-0021,Crampes abdominales,Affections gastro-intestinales,peu fréquent,DICLOFENAC,modéré,bénin,bénin,bénin,,anas
+G-0022,Nécrolyse épidermique toxique,,très rare,NAPROXENE,grave,grave,grave,grave,,yosra
+G-0023,Épanchement pleural (éosinipholique),"Affections respiratoires, thoraciques et médiastinales",peu fréquent,VALPROATE,non classé,modéré,modéré,modéré,,fayfa
+G-0024,Troubles du comportement,Affections psychiatriques (voir rubrique 4.4),fréquence indéterminée,ZOLPIDEM,non classé,modéré,modéré,modéré,,anas
+G-0025,Ulcérations buccales,Affections gastro-intestinales,rare,SERTRALINE,non classé,bénin,bénin,bénin,,yosra
+G-0026,Cas exceptionnels de pneumopathie interstitielle,Investigations,peu fréquent,ATORVASTATINE,non classé,grave,grave,grave,,fayfa
+G-0027,Acidocétose,,non précisée,EMPAGLIFLOZINE,non classé,grave,grave,grave,,anas
+G-0028,Principalement euphorie mais également dysphorie,Affections psychiatriques,très fréquent,MORPHINE,non classé,modéré,bénin,bénin,,yosra
+G-0029,Augmentation du cholestérol,Troubles du métabolisme et de la nutrition,fréquent,FUROSEMIDE,non classé,bénin,modéré,modéré,,fayfa
+G-0030,Habituellement,,non précisée,WARFARINE,non classé,écarter,écarter,écarter,,anas
+G-0031,Jusqu'à la thrombophlébite,,non précisée,METRONIDAZOLE,non classé,modéré,modéré,modéré,,yosra
+G-0032,Démangeaisons intenses,Investigations,rare,CETIRIZINE,bénin,bénin,bénin,bénin,,fayfa
+G-0033,Troubles de la libido,Affections psychiatriques (voir rubrique 4.4),rare,ZOLPIDEM,non classé,modéré,bénin,bénin,,anas
+G-0034,Étourdissement ou sensation vertigineuse en se levant,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",non précisée,EMPAGLIFLOZINE,bénin,modéré,bénin,bénin,,yosra
+G-0035,Déficit en vitamine B8 (biotine)/déficit en biotinidase,Investigations,rare,VALPROATE,non classé,bénin,modéré,modéré,,fayfa
+G-0036,Thrombopénie,Affections hématologiques et du système lymphatique,très rare,PARACETAMOL,modéré,grave,modéré,modéré,,anas
+G-0037,Rhinites,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,KETOPROFENE,non classé,bénin,bénin,bénin,,yosra
+G-0038,Dose-dépendante,Affections cardiaques,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-0039,Nycturie,Affections du rein et des voies urinaires,peu fréquent,AMLODIPINE,non classé,bénin,bénin,bénin,,anas
+G-0040,Augmentation du taux de « corps cétoniques » dans vos urines ou votre sang,,non précisée,DAPAGLIFLOZINE,non classé,modéré,modéré,modéré,,yosra
+G-0041,Rénal et urinaire,,rare,NAPROXENE,non classé,écarter,écarter,écarter,,fayfa
+G-0042,Papules,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,non classé,bénin,bénin,bénin,,anas
+G-0043,Hémorragie de la plaie,,peu fréquent,DABIGATRAN,grave,modéré,modéré,grave,,yosra
+G-0044,Comprenant des états de confusion,,non précisée,METRONIDAZOLE,modéré,grave,modéré,modéré,,fayfa
+G-0045,Convulsions,Affections du système nerveux,fréquence indéterminée,KETOPROFENE,grave,grave,grave,grave,,anas
+G-0046,Accélération des battements du cœur,,non précisée,EMPAGLIFLOZINE,non classé,modéré,modéré,modéré,,yosra
+G-0047,Avec risque de compression aiguë médullaire ou radiculaire selon l'étage,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,fayfa
+G-0048,Rashs cutanés,Affections de la peau et du tissu sous-cutané,non précisée,AMIODARONE,non classé,bénin,modéré,modéré,,anas
+G-0049,Sécrétion inappropriée d’hormone anti-diurétique,,rare,FLUOXETINE,non classé,grave,grave,grave,,yosra
+G-0050,Évènements indésirables en relation avec des saignements,Troubles généraux et anomalies au site d’administration,peu fréquent,PAROXETINE,modéré,grave,modéré,modéré,,fayfa
+G-0051,Mal de tête,,fréquent,RIVAROXABAN,non classé,bénin,bénin,bénin,,anas
+G-0052,Notamment,,très fréquent,APIXABAN,non classé,écarter,écarter,écarter,,yosra
+G-0053,0 % vs,Affections musculo-squelettiques et systémiques,rare,SIMVASTATINE,non classé,écarter,écarter,écarter,,fayfa
+G-0054,Oligurie,Affections du rein et des voies urinaires,rare,SERTRALINE,non classé,grave,modéré,modéré,,anas
+G-0055,Ictères,,très rare,NAPROXENE,non classé,modéré,modéré,grave,,yosra
+G-0056,Éruption cutanée (rash),,fréquent,DAPAGLIFLOZINE,modéré,modéré,modéré,modéré,,fayfa
+G-0057,Trouble respiratoire,"Affections respiratoires, thoraciques et médiastinales",peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-0058,Bradycardie marquée,Affections cardiaques,fréquence indéterminée,AMIODARONE,modéré,grave,grave,grave,,yosra
+G-0059,Réactions lichénoïdes,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,FUROSEMIDE,non classé,modéré,modéré,modéré,,fayfa
+G-0060,Allongement de l’intervalle QTc,Affections cardiaques,rare,SERTRALINE,non classé,grave,grave,grave,,anas
+G-0061,Dermatites bulleuses,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,AMIODARONE,non classé,modéré,grave,grave,,yosra
+G-0062,Dysfonctionnement cognitif,,très rare,NAPROXENE,non classé,modéré,modéré,modéré,,fayfa
+G-0063,Névrite optique,,très rare,NAPROXENE,non classé,modéré,grave,grave,,anas
+G-0064,Augmentation des ALAT,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,non classé,modéré,modéré,modéré,,yosra
+G-0065,Réactions cutanées telles qu’érythème polymorphe,Affections de la peau et du tissu sous-cutané,très rare,AMOXICILLINE,grave,modéré,modéré,modéré,,fayfa
+G-0066,Hypercholestérolémie,Troubles du métabolisme et de la nutrition,rare,FLUCONAZOLE,non classé,bénin,modéré,modéré,,anas
+G-0067,Pertes de connaissance,Affections du système nerveux,fréquence indéterminée,TRAMADOL,non classé,grave,grave,grave,,yosra
+G-0068,Anémie due à une hémorragie,Affections hématologiques et du système lymphatique,rare,KETOPROFENE,grave,grave,grave,grave,,fayfa
+G-0069,"Hyperlipidémie et élévation des lipides (triglycérides, cholestérol)",Troubles du métabolisme et de la nutrition,rare,PANTOPRAZOLE,non classé,bénin,modéré,modéré,,anas
+G-0070,Même aux doses thérapeutiques,,non précisée,CODEINE,non classé,écarter,écarter,écarter,,yosra
+G-0071,Hyperprolactinémie/galactorrhée,Troubles des organes de reproduction et du sein,rare,PAROXETINE,non classé,modéré,modéré,modéré,,fayfa
+G-0072,Impuissance,Affections des organes de reproduction et du sein,peu fréquent,AMLODIPINE,non classé,modéré,bénin,bénin,,anas
+G-0073,Œdème papillaire,,très rare,NAPROXENE,modéré,grave,grave,grave,,yosra
+G-0074,Neutropénie,Affections hématologiques et du système lymphatique,très rare,PARACETAMOL,modéré,grave,modéré,modéré,,fayfa
+G-0075,Rhinite allergique,"Affections respiratoires, thoraciques et médiastinales",rare,BISOPROLOL,bénin,bénin,bénin,bénin,,anas
+G-0076,Priapisme,Affections des organes de reproduction et du sein,rare,SERTRALINE,non classé,grave,grave,grave,,yosra
+G-0077,Dermatite bulleuse et exfoliative,Affections de la peau et du tissu sous-cutané,très rare,AMOXICILLINE,non classé,grave,grave,grave,,fayfa
+G-0078,Plates,,fréquence indéterminée,APIXABAN,non classé,écarter,écarter,écarter,,anas
+G-0079,Lésions hépato-cellulaires,Troubles hépatobiliaires,rare,RAMIPRIL,non classé,grave,grave,grave,,yosra
+G-0080,Glucose sanguin augmenté,Investigations,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-0081,Saignement musculo-articulaire (hémarthrose),"Affections musculo-squelettiques, systémiques et osseuses",très rare,CLOPIDOGREL,modéré,modéré,grave,grave,,anas
+G-0082,Sécrétion de la plaie,,peu fréquent,DABIGATRAN,non classé,modéré,bénin,bénin,,yosra
+G-0083,Otite moyenne,Infections et infestations,peu fréquent,SERTRALINE,non classé,modéré,modéré,modéré,,fayfa
+G-0084,Voire thyréotoxicose,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,écarter,grave,grave,,anas
+G-0085,Sensations nauséeuses ou vertigineuses,Affections du système nerveux,fréquent,VALPROATE,non classé,bénin,bénin,bénin,,yosra
+G-0086,Modification de la couleur de la langue,Affections hépatobiliaires,fréquence indéterminée,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,fayfa
+G-0087,Dystonie (y compris troubles de la vision et crise oculogyre),Affections du système nerveux,peu fréquent,METOCLOPRAMIDE,modéré,modéré,modéré,modéré,,anas
+G-0088,Œdème pulmonaire non cardiogénique après augmentation rapide de la dose,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,MORPHINE,grave,grave,grave,grave,,yosra
+G-0089,Sédation (dose-dépendante),Affections du système nerveux,fréquence indéterminée,MORPHINE,non classé,modéré,bénin,bénin,,fayfa
+G-0090,Particulièrement au cours d’un traitement à long terme,Investigations,peu fréquent,ATORVASTATINE,non classé,écarter,écarter,écarter,,anas
+G-0091,Chute brutale de la pression artérielle,,non précisée,RIVAROXABAN,non classé,modéré,grave,grave,,yosra
+G-0092,Présence de sang dans les crachats en toussant,,fréquent,EDOXABAN,non classé,grave,grave,grave,,fayfa
+G-0093,Très rarement,Investigations,rare,AMIODARONE,non classé,écarter,écarter,écarter,,anas
+G-0094,Troubles lacrymaux,Affections oculaires,peu fréquent,SILDENAFIL,non classé,bénin,bénin,bénin,,yosra
+G-0095,3 mois,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-0096,Investigations,,peu fréquent,HYDROCHLOROTHIAZIDE,non classé,écarter,écarter,écarter,,anas
+G-0097,Spasmes musculaires,"Affections musculosquelettiques, du tissu conjonctif et des os",très rare,MORPHINE,non classé,modéré,bénin,bénin,,yosra
+G-0098,États confusionnels ou confuso-oniriques,Affections psychiatriques,rare,PREDNISOLONE,non classé,grave,modéré,modéré,,fayfa
+G-0099,Organe,,non précisée,WARFARINE,non classé,écarter,écarter,écarter,,anas
+G-0100,Troubles extrapyramidaux,Affections du système nerveux,peu fréquent,DOMPERIDONE,non classé,modéré,modéré,modéré,,yosra
+G-0101,Diarrhées,Affections gastro-intestinales,fréquence indéterminée,PARACETAMOL,bénin,bénin,bénin,bénin,,fayfa
+G-0102,Réaction anaphylactoïde,Affections du système immunitaire,fréquence indéterminée,MORPHINE,grave,grave,grave,grave,,anas
+G-0103,Anxiété pré-existantes,Troubles vasculaires,peu fréquent,PAROXETINE,modéré,écarter,bénin,bénin,,yosra
+G-0104,Rêves anormaux (y compris cauchemars),Troubles psychiatriques,fréquent,PAROXETINE,non classé,bénin,bénin,bénin,,fayfa
+G-0105,Éosinophilie,Affections hématologiques et du système lymphatique,peu fréquent,CLARITHROMYCINE,modéré,modéré,modéré,modéré,,anas
+G-0106,Contre,,non précisée,ATORVASTATINE,non classé,écarter,écarter,écarter,,yosra
+G-0107,Intervalle QT prolongé à l’électrocardiogramme,Affections cardiaques,fréquence indéterminée,AZITHROMYCINE,non classé,grave,grave,grave,,fayfa
+G-0108,Cas de thrombopénie dose-dépendante,Affections hématologiques et du système lymphatique,fréquent,VALPROATE,modéré,grave,modéré,modéré,,anas
+G-0109,Cas d’hyperpigmentation,Affections de la peau et du tissu sous-cutané,non précisée,DOXYCYCLINE,non classé,bénin,bénin,bénin,,yosra
+G-0110,Trismus,Affections musculosquelettiques et du tissu conjonctif,rare,SERTRALINE,non classé,modéré,modéré,modéré,,fayfa
+G-0111,Rash érythémateux,Affections de la peau et du tissu sous-cutané,très rare,CLOPIDOGREL,modéré,modéré,modéré,modéré,,anas
+G-0112,Conjonctivites,Affections du système immunitaire,rare,CARBAMAZEPINE,non classé,modéré,bénin,bénin,,yosra
+G-0113,Arythmie,Affections cardiaques,très rare,PERINDOPRIL,modéré,grave,grave,grave,,fayfa
+G-0114,Déshydratation,Troubles du métabolisme et de la nutrition,très fréquent,FUROSEMIDE,non classé,grave,modéré,modéré,,anas
+G-0115,Avec les autres inhibiteurs de l’HMG-CoA réductase,Investigations,peu fréquent,ATORVASTATINE,non classé,écarter,écarter,écarter,,yosra
+G-0116,§ Hépatite,,non précisée,METRONIDAZOLE,grave,grave,grave,grave,,fayfa
+G-0117,Effets liés à une hypotension,Affections vasculaires,fréquent,PERINDOPRIL,modéré,grave,modéré,modéré,,anas
+G-0118,Hématurie,Affections du rein et des voies urinaires,très rare,DICLOFENAC,non classé,grave,modéré,modéré,,yosra
+G-0119,Diurèse,Affection du rein et des voies urinaires,fréquent,FUROSEMIDE,non classé,bénin,bénin,bénin,,fayfa
+G-0120,Hyperuricémie,Troubles du métabolisme et de la nutrition,fréquence indéterminée,ACIDE ACETYLSALICYLIQUE,non classé,bénin,modéré,modéré,,anas
+G-0121,Hématocrite diminué,Affections hématologiques et du système lymphatique,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,yosra
+G-0122,Syndrome de Lyell (NET),Affections de la peau et du tissu sous-cutané,fréquence indéterminée,PANTOPRAZOLE,grave,grave,grave,grave,,fayfa
+G-0123,Réaction/choc anaphylactique,Affections du système immunitaire,rare,OMEPRAZOLE,grave,grave,grave,grave,,anas
+G-0124,Stomatite,Affections gastro-intestinales,rare,KETOPROFENE,non classé,modéré,bénin,bénin,,yosra
+G-0125,Dysphonie,"Affections respiratoires, thoraciques et médiastinales",rare,SERTRALINE,non classé,bénin,bénin,bénin,,fayfa
+G-0126,Myopie,,non précisée,METRONIDAZOLE,non classé,bénin,bénin,bénin,,anas
+G-0127,Augmentation de l’anticorps anti‑nucléaire,Troubles du système immunitaire,fréquence indéterminée,RAMIPRIL,non classé,modéré,modéré,modéré,,yosra
+G-0128,Érythème polymorphe,Affections de la peau et du tissu sous-cutané,très rare,DICLOFENAC,grave,modéré,modéré,modéré,,fayfa
+G-0129,Atteinte et insuffisance rénales,Affections du rein et des voies urinaires,fréquent,VALSARTAN,non classé,grave,grave,grave,,anas
+G-0130,Neutropénie sévère,Affections hématologiques et du système lymphatique,rare,CLOPIDOGREL,grave,grave,grave,grave,,yosra
+G-0131,"Peau (contusion, ecchymose et pétéchie)",,non précisée,WARFARINE,modéré,modéré,modéré,modéré,,fayfa
+G-0132,Crises de phéochromocytome,"Tumeurs bénignes, malignes et non précisées (incluant kystes et polypes)",fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,anas
+G-0133,Œdème de Quincke,Affections du système immunitaire,fréquence indéterminée,KETOPROFENE,grave,grave,grave,grave,,yosra
+G-0134,Douleur mammaire,Affections des organes de reproduction et du sein,peu fréquent,DOMPERIDONE,non classé,bénin,bénin,bénin,,fayfa
+G-0135,Faiblesse musculaire,Affections musculosquelettique et systémique,rare,TRAMADOL,non classé,modéré,modéré,modéré,,anas
+G-0136,Principalement au niveau de la peau et des muqueuses,Troubles généraux et anomalies au site d’administration,peu fréquent,PAROXETINE,non classé,écarter,écarter,écarter,,yosra
+G-0137,Battements du cœur rapides,,fréquent,DESLORATADINE,non classé,modéré,modéré,modéré,,fayfa
+G-0138,Occlusion intestinale,Affections gastro-intestinales,très rare,MORPHINE,non classé,grave,grave,grave,,anas
+G-0139,Élévation de la CPK sérique,Investigations,rare,SIMVASTATINE,non classé,modéré,modéré,modéré,,yosra
+G-0140,Dysfonctionnement érectile,Affections des organes de reproduction et du sein,fréquence indéterminée,SIMVASTATINE,non classé,bénin,bénin,bénin,,fayfa
+G-0141,Tendinopathie,Affections musculo-squelettiques et du tissu conjonctif,rare,ATORVASTATINE,non classé,bénin,modéré,modéré,,anas
+G-0142,Réactions d'hypersensibilité légères à modérées,,non précisée,METRONIDAZOLE,modéré,modéré,modéré,modéré,,yosra
+G-0143,"Trouble visuel (y compris, diplopie)",Affections oculaires,fréquent,AMLODIPINE,non classé,modéré,modéré,modéré,,fayfa
+G-0144,Hépatite cholestatique ou cytolytique (très exceptionnellement d’issue fatale),Troubles hépatobiliaires,fréquence indéterminée,RAMIPRIL,grave,grave,grave,grave,,anas
+G-0145,Procédure de vasodilatation,Actes médicaux et chirurgicaux,rare,SERTRALINE,non classé,écarter,écarter,écarter,,yosra
+G-0146,Augmentation de la bilirubine,Affections hépatobiliaires,peu fréquent,FLUCONAZOLE,non classé,modéré,modéré,modéré,,fayfa
+G-0147,Augmentée,Affections hématologiques et du système lymphatique,fréquent,AZITHROMYCINE,non classé,écarter,écarter,écarter,,anas
+G-0148,Hémorragies digestives,Affections gastro-intestinales,fréquence indéterminée,PREDNISOLONE,grave,grave,grave,grave,,yosra
+G-0149,Injection non diluée par voie I.M,"Lésions, intoxications et complications liées aux procédures",très rare,SALBUTAMOL,non classé,grave,écarter,écarter,,fayfa
+G-0150,Abus,,non précisée,CODEINE,non classé,écarter,modéré,modéré,,anas
+G-0151,Arythmies cardiaques incluant fibrillation auriculaire,Affections cardiaques,rare,SALBUTAMOL,modéré,grave,grave,grave,,yosra
+G-0152,Irritation locale,Troubles généraux et anomalies au site d'administration,fréquence indéterminée,DICLOFENAC,non classé,bénin,bénin,bénin,,fayfa
+G-0153,Saignement rectal,,non précisée,WARFARINE,modéré,grave,modéré,modéré,,anas
+G-0154,Frilosité,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,bénin,bénin,bénin,,yosra
+G-0155,Troubles de la vue,Troubles de la vue,peu fréquent,IBUPROFENE,non classé,modéré,modéré,modéré,,fayfa
+G-0156,"Infections épidurales (abcès, épidurites)",Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,modéré,grave,grave,grave,,anas
+G-0157,Syndrome lupoïde,Affections musculo-squelettiques et du tissu conjonctif,très rare,ATORVASTATINE,non classé,grave,modéré,modéré,,yosra
+G-0158,En particulier lors de l'instauration du traitement,Affections oculaires,non précisée,GLICLAZIDE,non classé,écarter,écarter,écarter,,fayfa
+G-0159,Accident ischémique transitoire,Affections du système nerveux,rare,SILDENAFIL,non classé,grave,grave,grave,,anas
+G-0160,Angioedème (œdème de Quincke),Affections du système immunitaire,fréquence indéterminée,PARACETAMOL,grave,grave,grave,grave,,yosra
+G-0161,Neuropathie périphérique,Affections du système nerveux,très rare,AMLODIPINE,modéré,modéré,modéré,modéré,,fayfa
+G-0162,"Élévation des enzymes hépatiques (ALAT, ASAT)",Investigations,rare,BISOPROLOL,modéré,modéré,modéré,modéré,,anas
+G-0163,Bâillement,"Affections respiratoires, thoraciques et médiastinales",fréquent,SERTRALINE,non classé,bénin,bénin,bénin,,yosra
+G-0164,Vision floue,Affections visuelles,rare,TRAMADOL,non classé,modéré,bénin,bénin,,fayfa
+G-0165,Elévation de la kaliémie,Troubles du métabolisme et de la nutrition,fréquent,RAMIPRIL,non classé,grave,modéré,modéré,,anas
+G-0166,Trouble de la marche,Troubles généraux et anomalies au site d'administration,peu fréquent,SERTRALINE,non classé,modéré,modéré,modéré,,yosra
+G-0167,Flou visuel,Affections oculaires,rare,KETOPROFENE,non classé,modéré,bénin,bénin,,fayfa
+G-0168,Bronchospasme y compris asthme aggravé,"Troubles respiratoires, thoraciques et médiastinaux",peu fréquent,RAMIPRIL,grave,grave,grave,grave,,anas
+G-0169,Choc,Affections vasculaires,fréquence indéterminée,METOCLOPRAMIDE,grave,grave,grave,grave,,yosra
+G-0170,Angioedème de la face,Affections de la peau et du tissu sous-cutané,peu fréquent,PERINDOPRIL,grave,grave,grave,grave,,fayfa
+G-0171,Somnolence,Affections du système nerveux,peu fréquent,KETOPROFENE,bénin,bénin,bénin,bénin,,anas
+G-0172,Agression,Troubles psychiatriques,fréquence indéterminée,PAROXETINE,non classé,grave,modéré,modéré,,yosra
+G-0173,Coma,Affections du système nerveux,rare,SERTRALINE,grave,grave,grave,grave,,fayfa
+G-0174,Pseudo-tumeur cérébrale,Affections du système nerveux,rare,LEVOTHYROXINE,non classé,grave,grave,grave,,anas
+G-0175,Asthme,,très rare,NAPROXENE,non classé,grave,modéré,modéré,,yosra
+G-0176,De pancytopénie,Affections oculaires,non précisée,GLICLAZIDE,grave,grave,grave,grave,,fayfa
+G-0177,Candidoses,Infections et infestations,peu fréquent,SULFAMETHOXAZOLE,modéré,modéré,modéré,modéré,,anas
+G-0178,Numération plaquettaire augmentée,Affections hématologiques et du système lymphatique,peu fréquent,AZITHROMYCINE,non classé,bénin,modéré,modéré,,yosra
+G-0179,Anémie hémolytique réversibles,Affections hématologiques et du système lymphatique,très rare,AMOXICILLINE,grave,grave,grave,grave,,fayfa
+G-0180,Langue chargée,,non précisée,METRONIDAZOLE,non classé,bénin,bénin,bénin,,anas
+G-0181,Vasodilatation,Affections vasculaires,fréquence indéterminée,KETOPROFENE,non classé,modéré,bénin,bénin,,yosra
+G-0182,Nausées / vomissements,Affections gastro-intestinales,peu fréquent,PANTOPRAZOLE,bénin,bénin,bénin,bénin,,fayfa
+G-0183,§ Vomissements,,non précisée,METRONIDAZOLE,bénin,bénin,bénin,bénin,,anas
+G-0184,Elévation des valeurs de la fonction hépatique,Troubles hépato-biliaires,fréquence indéterminée,VALSARTAN,non classé,modéré,modéré,modéré,,yosra
+G-0185,Goût métallique,,non précisée,METRONIDAZOLE,bénin,bénin,bénin,bénin,,fayfa
+G-0186,Hypocarnitinémie,Troubles du métabolisme et de la nutrition,fréquence indéterminée,VALPROATE,non classé,modéré,modéré,modéré,,anas
+G-0187,Hépatite (cas isolés),Affections hépatobiliaires,non précisée,GLICLAZIDE,grave,grave,grave,grave,,yosra
+G-0188,Hépatite auto-immune,Affections hépatobiliaires,fréquence indéterminée,DOXYCYCLINE,grave,grave,grave,grave,,fayfa
+G-0189,Diminution de la pression artérielle diastolique ,Affections cardiaques,fréquent,SALBUTAMOL,non classé,modéré,modéré,modéré,,anas
+G-0190,Cauchemars,Affections psychiatriques,très rare,DICLOFENAC,non classé,bénin,bénin,bénin,,yosra
+G-0191,Colique néphrétique,Affections du rein et des voies urinaires,très rare,MORPHINE,non classé,modéré,modéré,modéré,,fayfa
+G-0192,Syndromes extrapyramidaux,Troubles du système nerveux,peu fréquent,PAROXETINE,non classé,modéré,modéré,modéré,,anas
+G-0193,Troubles de l’audition,Affections de l’oreille et du labyrinthe,rare,BISOPROLOL,non classé,modéré,modéré,modéré,,yosra
+G-0194,Bouffée vasomotrice,Affections vasculaires,fréquent,AMLODIPINE,non classé,modéré,bénin,bénin,,fayfa
+G-0195,Augmentation du nombre de globules rouges dans votre sang (visible aux analyses),,fréquent,DAPAGLIFLOZINE,non classé,modéré,modéré,modéré,,anas
+G-0196,Réactions psychotiques,Troubles psychiatriques,très rare,IBUPROFENE,non classé,grave,grave,grave,,yosra
+G-0197,Hypertrichose,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,PREDNISOLONE,non classé,bénin,bénin,bénin,,fayfa
+G-0198,Acidose métabolique à trou anionique élevé,Troubles du métabolisme et de la nutrition,fréquence indéterminée,PARACETAMOL,grave,grave,grave,grave,,anas
+G-0199,Stomatites,,très rare,NAPROXENE,non classé,modéré,bénin,bénin,,yosra
+G-0200,Parosmie,Affections du système nerveux,fréquence indéterminée,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,fayfa
+G-0201,Perte auditive (y compris perte auditive neurosensorielle),,non précisée,METRONIDAZOLE,non classé,grave,grave,grave,,anas
+G-0202,Gastro-œsophagite,,peu fréquent,DABIGATRAN,non classé,modéré,modéré,modéré,,yosra
+G-0203,Ménorragie,Affections des organes de reproduction et du sein,rare,ACIDE ACETYLSALICYLIQUE,non classé,grave,modéré,modéré,,fayfa
+G-0204,De la langue et/ou de la gorge et des difficultés respiratoires,,rare,APIXABAN,non classé,grave,grave,grave,,anas
+G-0205,Saignements,,très fréquent,APIXABAN,modéré,grave,modéré,modéré,,yosra
+G-0206,Hépatite avec ou sans ictère,Affections hépatobiliaires,rare,DICLOFENAC,grave,grave,grave,grave,,fayfa
+G-0207,Agitation psychomotrice/ akathisie,Affections du système nerveux,fréquence indéterminée,ESCITALOPRAM,modéré,modéré,modéré,modéré,,anas
+G-0208,Affections psychiatriques,,non précisée,METRONIDAZOLE,non classé,modéré,écarter,écarter,,yosra
+G-0209,Prises de poids,Investigations,fréquent,VALPROATE,non classé,bénin,bénin,bénin,,fayfa
+G-0210,Coloration dentaire superficielle,Affections gastro-intestinales,très rare,AMOXICILLINE,non classé,bénin,bénin,bénin,,anas
+G-0211,Hémorragie intra-abdominale,,non précisée,ACENOCOUMAROL,grave,grave,grave,grave,,yosra
+G-0212,BOOP,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,AMIODARONE,non classé,grave,grave,grave,,fayfa
+G-0213,Anomalie de la fonction hépatique/anomalie des tests de la fonction hépatique,,fréquent,DABIGATRAN,non classé,modéré,modéré,modéré,,anas
+G-0214,Infarctus cardiaque,Affections cardiaques,peu fréquent,CLARITHROMYCINE,grave,grave,grave,grave,,yosra
+G-0215,Hépatite,Affections hépatobiliaires,rare,KETOPROFENE,grave,grave,grave,grave,,fayfa
+G-0216,Syndrome des jambes sans repos,Affections du système nerveux,fréquence indéterminée,DOMPERIDONE,non classé,bénin,bénin,bénin,,anas
+G-0217,Augmentation de l’urée (visible au laboratoire par analyse du sang),,peu fréquent,DAPAGLIFLOZINE,non classé,modéré,modéré,modéré,,yosra
+G-0218,Comportements suicidaires,Troubles psychiatriques,fréquence indéterminée,PAROXETINE,grave,grave,grave,grave,,fayfa
+G-0219,Acné,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,anas
+G-0220,Contracture musculaire,Affections musculo-squelettiques et systémiques,fréquence indéterminée,PANTOPRAZOLE,non classé,modéré,bénin,bénin,,yosra
+G-0221,Sécrétion inappropriée d’hormone antidiurétique,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,grave,grave,grave,,fayfa
+G-0222,Augmentation des taux d’aspartate aminotransférase,Affections hépatobiliaires,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-0223,Diminution de la densité minérale osseuse,Affections musculo-squelettiques et systémiques,peu fréquent,VALPROATE,non classé,modéré,modéré,modéré,,yosra
+G-0224,Vascularite cérébrale,Affections du système nerveux,fréquence indéterminée,SULFAMETHOXAZOLE,non classé,grave,grave,grave,,fayfa
+G-0225,Perforations,Affections gastro-intestinales,fréquence indéterminée,PREDNISOLONE,grave,grave,grave,grave,,anas
+G-0226,Odeur anormale de votre urine ou de votre transpiration,,non précisée,DAPAGLIFLOZINE,bénin,bénin,bénin,bénin,,yosra
+G-0227,Liliacées ou gris ardoisé,Affections de la peau et du tissu sous-cutané,non précisée,AMIODARONE,non classé,bénin,écarter,écarter,,fayfa
+G-0228,Glossite,Affections gastro-intestinales,très rare,DICLOFENAC,non classé,modéré,bénin,bénin,,anas
+G-0229,Sodium sanguin anormal,Investigations,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,yosra
+G-0230,Saignement dans l’intestin,,fréquent,EDOXABAN,modéré,grave,grave,grave,,fayfa
+G-0231,Pigmentations cutanées,Affections de la peau et du tissu sous-cutané,non précisée,AMIODARONE,non classé,bénin,bénin,bénin,,anas
+G-0232,Cas isolés de difficulté mictionnelle,,non précisée,CETIRIZINE,non classé,modéré,modéré,modéré,,yosra
+G-0233,Respectivement,Affections musculo-squelettiques et systémiques,rare,SIMVASTATINE,non classé,écarter,écarter,écarter,,fayfa
+G-0234,Syndromes parkinsoniens réversibles,Affections du système nerveux,peu fréquent,VALPROATE,non classé,modéré,modéré,modéré,,anas
+G-0235,Saignements dans les reins,,fréquence indéterminée,APIXABAN,modéré,grave,grave,grave,,yosra
+G-0236,Diminution du taux de T3 et T4,Investigations,très rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,fayfa
+G-0237,Douleurs abdominales,Affections gastro-intestinales,fréquence indéterminée,PARACETAMOL,bénin,modéré,bénin,bénin,,anas
+G-0238,Angioœdème,Affections du système immunitaire,fréquence indéterminée,CLARITHROMYCINE,grave,grave,grave,grave,,yosra
+G-0239,Augmentation du volume des urines ou besoin d’uriner plus souvent,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,non classé,bénin,bénin,bénin,,fayfa
+G-0240,Augmentation de la pression artérielle,Investigations,rare,TRAMADOL,non classé,modéré,modéré,modéré,,anas
+G-0241,Selon les conventions suivantes,,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,yosra
+G-0242,Exacerbation ou activation d’un lupus érythémateux disséminé,Affections du système immunitaire,fréquence indéterminée,FUROSEMIDE,non classé,grave,grave,grave,,fayfa
+G-0243,Agitation psychomotrice,Affections du système nerveux,rare,SERTRALINE,modéré,modéré,modéré,modéré,,anas
+G-0244,Vomissements,Affections gastro-intestinales,fréquent,KETOPROFENE,bénin,modéré,bénin,bénin,,yosra
+G-0245,Cellulite,Infections et infestations,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-0246,Arthrose,Affections musculo-squelettiques et du tissu conjonctif,peu fréquent,AZITHROMYCINE,non classé,bénin,modéré,modéré,,anas
+G-0247,Réactions d'hypersensibilité,Affections du système immunitaire,rare,PARACETAMOL,modéré,modéré,modéré,modéré,,yosra
+G-0248,Manifestations allergiques exceptionnelles (réactions cutanées),,non précisée,DIGOXINE,non classé,modéré,modéré,modéré,,fayfa
+G-0249,Du poignet ou des vertèbres,Affections musculo-squelettiques et systémiques,peu fréquent,OMEPRAZOLE,non classé,écarter,écarter,écarter,,anas
+G-0250,Lésion hépatocellulaire,Affections hépatobiliaires,rare,FLUCONAZOLE,non classé,grave,grave,grave,,yosra
+G-0251,Calculs biliaires,,fréquent,SEMAGLUTIDE,non classé,modéré,modéré,modéré,,fayfa
+G-0252,Sensation de chaleur,Troubles généraux et anomalies au site d’administration,peu fréquent,SILDENAFIL,non classé,bénin,bénin,bénin,,anas
+G-0253,Dermatose aiguë fébrile neutrophilique (Syndrome de Sweet),Affections de la peau et du tissu sous-cutané,fréquence indéterminée,SULFAMETHOXAZOLE,non classé,modéré,modéré,modéré,,yosra
+G-0254,Distension abdominale,Affections hépatobiliaires,peu fréquent,CLARITHROMYCINE,non classé,modéré,bénin,bénin,,fayfa
+G-0255,Augmentation de la sudation,Troubles généraux et anomalies au site d’administration,rare,OMEPRAZOLE,non classé,bénin,bénin,bénin,,anas
+G-0256,Douleur lombaire,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,bénin,bénin,bénin,,yosra
+G-0257,Douleurs dorsales,,fréquent,DAPAGLIFLOZINE,non classé,bénin,bénin,bénin,,fayfa
+G-0258,Myopathies,Affections du système nerveux,fréquence indéterminée,AMIODARONE,non classé,modéré,modéré,modéré,,anas
+G-0259,Pyrexie,Troubles généraux et anomalies au site d’administration,peu fréquent,CLARITHROMYCINE,non classé,modéré,bénin,bénin,,yosra
+G-0260,Ulcérations de la langue,Affections gastro-intestinales,rare,SERTRALINE,non classé,modéré,bénin,bénin,,fayfa
+G-0261,Gêne,Affections gastro-intestinales,très fréquent,AZITHROMYCINE,non classé,bénin,bénin,bénin,,anas
+G-0262,En particulier en co-prescription avec les fluoroquinolones,"Lésions, intoxications et complications d'interventions",fréquence indéterminée,PREDNISOLONE,non classé,écarter,écarter,écarter,,yosra
+G-0263,Hémorragie rétinienne,Affections oculaires,rare,SILDENAFIL,grave,grave,grave,grave,,fayfa
+G-0264,Pseudopolyarthrite rhizomélique,Troubles généraux et anomalies au site d'administration,rare,SIMVASTATINE,non classé,modéré,modéré,modéré,,anas
+G-0265,Pseudoporphyrie,,très rare,NAPROXENE,non classé,modéré,modéré,modéré,,yosra
+G-0266,Syndrome malin des neuroleptiques,Affections du système nerveux,fréquence indéterminée,METOCLOPRAMIDE,grave,grave,grave,grave,,fayfa
+G-0267,Nécrose,Affections vasculaires,très rare,WARFARINE,non classé,grave,grave,grave,,anas
+G-0268,Autres affections endocriniennes,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,yosra
+G-0269,Trouble testiculaire,Affections des organes de reproduction et du sein,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-0270,Réaction allergique sévère,,non précisée,EMPAGLIFLOZINE,grave,grave,grave,grave,,anas
+G-0271,Dermatose bulleuse dont érythème polymorphe,Affections de la peau et du tissu sous-cutané,rare,ATORVASTATINE,grave,modéré,grave,grave,,yosra
+G-0272,Infection de la moelle épinière (épidurites),Infection et infestation,fréquence indéterminée,PREDNISOLONE,modéré,grave,grave,grave,,fayfa
+G-0273,Syndrome de sevrage,Troubles généraux et anomalies au site d'administration,peu fréquent,ALPRAZOLAM,non classé,modéré,modéré,modéré,,anas
+G-0274,État dépressif à l'arrêt du traitement,Affections psychiatriques,fréquence indéterminée,PREDNISOLONE,non classé,modéré,modéré,modéré,,yosra
+G-0275,Arthrites,Infection et infestation,fréquence indéterminée,PREDNISOLONE,non classé,modéré,modéré,modéré,,fayfa
+G-0276,Atteinte hépatique cholestatique,Affections hépatobiliaires,très rare,FUROSEMIDE,non classé,grave,grave,grave,,anas
+G-0277,Plus fréquent chez la population japonaise,Affections du système immunitaire,très rare,CLOPIDOGREL,non classé,écarter,écarter,écarter,,yosra
+G-0278,Affections de l’oreille et du lab y rinthe,,peu fréquent,HYDROCHLOROTHIAZIDE,non classé,écarter,écarter,écarter,,fayfa
+G-0279,Coloration anormale des dents,Affections hépatobiliaires,fréquence indéterminée,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,anas
+G-0280,Œdèmes périphériques,Troubles cardiaques,peu fréquent,RAMIPRIL,modéré,modéré,bénin,bénin,,yosra
+G-0281,Obésité,Troubles du métabolisme et de la nutrition,rare,VALPROATE,non classé,modéré,bénin,bénin,,fayfa
+G-0282,Dorsalgie,Affections musculo-squelettiques et du tissu conjonctif,peu fréquent,AZITHROMYCINE,non classé,modéré,bénin,bénin,,anas
+G-0283,Diverticulite,Infections et infestations,rare,SERTRALINE,non classé,grave,modéré,modéré,,yosra
+G-0284,Par ex. prurit,,non précisée,METRONIDAZOLE,bénin,bénin,bénin,bénin,,fayfa
+G-0285,Hépatites,Affections hépatobiliaires,rare,CARBAMAZEPINE,grave,grave,grave,grave,,anas
+G-0286,Diminution de la conscience,Affections du système nerveux,peu fréquent,CLARITHROMYCINE,non classé,grave,grave,grave,,yosra
+G-0287,Spasme urétéral,Affections du rein et des voies urinaires,fréquence indéterminée,MORPHINE,non classé,modéré,modéré,modéré,,fayfa
+G-0288,Photosensibilité,Affections de la peau et du tissu sous cutané,fréquence indéterminée,KETOPROFENE,modéré,modéré,bénin,bénin,,anas
+G-0289,Troubles de l’attention,Affections du système nerveux,fréquent,SERTRALINE,non classé,modéré,bénin,bénin,,yosra
+G-0290,Ainsi que de freination de l'axe hypothalamo-hypophyso-surrénalien,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,non classé,écarter,modéré,modéré,,fayfa
+G-0291,Contractions musculaires,Affections musculosquelettiques et du tissu conjonctif,peu fréquent,SERTRALINE,non classé,modéré,bénin,bénin,,anas
+G-0292,Autres anomalies du développement,"Affections congénitales, familiales et génétiques",fréquence indéterminée,WARFARINE,non classé,grave,grave,grave,,yosra
+G-0293,Nécrose papillaire,Troubles rénaux et urinaires,rare,IBUPROFENE,non classé,grave,grave,grave,,fayfa
+G-0294,Modification de la libido,Affections psychiatriques,fréquent,ALPRAZOLAM,non classé,bénin,bénin,bénin,,anas
+G-0295,Douleurs des extrémités,Affections musculosquelettiques et du tissu conjonctif,peu fréquent,SILDENAFIL,non classé,modéré,bénin,bénin,,yosra
+G-0296,Inflammation gastro-intestinale,Troubles gastro‑intestinaux,fréquent,RAMIPRIL,non classé,modéré,modéré,modéré,,fayfa
+G-0297,Tension,,fréquent,FLUOXETINE,non classé,modéré,écarter,écarter,,anas
+G-0298,Études épidémiologiques,Troubles musculo-squelettiques et systémiques,rare,PAROXETINE,non classé,écarter,écarter,écarter,,yosra
+G-0299,Malformations congénitales,"Affections congénitales, familiales et génétiques",fréquence indéterminée,WARFARINE,non classé,grave,grave,grave,,fayfa
+G-0300,Avec et sans syndrome myélodysplasique,Investigations,fréquence indéterminée,VALPROATE,non classé,écarter,écarter,écarter,,anas
+G-0301,Dystonie,Affections du système nerveux,fréquence indéterminée,ALPRAZOLAM,non classé,modéré,modéré,modéré,,yosra
+G-0302,Défauts visuels,Affections oculaires,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-0303,Sensation de constriction du pharynx,"Affections respiratoires, thoraciques et médiastinales",rare,SILDENAFIL,non classé,modéré,modéré,modéré,,anas
+G-0304,Menées principalement chez des patients âgés de 50 ans et plus,Troubles musculo-squelettiques et systémiques,rare,PAROXETINE,non classé,écarter,écarter,écarter,,yosra
+G-0305,Aggravation d’une protéinurie préexistante,Troubles rénaux et urinaires,peu fréquent,RAMIPRIL,non classé,modéré,modéré,modéré,,fayfa
+G-0306,Augmentation de l’aspartate amino-transférase,Affections hépatobiliaires,fréquent,FLUCONAZOLE,non classé,modéré,modéré,modéré,,anas
+G-0307,Psoriasis aggravé,Troubles de la peau et du tissu sous-cutané,fréquence indéterminée,RAMIPRIL,non classé,modéré,modéré,modéré,,yosra
+G-0308,Exanthème,Affections de la peau et du tissu sous-cutané,peu fréquent,AMLODIPINE,non classé,modéré,modéré,modéré,,fayfa
+G-0309,Rupture des tendons,,rare,CIPROFLOXACINE,non classé,modéré,grave,grave,,anas
+G-0310,Dysphémie,,rare,FLUOXETINE,non classé,modéré,bénin,bénin,,yosra
+G-0311,Sensation de froid,,peu fréquent,FLUOXETINE,non classé,bénin,bénin,bénin,,fayfa
+G-0312,Anomalies du sperme,Investigations,rare,SERTRALINE,non classé,bénin,modéré,modéré,,anas
+G-0313,Saignement dans le cerveau,,fréquent,EDOXABAN,modéré,grave,grave,grave,,yosra
+G-0314,Accident vasculaire cérébral,Affections du système nerveux,très rare,DICLOFENAC,grave,grave,grave,grave,,fayfa
+G-0315,O Fréquence indéterminée,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,anas
+G-0316,Dysfonction sexuelle/dysfonction érectile,Affections des organes de reproduction et du sein,très rare,CARBAMAZEPINE,modéré,modéré,bénin,bénin,,yosra
+G-0317,Polyadénopathies,Affections du système immunitaire,rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,fayfa
+G-0318,Signes possibles de réaction allergique sévère comprennent,,non précisée,EMPAGLIFLOZINE,grave,écarter,écarter,écarter,,anas
+G-0319,Menstruations irrégulières,Affections des organes de reproduction et du sein,fréquence indéterminée,PREDNISOLONE,non classé,bénin,bénin,bénin,,yosra
+G-0320,Arythmie ventriculaire,Affections cardiaques,rare,SILDENAFIL,modéré,grave,grave,grave,,fayfa
+G-0321,Pétéchies,,rare,CIPROFLOXACINE,non classé,modéré,modéré,modéré,,anas
+G-0322,Lichen ruber planus,,très rare,NAPROXENE,non classé,modéré,modéré,modéré,,yosra
+G-0323,Troubles cognitifs tels qu’une amnésie antérograde,Affections du système nerveux (voir rubrique 4.4),fréquent,ZOLPIDEM,non classé,modéré,modéré,modéré,,fayfa
+G-0324,Purpura thrombopénique thrombotique (PTT),Affections hématologiques et du système lymphatique,très rare,CLOPIDOGREL,modéré,grave,grave,grave,,anas
+G-0325,Douleur oculaire,Affections oculaires,peu fréquent,SILDENAFIL,non classé,modéré,modéré,modéré,,yosra
+G-0326,Éruption folliculaire,Affections de la peau et du tissu sous-cutané,rare,SERTRALINE,modéré,modéré,bénin,bénin,,fayfa
+G-0327,Inflammation de l’estomac (gastrite),,fréquent,SEMAGLUTIDE,non classé,modéré,modéré,modéré,,anas
+G-0328,Affections ps y chiatriques,,peu fréquent,HYDROCHLOROTHIAZIDE,non classé,écarter,écarter,écarter,,yosra
+G-0329,Réactions cutanées allergiques,,non précisée,CODEINE,non classé,modéré,modéré,modéré,,fayfa
+G-0330,Hémorragie gastro-intestinales,Trouble gastro-intestinal,peu fréquent,IBUPROFENE,grave,grave,grave,grave,,anas
+G-0331,Angiœdèmes,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,ESCITALOPRAM,non classé,grave,grave,grave,,yosra
+G-0332,Appétit diminué,Troubles du métabolisme et de la nutrition,fréquent,MORPHINE,bénin,bénin,bénin,bénin,,fayfa
+G-0333,Augmentation de la créatininémie,Affections rénales et urinaires,très rare,CLOPIDOGREL,non classé,modéré,modéré,modéré,,anas
+G-0334,Érythème exsudatif multiforme,,très rare,NAPROXENE,modéré,modéré,modéré,modéré,,yosra
+G-0335,Hémoconcentration,Affections hématologiques et du système lymphatique,fréquent,FUROSEMIDE,non classé,modéré,modéré,modéré,,fayfa
+G-0336,§ Méningite aseptique,,non précisée,METRONIDAZOLE,grave,grave,grave,grave,,anas
+G-0337,Exacerbation de colite ulcéreuse ou d’une maladie de Crohn,Affections gastro-intestinales,très rare,DICLOFENAC,grave,grave,modéré,modéré,,yosra
+G-0338,Saignement dans les muscles,,fréquent,EDOXABAN,modéré,grave,grave,grave,,fayfa
+G-0339,Augmentation des gamma-glutamyl-transférases,,peu fréquent,FLUOXETINE,non classé,modéré,modéré,modéré,,anas
+G-0340,Infection des voies respiratoires supérieures,Infections et infestations,peu fréquent,HYDROCHLOROTHIAZIDE,modéré,modéré,bénin,bénin,,yosra
+G-0341,Syndrome néphrotique,Troubles rénaux et urinaires,très rare,IBUPROFENE,non classé,grave,grave,grave,,fayfa
+G-0342,Neuropathie périphérique se manifestant sous la forme de paresthésie,,non précisée,METRONIDAZOLE,modéré,modéré,modéré,modéré,,anas
+G-0343,Anomalies des rêves,,très rare,NAPROXENE,non classé,bénin,bénin,bénin,,yosra
+G-0344,Augmentation de la bilirubine liée à des troubles hépatiques,Affections hépatobiliaires,rare,KETOPROFENE,non classé,modéré,modéré,modéré,,fayfa
+G-0345,Dyskinésies,Affections du système nerveux,fréquence indéterminée,ESCITALOPRAM,non classé,modéré,modéré,modéré,,anas
+G-0346,Déficience auditive,,non précisée,METRONIDAZOLE,non classé,grave,modéré,modéré,,yosra
+G-0347,Protéinurie,Affections du rein et des voies urinaires,très rare,DICLOFENAC,non classé,modéré,modéré,modéré,,fayfa
+G-0348,Accidents thromboemboliques,Affections vasculaires,rare,CARBAMAZEPINE,grave,grave,grave,grave,,anas
+G-0349,Syndrome de Steven-Johnsons,Affections de la peau et du tissu sous-cutané,rare,ACIDE ACETYLSALICYLIQUE,non classé,grave,grave,grave,,yosra
+G-0350,Non fatale,Affections hépatobiliaires,très rare,SIMVASTATINE,grave,écarter,écarter,écarter,,fayfa
+G-0351,Instabilité émotionnelle,Troubles généraux et anomalies au site d’administration,peu fréquent,PAROXETINE,non classé,modéré,bénin,bénin,,anas
+G-0352,Dyspnée,,très rare,NAPROXENE,modéré,modéré,modéré,modéré,,yosra
+G-0353,Irrégularités menstruelles,Affections des organes de reproduction et du sein,fréquence indéterminée,LEVOTHYROXINE,non classé,bénin,bénin,bénin,,fayfa
+G-0354,Affections du rein et des voies urinaires,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,anas
+G-0355,Asthénopie,Affections oculaires,rare,SILDENAFIL,non classé,bénin,bénin,bénin,,yosra
+G-0356,Démangeaisons,,fréquent,EDOXABAN,bénin,bénin,bénin,bénin,,fayfa
+G-0357,Œsophagites,,très rare,NAPROXENE,non classé,modéré,modéré,modéré,,anas
+G-0358,Constitués de dépôts lipidiques complexes,Affections oculaires,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,yosra
+G-0359,Saignements anormaux (notamment saignement gastro- intestinal),Affections vasculaires,peu fréquent,SERTRALINE,modéré,grave,grave,grave,,fayfa
+G-0360,Urticaire localisée ou généralisée,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,PREDNISOLONE,modéré,modéré,modéré,modéré,,anas
+G-0361,Ostéonécrose,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,yosra
+G-0362,Au cours du traitement par métronidazole,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,fayfa
+G-0363,Nécrose du foie,Affections hépatobiliaires,très rare,SULFAMETHOXAZOLE,non classé,grave,grave,grave,,anas
+G-0364,Hémorragie digestive,Affections gastro-intestinales,rare,DICLOFENAC,grave,grave,grave,grave,,yosra
+G-0365,Arythmie incluanttachycardie ventriculaire,Affections cardiaques,fréquence indéterminée,AZITHROMYCINE,modéré,grave,grave,grave,,fayfa
+G-0366,Syndrome post-ponction lombaire,"Lésions, intoxications et complications d'interventions",très rare,PREDNISOLONE,non classé,modéré,modéré,modéré,,anas
+G-0367,Toxicomanie,Affections psychiatriques,rare,SERTRALINE,non classé,modéré,modéré,modéré,,yosra
+G-0368,Hypersécrétion salivaire,Affections gastro-intestinales,peu fréquent,SERTRALINE,non classé,bénin,bénin,bénin,,fayfa
+G-0369,Bloc auriculo-ventriculaire avec ou sans syncope,Affections cardiaques,très rare,CARBAMAZEPINE,modéré,grave,grave,grave,,anas
+G-0370,Faiblesse inhabituelle,,fréquent,DESLORATADINE,non classé,modéré,bénin,bénin,,yosra
+G-0371,Syndrome lupique,Affections musculo‑squelettiques et systémiques,fréquence indéterminée,AMIODARONE,non classé,grave,modéré,modéré,,fayfa
+G-0372,Trouble de la coordination,Affections du système nerveux,fréquent,ALPRAZOLAM,non classé,modéré,modéré,modéré,,anas
+G-0373,Anomalie du bilan hépatique,Affections hépatobiliaires,fréquence indéterminée,ESCITALOPRAM,modéré,modéré,modéré,modéré,,yosra
+G-0374,Pneumonie éosinophilique,"Affections respiratoires, thoraciques et médiastinales",très rare,PERINDOPRIL,non classé,grave,grave,grave,,fayfa
+G-0375,Ecchymoses,,très rare,NAPROXENE,modéré,bénin,modéré,modéré,,anas
+G-0376,Saignement après un traumatisme (ponction),,fréquent,EDOXABAN,modéré,grave,modéré,modéré,,yosra
+G-0377,Embolie pulmonaire,"Affections respiratoires, thoraciques et médiastinales",peu fréquent,CLARITHROMYCINE,grave,grave,grave,grave,,fayfa
+G-0378,Thrombocythémie,Affections hématologiques et du système lymphatique,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-0379,Haleine à l’odeur sucrée,,non précisée,EMPAGLIFLOZINE,non classé,bénin,modéré,modéré,,yosra
+G-0380,Troubles du langage,Affections du système nerveux,peu fréquent,SERTRALINE,non classé,grave,modéré,modéré,,fayfa
+G-0381,Hépatopathies .,Affections hépatobiliaires,fréquent,VALPROATE,non classé,grave,modéré,grave,,anas
+G-0382,Termes de fréquence utilisés ci-après répondent aux définitions suivantes,,non précisée,BISOPROLOL,non classé,écarter,écarter,écarter,,yosra
+G-0383,Phosphatases alcalines,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,non classé,écarter,modéré,modéré,,fayfa
+G-0384,Hypotension orthostatique,Affections vasculaires,peu fréquent,BISOPROLOL,modéré,modéré,modéré,modéré,,anas
+G-0385,Hernie,Troubles généraux et anomalies au site d'administration,rare,SERTRALINE,non classé,grave,modéré,modéré,,yosra
+G-0386,Autres types de saignements,,fréquent,EDOXABAN,modéré,grave,modéré,modéré,,fayfa
+G-0387,Anorexie,Affections gastro-intestinales,fréquent,DICLOFENAC,bénin,modéré,bénin,bénin,,anas
+G-0388,Affections musculo-squelettiques et systémiques,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,yosra
+G-0389,Myopathie,Affections musculo-squelettiques et du tissu conjonctif,rare,ATORVASTATINE,non classé,grave,modéré,modéré,,fayfa
+G-0390,Augmentation de T4,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,modéré,modéré,modéré,,anas
+G-0391,Glaucome aigu,Troubles oculaires,très rare,PAROXETINE,non classé,grave,grave,grave,,yosra
+G-0392,Hypoesthésie,Affections du système nerveux,fréquence indéterminée,AZITHROMYCINE,non classé,modéré,bénin,bénin,,fayfa
+G-0393,Douleur musculaire,,fréquent,DESLORATADINE,non classé,bénin,bénin,bénin,,anas
+G-0394,Dosage en créatinine sérique élevé,,très rare,NAPROXENE,non classé,modéré,modéré,modéré,,yosra
+G-0395,Arthralgies isolées,Affections musculo-squelettiques et systémiques,fréquent,WARFARINE,modéré,bénin,bénin,bénin,,fayfa
+G-0396,Diminution de l’hémoglobine,Affections hématologiques et du système lymphatique,fréquence indéterminée,VALSARTAN,non classé,modéré,modéré,modéré,,anas
+G-0397,Pancréatites,,très rare,NAPROXENE,non classé,grave,grave,grave,,yosra
+G-0398,Sténose intestinale en diaphragme,Affections gastro-intestinales,très rare,DICLOFENAC,non classé,grave,grave,grave,,fayfa
+G-0399,Œdème papillaire au fond d'œil,Affections oculaires,non précisée,AMIODARONE,modéré,grave,grave,grave,,anas
+G-0400,Angio-œdème* et vascularite,Affections du système immunitaire,rare,LOSARTAN,grave,grave,grave,grave,,yosra
+G-0401,Contractions musculaires involontaires,Affections du système nerveux,rare,TRAMADOL,non classé,bénin,modéré,modéré,,fayfa
+G-0402,Prolongation du temps de saignement et du temps de Quick,Affections hématologiques et du système lymphatique,très rare,AMOXICILLINE,modéré,modéré,modéré,modéré,,anas
+G-0403,Syndrome de sevrage (abstinence) néonatal,Troubles généraux et anomalies au site d’administration,fréquence indéterminée,MORPHINE,non classé,grave,grave,grave,,yosra
+G-0404,Choc allergique,,fréquent,EDOXABAN,grave,grave,grave,grave,,fayfa
+G-0405,Réaction de photosensibilisation,Affections de la peau et du tissu sous-cutané,très rare,DICLOFENAC,modéré,modéré,bénin,bénin,,anas
+G-0406,Hyponatrémies pouvant faire évoquer un SIADH,Investigations,rare,AMIODARONE,non classé,grave,grave,grave,,yosra
+G-0407,3 crise rénale sclérodermique,"Lésions, intoxications et complications d'interventions",fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,fayfa
+G-0408,Douleurs,,non précisée,METRONIDAZOLE,non classé,bénin,bénin,bénin,,anas
+G-0409,Infection des voies urinaires,Infections et infestations,peu fréquent,HYDROCHLOROTHIAZIDE,modéré,modéré,modéré,modéré,,yosra
+G-0410,Affections du système nerveux,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,fayfa
+G-0411,Hypersensibilité mammaire,Affections des organes de reproduction et du sein,peu fréquent,DOMPERIDONE,modéré,bénin,bénin,bénin,,anas
+G-0412,Dysurie,Affections du rein et des voies urinaires,fréquence indéterminée,MORPHINE,non classé,modéré,bénin,bénin,,yosra
+G-0413,Hémorragie hémorroïdaire,,peu fréquent,DABIGATRAN,grave,modéré,modéré,modéré,,fayfa
+G-0414,"Elévations des enzymes hépatiques (transaminases, g -GT)",Affections hépatobiliaires,peu fréquent,PANTOPRAZOLE,modéré,modéré,modéré,modéré,,anas
+G-0415,Drainage de la plaie,,rare,DABIGATRAN,non classé,écarter,bénin,bénin,,yosra
+G-0416,Melæna,,non précisée,KETOPROFENE,non classé,grave,grave,grave,,fayfa
+G-0417,Troubles généraux et ano m alies au site d’ad m inistration,,peu fréquent,HYDROCHLOROTHIAZIDE,non classé,écarter,écarter,écarter,,anas
+G-0418,Par exemple,Affections oculaires,non précisée,GLICLAZIDE,non classé,écarter,écarter,écarter,,yosra
+G-0419,Comportements auto-agressifs et une hostilité plus importante,Troubles généraux et anomalies au site d’administration,peu fréquent,PAROXETINE,non classé,grave,grave,grave,,fayfa
+G-0420,Troubles de la vision en particulier chez le sujet âgé,,non précisée,DIGOXINE,modéré,modéré,modéré,modéré,,anas
+G-0421,Syndrome parkinsonien,Affections du système nerveux,fréquence indéterminée,AMIODARONE,non classé,modéré,modéré,modéré,,yosra
+G-0422,Photosensibilisation,Affections de la peau et du tissu sous-cutané,peu fréquent,FUROSEMIDE,modéré,modéré,bénin,bénin,,fayfa
+G-0423,Laryngospasme,"Affections respiratoires, thoraciques et médiastinales",rare,SERTRALINE,non classé,grave,grave,grave,,anas
+G-0424,Hémorragie du tractus uro-génital,,fréquent,DABIGATRAN,grave,grave,grave,grave,,yosra
+G-0425,Oesophagite,Trouble gastro-intestinal,très rare,IBUPROFENE,non classé,modéré,modéré,modéré,,fayfa
+G-0426,Sécheresse de la peau,Affections de la peau et du tissu sous-cutané,peu fréquent,SERTRALINE,non classé,bénin,bénin,bénin,,anas
+G-0427,Elévation des Enzymes hépatiques,Investigations,peu fréquent,MORPHINE,modéré,modéré,modéré,modéré,,yosra
+G-0428,Mort subite,Affections cardiaques,fréquence indéterminée,DOMPERIDONE,non classé,grave,grave,grave,,fayfa
+G-0429,Coloration anormale des urines,Investigations,fréquence indéterminée,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,anas
+G-0430,Attaques de panique,Troubles psychiatriques,rare,PAROXETINE,non classé,modéré,modéré,modéré,,yosra
+G-0431,Syndrome de Stevens-Johnson (SSJ),Affections de la peau et du tissu sous-cutané,très rare,OMEPRAZOLE,grave,grave,grave,grave,,fayfa
+G-0432,Arrêt cardiaque,Affections cardiaques,fréquence indéterminée,METOCLOPRAMIDE,grave,grave,grave,grave,,anas
+G-0433,N = 10 269,,non précisée,SIMVASTATINE,non classé,écarter,écarter,écarter,,yosra
+G-0434,Pouvant aller jusqu'au coma,Troubles du métabolisme et de la nutrition,rare,VALPROATE,grave,écarter,grave,grave,,fayfa
+G-0435,Sécheresse cutanée,Affections de la peau et du tissu sous-cutané,peu fréquent,AZITHROMYCINE,non classé,bénin,bénin,bénin,,anas
+G-0436,Parmi lesquels 7 patients étaient âgés de moins de 6 ans,Investigations,peu fréquent,ATORVASTATINE,non classé,écarter,écarter,écarter,,yosra
+G-0437,Réaction médicamenteuse avec éosinophilie et symptômes systémiques (DRESS),,fréquence indéterminée,NAPROXENE,grave,grave,grave,grave,,fayfa
+G-0438,En règle générale associés aux pneumopathies interstitielles,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,anas
+G-0439,Hémorragie du pénis,Affections des organes de reproduction et du sein,rare,SILDENAFIL,grave,grave,modéré,grave,,yosra
+G-0440,"Tremblements, dystonie, dyskinésies",Affections du système nerveux,peu fréquent,CARBAMAZEPINE,modéré,modéré,modéré,modéré,,fayfa
+G-0441,Hypotension et choc,Affections du système immunitaire,rare,DICLOFENAC,grave,grave,grave,grave,,anas
+G-0442,Ulcère de l’œsophage,,peu fréquent,DABIGATRAN,grave,grave,modéré,grave,,yosra
+G-0443,Ulcération buccale,Affections gastro-intestinales,peu fréquent,AZITHROMYCINE,non classé,modéré,bénin,bénin,,fayfa
+G-0444,Bronchospasme plus particulièrement chez les patients asthmatiques,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,AMIODARONE,grave,modéré,grave,grave,,anas
+G-0445,Rarement vascularite cutanée volontiers très purpurique,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,non classé,grave,modéré,modéré,,yosra
+G-0446,Réactions allergiques cutanées,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,PREDNISOLONE,modéré,modéré,modéré,modéré,,fayfa
+G-0447,Asthme (y compris dyspnée),"Affections respiratoires, thoraciques et médiastinales",rare,DICLOFENAC,modéré,modéré,modéré,modéré,,anas
+G-0448,Augmentation de la pression intracrânienne,Affections du système nerveux,fréquence indéterminée,MORPHINE,non classé,grave,grave,grave,,yosra
+G-0449,Troubles de l’accommodation,Affections oculaires,très rare,CETIRIZINE,non classé,bénin,bénin,bénin,,fayfa
+G-0450,Favorisées par la prise en position couchée et/ou avec une faible quantité d’eau,Affections gastro-intestinales,fréquence indéterminée,DOXYCYCLINE,non classé,écarter,écarter,écarter,,anas
+G-0451,Sécrétion inappropriée d’ADH. Hyperprolactinémie,Affections endocriniennes,fréquence indéterminée,ESCITALOPRAM,non classé,grave,grave,grave,,yosra
+G-0452,Gynécomastie,Troubles du système reproducteur et des seins,rare,CLOPIDOGREL,modéré,modéré,bénin,bénin,,fayfa
+G-0453,Candidose,Infections et infestations,peu fréquent,CLARITHROMYCINE,modéré,modéré,modéré,modéré,,anas
+G-0454,0 % ou plus,,non précisée,CETIRIZINE,non classé,écarter,écarter,écarter,,yosra
+G-0455,Douleur,Troubles généraux et anomalies au site d'administration,peu fréquent,AZITHROMYCINE,non classé,modéré,bénin,bénin,,fayfa
+G-0456,Symptômes de sevrage à l’arrêt du traitement,Troubles généraux et anomalies au site d’administration,très rare,PAROXETINE,non classé,modéré,modéré,modéré,,anas
+G-0457,Œdème périorbital,Affections de la peau et du tissu sous-cutané,peu fréquent,SERTRALINE,modéré,modéré,modéré,modéré,,yosra
+G-0458,Insuffisance hépatique fatale,Affections hépatobiliaires,très rare,SIMVASTATINE,grave,grave,grave,grave,,fayfa
+G-0459,Constipation Peu fréquent,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,bénin,modéré,bénin,bénin,,anas
+G-0460,Ductopénie,Affections hépatobiliaires,fréquence indéterminée,SULFAMETHOXAZOLE,non classé,grave,grave,grave,,yosra
+G-0461,Œdème de la face,Troubles généraux et anomalies au site d'administration,peu fréquent,AZITHROMYCINE,modéré,modéré,grave,grave,,fayfa
+G-0462,Avec suspension microcristalline,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,écarter,écarter,écarter,,anas
+G-0463,Dans le cadre d'un traitement à long terme,Trouble hépatobiliaire,très rare,IBUPROFENE,non classé,écarter,écarter,écarter,,yosra
+G-0464,Érythème au cours de radiothérapies,Affections de la peau et du tissu sous-cutané,non précisée,AMIODARONE,modéré,modéré,modéré,modéré,,fayfa
+G-0465,Généralement de découverte systématique et sans retentissement clinique,Affections hématologiques et du système lymphatique,fréquent,VALPROATE,non classé,écarter,écarter,écarter,,anas
+G-0466,Somnambulisme,Affections psychiatriques,rare,SERTRALINE,non classé,modéré,modéré,modéré,,yosra
+G-0467,Troubles de la vue et du mouvement,,non précisée,METRONIDAZOLE,non classé,écarter,modéré,modéré,,fayfa
+G-0468,Ulcère de l’intestin grêle,Affections gastro-intestinales,fréquence indéterminée,PREDNISOLONE,grave,grave,modéré,grave,,anas
+G-0469,Rétention urinaire,Affections du rein et des voies urinaires,fréquence indéterminée,DOMPERIDONE,non classé,modéré,modéré,modéré,,yosra
+G-0470,Tissue cutanées et sous-cutanées,,peu fréquent,NAPROXENE,non classé,écarter,écarter,écarter,,fayfa
+G-0471,Diminution du taux d’hémoglobine,Investigations,rare,IBUPROFENE,non classé,modéré,modéré,modéré,,anas
+G-0472,Hémorragie post-interventionnelle,,peu fréquent,DABIGATRAN,grave,grave,grave,grave,,yosra
+G-0473,Généralement peu spécifiques,Affections de la peau et du tissu sous-cutané,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-0474,Atteintes cholestatique ou mixte du foie,Affections hépatobiliaires,rare,ZOLPIDEM,non classé,grave,grave,grave,,anas
+G-0475,Exanthème ou énanthème pemphigoïde ou lichénoïde,Troubles de la peau et du tissu sous-cutané,fréquence indéterminée,RAMIPRIL,non classé,grave,modéré,modéré,,yosra
+G-0476,Troubles oculomoteurs,Affections du système nerveux,rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,fayfa
+G-0477,Changement de coloration cutanée,Affections de la peau et du tissu sous-cutané,peu fréquent,AMLODIPINE,non classé,modéré,bénin,bénin,,anas
+G-0478,Pustulose exanthémateuse aiguë généralisée (AGEP),,non précisée,METRONIDAZOLE,non classé,grave,grave,grave,,yosra
+G-0479,Créatinine ou urée,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,non classé,modéré,modéré,modéré,,fayfa
+G-0480,Arthralgies,Affections musculo-squelettiques et systémiques,peu fréquent,CLARITHROMYCINE,modéré,modéré,bénin,bénin,,anas
+G-0481,Syndrome de Kounis,,fréquence indéterminée,DICLOFENAC,non classé,grave,grave,grave,,yosra
+G-0482,Bronchospasme,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,KETOPROFENE,grave,grave,grave,grave,,fayfa
+G-0483,Hypertension artérielle,Affections vasculaires,très rare,DICLOFENAC,modéré,modéré,modéré,modéré,,anas
+G-0484,Troubles olfactifs,,rare,CIPROFLOXACINE,non classé,bénin,bénin,bénin,,yosra
+G-0485,Macrocytose,Affections hématologiques et du système lymphatique,rare,VALPROATE,non classé,modéré,modéré,modéré,,fayfa
+G-0486,Saignements anormaux,Troubles hématologiques et du système lymphatique,peu fréquent,PAROXETINE,modéré,grave,modéré,grave,,anas
+G-0487,De nécrose superficielle de la muqueuse gastrique,Affections gastro-intestinales,fréquence indéterminée,DOXYCYCLINE,non classé,grave,modéré,modéré,,yosra
+G-0488,Pseudo-lymphome,Affections du système immunitaire,rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,fayfa
+G-0489,Trouble de la sécrétion lacrymale,Affections oculaires,rare,SERTRALINE,non classé,bénin,bénin,bénin,,anas
+G-0490,Purpura rhumatoïde (ou purpura de Henoch-Schönlein),Affections de la peau et du tissu sous-cutané,très rare,DICLOFENAC,modéré,modéré,modéré,modéré,,yosra
+G-0491,Agitation avec mouvements corporels augmentés,,fréquent,DESLORATADINE,modéré,modéré,modéré,modéré,,fayfa
+G-0492,Candidose gastro-intestinale,Affections gastro-intestinales,rare,OMEPRAZOLE,modéré,modéré,modéré,modéré,,anas
+G-0493,Dysfonction érectile transitoire,Troubles du système reproductif et des seins,peu fréquent,RAMIPRIL,modéré,bénin,bénin,bénin,,yosra
+G-0494,"Inconfort gastro-intestinal (sensation de pesanteur gastrique, flatulences)",Affections gastro-intestinales,peu fréquent,TRAMADOL,bénin,bénin,bénin,bénin,,fayfa
+G-0495,Anxiété sévère,Affections psychiatriques,rare,TRAMADOL,grave,grave,modéré,modéré,,anas
+G-0496,Syndrome douloureux abdominal aigu de type biliaire ou pancréatique,,non précisée,CODEINE,non classé,grave,grave,grave,,yosra
+G-0497,Œdème de Quincke (y compris œdème de la face),Affections du système immunitaire,très rare,DICLOFENAC,grave,grave,grave,grave,,fayfa
+G-0498,Empoisonnement et complications d'une intervention,,peu fréquent,PERINDOPRIL,non classé,grave,écarter,écarter,,anas
+G-0499,Augmentation de l’urée sanguine,Troubles du métabolisme et de la nutrition,fréquence indéterminée,FUROSEMIDE,non classé,modéré,modéré,modéré,,yosra
+G-0500,Convulsion en particulier chez les patients épileptiques,Affections du système nerveux,rare,METOCLOPRAMIDE,grave,grave,grave,grave,,fayfa
+G-0501,Basophiles augmentés,Affections hématologiques et du système lymphatique,fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-0502,Syndrome de Lyell,,non précisée,KETOPROFENE,grave,grave,grave,grave,,yosra
+G-0503,Infections fongiques,Infections et infestations,peu fréquent,SULFAMETHOXAZOLE,modéré,grave,modéré,modéré,,fayfa
+G-0504,Labilité émotionnelle (y compris pleurs et humeur fluctuante),Troubles généraux et anomalies au site d’administration,peu fréquent,PAROXETINE,non classé,modéré,bénin,bénin,,anas
+G-0505,Éruptions maculopapuleuses,Affections de la peau et du tissu sous-cutané,non précisée,GLICLAZIDE,modéré,modéré,modéré,modéré,,yosra
+G-0506,Ostéoporose à des doses suppressives de lévothyroxine,Affections musculo-squelettiques et systémiques,fréquence indéterminée,LEVOTHYROXINE,non classé,modéré,modéré,modéré,,fayfa
+G-0507,Vasculaire,,très rare,NAPROXENE,non classé,écarter,écarter,écarter,,anas
+G-0508,Voire spontanément,Affections hépatobiliaires,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,yosra
+G-0509,Essentiellement vascularite leucocytoclasique,Affections vasculaires,peu fréquent,VALPROATE,non classé,modéré,modéré,modéré,,fayfa
+G-0510,Dépression (et autres aggravations),Affections psychiatriques,rare,PANTOPRAZOLE,modéré,modéré,modéré,modéré,,anas
+G-0511,Toux,"Affections respiratoires, thoraciques et médiastinales",peu fréquent,AMLODIPINE,modéré,bénin,bénin,bénin,,yosra
+G-0512,P e u fr é quent,,fréquent,CIPROFLOXACINE,non classé,écarter,écarter,écarter,,fayfa
+G-0513,Évocateur d’un spasme du sphincter d’Oddi,,non précisée,CODEINE,non classé,modéré,modéré,modéré,,anas
+G-0514,Aggraver un psoriasis,Affections de la peau et du tissu sous-cutané,très rare,BISOPROLOL,non classé,modéré,modéré,modéré,,yosra
+G-0515,Douleur rénale,Affections du rein et des voies urinaires,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-0516,Syncope,Affections du système nerveux,rare,TRAMADOL,modéré,modéré,grave,grave,,anas
+G-0517,Yeux,,très rare,NAPROXENE,non classé,écarter,écarter,écarter,,yosra
+G-0518,Éructation,Affections gastro-intestinales,peu fréquent,AZITHROMYCINE,non classé,bénin,bénin,bénin,,fayfa
+G-0519,Pemphigus,Troubles de la peau et du tissu sous-cutané,fréquence indéterminée,RAMIPRIL,non classé,grave,grave,grave,,anas
+G-0520,Dysfonctionnement sexuel,Affections des organes de reproduction et du sein,peu fréquent,SERTRALINE,non classé,modéré,bénin,bénin,,yosra
+G-0521,Néoplasme,"Tumeurs bénignes, malignes et non précisées (incl. kystes et polypes)",peu fréquent,SERTRALINE,non classé,grave,grave,grave,,fayfa
+G-0522,Perturbation hydroélectrolytique,Troubles du métabolisme et de la nutrition,très fréquent,FUROSEMIDE,non classé,grave,modéré,modéré,,anas
+G-0523,Jaunisse,,très rare,NAPROXENE,modéré,grave,modéré,grave,,yosra
+G-0524,Porphyries non aiguës (porphyrie cutanée tardive),Troubles du métabolisme et de la nutrition,très rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,fayfa
+G-0525,Atteinte hépatique aiguë avec hypertransaminasémie et/ou ictère,Affections hépatobiliaires,fréquence indéterminée,AMIODARONE,modéré,grave,grave,grave,,anas
+G-0526,DRESS,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,CLARITHROMYCINE,grave,grave,grave,grave,,yosra
+G-0527,Maladie de reflux gastro-œsophagien,Affections gastro-intestinales,peu fréquent,SILDENAFIL,non classé,modéré,bénin,bénin,,fayfa
+G-0528,Sécrétion de sueur,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,LEVOTHYROXINE,bénin,bénin,bénin,bénin,,anas
+G-0529,Irritation au site d’application,Troubles généraux et anomalies au site d'administration,fréquent,DICLOFENAC,non classé,bénin,bénin,bénin,,yosra
+G-0530,Crise hypertensive chez les patients ayant un phéochromocytome,Affections vasculaires,fréquence indéterminée,METOCLOPRAMIDE,non classé,grave,grave,grave,,fayfa
+G-0531,Vascularite d’hypersensibilité,Affections du système immunitaire,très rare,AMOXICILLINE,modéré,grave,modéré,modéré,,anas
+G-0532,Augmentation de la fréquence urinaire,Affections du rein et des voies urinaires,peu fréquent,AMLODIPINE,non classé,bénin,bénin,bénin,,yosra
+G-0533,Retard de cicatrisation,Troubles généraux et anomalies au site d'administration,fréquence indéterminée,PREDNISOLONE,non classé,modéré,modéré,modéré,,fayfa
+G-0534,Photopsie,Affections oculaires,peu fréquent,SILDENAFIL,non classé,grave,bénin,bénin,,anas
+G-0535,Rhinite,"Affections respiratoires, thoraciques et médiastinales",peu fréquent,ACIDE ACETYLSALICYLIQUE,bénin,bénin,bénin,bénin,,yosra
+G-0536,Élévations des transaminases sériques et la CPK. Pour l'étude 4S,,non précisée,SIMVASTATINE,modéré,modéré,modéré,modéré,,fayfa
+G-0537,Ostéonécrose des têtes fémorales et humérales,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,anas
+G-0538,Altération de la fonction rénale,Affections du rein et des voies urinaires,fréquence indéterminée,ACIDE ACETYLSALICYLIQUE,non classé,grave,modéré,modéré,,yosra
+G-0539,Infection génitale par des champignons (candidose),"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,modéré,bénin,modéré,modéré,,fayfa
+G-0540,Néphrite tubulo-interstitielle,Affections du rein et des voies urinaires,fréquence indéterminée,AZITHROMYCINE,grave,grave,grave,grave,,anas
+G-0541,Douleur épigastrique,Affections gastro-intestinales,peu fréquent,DICLOFENAC,non classé,modéré,bénin,bénin,,yosra
+G-0542,Augmentation des transaminases,Affections hépatobiliaires,fréquent,DICLOFENAC,modéré,modéré,modéré,modéré,,fayfa
+G-0543,Arrêt du traitement,,non précisée,PAROXETINE,non classé,écarter,écarter,écarter,,anas
+G-0544,Hémorragie vaginale,Affections des organes de reproduction et du sein,peu fréquent,SERTRALINE,grave,grave,modéré,grave,,yosra
+G-0545,En particulier des têtes fémorales et humérales et du genou,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,écarter,écarter,écarter,,fayfa
+G-0546,Ictère,Affections hépatobiliaires,fréquence indéterminée,DOXYCYCLINE,modéré,grave,modéré,grave,,anas
+G-0547,Surtout chez l'enfant,Affections gastro-intestinales,fréquence indéterminée,PREDNISOLONE,non classé,écarter,écarter,écarter,,yosra
+G-0548,En particulier chez les femmes ménopausées,Affections musculo-squelettiques et systémiques,fréquence indéterminée,LEVOTHYROXINE,non classé,écarter,écarter,écarter,,fayfa
+G-0549,Réveils nocturnes pour uriner,,peu fréquent,DAPAGLIFLOZINE,non classé,bénin,bénin,bénin,,anas
+G-0550,Essais cliniques,,non précisée,CETIRIZINE,non classé,écarter,écarter,écarter,,yosra
+G-0551,Dysérection,Affections des organes de reproduction et du sein,peu fréquent,PERINDOPRIL,non classé,modéré,bénin,bénin,,fayfa
+G-0552,Stridor,"Affections respiratoires, thoraciques et médiastinales",rare,SERTRALINE,non classé,grave,grave,grave,,anas
+G-0553,Chute de la pression artérielle orthostatique,Troubles vasculaires,fréquent,RAMIPRIL,non classé,modéré,modéré,modéré,,yosra
+G-0554,Euphorie,,peu fréquent,FLUOXETINE,non classé,bénin,bénin,bénin,,fayfa
+G-0555,Complication après une intervention,"Lésions, intoxications et complications d’interventions",peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-0556,Myopathie* (dont myosite),Affections musculo-squelettiques et systémiques,rare,SIMVASTATINE,non classé,modéré,modéré,modéré,,yosra
+G-0557,Surdité* (pouvant être irréversible),Affections de l’oreille et du labyrinthe,peu fréquent,FUROSEMIDE,non classé,modéré,grave,grave,,fayfa
+G-0558,Ticlopidine,Affections du système immunitaire,très rare,CLOPIDOGREL,non classé,écarter,écarter,écarter,,anas
+G-0559,Hépatite cytolytique ou cholestatique,Affections hépatobiliaires,très rare,PERINDOPRIL,grave,grave,grave,grave,,yosra
+G-0560,Paresthésie et dysesthésie,,peu fréquent,CIPROFLOXACINE,modéré,modéré,bénin,bénin,,fayfa
+G-0561,Douleur de l’œsophage,,rare,FLUOXETINE,non classé,modéré,bénin,bénin,,anas
+G-0562,Inflammation du foie,,fréquent,DESLORATADINE,non classé,modéré,grave,grave,,yosra
+G-0563,Colite ischémique,Affections gastro-intestinales,fréquence indéterminée,DICLOFENAC,non classé,grave,grave,grave,,fayfa
+G-0564,Hématome du psoas,,non précisée,ACENOCOUMAROL,modéré,modéré,grave,grave,,anas
+G-0565,Bronchite,Infections et infestations,rare,HYDROCHLOROTHIAZIDE,non classé,modéré,modéré,modéré,,yosra
+G-0566,Réactions allergiques telles que des éruptions cutanées,,peu fréquent,SEMAGLUTIDE,modéré,modéré,modéré,modéré,,fayfa
+G-0567,Arthropathie,Affections musculo-squelettiques et systémiques,fréquence indéterminée,SITAGLIPTINE,non classé,modéré,modéré,modéré,,anas
+G-0568,États vertigineux,,non précisée,CODEINE,non classé,modéré,bénin,bénin,,yosra
+G-0569,Hypotension et collapsus,Affections du système immunitaire,très rare,SALBUTAMOL,modéré,grave,grave,grave,,fayfa
+G-0570,Troubles de la fertilité masculine,Affections des organes de reproduction et du sein,rare,VALPROATE,non classé,modéré,modéré,modéré,,anas
+G-0571,Réactions allergiques sévères,Affections du système immunitaire,très rare,AMOXICILLINE,grave,grave,grave,grave,,yosra
+G-0572,Hypoacousie,,fréquence indéterminée,NAPROXENE,non classé,modéré,modéré,modéré,,fayfa
+G-0573,Principalement dans les 6 premiers mois de traitement,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,non classé,écarter,écarter,écarter,,anas
+G-0574,Ulcère gastro-duodenal,Affections gastro-intestinales,rare,DICLOFENAC,grave,grave,modéré,grave,,yosra
+G-0575,Aux doses thérapeutiques,,non précisée,CODEINE,non classé,écarter,écarter,écarter,,fayfa
+G-0576,Difficultés d'apprentissage,Affections psychiatriques,rare,VALPROATE,non classé,modéré,modéré,modéré,,anas
+G-0577,Perturbation visuelle,Affections oculaires,fréquent,SILDENAFIL,non classé,modéré,modéré,modéré,,yosra
+G-0578,Muqueuses,Affections de la peau et du tissu sous-cutané,peu fréquent,PERINDOPRIL,non classé,écarter,écarter,écarter,,fayfa
+G-0579,"Appareil génito-urinaire (hématurie, saignement vaginal, ménorragie)",,non précisée,WARFARINE,modéré,modéré,modéré,modéré,,anas
+G-0580,Troubles sensoriels,Affections du système nerveux,rare,SERTRALINE,non classé,modéré,bénin,bénin,,yosra
+G-0581,Sepsis y co m p ris d’évolution fatal e,Infections et infestations,rare,HYDROCHLOROTHIAZIDE,grave,grave,grave,grave,,fayfa
+G-0582,Trouble rétinien,Affections oculaires,rare,SILDENAFIL,non classé,modéré,modéré,modéré,,anas
+G-0583,Augmentation du taux sanguin de la créatine phosphokinase,Investigations,fréquent,ATORVASTATINE,non classé,modéré,modéré,modéré,,yosra
+G-0584,Diminution de la tolérance glucidique,Troubles du métabolisme et de la nutrition,peu fréquent,FUROSEMIDE,non classé,modéré,modéré,modéré,,fayfa
+G-0585,Nerveux,,fréquent,NAPROXENE,non classé,écarter,écarter,écarter,,anas
+G-0586,Ulcère gastro-intestinal (avec ou sans hémorragie ou perforation),Affections gastro-intestinales,rare,DICLOFENAC,grave,grave,grave,grave,,yosra
+G-0587,En particulier chez les enfants,Affections du système nerveux,rare,LEVOTHYROXINE,non classé,écarter,écarter,écarter,,fayfa
+G-0588,Mouvements anormaux,Affections du système nerveux,fréquence indéterminée,ESCITALOPRAM,non classé,modéré,modéré,modéré,,anas
+G-0589,Inflammation à l’endroit d'injection,Troubles généraux et anomalies au site d’administration,fréquent,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,yosra
+G-0590,Infiltrats pulmonaires,"Affections respiratoires, thoraciques et médiastinales",très rare,SULFAMETHOXAZOLE,non classé,modéré,grave,grave,,fayfa
+G-0591,Graisse dans le sang,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,non classé,bénin,modéré,modéré,,anas
+G-0592,Exceptionnelle thrombophlébite cérébrale,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,yosra
+G-0593,Réaction anaphylactique/anaphylactoïde,Affections du système immunitaire,fréquence indéterminée,AMIODARONE,grave,grave,grave,grave,,fayfa
+G-0594,Déséquilibre électrolytique,Troubles du métabolisme et de la nutrition,peu fréquent,SPIRONOLACTONE,non classé,modéré,modéré,modéré,,anas
+G-0595,Maux d’estomac,,fréquent,SEMAGLUTIDE,non classé,bénin,bénin,bénin,,yosra
+G-0596,Angio-œdème,,rare,DABIGATRAN,grave,grave,grave,grave,,fayfa
+G-0597,Myosite,Affections musculo-squelettiques et du tissu conjonctif,rare,ATORVASTATINE,non classé,modéré,modéré,modéré,,anas
+G-0598,Agueusie,Affections du système nerveux,fréquence indéterminée,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,yosra
+G-0599,Risque de nécrose tissulaire locale en cas d’injections répétées,Troubles généraux et anomalies au site d'administration,fréquence indéterminée,VALPROATE,non classé,modéré,modéré,modéré,,fayfa
+G-0600,Hémorragie cutanée,,fréquent,DABIGATRAN,grave,modéré,modéré,modéré,,anas
+G-0601,Mort subite d’origine cardiaque,Affections cardiaques,rare,SILDENAFIL,non classé,grave,grave,grave,,yosra
+G-0602,Troubles de la concentration,Affections du système nerveux,fréquent,ALPRAZOLAM,non classé,modéré,bénin,bénin,,fayfa
+G-0603,Sensation vertigineuse,Affections du système nerveux,fréquent,MORPHINE,non classé,modéré,bénin,bénin,,anas
+G-0604,Hypersensibilité (dont réaction anaphylactique et choc anaphylactique),Affections du système immunitaire,rare,PANTOPRAZOLE,grave,grave,grave,grave,,yosra
+G-0605,Réactions cutanées comme érythème,Affections de la peau et du tissu sous-cutané,très rare,METFORMINE,modéré,bénin,modéré,modéré,,fayfa
+G-0606,Vertige,Affections du système nerveux,fréquence indéterminée,KETOPROFENE,modéré,modéré,bénin,bénin,,anas
+G-0607,Choc compris,Affections du système immunitaire,rare,ACIDE ACETYLSALICYLIQUE,grave,grave,grave,grave,,yosra
+G-0608,Pancréatite/pancréatite aiguë,Affections gastro-intestinales,fréquence indéterminée,AMIODARONE,grave,grave,grave,grave,,fayfa
+G-0609,Ainsi qu’au rayonnement ultraviolet (UV) par exemple aux lampes UV d’un solarium,,fréquent,DESLORATADINE,non classé,écarter,écarter,écarter,,anas
+G-0610,Crises d'épilepsie,,non précisée,METRONIDAZOLE,grave,grave,grave,grave,,yosra
+G-0611,Troubles de la conduction auriculo-ventriculaire,Affections cardiaques,peu fréquent,BISOPROLOL,non classé,grave,modéré,grave,,fayfa
+G-0612,Syndrome hypoglycémique auto-immun,Affections du système immunitaire,très rare,CLOPIDOGREL,non classé,grave,grave,grave,,anas
+G-0613,Soif inhabituelle,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",non précisée,EMPAGLIFLOZINE,non classé,bénin,bénin,bénin,,yosra
+G-0614,Œdème périphérique,Troubles généraux,rare,NAPROXENE,modéré,modéré,bénin,bénin,,fayfa
+G-0615,Insuffisance hépatocellulaire,Affections hépatobiliaires,fréquence indéterminée,PANTOPRAZOLE,non classé,grave,grave,grave,,anas
+G-0616,Purpura de Henoch-Schönlein,Affections vasculaires,très rare,SULFAMETHOXAZOLE,modéré,modéré,modéré,modéré,,yosra
+G-0617,Nausées (envie de vomir),,fréquent,APIXABAN,bénin,bénin,bénin,bénin,,fayfa
+G-0618,Dermite exfoliante,Affections de la peau et du tissu sous-cutané,très rare,AMLODIPINE,non classé,grave,grave,grave,,anas
+G-0619,Réactions cutanées graves,Affections de la peau et du tissu sous-cutané,très rare,PARACETAMOL,grave,grave,grave,grave,,yosra
+G-0620,Exceptionnelles en dehors d'un surdosage,,non précisée,DIGOXINE,non classé,écarter,écarter,écarter,,fayfa
+G-0621,Retard de la miction,Affections du rein et des voies urinaires,rare,SERTRALINE,non classé,bénin,bénin,bénin,,anas
+G-0622,Monocytes augmentés,Affections hématologiques et du système lymphatique,fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,yosra
+G-0623,Hypotension,Affections vasculaires,fréquence indéterminée,DICLOFENAC,modéré,grave,modéré,modéré,,fayfa
+G-0624,De la glotte et/ou du larynx,Affections de la peau et du tissu sous-cutané,peu fréquent,PERINDOPRIL,non classé,écarter,grave,grave,,anas
+G-0625,Cas d'hépatotoxicité irréversible sévère/d'insuffisance hépatique aiguë,,non précisée,METRONIDAZOLE,grave,grave,grave,grave,,yosra
+G-0626,Ulcère gastro-intestinal,,peu fréquent,DABIGATRAN,grave,modéré,modéré,grave,,fayfa
+G-0627,Troubles psychotiques,,non précisée,METRONIDAZOLE,non classé,grave,grave,grave,,anas
+G-0628,Observée très rarement,,non précisée,DAPAGLIFLOZINE,non classé,écarter,écarter,écarter,,yosra
+G-0629,Numération de lymphocytes diminuée,Affections hématologiques et du système lymphatique,fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-0630,Rétinopathie d'origine artériosclérotique,Affections oculaires,rare,SILDENAFIL,non classé,grave,modéré,modéré,,anas
+G-0631,Nausées,Affections gastro-intestinales,fréquent,KETOPROFENE,bénin,bénin,bénin,bénin,,yosra
+G-0632,Anomalie des test de la fonction hépatique,Affections hépatobiliaires,très rare,CLOPIDOGREL,non classé,modéré,modéré,modéré,,fayfa
+G-0633,Réactions cutanées d’origine allergique ou non,Affections de la peau et du tissu sous-cutané,peu fréquent,FUROSEMIDE,non classé,modéré,modéré,modéré,,anas
+G-0634,Augmentation de la sensibilité aux infections,Infections et infestations,fréquence indéterminée,PREDNISOLONE,modéré,modéré,modéré,modéré,,yosra
+G-0635,Troubles cognitifs (p. ex. hallucinations),Affections psychiatriques,fréquent,MORPHINE,modéré,grave,modéré,modéré,,fayfa
+G-0636,(NOIAN),Affections oculaires,rare,SILDENAFIL,non classé,écarter,grave,grave,,anas
+G-0637,Patricia Fitas,Affections du système immunitaire,fréquence indéterminée,METOCLOPRAMIDE,non classé,écarter,écarter,écarter,,yosra
+G-0638,Pression épigastrique,,non précisée,METRONIDAZOLE,non classé,bénin,bénin,bénin,,fayfa
+G-0639,Saignement cutané (purpura),Affections de la peau et du tissu sous-cutané,peu fréquent,CLOPIDOGREL,modéré,grave,modéré,modéré,,anas
+G-0640,Céphalée orthostatique,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,bénin,bénin,bénin,bénin,,yosra
+G-0641,Élévation de l’urée sanguine,Troubles rénaux et urinaires,peu fréquent,RAMIPRIL,non classé,modéré,modéré,modéré,,fayfa
+G-0642,Psychose,,non précisée,DIGOXINE,non classé,grave,grave,grave,,anas
+G-0643,Troubles du transit (y compris diarrhée et constipation),Affections gastro-intestinales,fréquent,AMLODIPINE,bénin,modéré,bénin,bénin,,yosra
+G-0644,Thrombo-phlébite au site d’injection,Troubles généraux et anomalies au site d’administration,fréquent,PANTOPRAZOLE,non classé,modéré,modéré,modéré,,fayfa
+G-0645,IRA,Affections du rein et des voies urinaires,fréquence indéterminée,KETOPROFENE,non classé,grave,grave,grave,,anas
+G-0646,Douleur dans la poitrine,Troubles généraux et anomalies au site d’administration,peu fréquent,CLARITHROMYCINE,non classé,grave,modéré,modéré,,yosra
+G-0647,Hypotension artérielle,Affections vasculaires,rare,CARBAMAZEPINE,modéré,grave,modéré,modéré,,fayfa
+G-0648,Pancréatite (y compris exacerbation de pancréatite),Affections gastro-intestinales,rare,MORPHINE,grave,grave,grave,grave,,anas
+G-0649,Pneumonie,Infections et infestations,peu fréquent,AZITHROMYCINE,non classé,grave,modéré,grave,,yosra
+G-0650,Œdème angioneurotique,,rare,NAPROXENE,modéré,grave,grave,grave,,fayfa
+G-0651,Cristallurie (incluant des lésions rénales aiguës),Affections du rein et des voies urinaires,très rare,AMOXICILLINE,non classé,grave,grave,grave,,anas
+G-0652,Épistaxis,"Affections respiratoires, thoraciques et médiastinales",peu fréquent,CLARITHROMYCINE,non classé,modéré,bénin,bénin,,yosra
+G-0653,Troubles du goût,Affections du système nerveux,fréquence indéterminée,KETOPROFENE,modéré,bénin,bénin,bénin,,fayfa
+G-0654,Troubles de la vue / vision floue,Affections oculaires,rare,PANTOPRAZOLE,non classé,modéré,bénin,bénin,,anas
+G-0655,De rares cas d’hémorragie alvéolaire pulmonaire,,non précisée,WARFARINE,grave,grave,grave,grave,,yosra
+G-0656,Transpiration,,très rare,NAPROXENE,bénin,bénin,bénin,bénin,,fayfa
+G-0657,Hyperexcitabilité ventriculaire,,non précisée,DIGOXINE,non classé,grave,grave,grave,,anas
+G-0658,Altération de la vision des couleurs,Affections oculaires,fréquent,SILDENAFIL,non classé,bénin,modéré,modéré,,yosra
+G-0659,Élévation de la créatinine sérique,Affections du rein et des voies urinaires,peu fréquent,VALSARTAN,non classé,modéré,modéré,modéré,,fayfa
+G-0660,Et 228 patients étaient dans une tranche d'âge de 10 à 17 ans,Investigations,peu fréquent,ATORVASTATINE,non classé,écarter,écarter,écarter,,anas
+G-0661,Glossite et stomatite,,non précisée,METRONIDAZOLE,non classé,modéré,bénin,bénin,,yosra
+G-0662,Élévation transitoire des transaminases,,fréquent,CIPROFLOXACINE,modéré,modéré,modéré,modéré,,fayfa
+G-0663,Thrombocytopénie,Affections hématologiques et du système lymphatique,fréquence indéterminée,KETOPROFENE,modéré,grave,modéré,modéré,,anas
+G-0664,Dyspepsie,Affections gastro-intestinales,fréquent,KETOPROFENE,bénin,bénin,bénin,bénin,,yosra
+G-0665,Manie,,rare,FLUOXETINE,non classé,grave,modéré,modéré,,fayfa
+G-0666,Évanouissement ou perte de conscience,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",non précisée,EMPAGLIFLOZINE,non classé,modéré,grave,grave,,anas
+G-0667,Troubles digestifs,Troubles gastro‑intestinaux,fréquent,RAMIPRIL,non classé,bénin,bénin,bénin,,yosra
+G-0668,Hoquet,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,TRAMADOL,non classé,bénin,bénin,bénin,,fayfa
+G-0669,Hémophilie A acquise granulocytopénie,Affections hématologiques et du système lymphatique,très rare,CLOPIDOGREL,non classé,grave,grave,grave,,anas
+G-0670,Dyskinésie,Affections du système nerveux,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,yosra
+G-0671,Pharmaco-dépendance,Affections psychiatriques,fréquence indéterminée,MORPHINE,non classé,grave,modéré,modéré,,fayfa
+G-0672,Ischémie périphérique,Affections vasculaires,rare,SERTRALINE,non classé,grave,grave,grave,,anas
+G-0673,Rapport anormal albumine/globuline,Investigations,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,yosra
+G-0674,Urticaires,Affections de la peau et des tissus sous-cutanés,rare,ZOLPIDEM,non classé,modéré,modéré,modéré,,fayfa
+G-0675,Réactions allergiques,Affections du système immunitaire,rare,TRAMADOL,modéré,modéré,modéré,modéré,,anas
+G-0676,Perturbations visuelles,Affections oculaires,fréquent,PERINDOPRIL,non classé,modéré,modéré,modéré,,yosra
+G-0677,Sensation de poils et picotements dans les extrémités,,non précisée,METRONIDAZOLE,non classé,modéré,bénin,bénin,,fayfa
+G-0678,Sensation d’anxiété ou de confusion importante,,non précisée,EMPAGLIFLOZINE,modéré,modéré,modéré,modéré,,anas
+G-0679,Tolérance au médicament,Troubles généraux et anomalies au site d’administration,fréquence indéterminée,MORPHINE,non classé,écarter,modéré,modéré,,yosra
+G-0680,Colite (dont colite ulcéreuse et colite lymphocytaire),Affections gastro-intestinales,très rare,CLOPIDOGREL,grave,grave,modéré,modéré,,fayfa
+G-0681,Fasciite nécrosante du périnée ou gangrène de Fournier,,non précisée,DAPAGLIFLOZINE,non classé,grave,grave,grave,,anas
+G-0682,Troubles de la conduction,Affections cardiaques,rare,CARBAMAZEPINE,non classé,grave,modéré,grave,,yosra
+G-0683,Rots (éructation),,fréquent,SEMAGLUTIDE,non classé,bénin,bénin,bénin,,fayfa
+G-0684,Présence de sang dans les urines,,fréquent,EDOXABAN,non classé,modéré,modéré,modéré,,anas
+G-0685,Atrophie cutanée,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,PREDNISOLONE,non classé,modéré,bénin,bénin,,yosra
+G-0686,Vulvo-vaginite atrophique,Affections des organes de reproduction et du sein,rare,SERTRALINE,non classé,bénin,bénin,bénin,,fayfa
+G-0687,Exaltation,,peu fréquent,FLUOXETINE,non classé,modéré,bénin,bénin,,anas
+G-0688,Chute,,peu fréquent,PERINDOPRIL,non classé,modéré,modéré,modéré,,yosra
+G-0689,Pancréatite (fréquence indéterminée),Affections gastro-intestinales,fréquence indéterminée,DOXYCYCLINE,grave,grave,grave,grave,,fayfa
+G-0690,Altération de la vision,Affections oculaires,très rare,DICLOFENAC,non classé,grave,modéré,modéré,,anas
+G-0691,Gingivorragie,,non précisée,ACENOCOUMAROL,non classé,modéré,modéré,modéré,,yosra
+G-0692,Accompagnée ou non de stéatorrhée,Troubles rénaux et urinaires,fréquent,WARFARINE,non classé,écarter,écarter,écarter,,fayfa
+G-0693,Enfants,,fréquent,DESLORATADINE,non classé,écarter,écarter,écarter,,anas
+G-0694,Fièvre (généralement associée à un rash maculopapuleux),Troubles généraux et anomalies au site d’administration,très fréquent,SULFAMETHOXAZOLE,modéré,modéré,modéré,modéré,,yosra
+G-0695,Vision double (diplopie),Affections oculaires,très rare,MORPHINE,non classé,modéré,modéré,modéré,,fayfa
+G-0696,Aggravation d'urticaire chronique,Affections de la peau et du tissu sous cutané,fréquence indéterminée,KETOPROFENE,modéré,modéré,modéré,modéré,,anas
+G-0697,Thrombopénie avec ou sans purpura,Affections hématologiques et du système lymphatique,très rare,DICLOFENAC,modéré,grave,modéré,modéré,,yosra
+G-0698,Comportements complexes du sommeil,Affections psychiatriques (voir rubrique 4.4),peu fréquent,ZOLPIDEM,non classé,modéré,grave,grave,,fayfa
+G-0699,Tremblements et symptômes gastro-intestinaux,Affections psychiatriques,rare,TRAMADOL,modéré,modéré,bénin,bénin,,anas
+G-0700,Choc circulatoire,Affections vasculaires,fréquence indéterminée,SULFAMETHOXAZOLE,grave,grave,grave,grave,,yosra
+G-0701,Élévation de l'urémie,Investigations,fréquent,LOSARTAN,non classé,modéré,modéré,modéré,,fayfa
+G-0702,Bien qu'une relation de causalité n'ait pas été établie,"Affections respiratoires, thoraciques et médiastinales",rare,TRAMADOL,non classé,écarter,écarter,écarter,,anas
+G-0703,Troubles cardiaques,Affections cardiaques,peu fréquent,SERTRALINE,non classé,modéré,écarter,écarter,,yosra
+G-0704,Hyperkinésie,Affections psychiatriques,rare,TRAMADOL,non classé,modéré,modéré,modéré,,fayfa
+G-0705,Atrophie surrénalienne,Affections endocriniennes,fréquence indéterminée,PREDNISOLONE,non classé,grave,modéré,grave,,anas
+G-0706,Rétention hydrosodée avec possibilité d’œdème,Affections du rein et des voies urinaires,fréquence indéterminée,DICLOFENAC,modéré,modéré,modéré,modéré,,yosra
+G-0707,Simvastatine,Investigations,rare,SIMVASTATINE,non classé,écarter,écarter,écarter,,fayfa
+G-0708,En particulier maculo-papulaire,Troubles de la peau et du tissu sous-cutané,fréquent,RAMIPRIL,non classé,modéré,écarter,écarter,,anas
+G-0709,Confusion et désorientation,,peu fréquent,CIPROFLOXACINE,modéré,modéré,modéré,modéré,,yosra
+G-0710,Altération du champ visuel,Affections oculaires,rare,SILDENAFIL,non classé,modéré,modéré,modéré,,fayfa
+G-0711,Ulcère peptique,Affections gastro-intestinales,rare,KETOPROFENE,grave,grave,modéré,grave,,anas
+G-0712,Fièvre,Troubles généraux et anomalies au site d'administration,peu fréquent,AZITHROMYCINE,non classé,modéré,bénin,bénin,,yosra
+G-0713,14 patients étaient dans une tranche d'âge de 6 à 9 ans,Investigations,peu fréquent,ATORVASTATINE,non classé,écarter,écarter,écarter,,fayfa
+G-0714,O l'effondrement de la TSH ultrasensible permet d'affirmer le diagnostic,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,anas
+G-0715,De gastrite érosive,Affections gastro-intestinales,fréquence indéterminée,DOXYCYCLINE,non classé,modéré,modéré,modéré,,yosra
+G-0716,Épididymite,Affections des organes de reproduction et du sein,fréquence indéterminée,AMIODARONE,non classé,modéré,modéré,modéré,,fayfa
+G-0717,Réactions allergiques (urticaire),Affections de la peau et du tissu sous-cutané,peu fréquent,ACIDE ACETYLSALICYLIQUE,modéré,modéré,modéré,modéré,,anas
+G-0718,Bouffée congestive,Affections vasculaires,rare,PERINDOPRIL,non classé,modéré,bénin,bénin,,yosra
+G-0719,Enzyme hépatique augmentée,Investigations,rare,PERINDOPRIL,non classé,modéré,modéré,modéré,,fayfa
+G-0720,Augmentation des triglycérides,Troubles du métabolisme et de la nutrition,très fréquent,FUROSEMIDE,non classé,modéré,modéré,modéré,,anas
+G-0721,Modifications du rythme des battements du cœur,,fréquent,DESLORATADINE,non classé,modéré,modéré,modéré,,yosra
+G-0722,Perte de mémoire,Affections du système nerveux,très rare,SIMVASTATINE,non classé,modéré,modéré,modéré,,fayfa
+G-0723,Battements du cœur irréguliers ou plus intenses,,fréquent,DESLORATADINE,non classé,modéré,modéré,modéré,,anas
+G-0724,N = 10 267,,non précisée,SIMVASTATINE,non classé,écarter,écarter,écarter,,yosra
+G-0725,Hypoplasie de l’émail dentaire,Affections hématologiques et du système lymphatique,fréquence indéterminée,DOXYCYCLINE,non classé,bénin,modéré,modéré,,fayfa
+G-0726,Hématospermie,Affections des organes de reproduction et du sein,rare,SILDENAFIL,non classé,bénin,modéré,modéré,,anas
+G-0727,Plaintes gastro-intestinales telles que douleurs abdominales,Trouble gastro-intestinal,fréquent,IBUPROFENE,bénin,modéré,bénin,bénin,,yosra
+G-0728,Purpura rhumatoïde,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,CLARITHROMYCINE,modéré,grave,modéré,modéré,,fayfa
+G-0729,"Saignement des voies respiratoires (hémoptysie, hémorragie pulmonaire)","Affections respiratoires, thoraciques et médiastinales",très rare,CLOPIDOGREL,grave,grave,grave,grave,,anas
+G-0730,Desquamante,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,non classé,bénin,écarter,écarter,,yosra
+G-0731,Sensation de brûlure,Troubles du système nerveux,fréquence indéterminée,RAMIPRIL,non classé,modéré,bénin,bénin,,fayfa
+G-0732,Plus d’urine,,fréquent,DAPAGLIFLOZINE,non classé,modéré,bénin,bénin,,anas
+G-0733,Classification des fréquences attendues,,non précisée,VALPROATE,non classé,écarter,écarter,écarter,,yosra
+G-0734,Troubles de l’équilibre voire chutes,Troubles généraux et anomalies au site d’administration,rare,ZOLPIDEM,non classé,modéré,modéré,modéré,,fayfa
+G-0735,Odeur inhabituelle de l’urine ou de la transpiration,,non précisée,EMPAGLIFLOZINE,bénin,bénin,bénin,bénin,,anas
+G-0736,Troubles de l’ongle et du lit de l’ongle,Affections de la peau et du tissu sous-cutané,fréquent,VALPROATE,non classé,bénin,bénin,bénin,,yosra
+G-0737,Pneumopathie à éosinophiles,"Affections respiratoires, thoraciques et médiastinales",très rare,CLOPIDOGREL,non classé,grave,grave,grave,,fayfa
+G-0738,Rouges,,fréquence indéterminée,APIXABAN,non classé,écarter,écarter,écarter,,anas
+G-0739,Pupilles inégales,Affections oculaires,rare,SERTRALINE,non classé,grave,modéré,modéré,,yosra
+G-0740,Insomnie Depuis la commercialisation d’Aerius,,fréquent,DESLORATADINE,modéré,bénin,bénin,bénin,,fayfa
+G-0741,Clas s e de s y s tèm e s d’org a n e s,,fréquent,CIPROFLOXACINE,non classé,écarter,écarter,écarter,,anas
+G-0742,Colique biliaire,Affections hépatobiliaires,rare,MORPHINE,non classé,modéré,modéré,modéré,,yosra
+G-0743,Atteintes gastro-intestinales,Troubles rénaux et urinaires,fréquence indéterminée,WARFARINE,non classé,modéré,modéré,modéré,,fayfa
+G-0744,Dans quelques cas isolés,Affections hépato-biliaires,peu fréquent,TRAMADOL,non classé,écarter,écarter,écarter,,anas
+G-0745,Nystagmus,Affections oculaires,très rare,MORPHINE,non classé,modéré,modéré,modéré,,yosra
+G-0746,Récidive de crise d’épilepsie,Affections du système nerveux,rare,SILDENAFIL,grave,grave,grave,grave,,fayfa
+G-0747,Augmentation de l’urée plasmatique,Affections du rein et des voies urinaires,fréquence indéterminée,VALSARTAN,non classé,modéré,modéré,modéré,,anas
+G-0748,Déficit en hormone adrénocorticotrope,Affections endocriniennes,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,yosra
+G-0749,SIMVASTATINE ALMUS,Investigations,rare,SIMVASTATINE,non classé,écarter,écarter,écarter,,fayfa
+G-0750,Difficulté à avaler,,non précisée,RIVAROXABAN,non classé,modéré,modéré,modéré,,anas
+G-0751,Pneumopathie,"Affections respiratoires, thoraciques et médiastinales",très rare,DICLOFENAC,non classé,grave,modéré,grave,,yosra
+G-0752,Blessure,,peu fréquent,PERINDOPRIL,non classé,écarter,modéré,modéré,,fayfa
+G-0753,Vasodilatation périphérique,Affections vasculaires,rare,SALBUTAMOL,non classé,modéré,bénin,bénin,,anas
+G-0754,Désorientation,Affections psychiatriques,très rare,DICLOFENAC,non classé,modéré,modéré,modéré,,yosra
+G-0755,Ulcères peptiques avec ou sans saignements,,rare,NAPROXENE,grave,grave,grave,grave,,fayfa
+G-0756,Fibrillation auriculaire,Affections cardiaques,peu fréquent,CLARITHROMYCINE,non classé,grave,grave,grave,,anas
+G-0757,Sueurs froides,Affections de la peau et du tissu sous-cutané,peu fréquent,SERTRALINE,bénin,modéré,bénin,bénin,,yosra
+G-0758,Neuropathies périphériques sensitives,Affections du système nerveux,fréquence indéterminée,AMIODARONE,modéré,modéré,modéré,modéré,,fayfa
+G-0759,Pneumopathie interstitielle,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,SIMVASTATINE,non classé,grave,grave,grave,,anas
+G-0760,Rétention d’urine,Affection du rein et des voies urinaires,fréquence indéterminée,FUROSEMIDE,non classé,modéré,modéré,modéré,,yosra
+G-0761,Dépression,Troubles psychiatriques,très rare,IBUPROFENE,modéré,modéré,modéré,modéré,,fayfa
+G-0762,"Diminution de la vivacité (fatigue, faiblesse)",,fréquent,RIVAROXABAN,bénin,bénin,bénin,bénin,,anas
+G-0763,Déficience visuelle,Affections oculaires,rare,ZOLPIDEM,non classé,grave,modéré,modéré,,yosra
+G-0764,Hypomanie,,rare,FLUOXETINE,non classé,modéré,modéré,modéré,,fayfa
+G-0765,Changement de l’humeur (y compris anxiété),Affections psychiatriques,peu fréquent,AMLODIPINE,modéré,modéré,bénin,bénin,,anas
+G-0766,Hépatite/ictère,Affections hépatobiliaires,rare,SIMVASTATINE,grave,grave,grave,grave,,yosra
+G-0767,Arythmies ventriculaires Allongement de l’intervalle QTc,Affections cardiaques,fréquence indéterminée,DOMPERIDONE,modéré,grave,grave,grave,,fayfa
+G-0768,Vascularite cutanée,Affections de la peau et des tissus sous-cutanés,fréquence indéterminée,SITAGLIPTINE,non classé,grave,modéré,modéré,,anas
+G-0769,Oreille et labyrinthe,,fréquence indéterminée,NAPROXENE,non classé,modéré,écarter,écarter,,yosra
+G-0770,Méningite aseptique/ Symptômes pseudo-méningés,Affections du système nerveux,très rare,SULFAMETHOXAZOLE,grave,grave,grave,grave,,fayfa
+G-0771,Pneumonie interstitielle,"Affections respiratoires, thoraciques et médiastinales",très rare,CLOPIDOGREL,non classé,grave,grave,grave,,anas
+G-0772,Peau moite,,non précisée,GLICLAZIDE,non classé,bénin,bénin,bénin,,yosra
+G-0773,Goutte,Troubles du métabolisme et de la nutrition,fréquent,FUROSEMIDE,non classé,modéré,modéré,modéré,,fayfa
+G-0774,Hypersensibilité y compris maladie sérique,Affections du système immunitaire,fréquence indéterminée,VALSARTAN,modéré,grave,modéré,modéré,,anas
+G-0775,Cristallurie,Affections rénales et des voies urinaires,rare,SULFAMETHOXAZOLE,non classé,modéré,modéré,modéré,,yosra
+G-0776,Hyperhémie oculaire,Affections oculaires,peu fréquent,SILDENAFIL,non classé,bénin,bénin,bénin,,fayfa
+G-0777,Bâillements,"Troubles respiratoires, thoraciques et médiastinaux",fréquent,PAROXETINE,non classé,bénin,bénin,bénin,,anas
+G-0778,O Très rares,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,yosra
+G-0779,Pancréatite,Trouble gastro-intestinal,très rare,IBUPROFENE,grave,grave,grave,grave,,fayfa
+G-0780,Dermatite exfoliative,Affections de la peau et du tissu sous-cutané,très rare,DICLOFENAC,non classé,grave,grave,grave,,anas
+G-0781,Congestion nasale,"Troubles respiratoires, thoraciques et médiastinaux",peu fréquent,RAMIPRIL,bénin,bénin,bénin,bénin,,yosra
+G-0782,Fib rillation ventriculaire,Affections cardiaques,fréquence indéterminée,CLARITHROMYCINE,non classé,grave,grave,grave,,fayfa
+G-0783,Œdème palpébral,Affections oculaires,rare,SILDENAFIL,modéré,modéré,modéré,modéré,,anas
+G-0784,Hypotension (orthostatique) (incluant effets orthostatiques dose-dépendants) ║,Affections vasculaires,fréquent,LOSARTAN,modéré,modéré,modéré,modéré,,yosra
+G-0785,Ictère hépatocellulaire,Affections hépatobiliaires,fréquence indéterminée,CLARITHROMYCINE,modéré,grave,grave,grave,,fayfa
+G-0786,Réaction allergique,,fréquent,EDOXABAN,modéré,modéré,modéré,modéré,,anas
+G-0787,Agranulocytose,Affections hématologiques et du système lymphatique,fréquence indéterminée,KETOPROFENE,grave,grave,grave,grave,,yosra
+G-0788,Vascularite rétinienne,Affections oculaires,fréquence indéterminée,SULFAMETHOXAZOLE,non classé,grave,grave,grave,,fayfa
+G-0789,Pensée anormale,Affections psychiatriques,fréquence indéterminée,ALPRAZOLAM,non classé,modéré,modéré,modéré,,anas
+G-0790,Anomalies de la fonction hépatique,Affections hépatobiliaires,rare,SERTRALINE,non classé,modéré,modéré,modéré,,yosra
+G-0791,Vision trouble,Affections oculaires,très rare,DICLOFENAC,modéré,modéré,bénin,bénin,,fayfa
+G-0792,Malaise,Troubles généraux,très rare,NAPROXENE,modéré,bénin,bénin,bénin,,anas
+G-0793,Et du genou,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,écarter,écarter,écarter,,yosra
+G-0794,Vues fréquemment (peuvent affecter jusqu’à 1 personne sur 10),,non précisée,DAPAGLIFLOZINE,non classé,écarter,écarter,écarter,,fayfa
+G-0795,Affections gastro-intestinales,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,anas
+G-0796,Motrices ou mixtes,Affections du système nerveux,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,yosra
+G-0797,Saignement d’une plaie chirurgicale après une intervention,,fréquent,EDOXABAN,modéré,grave,modéré,modéré,,fayfa
+G-0798,Augmentation des taux sanguins de phosphatase alcaline,Investigations,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-0799,Dépression respiratoire,,non précisée,CODEINE,grave,grave,grave,grave,,yosra
+G-0800,Anorgasmie,Affections psychiatriques,fréquent,ESCITALOPRAM,non classé,bénin,bénin,bénin,,fayfa
+G-0801,Gaz (flatulences),,fréquent,SEMAGLUTIDE,bénin,bénin,bénin,bénin,,anas
+G-0802,Enfants et les adolescents,,non précisée,RIVAROXABAN,non classé,écarter,écarter,écarter,,yosra
+G-0803,Tremblements ou autres symptômes extra-pyramidaux,Affections du système nerveux,fréquence indéterminée,AMIODARONE,modéré,modéré,modéré,modéré,,fayfa
+G-0804,Diminution/carence en vitamine B12,Troubles du métabolisme et de la nutrition,fréquent,METFORMINE,non classé,grave,modéré,modéré,,anas
+G-0805,Aminotransférase,Affections hépatobiliaires,peu fréquent,DABIGATRAN,non classé,modéré,modéré,modéré,,yosra
+G-0806,Purpura allergique,Affections du système immunitaire,fréquence indéterminée,DICLOFENAC,modéré,modéré,modéré,modéré,,fayfa
+G-0807,Hyperglycémie,Troubles du métabolisme et de la nutrition,très rare,AMLODIPINE,modéré,modéré,modéré,modéré,,anas
+G-0808,Gonflement du visage,,non précisée,RIVAROXABAN,non classé,grave,grave,grave,,yosra
+G-0809,Troubles mictionnels (dysurie et rétention urinaire),Affections urinaires et rénales,rare,TRAMADOL,non classé,modéré,modéré,modéré,,fayfa
+G-0810,Purpura,Affections de la peau et du tissu sous-cutané,rare,PARACETAMOL,modéré,modéré,modéré,modéré,,anas
+G-0811,Réactions au site d’injection,,peu fréquent,SEMAGLUTIDE,bénin,modéré,bénin,bénin,,yosra
+G-0812,Augmentation de la sensibilité de la peau au soleil,,fréquent,DESLORATADINE,non classé,modéré,bénin,bénin,,fayfa
+G-0813,Langue noire chevelue,Affections gastro-intestinales,très rare,AMOXICILLINE,non classé,bénin,bénin,bénin,,anas
+G-0814,Infections de l’appareil respiratoire hautes et basses,Infections et infestations,fréquent,ZOLPIDEM,modéré,modéré,modéré,modéré,,yosra
+G-0815,Œdème local,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,modéré,modéré,bénin,bénin,,fayfa
+G-0816,Allongement du temps de prothrombine,Investigations,fréquence indéterminée,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-0817,Mydriase,Affections visuelles,rare,TRAMADOL,non classé,modéré,bénin,bénin,,yosra
+G-0818,Ovaires polykystiques,Affections des organes de reproduction et du sein,rare,VALPROATE,non classé,écarter,modéré,modéré,,fayfa
+G-0819,Indépendamment de l’évaluation de la causalité,Investigations,peu fréquent,ATORVASTATINE,non classé,écarter,écarter,écarter,,anas
+G-0820,Maux de tête,Troubles du système nerveux,peu fréquent,IBUPROFENE,bénin,modéré,bénin,bénin,,yosra
+G-0821,Hypoesthésie orale,Affections gastro-intestinales,rare,SILDENAFIL,non classé,modéré,bénin,bénin,,fayfa
+G-0822,Douleurs abdominales hautes y compris gastrite,Troubles gastro‑intestinaux,peu fréquent,RAMIPRIL,bénin,modéré,bénin,bénin,,anas
+G-0823,Constipation opiniâtre,Affections gastro-intestinales,peu fréquent,LOSARTAN,bénin,bénin,modéré,modéré,,yosra
+G-0824,Ischémies myocardiques,Affections cardiaques,fréquence indéterminée,SALBUTAMOL,non classé,grave,grave,grave,,fayfa
+G-0825,Micro-dépôts cornéens,Affections oculaires,non précisée,AMIODARONE,non classé,bénin,bénin,bénin,,anas
+G-0826,Syndrome myélodysplasique,"Tumeurs bénignes, malignes, et non précisées (incl. kystes et polypes)",rare,VALPROATE,non classé,grave,grave,grave,,yosra
+G-0827,(WHO-ART),,non précisée,CETIRIZINE,non classé,écarter,écarter,écarter,,fayfa
+G-0828,Réactions d'hypersensibilité sévères,Trouble du système immunitaire,très rare,IBUPROFENE,grave,grave,grave,grave,,anas
+G-0829,Changement de la sensation cutanée,,fréquence indéterminée,SEMAGLUTIDE,non classé,bénin,bénin,bénin,,yosra
+G-0830,Pemphigoïde bulleuse,Affections de la peau et des tissus sous-cutanés,fréquence indéterminée,SITAGLIPTINE,non classé,modéré,grave,grave,,fayfa
+G-0831,Crise d'asthme,"Affections respiratoires, thoraciques et médiastinales",rare,KETOPROFENE,non classé,grave,grave,grave,,anas
+G-0832,Nervosité,Affections psychiatriques,rare,TRAMADOL,bénin,bénin,bénin,bénin,,yosra
+G-0833,Exanthème (rash),,peu fréquent,NAPROXENE,modéré,modéré,modéré,modéré,,fayfa
+G-0834,Convulsion,,non précisée,DIGOXINE,grave,grave,grave,grave,,anas
+G-0835,Anémie (taux faible de globules rouges),,fréquent,EDOXABAN,modéré,modéré,modéré,modéré,,yosra
+G-0836,Elévations des valeurs de la fonction hépatique,Troubles hépato-biliaires,fréquence indéterminée,VALSARTAN,non classé,modéré,modéré,modéré,,fayfa
+G-0837,Manifestations immuno-allergiques,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,non classé,modéré,modéré,modéré,,anas
+G-0838,Engourdissement,,peu fréquent,NAPROXENE,non classé,bénin,bénin,bénin,,yosra
+G-0839,Acouphènes,Affections de l'oreille et du labyrinthe,rare,KETOPROFENE,modéré,bénin,bénin,bénin,,fayfa
+G-0840,Choc anaphylactique,Affections du système immunitaire,fréquence indéterminée,PARACETAMOL,grave,grave,grave,grave,,anas
+G-0841,Bilirubine directe,,non précisée,RIVAROXABAN,non classé,écarter,modéré,modéré,,yosra
+G-0842,Surinfections bactériennes,,non précisée,METRONIDAZOLE,non classé,grave,modéré,modéré,,fayfa
+G-0843,Coordination anormale,Affections du système nerveux,peu fréquent,SERTRALINE,non classé,modéré,modéré,modéré,,anas
+G-0844,Rétro-péritonéale à issue fatale,Affections gastro-intestinales,très rare,CLOPIDOGREL,grave,grave,grave,grave,,yosra
+G-0845,Diminution de l’hématocrite,,peu fréquent,DABIGATRAN,non classé,modéré,modéré,modéré,,fayfa
+G-0846,Urticaire parfois sévère,Affections de la peau et du tissu sous-cutané,très fréquent,CARBAMAZEPINE,grave,grave,modéré,modéré,,anas
+G-0847,Bradycardie après administration de doses élevées,Affections cardiaques,fréquence indéterminée,PREDNISOLONE,modéré,modéré,modéré,modéré,,yosra
+G-0848,Myosis,Affections visuelles,rare,TRAMADOL,non classé,bénin,bénin,bénin,,fayfa
+G-0849,Affections cardiaques,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,anas
+G-0850,Indigestion,,fréquent,SEMAGLUTIDE,non classé,bénin,bénin,bénin,,yosra
+G-0851,Candidose orale,Infections et infestations,peu fréquent,AZITHROMYCINE,modéré,modéré,bénin,bénin,,fayfa
+G-0852,Réactions cutanées,Affections de la peau et du tissu sous-cutané,peu fréquent,VALPROATE,non classé,modéré,modéré,modéré,,anas
+G-0853,Réaction de Jarisch-Herxheimer,Affections du système immunitaire,fréquence indéterminée,AMOXICILLINE,non classé,modéré,modéré,modéré,,yosra
+G-0854,Respiratoire,,très rare,NAPROXENE,non classé,écarter,écarter,écarter,,fayfa
+G-0855,Hépatites idiosyncrasiques,,rare,FLUOXETINE,grave,grave,grave,grave,,anas
+G-0856,En général,,non précisée,RIVAROXABAN,non classé,écarter,écarter,écarter,,yosra
+G-0857,Écoulement génital,Affections des organes de reproduction et du sein,rare,SERTRALINE,non classé,modéré,bénin,bénin,,fayfa
+G-0858,Sédation,Affections du système nerveux,très fréquent,ALPRAZOLAM,non classé,bénin,bénin,bénin,,anas
+G-0859,Encéphalopathie hépatique,Affections du système nerveux,fréquent,FUROSEMIDE,non classé,grave,grave,grave,,yosra
+G-0860,Ulcérations œsophagiennes,Affections gastro-intestinales,fréquence indéterminée,DOXYCYCLINE,non classé,grave,modéré,grave,,fayfa
+G-0861,Cauchemars (plus spécialement chez le sujet âgé),Affections psychiatriques,fréquence indéterminée,MORPHINE,non classé,modéré,bénin,bénin,,anas
+G-0862,Aphtes,,très rare,NAPROXENE,non classé,bénin,bénin,bénin,,yosra
+G-0863,Infections et infestations,,non précisée,METRONIDAZOLE,modéré,écarter,écarter,écarter,,fayfa
+G-0864,De la bouche,,rare,APIXABAN,non classé,écarter,écarter,écarter,,anas
+G-0865,Syndrome de Reye,Affections hépatobiliaires,rare,ACIDE ACETYLSALICYLIQUE,grave,grave,grave,grave,,yosra
+G-0866,Transaminases élevées,Affections hépatobiliaires,très fréquent,SULFAMETHOXAZOLE,modéré,modéré,modéré,modéré,,fayfa
+G-0867,Troubles du sommeil,Affections psychiatriques,rare,TRAMADOL,non classé,bénin,bénin,bénin,,anas
+G-0868,Hémorragie au site d’injection,,rare,DABIGATRAN,grave,modéré,modéré,modéré,,yosra
+G-0869,Affections endocriniennes,Affections endocriniennes,fréquent,FLUOXETINE,non classé,écarter,écarter,écarter,,fayfa
+G-0870,Diplopie,Affections oculaires,très rare,DICLOFENAC,non classé,modéré,modéré,modéré,,anas
+G-0871,Saignement dans le cœur,,fréquent,EDOXABAN,modéré,grave,grave,grave,,yosra
+G-0872,Infection vaginale,Infections et infestations,peu fréquent,CLARITHROMYCINE,modéré,modéré,bénin,bénin,,fayfa
+G-0873,Réaction anaphylactique (incluant choc anaphylactique),Affections du système immunitaire,fréquence indéterminée,DOMPERIDONE,grave,grave,grave,grave,,anas
+G-0874,Extrasystoles,Affections cardiaques,peu fréquent,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,yosra
+G-0875,Perte d’appétit,Troubles du métabolisme et de la nutrition,peu fréquent,RAMIPRIL,bénin,bénin,bénin,bénin,,fayfa
+G-0876,Réduction du nombre de plaquettes,Troubles du sang et du système lymphatique,rare,RAMIPRIL,non classé,modéré,modéré,modéré,,anas
+G-0877,Fracture vertébrale par compression,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,yosra
+G-0878,Trouble de l'érection,Affections des organes de reproduction et du sein,fréquent,SERTRALINE,non classé,modéré,bénin,bénin,,fayfa
+G-0879,Troubles de l’éjaculation,,fréquent,FLUOXETINE,non classé,modéré,bénin,bénin,,anas
+G-0880,Thrombocytopénie sévère,Affections hématologiques et du système lymphatique,très rare,CLOPIDOGREL,grave,grave,grave,grave,,yosra
+G-0881,Affections de l'oreille et du labyrinthe,Affections de l'oreille et du labyrinthe,fréquent,FLUOXETINE,non classé,écarter,écarter,écarter,,fayfa
+G-0882,Vascularite hémorragique,Affections vasculaires,rare,ACIDE ACETYLSALICYLIQUE,grave,grave,grave,grave,,anas
+G-0883,Habituellement chez des patients ayant une hypertension artérielle,Troubles vasculaires,peu fréquent,PAROXETINE,modéré,écarter,écarter,écarter,,yosra
+G-0884,Dysfonction sexuelle,Troubles des organes de reproduction et du sein,très fréquent,PAROXETINE,non classé,modéré,bénin,bénin,,fayfa
+G-0885,Manifestation d'un diabète latent,Affections endocriniennes,fréquence indéterminée,PREDNISOLONE,non classé,modéré,modéré,modéré,,anas
+G-0886,Soit par diverses voies sur rachis opéré,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,non classé,écarter,écarter,écarter,,yosra
+G-0887,Syndrome des orteils bleus,Affections vasculaires,très rare,WARFARINE,non classé,modéré,grave,grave,,fayfa
+G-0888,Plus exceptionnellement arrêt sinusal,Affections cardiaques,fréquence indéterminée,AMIODARONE,non classé,grave,grave,grave,,anas
+G-0889,Perforation,Trouble gastro-intestinal,peu fréquent,IBUPROFENE,grave,grave,grave,grave,,yosra
+G-0890,Dépersonnalisation,Affections psychiatriques,fréquence indéterminée,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-0891,Pustuleuse,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,non classé,modéré,écarter,écarter,,anas
+G-0892,"Anémie (secondaire à une hémorragie, un saignement)",Affections hématologiques et du système lymphatique,fréquence indéterminée,ACENOCOUMAROL,grave,modéré,grave,grave,,yosra
+G-0893,Augmentation du volume d’urine,Troubles rénaux et urinaires,peu fréquent,RAMIPRIL,non classé,bénin,bénin,bénin,,fayfa
+G-0894,Atrophie localisée des tissus sous-cutanés et cutanés,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,PREDNISOLONE,non classé,modéré,bénin,bénin,,anas
+G-0895,Hépatobiliaires,,très rare,NAPROXENE,non classé,écarter,écarter,écarter,,yosra
+G-0896,Cependant,Troubles généraux et anomalies au site d’administration,peu fréquent,PAROXETINE,non classé,écarter,écarter,écarter,,fayfa
+G-0897,Œdème pulmonaire,"Affections respiratoires, thoraciques et médiastinales",peu fréquent,MORPHINE,grave,grave,grave,grave,,anas
+G-0898,Trouble de la miction,Affections du rein et des voies urinaires,peu fréquent,AMLODIPINE,non classé,modéré,modéré,modéré,,yosra
+G-0899,Se manifestant sous la forme d'une diarrhée persistante sévère,,non précisée,METRONIDAZOLE,grave,grave,modéré,grave,,fayfa
+G-0900,Leucocyturie,Investigations,peu fréquent,ATORVASTATINE,non classé,modéré,modéré,modéré,,anas
+G-0901,Saignements de nez,,fréquent,EDOXABAN,modéré,bénin,bénin,bénin,,yosra
+G-0902,Signes de réactions cutanées sévères,,non précisée,RIVAROXABAN,grave,grave,grave,grave,,fayfa
+G-0903,Rétention liquidienne,Affections endocriniennes,fréquent,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,anas
+G-0904,"Saignement oculaire (conjonctival, intra-oculaire, rétinien)",Affections oculaires,peu fréquent,CLOPIDOGREL,modéré,grave,grave,grave,,yosra
+G-0905,Encéphalopathie chez les patients ayant une insuffisance hépatique préexistante,Affections hépatobiliaires,très rare,OMEPRAZOLE,grave,grave,grave,grave,,fayfa
+G-0906,Hématomes épiduraux,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,modéré,grave,grave,grave,,anas
+G-0907,Tumeur bénigne du sein (homme),"Tumeurs bénignes, malignes et non spécifiées (y compris kystes et polypes)",peu fréquent,SPIRONOLACTONE,non classé,bénin,modéré,modéré,,yosra
+G-0908,Vésiculo-bulleuse,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,non classé,modéré,écarter,écarter,,fayfa
+G-0909,Syndrome sérotoninergique,Affections du système nerveux,fréquence indéterminée,TRAMADOL,grave,grave,grave,grave,,anas
+G-0910,Méningite aseptique,Troubles du système nerveux,très rare,IBUPROFENE,grave,modéré,grave,grave,,yosra
+G-0911,Cas isolés de néphrite interstitielle,Affections du rein et des voies urinaires,fréquence indéterminée,KETOPROFENE,grave,modéré,grave,grave,,fayfa
+G-0912,Eruption cutanée,Affections de la peau et du tissu sous-cutané,fréquent,DICLOFENAC,modéré,modéré,modéré,modéré,,anas
+G-0913,Élévation des triglycérides,Investigations,rare,BISOPROLOL,non classé,modéré,modéré,modéré,,yosra
+G-0914,Anaphylaxie,Affections du système immunitaire,rare,TRAMADOL,grave,grave,grave,grave,,fayfa
+G-0915,Réaction d'hypersensibilité,Affections du système immunitaire,rare,ACIDE ACETYLSALICYLIQUE,modéré,modéré,modéré,modéré,,anas
+G-0916,Diminution de la tolérance au glucose,Investigations,fréquence indéterminée,PREDNISOLONE,non classé,bénin,modéré,modéré,,yosra
+G-0917,Tachycardie sinusale,Troubles cardiaques,peu fréquent,PAROXETINE,modéré,modéré,modéré,modéré,,fayfa
+G-0918,Syndrome de Lyell (nécrolyse épidermique toxique),Affections de la peau et du tissu sous-cutané,rare,FLUCONAZOLE,grave,grave,grave,grave,,anas
+G-0919,Dysfonctionnement sinusal,Affections cardiaques,fréquence indéterminée,AMIODARONE,non classé,grave,grave,grave,,yosra
+G-0920,Rétention hydrosodée,Affections du rein et des voies urinaires,fréquence indéterminée,KETOPROFENE,non classé,modéré,modéré,modéré,,fayfa
+G-0921,Intolérance à la chaleur,Troubles généraux et anomalies au site d'administration,fréquence indéterminée,LEVOTHYROXINE,non classé,bénin,bénin,bénin,,anas
+G-0922,Infection du tractus respiratoire supérieur,Infections et infestations,fréquent,SERTRALINE,modéré,bénin,bénin,bénin,,yosra
+G-0923,Dysarthrie,,non précisée,METRONIDAZOLE,non classé,modéré,modéré,modéré,,fayfa
+G-0924,Tremblements,Affections du système nerveux,très rare,DICLOFENAC,modéré,modéré,bénin,bénin,,anas
+G-0925,Pneumonie éosinophile,,très rare,NAPROXENE,non classé,grave,grave,grave,,yosra
+G-0926,Tachycardie supra ventriculaire et extrasystoles,Affections cardiaques,rare,SALBUTAMOL,modéré,grave,modéré,modéré,,fayfa
+G-0927,Colite,Affections gastro-intestinales,rare,KETOPROFENE,non classé,modéré,modéré,modéré,,anas
+G-0928,Bouche sèche,Affections gastro-intestinales,fréquent,MORPHINE,bénin,bénin,bénin,bénin,,yosra
+G-0929,Accident vasculaire cérébral ischémique et accident ischémique transitoire,Troubles du système nerveux,fréquence indéterminée,RAMIPRIL,grave,grave,grave,grave,,fayfa
+G-0930,Opacité cornéenne,,très rare,NAPROXENE,non classé,modéré,modéré,modéré,,anas
+G-0931,Anomalie de la coordination,Affections du système nerveux,rare,TRAMADOL,non classé,modéré,modéré,modéré,,yosra
+G-0932,Même temporairement contrôlée par une absorption de sucre,,non précisée,GLICLAZIDE,non classé,écarter,écarter,écarter,,fayfa
+G-0933,Saignement à l’intérieur du crâne,,fréquent,EDOXABAN,modéré,grave,grave,grave,,anas
+G-0934,Rash cutané / exanthème / éruption,Affections de la peau et du tissu sous-cutané,peu fréquent,PANTOPRAZOLE,modéré,modéré,modéré,modéré,,yosra
+G-0935,Douleurs abdominales hautes et basses,Affections gastro-intestinales,peu fréquent,ATORVASTATINE,bénin,modéré,bénin,bénin,,fayfa
+G-0936,Saignement dans l’estomac,,fréquent,EDOXABAN,modéré,grave,grave,grave,,anas
+G-0937,Bouffée de chaleur,Affections vasculaires,peu fréquent,AZITHROMYCINE,bénin,bénin,bénin,bénin,,yosra
+G-0938,Œdème,Troubles cardiaques,très rare,IBUPROFENE,modéré,modéré,bénin,bénin,,fayfa
+G-0939,Troubles de la pensée,Affections psychiatriques,fréquent,MORPHINE,non classé,modéré,modéré,modéré,,anas
+G-0940,5 % des patients sous atorvastatine,Investigations,peu fréquent,ATORVASTATINE,non classé,écarter,écarter,écarter,,yosra
+G-0941,Accès d'allure maniaque,Affections psychiatriques,rare,PREDNISOLONE,non classé,modéré,modéré,modéré,,fayfa
+G-0942,Extrémités,Affections de la peau et du tissu sous-cutané,peu fréquent,PERINDOPRIL,non classé,écarter,écarter,écarter,,anas
+G-0943,Corps flottants du vitré,Affections oculaires,rare,SILDENAFIL,non classé,bénin,bénin,bénin,,yosra
+G-0944,Céphalée,Affections du système nerveux,peu fréquent,CLOPIDOGREL,bénin,bénin,bénin,bénin,,fayfa
+G-0945,Stupeur,Affections du système nerveux,fréquent,VALPROATE,non classé,grave,grave,grave,,anas
+G-0946,Rougeur de la peau,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,bénin,bénin,bénin,bénin,,yosra
+G-0947,Saignement dans le cerveau ou à l’intérieur du crâne,,non précisée,RIVAROXABAN,modéré,grave,grave,grave,,fayfa
+G-0948,Congestion sinusale,"Affections respiratoires, thoraciques et médiastinales",peu fréquent,SILDENAFIL,non classé,bénin,bénin,bénin,,anas
+G-0949,Aménorrhées,Affections des organes de reproduction et du sein,peu fréquent,VALPROATE,non classé,modéré,bénin,bénin,,yosra
+G-0950,Réactions anaphylactiques (incluant le choc anaphylactique),Affections du système immunitaire,fréquence indéterminée,KETOPROFENE,grave,grave,grave,grave,,fayfa
+G-0951,Hyperémie conjonctivale,Affections oculaires,rare,SILDENAFIL,non classé,bénin,bénin,bénin,,anas
+G-0952,Irritabilité,Troubles du système nerveux,peu fréquent,IBUPROFENE,bénin,modéré,bénin,bénin,,yosra
+G-0953,Très r a re,,fréquent,CIPROFLOXACINE,non classé,écarter,écarter,écarter,,fayfa
+G-0954,Myoclonie,,non précisée,METRONIDAZOLE,non classé,modéré,modéré,modéré,,anas
+G-0955,Hémorragie intra-articulaire,,non précisée,ACENOCOUMAROL,grave,grave,grave,grave,,yosra
+G-0956,Surdité,Affections de l'oreille et du labyrinthe,fréquence indéterminée,CLARITHROMYCINE,non classé,grave,grave,grave,,fayfa
+G-0957,Tendance accrue aux ecchymoses,,peu fréquent,FLUOXETINE,modéré,modéré,modéré,modéré,,anas
+G-0958,En particulier chez le nouveau-né,Affections hématologiques et du système lymphatique,fréquence indéterminée,METOCLOPRAMIDE,non classé,écarter,écarter,écarter,,yosra
+G-0959,Augmentation transitoire de la pression artérielle,Affections vasculaires,fréquence indéterminée,METOCLOPRAMIDE,non classé,modéré,modéré,modéré,,fayfa
+G-0960,Ulcères gastro-intestinaux,Trouble gastro-intestinal,peu fréquent,IBUPROFENE,grave,grave,modéré,grave,,anas
+G-0961,Nausées et dyspepsies,Trouble gastro-intestinal,fréquent,IBUPROFENE,bénin,bénin,bénin,bénin,,yosra
+G-0962,Œdème pulmonaire*** ,"Affections respiratoires, thoraciques et médiastinales",peu fréquent,SALBUTAMOL,grave,grave,grave,grave,,fayfa
+G-0963,Syndrome d’hypersensibilité médicamenteuse,Affections de la peau et du tissu sous-cutané,très rare,CLOPIDOGREL,modéré,grave,grave,grave,,anas
+G-0964,IMNM,Affections musculo-squelettiques et systémiques,fréquence indéterminée,SIMVASTATINE,non classé,grave,grave,grave,,yosra
+G-0965,De vascularite allergique,Affections oculaires,non précisée,GLICLAZIDE,non classé,grave,modéré,modéré,,fayfa
+G-0966,Nécrolyse épidermique toxique (Syndrome de Lyell),,rare,FLUOXETINE,grave,grave,grave,grave,,anas
+G-0967,Trouble de conversion,Affections psychiatriques,rare,SERTRALINE,non classé,modéré,modéré,modéré,,yosra
+G-0968,Principalement en cas de traitement prolongé,Affections musculo-squelettiques et systémiques,fréquence indéterminée,LEVOTHYROXINE,non classé,écarter,écarter,écarter,,fayfa
+G-0969,Effort ou douleur en urinant,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,non classé,modéré,bénin,bénin,,anas
+G-0970,Formation d’une sténose intestinale à type de « diaphragme »,Trouble gastro-intestinal,très rare,IBUPROFENE,non classé,grave,grave,grave,,yosra
+G-0971,Rêves anormaux,Affections psychiatriques,fréquence indéterminée,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,fayfa
+G-0972,Crise rénale sclérodermique,Affections du rein et des voies urinaires,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,anas
+G-0973,Leucocytopénie,Affections hématologiques et du système lymphatique,très rare,AMLODIPINE,non classé,modéré,modéré,modéré,,yosra
+G-0974,Dysfonction érectile,Affections des organes de reproduction et du sein,très rare,MORPHINE,modéré,modéré,bénin,bénin,,fayfa
+G-0975,Réflexe de toux diminué,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,MORPHINE,modéré,modéré,modéré,modéré,,anas
+G-0976,Comportement hostile,Affections psychiatriques,fréquence indéterminée,ALPRAZOLAM,non classé,modéré,modéré,modéré,,yosra
+G-0977,Traitement par GLICLAZIDE ARROW 60 mg,,non précisée,GLICLAZIDE,non classé,écarter,écarter,écarter,,fayfa
+G-0978,Trouble de l’élocution,Affections du système nerveux,rare,TRAMADOL,non classé,modéré,modéré,modéré,,anas
+G-0979,Ecchymose,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,PREDNISOLONE,modéré,bénin,modéré,modéré,,yosra
+G-0980,Balanoposthite,Affections des organes de reproduction et du sein,rare,SERTRALINE,non classé,modéré,bénin,bénin,,fayfa
+G-0981,Pollakiurie,Affections du rein et des voies urinaires,peu fréquent,SERTRALINE,non classé,bénin,bénin,bénin,,anas
+G-0982,Augmentation du taux des transaminases,Affections hépatobiliaires,rare,KETOPROFENE,modéré,modéré,modéré,modéré,,yosra
+G-0983,Bouffées de chaleur,Affections vasculaires,fréquence indéterminée,MORPHINE,bénin,bénin,bénin,bénin,,fayfa
+G-0984,Très exceptionnellement,Troubles de la peau et du tissu sous-cutané,peu fréquent,RAMIPRIL,non classé,écarter,écarter,écarter,,anas
+G-0985,Baisse de la vigilance voire somnolence (particulièrement chez le sujet âgé),Affections du système nerveux (voir rubrique 4.4),fréquent,ZOLPIDEM,bénin,modéré,bénin,bénin,,yosra
+G-0986,Urticaire,Affections de la peau et du tissu sous-cutané,rare,PARACETAMOL,modéré,modéré,modéré,modéré,,fayfa
+G-0987,Palpitations,Troubles cardiaques,très rare,IBUPROFENE,modéré,modéré,bénin,bénin,,anas
+G-0988,Coloration jaune de la peau et/ou des yeux,,fréquent,DESLORATADINE,non classé,modéré,modéré,grave,,yosra
+G-0989,Augmentation de l’alanine amino-transférase,Affections hépatobiliaires,fréquent,FLUCONAZOLE,non classé,modéré,modéré,modéré,,fayfa
+G-0990,Hyperventilation,"Affections respiratoires, thoraciques et médiastinales",rare,SERTRALINE,non classé,modéré,bénin,bénin,,anas
+G-0991,Par e. angioœdème,,non précisée,LEVOTHYROXINE,grave,grave,grave,grave,,yosra
+G-0992,Insuffisance et atteinte rénales,Affections du rein et des voies urinaires,fréquence indéterminée,VALSARTAN,non classé,grave,grave,grave,,fayfa
+G-0993,Induire un rash psoriasiforme,Affections de la peau et du tissu sous-cutané,très rare,BISOPROLOL,modéré,modéré,modéré,modéré,,anas
+G-0994,Réactions de photosensibilité,Affections de la peau et du tissu sous-cutané,peu fréquent,PERINDOPRIL,modéré,modéré,bénin,bénin,,yosra
+G-0995,Candidose cutanéo-muqueuse,Infections et infestations,très rare,AMOXICILLINE,modéré,modéré,modéré,modéré,,fayfa
+G-0996,Douleurs mammaires (femmes),Affections des organes de reproduction et du sein,peu fréquent,SPIRONOLACTONE,non classé,bénin,bénin,bénin,,anas
+G-0997,Eczéma,Affections de la peau et du tissu sous-cutané,très rare,DICLOFENAC,non classé,bénin,bénin,bénin,,yosra
+G-0998,Pour les autres sulfamides hypoglycémiants,Affections oculaires,non précisée,GLICLAZIDE,non classé,écarter,écarter,écarter,,fayfa
+G-0999,Troubles visuels,,très rare,NAPROXENE,non classé,modéré,modéré,modéré,,anas
+G-1000,Augmentation de l’aspartate aminotransférase,,peu fréquent,DABIGATRAN,non classé,modéré,modéré,modéré,,yosra
+G-1001,Tachycardies,Affections cardiaques,peu fréquent,SILDENAFIL,non classé,modéré,modéré,modéré,,fayfa
+G-1002,Choc anaphylactique en particulier après usage par voie intraveineuse,Affections du système immunitaire,fréquence indéterminée,METOCLOPRAMIDE,grave,grave,grave,grave,,anas
+G-1003,Sécrétion post- interventionnelle,,peu fréquent,DABIGATRAN,non classé,écarter,bénin,bénin,,yosra
+G-1004,Affections musculo-squelettiques et du tissu conjonctif,Affections musculo-squelettiques et du tissu conjonctif,fréquent,FLUOXETINE,non classé,écarter,écarter,écarter,,fayfa
+G-1005,§ Valeurs anormales des enzymes hépatiques et de la bilirubine,,non précisée,METRONIDAZOLE,modéré,modéré,modéré,modéré,,anas
+G-1006,Allongement de l’intervalle QT,Affections cardiaques,rare,FLUCONAZOLE,grave,grave,grave,grave,,yosra
+G-1007,Augmentation de la cholestérolémie,Troubles du métabolisme et de la nutrition,fréquent,PAROXETINE,non classé,bénin,modéré,modéré,,fayfa
+G-1008,Mais d’intensité légère à modérée dans la majorité des cas,"Affections respiratoires, thoraciques et médiastinales",non précisée,CETIRIZINE,non classé,écarter,écarter,écarter,,anas
+G-1009,Symptômes de sevrage,Affections psychiatriques,rare,TRAMADOL,non classé,modéré,modéré,modéré,,yosra
+G-1010,Syndrome de Raynaud,Troubles vasculaires,fréquence indéterminée,RAMIPRIL,non classé,modéré,modéré,modéré,,fayfa
+G-1011,Éruption maculo-papuleuse,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,modéré,modéré,modéré,modéré,,anas
+G-1012,Dyskinésies bucco faciales,,rare,FLUOXETINE,non classé,modéré,modéré,modéré,,yosra
+G-1013,Avec cholestase et ictère,Affections oculaires,non précisée,GLICLAZIDE,modéré,grave,modéré,grave,,fayfa
+G-1014,Érythème,Affections de la peau et du tissu sous-cutané,rare,PARACETAMOL,modéré,modéré,bénin,bénin,,anas
+G-1015,Pathologie des dents,Affections gastro-intestinales,peu fréquent,SERTRALINE,non classé,écarter,bénin,bénin,,yosra
+G-1016,Créatinine sanguine augmentée,Affections du rein et des voies urinaires,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-1017,Chlorure sanguin augmenté,Investigations,peu fréquent,AZITHROMYCINE,non classé,bénin,modéré,modéré,,anas
+G-1018,Ulcères gastroduodénaux,Affections gastro-intestinales,fréquence indéterminée,PREDNISOLONE,grave,grave,modéré,grave,,yosra
+G-1019,Bradycardie généralement modérée,Affections cardiaques,fréquence indéterminée,AMIODARONE,modéré,modéré,modéré,modéré,,fayfa
+G-1020,De la créatininémie et de la kaliémie,Investigations,fréquent,LOSARTAN,non classé,écarter,modéré,modéré,,anas
+G-1021,Aigreurs,,fréquent,NAPROXENE,bénin,bénin,bénin,bénin,,yosra
+G-1022,"Très rarement (<,01 %)",,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-1023,Néphropathie associée aux anticoagulants,Affections rénales et urinaires,fréquence indéterminée,ACENOCOUMAROL,non classé,grave,grave,grave,,anas
+G-1024,Troubles gingivaux (principalement hyperplasie gingivale),Affections gastro-intestinales,fréquent,VALPROATE,non classé,modéré,bénin,bénin,,yosra
+G-1025,Formes psychiatriques du sujet âgé,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-1026,"Effets hépatiques sévères (notamment hépatite, ictère et insuffisance hépatique)",Affections hépatobiliaires,rare,SERTRALINE,grave,grave,grave,grave,,anas
+G-1027,Douleurs épigastriques,Affections gastro-intestinales,fréquent,VALPROATE,non classé,modéré,bénin,bénin,,yosra
+G-1028,Difficultés à se concentrer,,très rare,NAPROXENE,non classé,modéré,bénin,bénin,,fayfa
+G-1029,Colite associée aux antibiotiques,Affections gastro-intestinales,très rare,AMOXICILLINE,non classé,modéré,grave,grave,,anas
+G-1030,Parfois compliquée d’une rupture,Affections musculo-squelettiques et du tissu conjonctif,rare,ATORVASTATINE,non classé,modéré,écarter,écarter,,yosra
+G-1031,Possibilité de constipation,,non précisée,CODEINE,bénin,bénin,bénin,bénin,,fayfa
+G-1032,Flatulence,Affections gastro-intestinales,peu fréquent,KETOPROFENE,bénin,bénin,bénin,bénin,,anas
+G-1033,Survenant pour des posologies quotidiennes élevées,Affections de la peau et du tissu sous-cutané,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,yosra
+G-1034,Anémie hémolytique,Affections hématologiques et du système lymphatique,fréquence indéterminée,KETOPROFENE,grave,grave,grave,grave,,fayfa
+G-1035,A la dose de 200 mg par jour,Affections gastro-intestinales,fréquence indéterminée,KETOPROFENE,non classé,écarter,écarter,écarter,,anas
+G-1036,Carence en acide folique,Troubles du métabolisme et de la nutrition,rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,yosra
+G-1037,Hypoperfusion,Troubles vasculaires,rare,RAMIPRIL,non classé,grave,grave,grave,,fayfa
+G-1038,Gynécomastie exceptionnelle,,non précisée,DIGOXINE,modéré,bénin,bénin,bénin,,anas
+G-1039,Diminution du nombre de plaquettes,Investigations,peu fréquent,CLOPIDOGREL,non classé,grave,modéré,modéré,,yosra
+G-1040,Sur la base des données disponibles,Investigations,peu fréquent,ATORVASTATINE,non classé,écarter,écarter,écarter,,fayfa
+G-1041,Porphyries aiguës (porphyrie aigüe intermittente et porphyrie variegata),Troubles du métabolisme et de la nutrition,très rare,CARBAMAZEPINE,non classé,grave,grave,grave,,anas
+G-1042,Leucopénie réversible (y compris neutropénie sévère ou agranulocytose),Affections hématologiques et du système lymphatique,très rare,AMOXICILLINE,grave,grave,grave,grave,,yosra
+G-1043,Myalgie,Affections musculo-squelettiques et du tissu conjonctif,peu fréquent,AZITHROMYCINE,modéré,bénin,bénin,bénin,,fayfa
+G-1044,Vertiges orthostatiques,Affections du système nerveux,peu fréquent,SERTRALINE,modéré,modéré,bénin,bénin,,anas
+G-1045,Réactions anaphylactiques et/ou anaphylactoïdes,Affections du système immunitaire,rare,FUROSEMIDE,grave,grave,grave,grave,,yosra
+G-1046,Aspartate aminotransfé­rase augmentée,Affections hépatobiliaires,très fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-1047,Hépatite disparaissant à l’arrêt du traitement par la metformine,Affections hépatobiliaires,très rare,METFORMINE,grave,grave,grave,grave,,anas
+G-1048,Affections oculaires,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,yosra
+G-1049,Acouphène,Troubles de l'audition,rare,IBUPROFENE,modéré,bénin,bénin,bénin,,fayfa
+G-1050,Cas isolés d’anomalies des tests de la fonction hépatique,Affections hépatobiliaires,très rare,METFORMINE,non classé,modéré,modéré,modéré,,anas
+G-1051,Augmentation de la prolactinémie,Investigations,fréquence indéterminée,DOMPERIDONE,non classé,modéré,modéré,modéré,,yosra
+G-1052,Contusion,Affections de la peau et du tissu sous-cutané,fréquent,CLOPIDOGREL,non classé,bénin,bénin,bénin,,fayfa
+G-1053,Altération de l’audition,,rare,CIPROFLOXACINE,non classé,modéré,modéré,modéré,,anas
+G-1054,Sensations oculaires anormales,Affections oculaires,rare,SILDENAFIL,non classé,modéré,bénin,bénin,,yosra
+G-1055,Anémie hémolytique chez les patients ayant un déficit congénital en G6P-DH,Affections hématologiques et du système lymphatique,très rare,PERINDOPRIL,grave,grave,grave,grave,,fayfa
+G-1056,Élévation de l’INR (rapport international normalisé),Investigations,fréquence indéterminée,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-1057,Alcalose métabolique,Troubles du métabolisme et de la nutrition,fréquence indéterminée,FUROSEMIDE,non classé,modéré,modéré,modéré,,yosra
+G-1058,Syndrome de sevrage (abstinence),Troubles généraux et anomalies au site d’administration,fréquence indéterminée,MORPHINE,non classé,grave,modéré,modéré,,fayfa
+G-1059,Calcifications locales,Troubles généraux et anomalies au site d'administration,fréquence indéterminée,PREDNISOLONE,non classé,bénin,bénin,bénin,,anas
+G-1060,Rhabdomyolyse myopathie,Affections musculo-squelettiques et systémiques,fréquence indéterminée,CLARITHROMYCINE,grave,grave,grave,grave,,yosra
+G-1061,Fractures pathologiques des os longs,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,fayfa
+G-1062,Hématome rachidien,,non précisée,WARFARINE,modéré,grave,grave,grave,,anas
+G-1063,Hépatosplénomégalie,Affections du système immunitaire,rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,yosra
+G-1064,Hyperbilirubinémie,,peu fréquent,DABIGATRAN,non classé,modéré,modéré,modéré,,fayfa
+G-1065,En particulier avec la voie intraveineuse,Affections vasculaires,fréquent,METOCLOPRAMIDE,non classé,écarter,écarter,écarter,,anas
+G-1066,"Troubles digestifs (nausées, vomissements, diarrhées)",,non précisée,DIGOXINE,bénin,bénin,bénin,bénin,,yosra
+G-1067,Néphropathie interstitielle,Affections rénales et des voies urinaires,très rare,SULFAMETHOXAZOLE,non classé,grave,grave,grave,,fayfa
+G-1068,Troubles du sommeil dont cauchemars,Affections du système nerveux,fréquence indéterminée,AMIODARONE,non classé,bénin,bénin,bénin,,anas
+G-1069,Augmentation du taux d’azote uréique sanguin,Affections rénales et des voies urinaires,fréquent,SULFAMETHOXAZOLE,non classé,modéré,modéré,modéré,,yosra
+G-1070,Énurésie,Affections du rein et des voies urinaires,rare,VALPROATE,non classé,bénin,bénin,bénin,,fayfa
+G-1071,Augmentation du cholestérol sanguin,Investigations,rare,SERTRALINE,non classé,modéré,modéré,modéré,,anas
+G-1072,De la langue,Affections de la peau et du tissu sous-cutané,peu fréquent,PERINDOPRIL,non classé,écarter,écarter,écarter,,yosra
+G-1073,Pemphigoïde,Affections de la peau et du tissu sous-cutané,peu fréquent,PERINDOPRIL,non classé,modéré,grave,grave,,fayfa
+G-1074,Augmentation des enzymes pancréatiques (telles que la lipase et l’amylase),,fréquent,SEMAGLUTIDE,modéré,modéré,modéré,modéré,,anas
+G-1075,Photo-onycholyse,Affections de la peau et du tissu sous-cutané,non précisée,DOXYCYCLINE,non classé,bénin,bénin,bénin,,yosra
+G-1076,Hémorragie gastro-intestinale,Affections gastro-intestinales,fréquence indéterminée,KETOPROFENE,grave,grave,grave,grave,,fayfa
+G-1077,Pustulose exanthémateuse aiguë généralisée (PEAG),Affections de la peau et du tissu sous-cutané,fréquence indéterminée,DOXYCYCLINE,non classé,grave,grave,grave,,anas
+G-1078,Fonction hépatique anormale,Affections hépatobiliaires,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,yosra
+G-1079,Troubles gastro-intestinaux de type nausées,Affections gastro-intestinales,fréquent,BISOPROLOL,bénin,bénin,bénin,bénin,,fayfa
+G-1080,Ataxie,,non précisée,METRONIDAZOLE,non classé,modéré,modéré,modéré,,anas
+G-1081,Analogues à ceux notés lors d'un sevrage aux opiacés,Affections psychiatriques,rare,TRAMADOL,non classé,écarter,écarter,écarter,,yosra
+G-1082,Allongement de l’intervalle QT à l’ECG (QTcF ≥ 450 msec),,fréquent,FLUOXETINE,grave,grave,grave,grave,,fayfa
+G-1083,Réduction de l’hémoglobine,Troubles du sang et du système lymphatique,rare,RAMIPRIL,non classé,modéré,modéré,modéré,,anas
+G-1084,Arythmie ventriculaire incluant des torsades de pointes,Affections cardiaques,fréquence indéterminée,ESCITALOPRAM,grave,grave,grave,grave,,yosra
+G-1085,Érythrasma,Infections et infestations,fréquence indéterminée,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,fayfa
+G-1086,Cholestase,Affections hépatobiliaires,peu fréquent,CLARITHROMYCINE,modéré,modéré,modéré,modéré,,anas
+G-1087,Diabète de type II,Affections endocriniennes,fréquent,ROSUVASTATINE,non classé,modéré,modéré,modéré,,yosra
+G-1088,Douleurs gastriques,Affections gastro-intestinales,fréquent,KETOPROFENE,non classé,bénin,bénin,bénin,,fayfa
+G-1089,Sulfhémoglobinémie,Affections hématologiques et du système lymphatique,fréquence indéterminée,METOCLOPRAMIDE,non classé,grave,modéré,modéré,,anas
+G-1090,Déficit ou insuffisance surrénalienne,Affections endocriniennes,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,yosra
+G-1091,Perte d’audition,Affections de l'oreille et du labyrinthe,peu fréquent,CLARITHROMYCINE,non classé,modéré,grave,grave,,fayfa
+G-1092,Surinfections fongiques,,non précisée,METRONIDAZOLE,non classé,modéré,modéré,modéré,,anas
+G-1093,Élévation des phosphatases alcalines,Investigations,rare,SIMVASTATINE,non classé,modéré,modéré,modéré,,yosra
+G-1094,Réaction de photo-sensibilité,Troubles de la peau et du tissu sous-cutané,très rare,RAMIPRIL,non classé,modéré,bénin,bénin,,fayfa
+G-1095,Sécheresse de la bouche,Affections gastro-intestinales,fréquent,TRAMADOL,non classé,bénin,bénin,bénin,,anas
+G-1096,Anxiété,Affections du système nerveux,très rare,DICLOFENAC,modéré,modéré,bénin,bénin,,yosra
+G-1097,Syndrome de Stevens-Johnson (SJS),,non précisée,METRONIDAZOLE,grave,grave,grave,grave,,fayfa
+G-1098,Trouble de type « déficit multiple en acyl-coenzyme A déshydrogénase (DMAD) »,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,SERTRALINE,non classé,grave,grave,grave,,anas
+G-1099,Bourdonnements d'oreilles,Affections de l'oreille et du labyrinthe,très rare,DICLOFENAC,non classé,bénin,bénin,bénin,,yosra
+G-1100,Surtout en cas de polythérapie,Troubles du métabolisme et de la nutrition,rare,VALPROATE,non classé,écarter,écarter,écarter,,fayfa
+G-1101,Variations de poids,Troubles du métabolisme et de la nutrition,rare,PANTOPRAZOLE,non classé,modéré,bénin,bénin,,anas
+G-1102,Constipation,Affections gastro-intestinales,peu fréquent,KETOPROFENE,bénin,bénin,bénin,bénin,,yosra
+G-1103,Hypogammaglobulinémie,Affections du système immunitaire,très rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,fayfa
+G-1104,Dermatomyosite,Troubles généraux et anomalies au site d'administration,rare,SIMVASTATINE,non classé,grave,grave,grave,,anas
+G-1105,Mictions fréquentes,,fréquent,FLUOXETINE,non classé,bénin,bénin,bénin,,yosra
+G-1106,Dysgueusies,Affections du système nerveux,très rare,CARBAMAZEPINE,non classé,bénin,bénin,bénin,,fayfa
+G-1107,Leucopénie,Affections hématologiques et du système lymphatique,très rare,PARACETAMOL,modéré,grave,modéré,modéré,,anas
+G-1108,Exacerbation de colite et maladie de Crohn,Affections gastro-intestinales,fréquence indéterminée,KETOPROFENE,non classé,grave,modéré,modéré,,yosra
+G-1109,Augmentation de l’uricémie,Troubles du métabolisme et de la nutrition,fréquent,FUROSEMIDE,non classé,modéré,modéré,modéré,,fayfa
+G-1110,Entraîne fréquemment des symptômes de sevrage,Troubles généraux et anomalies au site d’administration,peu fréquent,PAROXETINE,non classé,modéré,écarter,écarter,,anas
+G-1111,Taux élevés d’enzymes hépatiques,Affections hépatobiliaires,fréquence indéterminée,ACIDE ACETYLSALICYLIQUE,modéré,modéré,modéré,modéré,,yosra
+G-1112,Voire hépatite avérée le plus souvent mixte à prédominance cholestatique,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,grave,grave,grave,grave,,fayfa
+G-1113,Hémorragie au site d’incision,,rare,DABIGATRAN,grave,grave,modéré,grave,,anas
+G-1114,Nécrolyse épidermique toxique (NET),,non précisée,METRONIDAZOLE,grave,grave,grave,grave,,yosra
+G-1115,Syndrome de sécrétion inappropriée de l’hormone anti-diurétique (SIADH),Troubles endocriniens,très rare,PAROXETINE,non classé,grave,grave,grave,,fayfa
+G-1116,Crampes musculaires,Affections musculo-squelettiques et systémiques,fréquent,AMLODIPINE,modéré,bénin,bénin,bénin,,anas
+G-1117,Ischémie cérébrale,Troubles du système nerveux,fréquence indéterminée,RAMIPRIL,non classé,grave,grave,grave,,yosra
+G-1118,Concernant uniquement l’hypertension ou l’angor,Affections psychiatriques,rare,BISOPROLOL,modéré,modéré,écarter,écarter,,fayfa
+G-1119,Erection augmentée,Affections des organes de reproduction et du sein,rare,SILDENAFIL,non classé,bénin,modéré,modéré,,anas
+G-1120,Éruption,Affections de la peau et du tissu sous cutané,peu fréquent,KETOPROFENE,modéré,modéré,modéré,modéré,,yosra
+G-1121,Stomatite ulcérative,,non précisée,KETOPROFENE,non classé,modéré,modéré,modéré,,fayfa
+G-1122,Attitude confuse,Affections psychiatriques,fréquence indéterminée,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-1123,Ulcère gastrique,Affections gastro-intestinales,fréquence indéterminée,DOXYCYCLINE,grave,grave,modéré,grave,,yosra
+G-1124,Syndrome de Stevens- Johnson,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,CLARITHROMYCINE,non classé,grave,grave,grave,,fayfa
+G-1125,Sujets âgés,Affections cardiaques,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,anas
+G-1126,Angiœdème intestinal,Affections gastro-intestinales,très rare,VALSARTAN,grave,grave,grave,grave,,yosra
+G-1127,Dépendance,Affections psychiatriques,peu fréquent,ALPRAZOLAM,non classé,modéré,modéré,modéré,,fayfa
+G-1128,Dépendance aux médicaments,,non précisée,CODEINE,non classé,modéré,modéré,modéré,,anas
+G-1129,Syndrome d’apnée centrale du sommeil,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,MORPHINE,non classé,modéré,modéré,modéré,,yosra
+G-1130,Hémorroïdes,Affections gastro-intestinales,très rare,DICLOFENAC,non classé,bénin,bénin,bénin,,fayfa
+G-1131,Généralement,Troubles généraux et anomalies au site d’administration,peu fréquent,PAROXETINE,non classé,écarter,écarter,écarter,,anas
+G-1132,Rupture musculaire,Affections musculo-squelettiques et du tissu conjonctif,rare,ATORVASTATINE,non classé,grave,modéré,modéré,,yosra
+G-1133,Dans la liste ci-dessous,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,fayfa
+G-1134,Tel qu’un sulfamide hypoglycémiant ou de l’insuline,,non précisée,EMPAGLIFLOZINE,non classé,écarter,écarter,écarter,,anas
+G-1135,Augmentation de l'appétit,Troubles du métabolisme et de la nutrition,fréquent,SERTRALINE,bénin,bénin,bénin,bénin,,yosra
+G-1136,Parfois mortels,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,non classé,écarter,écarter,écarter,,fayfa
+G-1137,Augmentation du poids,Investigations,peu fréquent,AMLODIPINE,non classé,bénin,bénin,bénin,,anas
+G-1138,Paresthésies,Affections du système nerveux,rare,KETOPROFENE,modéré,modéré,bénin,bénin,,yosra
+G-1139,Yeux secs,,fréquent,DESLORATADINE,non classé,bénin,bénin,bénin,,fayfa
+G-1140,Synthèse,,non précisée,CETIRIZINE,non classé,écarter,écarter,écarter,,anas
+G-1141,Troubles généraux et anomalies au site d'administration,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,yosra
+G-1142,O en dehors de tout signe clinique de dysthyroïdie,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-1143,Syncope après utilisation de la forme injectable,Affections vasculaires,fréquence indéterminée,METOCLOPRAMIDE,modéré,modéré,grave,grave,,anas
+G-1144,Atrophie localisée des tissus musculaires,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,modéré,bénin,bénin,,yosra
+G-1145,Etat confusionnel,Affections du système nerveux,très rare,PERINDOPRIL,non classé,grave,modéré,modéré,,fayfa
+G-1146,Œdème allergique,Affections du système immunitaire,rare,ACIDE ACETYLSALICYLIQUE,modéré,grave,modéré,modéré,,anas
+G-1147,Goût sucré,,non précisée,EMPAGLIFLOZINE,non classé,bénin,bénin,bénin,,yosra
+G-1148,Anosmie,Affections du système nerveux,fréquence indéterminée,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,fayfa
+G-1149,En particulier chez les sujets âgés,Affections du système nerveux,fréquence indéterminée,METOCLOPRAMIDE,non classé,écarter,écarter,écarter,,anas
+G-1150,Hyperprolactinémie,Affections endocriniennes*,peu fréquent,METOCLOPRAMIDE,non classé,modéré,modéré,modéré,,yosra
+G-1151,Congénital,,très rare,NAPROXENE,non classé,écarter,écarter,écarter,,fayfa
+G-1152,Infertilité chez les femmes,,très rare,NAPROXENE,non classé,grave,modéré,modéré,,anas
+G-1153,Pancytopénie,,rare,CIPROFLOXACINE,grave,grave,grave,grave,,yosra
+G-1154,Douleur abdominale,,non précisée,KETOPROFENE,bénin,modéré,bénin,bénin,,fayfa
+G-1155,Eruption médicamenteuse,Affections de la peau et du tissu sous-cutané,peu fréquent,FLUCONAZOLE,modéré,modéré,modéré,modéré,,anas
+G-1156,Hypertension intracrânienne idiopathique,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,modéré,grave,grave,grave,,yosra
+G-1157,Reflux,,fréquent,SEMAGLUTIDE,non classé,bénin,bénin,bénin,,fayfa
+G-1158,Particulièrement chez les patients ayant une hypertension,Troubles généraux,rare,NAPROXENE,modéré,écarter,écarter,écarter,,anas
+G-1159,Rash morbilliforme,Affections de la peau et du tissu sous-cutané,fréquent,SULFAMETHOXAZOLE,modéré,modéré,modéré,modéré,,yosra
+G-1160,Hyperactivité psychomotrice,Affections du système nerveux,fréquence indéterminée,AZITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-1161,Selon l'expérience clinique avec le gliclazide,,non précisée,GLICLAZIDE,non classé,écarter,écarter,écarter,,anas
+G-1162,Haut-le-cœur,Affections gastro-intestinales,peu fréquent,TRAMADOL,non classé,bénin,bénin,bénin,,yosra
+G-1163,Hémorragie d’une plaie opératoire,Affections vasculaires,très rare,CLOPIDOGREL,grave,grave,modéré,grave,,fayfa
+G-1164,Tachycardie ventriculaire,Affections cardiaques,fréquence indéterminée,CLARITHROMYCINE,grave,grave,grave,grave,,anas
+G-1165,Métallique dans la bouche,,non précisée,EMPAGLIFLOZINE,non classé,bénin,bénin,bénin,,yosra
+G-1166,Hyperleucocytose,Affections hématologiques et du système lymphatique,rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,fayfa
+G-1167,Léthargie,,fréquent,FLUOXETINE,non classé,modéré,bénin,bénin,,anas
+G-1168,"Réactions d’hypersensibilité (prurit, flush, rash et angio-oedème)",Affections de la peau et du tissu sous-cutané,rare,BISOPROLOL,grave,grave,grave,grave,,yosra
+G-1169,Ictère cholestatique,Affections hépatobiliaires,très rare,AMOXICILLINE,modéré,grave,modéré,grave,,fayfa
+G-1170,Dysfonctionnement hépatique,Trouble hépatobiliaire,très rare,IBUPROFENE,non classé,grave,modéré,modéré,,anas
+G-1171,Saignement au niveau de la peau ou sous la peau,,fréquent,EDOXABAN,modéré,grave,modéré,modéré,,yosra
+G-1172,Arythmies cardiaques,Affections cardiaques,fréquence indéterminée,LEVOTHYROXINE,modéré,grave,grave,grave,,fayfa
+G-1173,Hypoventilation,"Affections respiratoires, thoraciques et médiastinales",rare,SERTRALINE,non classé,grave,grave,grave,,anas
+G-1174,Affections du s y stè m e nerveux,,fréquent,HYDROCHLOROTHIAZIDE,non classé,écarter,écarter,écarter,,yosra
+G-1175,Enzymes hépatiques augmentées,Affections hépatobiliaires,fréquence indéterminée,PARACETAMOL,modéré,modéré,modéré,modéré,,fayfa
+G-1176,Tics,Affections psychiatriques,très rare,CETIRIZINE,non classé,bénin,bénin,bénin,,anas
+G-1177,Élévation franche de la TSH signe le diagnostic,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,modéré,écarter,écarter,,yosra
+G-1178,Aggravation du psoriasis,Affections de la peau et du tissu sous-cutané,rare,PERINDOPRIL,non classé,modéré,modéré,modéré,,fayfa
+G-1179,Néphrite interstitielle,Troubles rénaux et urinaires,très rare,IBUPROFENE,grave,grave,grave,grave,,anas
+G-1180,Humeur dépressive,Troubles psychiatriques,peu fréquent,RAMIPRIL,non classé,modéré,modéré,modéré,,yosra
+G-1181,Anomalie du comportement,,fréquent,DESLORATADINE,non classé,modéré,modéré,modéré,,fayfa
+G-1182,Polypes des glandes fundiques (bénins),Affections gastro-intestinales,fréquent,OMEPRAZOLE,non classé,bénin,bénin,bénin,,anas
+G-1183,De nécrose tubulaire aiguë,Affections du rein et des voies urinaires,fréquence indéterminée,KETOPROFENE,grave,grave,grave,grave,,yosra
+G-1184,Divers rashs cutanés,Affections de la peau et troubles du tissu sous-cutané,peu fréquent,IBUPROFENE,non classé,modéré,modéré,modéré,,fayfa
+G-1185,Diabète sucré,Troubles du métabolisme et de la nutrition,rare,SERTRALINE,non classé,modéré,modéré,modéré,,anas
+G-1186,Hyperplasie gingivale,Affections gastro-intestinales,très rare,AMLODIPINE,non classé,bénin,bénin,bénin,,yosra
+G-1187,Lupus Erythémateux cutané subaigu,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,OMEPRAZOLE,non classé,modéré,modéré,modéré,,fayfa
+G-1188,Système immunitaire,,très rare,NAPROXENE,non classé,écarter,écarter,écarter,,anas
+G-1189,Agitation (nervosité),Affections psychiatriques,fréquent,PREDNISOLONE,modéré,modéré,bénin,bénin,,yosra
+G-1190,Syndrome de sécrétion inappropriée d’hormone anti‑diurétique (SIADH),Affections endocriniennes,fréquence indéterminée,RAMIPRIL,non classé,grave,grave,grave,,fayfa
+G-1191,Lésion hépatique,Trouble hépatobiliaire,très rare,IBUPROFENE,non classé,grave,grave,grave,,anas
+G-1192,Troubles de l’attention et de la parole,Affections du système nerveux (voir rubrique 4.4),peu fréquent,ZOLPIDEM,non classé,modéré,modéré,modéré,,yosra
+G-1193,Hypocalcémie,Troubles du métabolisme et de la nutrition,fréquence indéterminée,PANTOPRAZOLE,non classé,modéré,modéré,modéré,,fayfa
+G-1194,Hallucination,Affections psychiatriques,fréquence indéterminée,AZITHROMYCINE,modéré,modéré,modéré,modéré,,anas
+G-1195,Orgasmes anormaux,,peu fréquent,FLUOXETINE,non classé,bénin,bénin,bénin,,yosra
+G-1196,Akathisie,Affections du système nerveux,fréquent,METOCLOPRAMIDE,non classé,modéré,modéré,modéré,,fayfa
+G-1197,Anémie macrocytaire,Affections hématologiques et du système lymphatique,rare,VALPROATE,modéré,modéré,modéré,modéré,,anas
+G-1198,Cardiomyopathies hypertrophiques chez les nourrissons prématurés,Affections cardiaques,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,yosra
+G-1199,Douleur thoracique,Troubles généraux et anomalies au site d'administration,peu fréquent,AZITHROMYCINE,non classé,grave,modéré,modéré,,fayfa
+G-1200,Néphropathie liée aux anticoagulants,,fréquence indéterminée,APIXABAN,non classé,grave,grave,grave,,anas
+G-1201,Trouble de l'oreille,Affections de l'oreille et du labyrinthe,peu fréquent,AZITHROMYCINE,non classé,bénin,modéré,modéré,,yosra
+G-1202,Pathologie osseuse,Affections musculosquelettiques et du tissu conjonctif,rare,SERTRALINE,non classé,modéré,modéré,modéré,,fayfa
+G-1203,Amnésie,Affections du système nerveux,peu fréquent,ATORVASTATINE,non classé,modéré,modéré,modéré,,anas
+G-1204,Démangeaisons ou de l’urticaire,,peu fréquent,SEMAGLUTIDE,modéré,bénin,modéré,modéré,,yosra
+G-1205,"Effets sur la régulation cardiovasculaire (palpitations, tachycardie)",Affections cardiaques,peu fréquent,TRAMADOL,modéré,modéré,modéré,modéré,,fayfa
+G-1206,Hypertonie,Affections du système nerveux,peu fréquent,MORPHINE,non classé,modéré,modéré,modéré,,anas
+G-1207,Au placebo ou à d’autres antihistaminiques,,non précisée,CETIRIZINE,non classé,écarter,écarter,écarter,,yosra
+G-1208,Hyponatrémie,Affections endocriniennes,très rare,MORPHINE,modéré,grave,modéré,modéré,,fayfa
+G-1209,Anomalie acquise de Pelger-Huët,Investigations,fréquence indéterminée,VALPROATE,non classé,bénin,modéré,modéré,,anas
+G-1210,Effets secondaires supplémentaires chez les enfants et les adolescents,,fréquence indéterminée,APIXABAN,non classé,écarter,écarter,écarter,,yosra
+G-1211,Elévation de la bilirubine,Affections hépatobiliaires,rare,PANTOPRAZOLE,non classé,modéré,modéré,modéré,,fayfa
+G-1212,Psychiatrique,,très rare,NAPROXENE,non classé,écarter,écarter,écarter,,anas
+G-1213,Augmentation du potassium sérique,Troubles du métabolisme et de la nutrition,fréquence indéterminée,VALSARTAN,non classé,grave,modéré,modéré,,yosra
+G-1214,Saignements vaginaux,,fréquent,EDOXABAN,modéré,modéré,modéré,modéré,,fayfa
+G-1215,Hémorragie grave,Affections vasculaires,très rare,CLOPIDOGREL,grave,grave,grave,grave,,anas
+G-1216,Augmentation du catabolisme protidique,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,modéré,modéré,modéré,,yosra
+G-1217,Rash de la peau,,très rare,NAPROXENE,modéré,bénin,modéré,modéré,,fayfa
+G-1218,Trouble de l’équilibre,Troubles du système nerveux,rare,RAMIPRIL,non classé,modéré,modéré,modéré,,anas
+G-1219,Cloques ou des lésions des muqueuses,,non précisée,RIVAROXABAN,non classé,modéré,grave,grave,,yosra
+G-1220,Œdème périphérique non sévère,Troubles généraux et anomalies au site d'administration,peu fréquent,VALPROATE,grave,bénin,bénin,bénin,,fayfa
+G-1221,Thrombocytémie,,peu fréquent,CIPROFLOXACINE,non classé,bénin,modéré,modéré,,anas
+G-1222,Dysgueusie,Affections du système nerveux,très rare,DICLOFENAC,bénin,bénin,bénin,bénin,,yosra
+G-1223,Abdominale,Affections gastro-intestinales,très fréquent,AZITHROMYCINE,non classé,écarter,écarter,écarter,,fayfa
+G-1224,Hémorragie,Affections vasculaires,fréquence indéterminée,CLARITHROMYCINE,grave,grave,grave,grave,,anas
+G-1225,Douleur d’estomac,,fréquent,DESLORATADINE,non classé,modéré,bénin,bénin,,yosra
+G-1226,Hémoptysie,,peu fréquent,DABIGATRAN,non classé,grave,grave,grave,,fayfa
+G-1227,Colite pseudomem- braneuse,Infections et infestations,fréquence indéterminée,CLARITHROMYCINE,non classé,grave,grave,grave,,anas
+G-1228,Trouble oculaire,Affections oculaires,rare,SILDENAFIL,non classé,modéré,modéré,modéré,,yosra
+G-1229,Pharyngite,Infections et infestations,peu fréquent,AZITHROMYCINE,bénin,modéré,bénin,bénin,,fayfa
+G-1230,Diarrhée hémorragique,Affections gastro-intestinales,rare,DICLOFENAC,grave,grave,grave,grave,,anas
+G-1231,Syndromes de détresse respiratoire aiguë,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,AMIODARONE,non classé,grave,grave,grave,,yosra
+G-1232,Cétirizine 10 mg,,non précisée,CETIRIZINE,non classé,écarter,écarter,écarter,,fayfa
+G-1233,"Dysarthrie, troubles de l’élocution",Affections du système nerveux,rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,anas
+G-1234,Diarrhée,Affections gastro-intestinales,peu fréquent,KETOPROFENE,bénin,bénin,bénin,bénin,,yosra
+G-1235,En particulier chez les sujets allergiques à l'aspirine et aux autres AINS,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,KETOPROFENE,non classé,écarter,écarter,écarter,,fayfa
+G-1236,Céphalées,Affections du système nerveux,peu fréquent,KETOPROFENE,bénin,bénin,bénin,bénin,,anas
+G-1237,Exfoliation cutanée,Affections de la peau et du tissu sous-cutané,très rare,CLOPIDOGREL,non classé,modéré,grave,grave,,yosra
+G-1238,Hyperammoniémie* /4,Troubles du métabolisme et de la nutrition,rare,VALPROATE,non classé,grave,modéré,grave,,fayfa
+G-1239,Étourdissement,Affections du système nerveux,peu fréquent,CLOPIDOGREL,bénin,modéré,bénin,bénin,,anas
+G-1240,Choréo-athétose,Affections du système nerveux,rare,SERTRALINE,non classé,modéré,modéré,modéré,,yosra
+G-1241,Hypothyroïdie,Affections endocriniennes,peu fréquent,SERTRALINE,non classé,modéré,modéré,modéré,,fayfa
+G-1242,Sensation vertigineuse orthostatique,Affections du système nerveux,fréquent,VALSARTAN,non classé,bénin,bénin,bénin,,anas
+G-1243,Ulcérations intestinales,,très rare,NAPROXENE,non classé,modéré,modéré,modéré,,yosra
+G-1244,Lupus érythémateux aigu disséminé,Affections musculo-squelettiques et systémiques,rare,VALPROATE,non classé,grave,grave,grave,,fayfa
+G-1245,Urée sanguine augmentée,Affections du rein et des voies urinaires,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-1246,Agitation,Troubles du système nerveux,peu fréquent,IBUPROFENE,modéré,modéré,bénin,bénin,,yosra
+G-1247,Réactions cutanées bulleuses telles que le syndrome de Stevens-Johnson,,très rare,NAPROXENE,grave,grave,grave,grave,,fayfa
+G-1248,Troubles gastro-intestinaux,Affections gastro-intestinales,très fréquent,METFORMINE,non classé,modéré,bénin,bénin,,anas
+G-1249,Augmentation de la diurèse,Affections rénales et des voies urinaires,très rare,SULFAMETHOXAZOLE,non classé,bénin,bénin,bénin,,yosra
+G-1250,Éruption médicamenteuse bulleuse fixe généralisée,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,DICLOFENAC,modéré,grave,grave,grave,,fayfa
+G-1251,Conjonctivite,Affections oculaires,très rare,BISOPROLOL,non classé,bénin,bénin,bénin,,anas
+G-1252,Phlébite à l’endroit d'injection,Troubles généraux et anomalies au site d’administration,très fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,yosra
+G-1253,Délire,Affections psychiatriques,rare,TRAMADOL,non classé,grave,modéré,grave,,fayfa
+G-1254,Prurit,Trouble du système immunitaire,peu fréquent,IBUPROFENE,bénin,bénin,bénin,bénin,,anas
+G-1255,Nécrose hépatocellulaire,Affections hépatobiliaires,rare,FLUCONAZOLE,non classé,grave,grave,grave,,yosra
+G-1256,Pemphigoïde bulleuse/pemphigoïde de Lever,Affections de la peau et du tissu sous-cutané,peu fréquent,FUROSEMIDE,non classé,modéré,grave,grave,,fayfa
+G-1257,Élévation de la créatininémie,Troubles rénaux et urinaires,peu fréquent,RAMIPRIL,non classé,modéré,modéré,modéré,,anas
+G-1258,Très fréquemment (³ 10 %),,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,yosra
+G-1259,Aplasie pure de la lignée rouge,Affections hématologiques et du système lymphatique,rare,VALPROATE,grave,grave,grave,grave,,fayfa
+G-1260,Population pédiatrique,Affections hématologiques et du système lymphatique,fréquence indéterminée,DOXYCYCLINE,non classé,écarter,écarter,écarter,,anas
+G-1261,Hématome post- interventionnel,,peu fréquent,DABIGATRAN,modéré,modéré,modéré,modéré,,yosra
+G-1262,Diminution de l’hémoglobine et de l’hématocrite,Affections hématologiques et du système lymphatique,très rare,PERINDOPRIL,non classé,modéré,modéré,modéré,,fayfa
+G-1263,Dyskinésie tardive pouvant être persistante,Affections du système nerveux,fréquence indéterminée,METOCLOPRAMIDE,non classé,grave,grave,grave,,anas
+G-1264,Quelques cas de pleurésie,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,AMIODARONE,non classé,modéré,modéré,modéré,,yosra
+G-1265,Bradycardie,Affections cardiaques,rare,TRAMADOL,modéré,modéré,modéré,modéré,,fayfa
+G-1266,Réaction anaphylactique,Affections du système immunitaire,fréquence indéterminée,MORPHINE,grave,grave,grave,grave,,anas
+G-1267,Rhabdomyolyse,Affections musculo-squelettiques et systémiques,très rare,SULFAMETHOXAZOLE,grave,grave,grave,grave,,yosra
+G-1268,Aplasie médullaire globale,Affections hématologiques et du système lymphatique,rare,VALPROATE,grave,grave,grave,grave,,fayfa
+G-1269,Chute des cheveux passagère et/ou dose-dépendante,Affections de la peau et du tissu sous-cutané,fréquent,VALPROATE,non classé,bénin,bénin,bénin,,anas
+G-1270,Visible au laboratoire par analyse du sang,,peu fréquent,DAPAGLIFLOZINE,non classé,écarter,écarter,écarter,,yosra
+G-1271,Arthrite,"Affections musculo-squelettiques, systémiques et osseuses",très rare,CLOPIDOGREL,non classé,modéré,modéré,modéré,,fayfa
+G-1272,Affections des organes de reproduction et du sein,Affections des organes de reproduction et du sein,fréquent,FLUOXETINE,non classé,écarter,écarter,écarter,,anas
+G-1273,Tachycardie,Affections cardiaques,peu fréquent,MORPHINE,modéré,modéré,modéré,modéré,,yosra
+G-1274,Saignement dans l’abdomen,,fréquent,EDOXABAN,modéré,grave,grave,grave,,fayfa
+G-1275,Réactions pustulaires,,très rare,NAPROXENE,non classé,grave,modéré,modéré,,anas
+G-1276,Arythmie ventriculaire incluant des torsades de pointe,,rare,FLUOXETINE,grave,grave,grave,grave,,yosra
+G-1277,10 à 24 mois,Affections de la peau et du tissu sous-cutané,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-1278,Neuropathie optique ischémique antérieure non artéritique,Affections oculaires,rare,SILDENAFIL,modéré,grave,grave,grave,,anas
+G-1279,Prise de poids,Affections générales et anomalies au site d'administration,rare,KETOPROFENE,non classé,bénin,bénin,bénin,,yosra
+G-1280,Etat confus,Troubles psychiatriques,rare,RAMIPRIL,non classé,modéré,modéré,modéré,,fayfa
+G-1281,Augmentation de la bilirubine sérique,Troubles hépato-biliaires,fréquence indéterminée,VALSARTAN,non classé,modéré,modéré,modéré,,anas
+G-1282,Érythème pigmenté fixe,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,PARACETAMOL,modéré,modéré,modéré,modéré,,yosra
+G-1283,Nécessitant l'arrêt du traitement,Affections hépatobiliaires,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-1284,Anomalies des paramètres biologiques,Investigations,rare,SERTRALINE,non classé,écarter,modéré,modéré,,anas
+G-1285,Déchirure musculaire,Affections musculo-squelettiques et systémiques,rare,ROSUVASTATINE,non classé,modéré,modéré,modéré,,yosra
+G-1286,Faiblesses musculaires,Affections musculo-squelettiques et systémiques,très rare,OMEPRAZOLE,non classé,modéré,modéré,modéré,,fayfa
+G-1287,Saignement dans les yeux,,fréquent,EDOXABAN,modéré,grave,grave,grave,,anas
+G-1288,Vomissement,Affections gastro-intestinales,peu fréquent,AMLODIPINE,bénin,bénin,bénin,bénin,,yosra
+G-1289,Syndrome Pseudo-Bartter,Troubles du métabolisme et de la nutrition,fréquence indéterminée,FUROSEMIDE,non classé,grave,modéré,modéré,,fayfa
+G-1290,Somnolence était statistiquement plus fréquente que sous placebo,"Affections respiratoires, thoraciques et médiastinales",non précisée,CETIRIZINE,bénin,bénin,écarter,écarter,,anas
+G-1291,Hématome intracérébral,,non précisée,ACENOCOUMAROL,modéré,grave,grave,grave,,yosra
+G-1292,Gonflement des articulations,Affections musculo-squelettiques et du tissu conjonctif,fréquent,ATORVASTATINE,non classé,modéré,modéré,modéré,,fayfa
+G-1293,Augmentation des taux d’alanine aminotransférase,Affections hépatobiliaires,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-1294,Diminution de l’appétit,Troubles du métabolisme et de la nutrition,peu fréquent,CLARITHROMYCINE,bénin,bénin,bénin,bénin,,yosra
+G-1295,Vomissements (notamment à l’instauration du traitement),Affections gastro-intestinales,fréquent,MORPHINE,bénin,bénin,bénin,bénin,,fayfa
+G-1296,Sensation de froid ou d’engourdissement dans les extrémités,Affections vasculaires,fréquent,BISOPROLOL,non classé,bénin,bénin,bénin,,anas
+G-1297,Réversibles après arrêt du traitement,Affections du système immunitaire,rare,ACENOCOUMAROL,non classé,écarter,écarter,écarter,,yosra
+G-1298,Pathologie de la langue,Affections gastro-intestinales,peu fréquent,SERTRALINE,non classé,écarter,bénin,bénin,,fayfa
+G-1299,De la langue ou de la gorge,,non précisée,RIVAROXABAN,non classé,écarter,grave,grave,,anas
+G-1300,Réduction du nombre de leucocytes (y compris neutropénie ou agranulocytose),Troubles du sang et du système lymphatique,rare,RAMIPRIL,grave,grave,grave,grave,,yosra
+G-1301,Cervicalgie,Affections musculo-squelettiques et du tissu conjonctif,peu fréquent,AZITHROMYCINE,non classé,bénin,bénin,bénin,,fayfa
+G-1302,Peu fréquemment,Affections du système nerveux,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,anas
+G-1303,Asthénie,Affections du système nerveux,fréquence indéterminée,DICLOFENAC,bénin,bénin,bénin,bénin,,yosra
+G-1304,Neuropathie/névrite optique (cas isolés),,non précisée,METRONIDAZOLE,modéré,grave,grave,grave,,fayfa
+G-1305,Rarement,Investigations,rare,AMIODARONE,non classé,écarter,écarter,écarter,,anas
+G-1306,Rash,Affections de la peau et du tissu sous cutané,peu fréquent,KETOPROFENE,modéré,modéré,modéré,modéré,,yosra
+G-1307,Rash cutané,Affections de la peau et du tissu sous-cutané,rare,PARACETAMOL,modéré,modéré,modéré,modéré,,fayfa
+G-1308,Dermatite exfoliatrice,Affections de la peau et du tissu sous-cutané,non précisée,AMIODARONE,non classé,grave,grave,grave,,anas
+G-1309,"Réactions cutanées (par exemple, prurit, éruption cutanée, urticaire)",Affections cutanés et des tissus sous-cutanés,peu fréquent,TRAMADOL,modéré,modéré,modéré,modéré,,yosra
+G-1310,Méthémoglobinémie,Affections hématologiques et du système lymphatique,très rare,SULFAMETHOXAZOLE,non classé,grave,modéré,modéré,,fayfa
+G-1311,Ostéopénie,Affections musculo-squelettiques et systémiques,peu fréquent,VALPROATE,non classé,modéré,modéré,modéré,,anas
+G-1312,Colite pseudo-membraneuse,Affections gastro-intestinales,fréquence indéterminée,AZITHROMYCINE,grave,grave,grave,grave,,yosra
+G-1313,Hémorragie intracrânienne,Affections du système nerveux,rare,ACIDE ACETYLSALICYLIQUE,grave,grave,grave,grave,,fayfa
+G-1314,Intensification de la luminosité,Affections oculaires,peu fréquent,SILDENAFIL,non classé,bénin,bénin,bénin,,anas
+G-1315,Granulocytopénie,Affections hématologiques et du système lymphatique,très fréquent,SULFAMETHOXAZOLE,non classé,grave,modéré,modéré,,yosra
+G-1316,Numération des éosinophiles,Affections hématologiques et du système lymphatique,fréquent,AZITHROMYCINE,non classé,écarter,modéré,modéré,,fayfa
+G-1317,Élévation des transaminases,Affections hépatobiliaires,fréquence indéterminée,AMIODARONE,modéré,modéré,modéré,modéré,,anas
+G-1318,Allongement de l'intervalle QT à l’électrocardiogramme,Affections cardiaques,peu fréquent,CLARITHROMYCINE,grave,grave,grave,grave,,yosra
+G-1319,Augmentation des taux de gammaglutamyltransférase,Affections hépatobiliaires,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-1320,Acidose lactique,Troubles du métabolisme et de la nutrition,très rare,METFORMINE,grave,grave,grave,grave,,anas
+G-1321,Maladie pulmonaire interstitielle,"Affections respiratoires, thoraciques et médiastinales",fréquence indéterminée,SITAGLIPTINE,non classé,grave,grave,grave,,yosra
+G-1322,"Voies respiratoires (épistaxis, hémoptysie)",,non précisée,WARFARINE,non classé,modéré,modéré,modéré,,fayfa
+G-1323,Trouble de l’attention,Troubles psychiatriques,fréquence indéterminée,RAMIPRIL,non classé,modéré,bénin,bénin,,anas
+G-1324,Pustulose exanthématique aiguë généralisée,Affections de la peau et du tissu sous-cutané,très rare,AMOXICILLINE,grave,grave,grave,grave,,yosra
+G-1325,Augmentation de la créatinine sérique,Affections rénales et des voies urinaires,fréquent,SULFAMETHOXAZOLE,non classé,grave,modéré,modéré,,fayfa
+G-1326,Hémorragie traumatique,,peu fréquent,DABIGATRAN,grave,grave,modéré,grave,,anas
+G-1327,Arrêt du traitement par la paroxétine,Troubles généraux et anomalies au site d’administration,peu fréquent,PAROXETINE,non classé,écarter,écarter,écarter,,yosra
+G-1328,Liquide suintant ou encore des cloques,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,non classé,modéré,grave,grave,,fayfa
+G-1329,Affections m u sculo-squelettiques et du tissu conjonctif,,peu fréquent,HYDROCHLOROTHIAZIDE,non classé,écarter,écarter,écarter,,anas
+G-1330,Nécrose hépatique,Affections hépatobiliaires,très rare,DICLOFENAC,grave,grave,grave,grave,,yosra
+G-1331,Nécrosante fatale,Affections gastro-intestinales,fréquence indéterminée,SITAGLIPTINE,grave,grave,grave,grave,,fayfa
+G-1332,Augmentation des taux sanguins de lactate déshydrogénase,Investigations,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-1333,Rêves morbides,Affections psychiatriques,rare,SERTRALINE,non classé,modéré,bénin,bénin,,yosra
+G-1334,Troubles du métabolisme et de la nutrition,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,fayfa
+G-1335,Nécrose rénale papillaire,,très rare,NAPROXENE,non classé,grave,grave,grave,,anas
+G-1336,Évanouissements et pertes de conscience,Affections du système nerveux,fréquence indéterminée,FUROSEMIDE,non classé,modéré,grave,grave,,yosra
+G-1337,Syndrome de DRESS (rash cutané avec éosinophilie et symptômes systémiques),Affections de la peau et du tissu sous-cutané,très rare,CLOPIDOGREL,grave,grave,grave,grave,,fayfa
+G-1338,Urine trouble,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",non précisée,EMPAGLIFLOZINE,non classé,modéré,bénin,bénin,,anas
+G-1339,Risque augmentant proportionnellement à la dose,Affections du système nerveux (voir rubrique 4.4),fréquent,ZOLPIDEM,non classé,écarter,écarter,écarter,,yosra
+G-1340,Érysipèle,Infections et infestations,fréquence indéterminée,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-1341,Méningite infectieuse ou aseptique,Infection et infestation,fréquence indéterminée,PREDNISOLONE,grave,grave,grave,grave,,anas
+G-1342,"Rarement (³,01 %, <,1 %)",,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,yosra
+G-1343,Hémorragie rectale,,fréquent,DABIGATRAN,grave,grave,modéré,grave,,fayfa
+G-1344,Érythème pigmenté fixe dont éruption médicamenteuse bulleuse fixe généralisée,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,DOXYCYCLINE,modéré,modéré,grave,grave,,anas
+G-1345,Avec une possible évolution en insuffisance rénale,Affections du rein et des voies urinaires,fréquence indéterminée,PANTOPRAZOLE,grave,grave,grave,grave,,yosra
+G-1346,Néphrocalcinose,Affection du rein et des voies urinaires,fréquence indéterminée,FUROSEMIDE,non classé,modéré,modéré,modéré,,fayfa
+G-1347,Hépatite aiguë,Trouble hépatobiliaire,très rare,IBUPROFENE,grave,grave,grave,grave,,anas
+G-1348,Certaines formes de glaucome et de cataracte,Affections oculaires,fréquence indéterminée,PREDNISOLONE,non classé,modéré,modéré,modéré,,yosra
+G-1349,Pleurale,,non précisée,WARFARINE,non classé,écarter,écarter,écarter,,fayfa
+G-1350,Trouble psychotique,Affections psychiatriques,très rare,DICLOFENAC,non classé,modéré,grave,grave,,anas
+G-1351,Manifestations immunoallergiques des coumariniques,Affections du système immunitaire,très rare,WARFARINE,non classé,grave,modéré,modéré,,yosra
+G-1352,Angioœdème intestinal,Affections gastro-intestinales,rare,LOSARTAN,grave,grave,grave,grave,,fayfa
+G-1353,Saignements gynécologiques,,fréquent,FLUOXETINE,modéré,grave,modéré,modéré,,anas
+G-1354,Sang,,très rare,NAPROXENE,non classé,écarter,écarter,écarter,,yosra
+G-1355,Dépendance physique et psychique,Affections psychiatriques (voir rubrique 4.4),très rare,ZOLPIDEM,non classé,modéré,modéré,modéré,,fayfa
+G-1356,Perturbation des aptitudes psychomotrices,Troubles du système nerveux,fréquence indéterminée,RAMIPRIL,non classé,modéré,modéré,modéré,,anas
+G-1357,Sensations vertigineuses,,fréquent,NAPROXENE,non classé,modéré,bénin,bénin,,yosra
+G-1358,§ Somnolence,,non précisée,METRONIDAZOLE,bénin,bénin,bénin,bénin,,fayfa
+G-1359,Ruptures tendineuses,Affections musculosquelettiques et du tissu conjonctif,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,anas
+G-1360,Hématocrite,"Infection des voies urinaires, fréquent (peut affecter jusqu’à 1 personne sur 10)",fréquent,EMPAGLIFLOZINE,non classé,écarter,écarter,écarter,,yosra
+G-1361,Également appelé « reflux gastro-œsophagien » (RGO),,fréquent,SEMAGLUTIDE,non classé,écarter,écarter,écarter,,fayfa
+G-1362,Ataxie cérébelleuse,Affections du système nerveux,fréquence indéterminée,AMIODARONE,non classé,grave,modéré,modéré,,anas
+G-1363,Méléna,,non précisée,WARFARINE,grave,grave,grave,grave,,yosra
+G-1364,Affections du système immunitaire,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,fayfa
+G-1365,Crise d’épilepsie,Affections du système nerveux,rare,SILDENAFIL,grave,grave,grave,grave,,anas
+G-1366,Pigment de la bile,,non précisée,RIVAROXABAN,non classé,écarter,écarter,écarter,,yosra
+G-1367,Insomnie,Troubles du système nerveux,peu fréquent,IBUPROFENE,modéré,modéré,bénin,bénin,,fayfa
+G-1368,Polyurie,Affections du rein et des voies urinaires,peu fréquent,SERTRALINE,non classé,modéré,bénin,bénin,,anas
+G-1369,Voire choc,Affections du système immunitaire,fréquence indéterminée,AMIODARONE,grave,grave,grave,grave,,yosra
+G-1370,Déséquilibre du système nerveux autonome,Affections du système nerveux,fréquence indéterminée,ALPRAZOLAM,non classé,modéré,modéré,modéré,,fayfa
+G-1371,Méningites,Infection et infestation,fréquence indéterminée,PREDNISOLONE,non classé,grave,grave,grave,,anas
+G-1372,Hémorragie des muqueuses,,rare,FLUOXETINE,grave,grave,modéré,grave,,yosra
+G-1373,Affections vasculaires,,fréquent,HYDROCHLOROTHIAZIDE,non classé,écarter,écarter,écarter,,fayfa
+G-1374,Migraine,,rare,CIPROFLOXACINE,non classé,modéré,bénin,bénin,,anas
+G-1375,Rhabdomyolyse avec ou sans insuffisance rénale aiguë,Affections musculo-squelettiques et systémiques,rare,SIMVASTATINE,grave,grave,grave,grave,,yosra
+G-1376,Angor instable,Affections cardiaques,rare,SILDENAFIL,non classé,grave,grave,grave,,fayfa
+G-1377,Onycholyse,Troubles de la peau et du tissu sous-cutané,rare,RAMIPRIL,non classé,bénin,bénin,bénin,,anas
+G-1378,Ischémie myocardique,Troubles cardiaques,peu fréquent,RAMIPRIL,non classé,grave,grave,grave,,yosra
+G-1379,Syndrome de DRESS,Affections de la peau et du tissu sous-cutané,fréquence indéterminée,FUROSEMIDE,grave,grave,grave,grave,,fayfa
+G-1380,Perte de poids,,peu fréquent,DAPAGLIFLOZINE,non classé,modéré,bénin,bénin,,anas
+G-1381,"Troubles de l’audition (hypoacousie ou hyperacousie, acouphènes)",Affections de l’oreille et du labyrinthe,très rare,CARBAMAZEPINE,modéré,modéré,modéré,modéré,,yosra
+G-1382,Colite hémorragique,Affections gastro-intestinales,très rare,AMOXICILLINE,grave,grave,grave,grave,,fayfa
+G-1383,Accélération de la vitesse de sédimentation,Troubles généraux et anomalies au site d'administration,rare,SIMVASTATINE,non classé,bénin,modéré,modéré,,anas
+G-1384,Augmentation des enzymes hépatiques,Affections hépatobiliaires,fréquent,DABIGATRAN,modéré,modéré,modéré,modéré,,yosra
+G-1385,Anomalies du bilan hépatique,,fréquent,EDOXABAN,modéré,modéré,modéré,modéré,,fayfa
+G-1386,Gastrite,Affections gastro-intestinales,peu fréquent,KETOPROFENE,non classé,modéré,modéré,modéré,,anas
+G-1387,Altération de la fonction plaquettaire,Investigations,rare,SERTRALINE,non classé,modéré,modéré,modéré,,yosra
+G-1388,Odeur cutanée anormale,Affections de la peau et du tissu sous-cutané,rare,SERTRALINE,non classé,bénin,bénin,bénin,,fayfa
+G-1389,Gêne abdominale,Troubles gastro‑intestinaux,fréquent,RAMIPRIL,non classé,bénin,bénin,bénin,,anas
+G-1390,Test hépatique augmenté (transitoire),Affections hépatobiliaires,fréquence indéterminée,DOXYCYCLINE,non classé,bénin,modéré,modéré,,yosra
+G-1391,Quasiment constants chez l'adulte,Affections oculaires,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-1392,Désorientation (et autres aggravations),Affections psychiatriques,très rare,PANTOPRAZOLE,non classé,modéré,modéré,modéré,,anas
+G-1393,Troubles neuro-développementaux,"Affections congénitales, familiales et génétiques",non précisée,VALPROATE,non classé,grave,grave,grave,,yosra
+G-1394,Nasopharyngite,Infections et infestations,fréquent,ATORVASTATINE,non classé,bénin,bénin,bénin,,fayfa
+G-1395,Lèvres,,rare,APIXABAN,non classé,écarter,écarter,écarter,,anas
+G-1396,Confusion,Affections psychiatriques,fréquence indéterminée,KETOPROFENE,modéré,modéré,modéré,modéré,,yosra
+G-1397,Syndrome DRESS (Drug Rash with Eosinophilia and Systemic Symptoms),Affections de la peau et du tissu sous-cutané,fréquence indéterminée,AMIODARONE,grave,grave,grave,grave,,fayfa
+G-1398,Insuffisance cardiaque,Troubles cardiaques,très rare,IBUPROFENE,grave,grave,grave,grave,,anas
+G-1399,ASAT,Affections du système immunitaire,fréquence indéterminée,FLUINDIONE,non classé,écarter,modéré,modéré,,yosra
+G-1400,Cystite,Infections et infestations,peu fréquent,HYDROCHLOROTHIAZIDE,non classé,modéré,modéré,modéré,,fayfa
+G-1401,Thrombose,Affections vasculaires,fréquence indéterminée,FUROSEMIDE,grave,grave,grave,grave,,anas
+G-1402,Décoloration sclérale,Affections oculaires,rare,SILDENAFIL,non classé,bénin,bénin,bénin,,yosra
+G-1403,Crises convulsives,,peu fréquent,CIPROFLOXACINE,grave,grave,grave,grave,,fayfa
+G-1404,Sinusite,"Troubles respiratoires, thoraciques et médiastinaux",fréquent,RAMIPRIL,non classé,modéré,bénin,bénin,,anas
+G-1405,Diminution de l'acuité visuelle,Affections oculaires,rare,SILDENAFIL,non classé,grave,modéré,modéré,,yosra
+G-1406,"Elévation des enzymes hépatiques (ASAT, ALAT, phosphatase alcaline)",Affections hépatobiliaires,non précisée,GLICLAZIDE,modéré,modéré,modéré,modéré,,fayfa
+G-1407,Sécheresse nasale,"Affections respiratoires, thoraciques et médiastinales",rare,SILDENAFIL,non classé,bénin,bénin,bénin,,anas
+G-1408,Raideur des muscles squelettiques,Affections musculo-squelettiques et systémiques,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,yosra
+G-1409,Infection bactérienne,Infections et infestations,peu fréquent,AZITHROMYCINE,modéré,modéré,modéré,modéré,,fayfa
+G-1410,Fracture de la hanche,Affections musculo-squelettiques et systémiques,peu fréquent,OMEPRAZOLE,non classé,grave,grave,grave,,anas
+G-1411,Intra-articulaire,,non précisée,WARFARINE,non classé,écarter,écarter,écarter,,yosra
+G-1412,Troubles du sommeil y compris somnolence,Troubles psychiatriques,peu fréquent,RAMIPRIL,bénin,modéré,bénin,bénin,,fayfa
+G-1413,Administration au rachis cervical par voie foraminale radioguidée,Affections du système nerveux,fréquence indéterminée,PREDNISOLONE,non classé,écarter,écarter,écarter,,anas
+G-1414,De l’œsophage,Affections gastro-intestinales,fréquence indéterminée,DABIGATRAN,non classé,écarter,écarter,écarter,,yosra
+G-1415,Humeur modifiée,Affections psychiatriques,très fréquent,MORPHINE,non classé,modéré,bénin,bénin,,fayfa
+G-1416,Leucopénie/neutropénie,Affections hématologiques et du système lymphatique,très rare,PERINDOPRIL,modéré,grave,modéré,modéré,,anas
+G-1417,Insuffisance hépatique transitoire,,peu fréquent,CIPROFLOXACINE,grave,grave,grave,grave,,yosra
+G-1418,Anites,Troubles généraux et anomalies au site d'administration,fréquence indéterminée,DICLOFENAC,non classé,modéré,bénin,bénin,,fayfa
+G-1419,Syndrome d’hypersensibilité médicamenteuse (DRESS),Affections de la peau et du tissu sous-cutané,très rare,AMOXICILLINE,grave,grave,grave,grave,,anas
+G-1420,Dysphagie,Affections gastro-intestinales,peu fréquent,AZITHROMYCINE,non classé,modéré,modéré,modéré,,yosra
+G-1421,Polyneuropathie Perte de mémoire,Affections du système nerveux,très rare,ROSUVASTATINE,non classé,grave,modéré,modéré,,fayfa
+G-1422,Anxiété et cauchemars,Affections psychiatriques,rare,TRAMADOL,modéré,modéré,bénin,bénin,,anas
+G-1423,Gonflement oculaire,Affections oculaires,rare,SILDENAFIL,non classé,modéré,modéré,modéré,,yosra
+G-1424,Devant faire suspecter un surdosage,,non précisée,DIGOXINE,non classé,écarter,écarter,écarter,,fayfa
+G-1425,Pancréatite hémorragique,Affections gastro-intestinales,fréquence indéterminée,SITAGLIPTINE,grave,grave,grave,grave,,anas
+G-1426,Faible taux de sucre dans le sang (hypoglycémie),,non précisée,EMPAGLIFLOZINE,modéré,grave,grave,grave,,yosra
+G-1427,Prescrites pendant une longue période,Affections de la peau et du tissu sous-cutané,non précisée,AMIODARONE,non classé,écarter,écarter,écarter,,fayfa
+G-1428,Altération de la mémoire,Affections du système nerveux,très rare,DICLOFENAC,non classé,modéré,modéré,modéré,,anas
+G-1429,Hypersensibilité médicamenteuse,,peu fréquent,DABIGATRAN,modéré,modéré,modéré,modéré,,yosra
+G-1430,Poussées tensionnelles,Affections vasculaires,fréquence indéterminée,PREDNISOLONE,non classé,modéré,modéré,modéré,,fayfa
+G-1431,O Rares,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,anas
+G-1432,Lésions hépatocellulaires,Affections hépatobiliaires,rare,ZOLPIDEM,non classé,grave,grave,grave,,yosra
+G-1433,Baisse d’appétit,,fréquent,FLUOXETINE,bénin,bénin,bénin,bénin,,fayfa
+G-1434,Impatiences,,fréquent,FLUOXETINE,non classé,bénin,bénin,bénin,,anas
+G-1435,Hyperéosinophilie,Affections hématologiques et du système lymphatique,rare,FUROSEMIDE,non classé,modéré,modéré,modéré,,yosra
+G-1436,Eruption pigmentée fixe,,fréquence indéterminée,NAPROXENE,modéré,modéré,modéré,modéré,,fayfa
+G-1437,Apathie,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,modéré,bénin,bénin,,anas
+G-1438,Myalgies,Affections musculo-squelettiques et systémiques,peu fréquent,CLARITHROMYCINE,modéré,bénin,bénin,bénin,,yosra
+G-1439,Hypertriglycéridémie,Troubles du métabolisme et de la nutrition,rare,FLUCONAZOLE,non classé,modéré,modéré,modéré,,fayfa
+G-1440,Inflammation des reins (néphrite tubulo-interstitielle),,peu fréquent,DAPAGLIFLOZINE,grave,grave,grave,grave,,anas
+G-1441,Myasthénie grave,Affections du système nerveux,fréquence indéterminée,AZITHROMYCINE,grave,grave,grave,grave,,yosra
+G-1442,Polyadénopathie,Affections hématologiques et du système lymphatique,rare,CARBAMAZEPINE,non classé,modéré,modéré,modéré,,fayfa
+G-1443,Études HPS (20 536 patients) et 4S (4 444 patients) . Dans l'étude HPS,,non précisée,SIMVASTATINE,non classé,écarter,écarter,écarter,,anas
+G-1444,Éruption cutanée maculo-papuleuse,Affections de la peau et du tissu sous-cutané,peu fréquent,CLARITHROMYCINE,modéré,modéré,modéré,modéré,,yosra
+G-1445,Maladie dentaire,Affections gastro-intestinales,très rare,MORPHINE,non classé,bénin,bénin,bénin,,fayfa
+G-1446,NTI,Affections du rein et des voies urinaires,fréquence indéterminée,PANTOPRAZOLE,non classé,écarter,grave,grave,,anas
+G-1447,Irritation oculaire,Affections oculaires,rare,SILDENAFIL,non classé,modéré,bénin,bénin,,yosra
+G-1448,Gastro-entérite,Infections et infestations,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-1449,Vu très rarement (peut affecter jusqu’à 1 personne sur 10 000),,non précisée,DAPAGLIFLOZINE,non classé,écarter,écarter,écarter,,anas
+G-1450,Non-fatale,Affections gastro-intestinales,fréquence indéterminée,SITAGLIPTINE,grave,écarter,écarter,écarter,,yosra
+G-1451,Troubles de la conscience,Affections du système nerveux,peu fréquent,METOCLOPRAMIDE,non classé,modéré,grave,grave,,fayfa
+G-1452,Hémorragie rétro-péritonéale,Affections gastro-intestinales,rare,CLOPIDOGREL,grave,grave,grave,grave,,anas
+G-1453,Hypersalivation,Affections gastro-intestinales,peu fréquent,AZITHROMYCINE,non classé,bénin,bénin,bénin,,yosra
+G-1454,Syndrome de Fanconi,Affections du rein et des voies urinaires,rare,VALPROATE,non classé,grave,grave,grave,,fayfa
+G-1455,Photophobie,Affections oculaires,rare,SERTRALINE,non classé,bénin,bénin,bénin,,anas
+G-1456,Tachycardie supraventriculaire et extrasystoles,Affections cardiaques,rare,SALBUTAMOL,modéré,modéré,modéré,modéré,,yosra
+G-1457,Urine de couleur foncée (due à un métabolite du métronidazole),,non précisée,METRONIDAZOLE,non classé,bénin,bénin,bénin,,fayfa
+G-1458,Anémie aplasique,Affections hématologiques et du système lymphatique,rare,ACIDE ACETYLSALICYLIQUE,modéré,grave,grave,grave,,anas
+G-1459,Comportement suicidaires,,peu fréquent,FLUOXETINE,grave,grave,grave,grave,,yosra
+G-1460,Anomalies des tests de fonction hépatique,Affections hépatobiliaires,fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,fayfa
+G-1461,Bouffées vasomotrices (disparaissent habituellement en un jour ou deux),Affections vasculaires,fréquence indéterminée,PREDNISOLONE,non classé,bénin,bénin,bénin,,anas
+G-1462,Scotome,Affections oculaires,rare,SERTRALINE,non classé,modéré,modéré,modéré,,yosra
+G-1463,Saignement dans les articulations,,fréquent,EDOXABAN,modéré,modéré,grave,grave,,fayfa
+G-1464,Affections hépatobiliaires,,non précisée,METRONIDAZOLE,non classé,écarter,écarter,écarter,,anas
+G-1465,Neuropathies optiques (névrite optique) avec flou visuel,Affections oculaires,non précisée,AMIODARONE,modéré,grave,grave,grave,,yosra
+G-1466,Qu’il convient de traiter dans un premier temps,Affections du système nerveux,fréquence indéterminée,MORPHINE,non classé,écarter,écarter,écarter,,fayfa
+G-1467,Éructations,Affections gastro-intestinales,peu fréquent,DICLOFENAC,non classé,bénin,bénin,bénin,,anas
+G-1468,Élévations ou diminutions transitoires de la pression artérielle,Troubles vasculaires,peu fréquent,PAROXETINE,non classé,modéré,modéré,modéré,,yosra
+G-1469,Galactorrhée,Affections endocriniennes*,rare,METOCLOPRAMIDE,non classé,modéré,modéré,modéré,,fayfa
+G-1470,Hypertension,Troubles vasculaires,très rare,IBUPROFENE,modéré,modéré,modéré,modéré,,anas
+G-1471,Complications de la maladie de l’œil liée au diabète (rétinopathie),,fréquent,SEMAGLUTIDE,non classé,grave,modéré,modéré,,yosra
+G-1472,Douleur à l’endroit d'injection,Troubles généraux et anomalies au site d’administration,fréquent,CLARITHROMYCINE,non classé,bénin,bénin,bénin,,fayfa
+G-1473,Hémorragies gastro-intestinales (incluant des rectorragies),Affections gastro-intestinales,peu fréquent,ESCITALOPRAM,grave,grave,grave,grave,,anas
+G-1474,Pharmacodépendance,Investigations,rare,TRAMADOL,non classé,grave,modéré,modéré,,yosra
+G-1475,Syndrome de Stevens-Johnson,,non précisée,KETOPROFENE,grave,grave,grave,grave,,fayfa
+G-1476,Diminution du nombre de neutrophiles,Investigations,peu fréquent,CLOPIDOGREL,non classé,modéré,modéré,modéré,,anas
+G-1477,Douleur auriculaire,Affections de l'oreille et du labyrinthe,peu fréquent,SERTRALINE,non classé,modéré,bénin,bénin,,yosra
+G-1478,NOIAN,,non précisée,SEMAGLUTIDE,non classé,écarter,grave,grave,,fayfa
+G-1479,Allongement du temps de saignement,Investigations,peu fréquent,CLOPIDOGREL,modéré,modéré,modéré,modéré,,anas
+G-1480,Très fréquemment,Affections endocriniennes,fréquence indéterminée,AMIODARONE,non classé,écarter,écarter,écarter,,yosra
+G-1481,Saignement dans la bouche et/ou la gorge,,fréquent,EDOXABAN,modéré,modéré,modéré,modéré,,fayfa
+G-1482,Hémorragie du système nerveux central,,non précisée,WARFARINE,grave,grave,grave,grave,,anas
+G-1483,Hémorragie oculaire,,non précisée,WARFARINE,grave,grave,grave,grave,,yosra
+G-1484,Embolisme artériel,Affections vasculaires,très rare,WARFARINE,non classé,grave,grave,grave,,fayfa
+G-1485,Incontinence,Affections du rein et des voies urinaires,peu fréquent,ALPRAZOLAM,non classé,modéré,modéré,modéré,,anas
+G-1486,Thoraciques et médiastinales,"Affections respiratoires, thoraciques et médiastinales",fréquent,FLUOXETINE,non classé,écarter,écarter,écarter,,yosra
+G-1487,Syndrome DRESS,Affections de la peau et du tissu sous-cutané,rare,AZITHROMYCINE,grave,grave,grave,grave,,fayfa
+G-1488,Idées suicidaires,Affections psychiatriques,fréquence indéterminée,ESCITALOPRAM,grave,grave,grave,grave,,anas
+G-1489,Saignements gastro-intestinaux,Troubles gastro-intestinaux,très rare,PAROXETINE,modéré,grave,grave,grave,,yosra
+G-1490,Réduction du nombre d’hématies,Troubles du sang et du système lymphatique,rare,RAMIPRIL,non classé,modéré,modéré,modéré,,fayfa
+G-1491,Douleurs thoraciques,Affections cardiaques,peu fréquent,DICLOFENAC,non classé,modéré,modéré,modéré,,anas
+G-1492,Dermatite,Affections de la peau et du tissu sous-cutané,peu fréquent,AZITHROMYCINE,non classé,modéré,bénin,bénin,,yosra
+G-1493,Insuffisance rénale,,rare,NAPROXENE,grave,grave,grave,grave,,fayfa
+G-1494,Dermatite psoriasiforme,Troubles de la peau et du tissu sous-cutané,fréquence indéterminée,RAMIPRIL,non classé,modéré,modéré,modéré,,anas
+G-1495,Douleur angineuse,Affections cardiaques,fréquence indéterminée,LEVOTHYROXINE,non classé,modéré,grave,grave,,yosra
+G-1496,Faim excessive,,non précisée,EMPAGLIFLOZINE,non classé,bénin,bénin,bénin,,fayfa
+G-1497,Augmentation des taux sanguins de créatinine,Affections du rein et des voies urinaires,peu fréquent,CLARITHROMYCINE,non classé,modéré,modéré,modéré,,anas
+G-1498,Saignement au point d’injection,Troubles généraux et anomalies au site d’administration,fréquent,CLOPIDOGREL,modéré,modéré,bénin,bénin,,yosra
+G-1499,Sténose vasculaire,Troubles vasculaires,rare,RAMIPRIL,non classé,grave,grave,grave,,fayfa
+G-1500,Diminution de la tolérance au médicament,Troubles généraux et anomalies au site d'administration,rare,SERTRALINE,non classé,modéré,modéré,modéré,,anas
