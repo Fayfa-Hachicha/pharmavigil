@@ -119,6 +119,15 @@ renforcée) forment un seul passage « Préambule » (`section_num` « 0 ») ; a
   sémaglutide, cétirizine et desloratadine n'y figurent ni en propre ni par une classe ; elles n'ont donc
   aucune paire dans le jeu d'évaluation des interactions et `check_interaction` ne pourra s'appuyer que sur
   leurs RCP.
+- **Thésaurus des interactions figé** : l'ANSM ne met plus à jour le thésaurus depuis sa version du 15/09/2023,
+  qui reste en ligne jusqu'au 15/06/2027. Les interactions décrites depuis peuvent y manquer : les RCP font
+  référence, et `check_interaction` joint toujours les passages 4.5 des RCP à la réponse du thésaurus.
+- **Compositions lues seulement par la substance active (SA)** : `ingest_ansm` cherche les molécules cibles dans
+  les substances actives de `CIS_COMPO_bdpm.txt`, sans les fractions thérapeutiques (FT) ni les écritures
+  inversées (« ACÉTYLSALICYLIQUE (ACIDE) »). Des spécialités comme Kardégic ou Aspégic (SA : acétylsalicylate de
+  lysine) sont donc absentes du corpus. `check_interaction` les reconnaît par la base publique complète et répond
+  par le thésaurus, mais ne peut citer aucun passage de leur RCP. Correction prévue : branche
+  `fix/ingestion-compositions`.
 - **Fusion des présentations** (EMA) : un passage fusionné porte la page et les positions de la première
   présentation qui contient le texte ; `variants` liste toutes les présentations concernées.
 - **Ancienneté** : instantané de novembre 2026 ; les notices évoluent et le corpus doit être régénéré pour
