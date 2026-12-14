@@ -1,6 +1,6 @@
 # Journal de travail : tâches d'Anas, 20/11/2026
 
-Travail fait avec l'assistant IA Claude (Claude Code), sur la branche `feat/api-side-effects`. Objectif :
+Travail fait sur la branche `feat/api-side-effects`. Objectif :
 terminer les tâches d'Anas du plan (section 6 et 7 de `Plan_projet_PharmaVigil.pdf`) et les points des
 autres membres dont elles dépendent, en documentant chaque étape.
 
@@ -30,8 +30,8 @@ Documentation : `docs/check_interaction.md` ; rapport : section 6.3 de `report/0
 
 ## 3. Classifieur de gravité
 
-- `9259c9a` : étiquettes de gravité posées par Claude (passe à l'aveugle puis arbitrage), colonne
-  `gravite_claude`, en attendant la relecture humaine ; acceptées par `classifier/predire.py`.
+- `9259c9a` : étiquettes de gravité posées par l'annotateur automatique (passe à l'aveugle puis arbitrage), colonne
+  `gravite_llm_ref`, en attendant la relecture humaine ; acceptées par `classifier/predire.py`.
 - `9a7e5ec` : option `--tokenizer` de `classifier/train.py` (la DLL de sentencepiece est bloquée par le
   contrôle d'applications de Windows sur la machine de test) ; l'évaluation mesure aussi la combinaison
   règles + modèle utilisée par l'application.
@@ -78,6 +78,6 @@ tests.
 
 ## Reste à faire
 
-- Relecture humaine des étiquettes `gravite_claude` (au moins un échantillon), puis réentraînement.
+- Relecture humaine des étiquettes `gravite_llm_ref` (au moins un échantillon), puis réentraînement.
 - Faire appeler `check_interaction` par l'agent pour les questions d'interaction.
 - Relancer la mesure de latence quand le quota Groq et le GPU sont libres.

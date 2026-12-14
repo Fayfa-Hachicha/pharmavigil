@@ -1,7 +1,7 @@
 """Gravité par le classifieur avec repli sur les règles, sans modèle réel."""
 import json
 
-from classifier.predire import charger_classifieur, graduer, modele_utilisable
+from classifier.predire import ANCIENS_NOMS, charger_classifieur, graduer, modele_utilisable
 from mcp_server.tools.extract_side_effects import extract_side_effects
 
 
@@ -32,6 +32,9 @@ def test_modele_utilisable(tmp_path):
     assert modele_utilisable(tmp_path, "essai")
     fiche.write_text(json.dumps({"meta": {"etiquettes": "gravite"}}), encoding="utf-8")
     assert modele_utilisable(tmp_path, "") and not modele_utilisable(tmp_path, "0")
+    for nom in ("gravite_llm_ref", *ANCIENS_NOMS):                     # référence actuelle et ancien nom
+        fiche.write_text(json.dumps({"meta": {"etiquettes": nom}}), encoding="utf-8")
+        assert modele_utilisable(tmp_path, "")
     fiche.write_text("pas du json", encoding="utf-8")
     assert not modele_utilisable(tmp_path, "")
     assert charger_classifieur() is None                                # désactivé dans les tests (conftest)

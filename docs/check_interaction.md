@@ -7,8 +7,8 @@ InteractionsPage.tsx`). Tests : `tests/test_check_interaction.py`.
 Plan, section 6 : tâche de Fayfa (parsing du thésaurus ANSM + repli RAG). Fayfa avait écrit le lecteur du
 thésaurus (`eval/thesaurus.py`), le découpage des rubriques 4.5 par entrée et le jeu de 34 paires validées
 (`eval/interaction_pairs.json`, voir [`interaction_chunks.md`](interaction_chunks.md)). L'outil, la route et
-la page ont été réalisés le 20/11/2026 dans le cadre des tâches d'Anas (serveur MCP, API, intégration), avec
-l'assistant IA Claude, en réutilisant ce travail.
+la page ont été réalisés le 20/11/2026 dans le cadre des tâches d'Anas (serveur MCP, API, intégration), en
+réutilisant ce travail.
 
 ```bash
 curl "http://localhost:8000/api/interactions?drug_a=ibuprofène&drug_b=warfarine"

@@ -1,8 +1,8 @@
 # Carte du modèle : classifieur de gravité des effets indésirables
 
 *Format inspiré de Mitchell et al., « Model Cards for Model Reporting » (2019). Détails techniques :
-[`classifier.md`](classifier.md). État au 20/11/2026 : **modèle entraîné sur l'annotation de l'assistant IA
-Claude** (colonne `gravite_claude`), en attendant la relecture humaine prévue par le plan (colonne
+[`classifier.md`](classifier.md). État au 20/11/2026 : **modèle entraîné sur une annotation automatique
+par un modèle de langage** (colonne `gravite_llm_ref`), en attendant la relecture humaine prévue par le plan (colonne
 `gravite`).*
 
 ## Résumé
@@ -15,7 +15,7 @@ Claude** (colonne `gravite_claude`), en attendant la relecture humaine prévue p
 | Sortie | une classe ; sans modèle installé, les règles de mots-clés s'appliquent (« non classé » si aucune ne correspond) |
 | Code | `classifier/train.py` (entraînement), `classifier/predire.py` (inférence), `classifier/metriques.py` |
 | Utilisé par | outil MCP `extract_side_effects` et route `/api/side-effects` (champ `gravite`, `gravite_methode`) |
-| Responsable | Anas (entraînement, carte) ; étiquettes : Claude (assistant IA), relecture humaine à faire par Yosra, Fayfa, Anas |
+| Responsable | Anas (entraînement, carte) ; étiquettes : annotation automatique par un modèle de langage, relecture humaine à faire par Yosra, Fayfa, Anas |
 | Licence | celle du modèle de base (MIT) ; données dérivées de documents publics ANSM / EMA (voir `data_card.md`) |
 
 ## Usage prévu
@@ -36,11 +36,11 @@ Claude** (colonne `gravite_claude`), en attendant la relecture humaine prévue p
   notices et RCP du corpus (rubrique 4.8 du RCP, rubrique 4 de la notice), en trois lots de 500.
 - **Pré-annotation** : règles de mots-clés (`gravite_regles`) et LLM `openai/gpt-oss-120b`
   (`gravite_llm`, 17/11/2026), à titre de suggestion.
-- **Étiquettes de référence actuelles** : colonne `gravite_claude`, annotation par l'assistant IA Claude le
+- **Étiquettes de référence actuelles** : colonne `gravite_llm_ref`, annotation automatique par un modèle de langage le
   20/11/2026 : un passage à l'aveugle (sans voir les suggestions), puis l'arbitrage des 117 désaccords
   « modéré / grave » avec le LLM (34 lignes passées en « grave »). Méthode détaillée dans `classifier.md`.
   Répartition : 422 grave, 536 modéré, 347 bénin, 195 écartées (fragments d'extraction).
-- **Accord** : entre le passage à l'aveugle de Claude et le LLM, kappa de Cohen 0,66 (75,5 % d'accord brut,
+- **Accord** : entre le passage à l'aveugle de l'annotateur automatique et le LLM, kappa de Cohen 0,66 (75,5 % d'accord brut,
   4 classes). Ce n'est pas un accord entre annotateurs humains : ce sont deux modèles de langage.
 - **Découpage** : stratifié, graine 0 ; 70 % entraînement, 15 % validation, 15 % test (913 / 197 / 195
   exemples ; test : 63 grave, 80 modéré, 52 bénin).
@@ -60,7 +60,7 @@ Métriques retenues (plan, section 9) : **F1 macro**, **rappel sur « grave »**
 critique), précision sur « grave », exactitude, matrice de confusion. Résultat
 `eval/results/classifier_20261120-1047_9a7e5ec.json` (page Benchmarks).
 
-| Jeu de test (195), référence = `gravite_claude` | F1 macro | rappel « grave » | précision « grave » | exactitude |
+| Jeu de test (195), référence = `gravite_llm_ref` | F1 macro | rappel « grave » | précision « grave » | exactitude |
 |---|---|---|---|---|
 | Règles de mots-clés | 0,42 | 0,41 | 0,96 | 0,30 |
 | LLM zero-shot (`gravite_llm`) | 0,75 | 0,90 | 0,79 | 0,74 |
@@ -81,11 +81,11 @@ largement les règles et tourne sans réseau.
 
 ## Modèle actuellement dans `classifier/model/`
 
-Le modèle entraîné sur `gravite_claude` (`metriques.json` : `"etiquettes": "gravite_claude"`).
+Le modèle entraîné sur `gravite_llm_ref` (`metriques.json` : `"etiquettes": "gravite_llm_ref"`).
 `charger_classifieur()` l'accepte : `extract_side_effects` renvoie `gravite_methode = "classifieur"` pour
 les effets que les règles ne disent pas « grave ». Le dossier n'est pas versionné (poids de 260 Mo) ; Docker
 le monte en lecture seule dans l'API et le serveur MCP. Pour le reproduire :
-`python -m classifier.train --etiquettes gravite_claude` (ajouter `--tokenizer
+`python -m classifier.train --etiquettes gravite_llm_ref` (ajouter `--tokenizer
 data/tokenizers/distilcamembert-base` si `sentencepiece` est indisponible).
 
 ## Limites et risques
@@ -101,6 +101,6 @@ data/tokenizers/distilcamembert-base` si `sentencepiece` est indisponible).
 
 ## Mise à jour de cette carte
 
-Après la relecture humaine (colonne `gravite`) : mesurer l'accord humain / Claude sur un échantillon,
+Après la relecture humaine (colonne `gravite`) : mesurer l'accord humain / annotateur automatique sur un échantillon,
 relancer `python -m classifier.train` (colonne `gravite` par défaut), remplacer les chiffres ci-dessus et
-la mention de l'annotation par Claude.
+la mention de l'annotation automatique.
