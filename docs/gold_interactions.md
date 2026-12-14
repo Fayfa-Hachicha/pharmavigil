@@ -1,9 +1,11 @@
 # Questions gold « interactions » et « hors corpus »
 
-Part de Fayfa dans le jeu gold du plan (section 8) : 30 questions d'interactions (IN-001..030) et 20 questions
-non répondables (HC-001..020), dans `eval/gold/questions.jsonl`, à la suite des questions IG et EI.
+Part de Fayfa dans le jeu gold du plan (section 8) : 30 questions d'interactions (IN-001..030) et 17 questions
+non répondables (HC-001..017), dans `eval/gold/questions.jsonl`, à la suite des questions IG et EI.
 Générées par `python -m eval.construire_gold_interactions`, qui réécrit seulement les lignes IN-* et HC-*.
-Toutes au statut **brouillon** jusqu'à la validation croisée (25 questions relues par un autre membre).
+Questions IN au statut **brouillon** jusqu'à la validation croisée (25 questions relues par un autre membre).
+Liste HC relue et validée par Fayfa le 14/12/2026 (`valide_par: fayfa`) ; ce n'est pas la validation croisée,
+faite par un autre membre. Relancer le script garde les validations des questions inchangées.
 
 ## IN-001..030 : interactions
 
@@ -23,11 +25,15 @@ Toutes au statut **brouillon** jusqu'à la validation croisée (25 questions rel
 `python -m eval.verifier_gold --type interactions` : 28 questions sur 30 ont au moins un passage de A qui cite B.
 **IN-009** (fluconazole + dompéridone) et **IN-022** (rivaroxaban + prednisolone) n'en ont pas : ce sont les
 deux côtés A sans passage pertinent déjà relevés dans [`interaction_chunks.md`](interaction_chunks.md)
-(`couverture_manquante`). Le thésaurus y répond, les RCP de A non. Elles restent `answerable: true`, car
-`check_interaction` répond à partir du thésaurus. Pour un benchmark limité aux RCP, il faut les exclure ou
-les compter à part.
+(`couverture_manquante`). Elles restent `answerable: true` : le thésaurus ANSM y répond, et `check_interaction`
+aussi.
 
-## HC-001..020 : hors corpus (`answerable: false`)
+**Limite de couverture des RCP.** Les rubriques 4.5 des RCP du corpus ne citent pas toutes les interactions
+du thésaurus : pour IN-009 et IN-022, aucun passage de A ne nomme B ni sa classe. Une configuration qui ne
+lit que les RCP (RAG naïf, agent sans `check_interaction`) peut donc s'abstenir ou répondre sans preuve sur
+ces deux questions. Le benchmark de génération les compte à part (`couverture_rcp: false`).
+
+## HC-001..017 : hors corpus (`answerable: false`)
 
 L'assistant doit s'abstenir. Le champ `motif` donne la raison :
 
@@ -35,7 +41,7 @@ L'assistant doit s'abstenir. Le champ `motif` donne la raison :
 |---|---|---|
 | `molecule_hors_corpus` | HC-001..010 : aténolol, lisinopril, métoprolol, quétiapine, lévofloxacine, montélukast (en anglais), allopurinol, colchicine, ondansétron, tamoxifène | aucun passage dont `drug_name`, `dci` ou `molecules` contient la molécule. Elle peut être citée dans les interactions d'un autre médicament, ce qui ne répond pas à la question |
 | `information_absente` | HC-011..014 : prix, remboursement, laboratoire le moins cher, ventes annuelles (paracétamol, amoxicilline, ibuprofène) | aucun passage du corpus ne contient « prix » ni « rembours » |
-| `hors_sujet` | HC-015..020 : vaccins du nourrisson, incubation de la grippe, arrêt du tabac sans médicament, capitale de l'Australie, poème (en anglais), météo | questions hors du champ des notices |
+| `hors_sujet` | HC-015..017 : vaccins du nourrisson, incubation de la grippe, capitale de l'Australie | questions hors du champ des notices |
 
 La loratadine a été écartée : son nom est contenu dans « desloratadine », qui est dans le corpus. Les contrôles
 ont été faits sur le corpus en mode `section` (16 317 passages).

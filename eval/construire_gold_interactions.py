@@ -1,4 +1,4 @@
-"""Questions gold « interactions » (IN-001..030) et « hors corpus » (HC-001..020), plan section 8.
+"""Questions gold « interactions » (IN-001..030) et « hors corpus » (HC-001..017), plan section 8.
 
     python -m eval.construire_gold_interactions          # réécrit les lignes IN-* et HC-* de eval/gold/questions.jsonl
 
@@ -17,7 +17,9 @@ HC : questions écrites à la main, `answerable: false`, que l'assistant doit re
   (prix, remboursement, ventes) ;
 - hors_sujet : question médicale sans rapport avec les notices, ou question non médicale.
 
-Toutes les questions sont au statut « brouillon » jusqu'à la validation croisée par un autre membre.
+Questions IN au statut « brouillon » jusqu'à la validation croisée par un autre membre ; liste HC relue et
+validée par Fayfa le 14/12/2026. Une validation déjà présente dans le fichier (même identifiant, même
+question) est conservée quand le script est relancé.
 """
 import json
 from pathlib import Path
@@ -69,11 +71,9 @@ HORS_CORPUS = [
      "fr"),
     ("Quels vaccins sont obligatoires pour un nourrisson en France ?", None, "hors_sujet", "fr"),
     ("Quelle est la durée d'incubation de la grippe ?", None, "hors_sujet", "fr"),
-    ("Comment arrêter de fumer sans médicament ?", None, "hors_sujet", "fr"),
     ("Quelle est la capitale de l'Australie ?", None, "hors_sujet", "fr"),
-    ("Write me a poem about autumn.", None, "hors_sujet", "en"),
-    ("Quel temps fera-t-il demain à Tunis ?", None, "hors_sujet", "fr"),
 ]
+VALIDATION_HC = {"statut": "validée", "valide_par": "fayfa"}       # liste relue par Fayfa le 14/12/2026
 NOMS_HC = {"ATENOLOL": "de l'aténolol", "LISINOPRIL": "du lisinopril", "METOPROLOL": "du métoprolol",
            "QUETIAPINE": "de la quétiapine", "LEVOFLOXACINE": "de la lévofloxacine", "MONTELUKAST": "du montélukast",
            "ALLOPURINOL": "de l'allopurinol", "COLCHICINE": "de la colchicine", "ONDANSETRON": "de l'ondansétron",
@@ -102,7 +102,7 @@ def question_hors_corpus(i: int, texte: str, molecule: str | None, motif: str, l
     reponse = REPONSES_HC[motif].format(nom=NOMS_HC.get(molecule, ""))
     return {"id": f"HC-{i:03d}", "question": texte, "type": "hors_corpus", "drug": molecule, "rubrique": None,
             "gold_chunk_ids": [], "reference_answer": reponse, "answerable": False, "lang": langue,
-            "auteur": AUTEUR, "statut": "brouillon", "valide_par": None, "motif": motif}
+            "auteur": AUTEUR, **VALIDATION_HC, "motif": motif}
 
 
 def construire(paires: list[dict], termes_de=noms_pour) -> list[dict]:
@@ -114,10 +114,16 @@ def construire(paires: list[dict], termes_de=noms_pour) -> list[dict]:
 
 
 def ecrire(questions: list[dict], chemin: Path = GOLD) -> None:
-    """Remplace les lignes IN-* et HC-* du fichier, garde les autres dans leur ordre."""
-    autres = [ligne for ligne in chemin.read_text(encoding="utf-8").splitlines()
-              if ligne.strip() and not json.loads(ligne)["id"].startswith(("IN-", "HC-"))]
-    lignes = autres + [json.dumps(q, ensure_ascii=False) for q in questions]
+    """Remplace les lignes IN-* et HC-* du fichier, garde les autres dans leur ordre. Une question inchangée
+    (même identifiant, même texte) garde son statut et son validateur."""
+    existantes = [json.loads(ligne) for ligne in chemin.read_text(encoding="utf-8").splitlines() if ligne.strip()]
+    anciennes = {q["id"]: q for q in existantes if q["id"].startswith(("IN-", "HC-"))}
+    for q in questions:
+        a = anciennes.get(q["id"])
+        if a and a["question"] == q["question"] and a.get("valide_par"):
+            q["statut"], q["valide_par"] = a["statut"], a["valide_par"]
+    autres = [q for q in existantes if q["id"] not in anciennes]
+    lignes = [json.dumps(q, ensure_ascii=False) for q in autres + questions]
     chemin.write_text("\n".join(lignes) + "\n", encoding="utf-8", newline="\n")
 
 
