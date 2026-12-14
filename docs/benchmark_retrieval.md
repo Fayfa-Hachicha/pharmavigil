@@ -67,5 +67,6 @@ est aussi en 4.2 et 4.4), IG-050 (anglais, desloratadine).
   autre membre) ; `reference_answer` à remplir pour le benchmark de génération (Fayfa).
 - Données d'ingestion d'avant le découpage des interactions et l'ajout des molécules dans l'en-tête
   d'embedding : à relancer avec les données à jour de Fayfa.
+- Modèles d'embeddings et tailles de passage : voir [`experiences_embeddings.md`](experiences_embeddings.md).
 - À ajouter : **justesse du router** (rubrique choisie par le LLM sur ces 50 questions), comparaison de
   modèles d'embeddings et de tailles de chunk (expériences d'Anas, modes `512` / `1024`), reranker (Fayfa).

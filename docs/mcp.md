@@ -7,6 +7,9 @@ transport HTTP…) est la partie d'Anas et peut remplacer `server.py` ; l'outil 
 Version : `mcp>=1.24,<2`, car `langchain-mcp-adapters` (pour brancher l'agent LangGraph sur les outils)
 n'accepte pas encore `mcp` 2.x, où `FastMCP` a été renommé `MCPServer`.
 
+Le serveur expose aussi `extract_side_effects` (voir [`api.md`](api.md)) et accepte
+`--transport streamable-http` (HTTP sur le port 8001) en plus de stdio.
+
 ## `search_leaflets`
 
 | Paramètre | Type | Exemple | Effet |
@@ -28,7 +31,7 @@ d'interaction). Un paramètre invalide (section inconnue, k hors limites) renvoi
 ## Lancer et tester
 
 ```bash
-python -m mcp_server.server          # stdio ; charge le retriever au démarrage (~30-50 s sur CPU)
+python -m mcp_server.server          # stdio ; charge le retriever et le classifieur au démarrage (~30-50 s sur CPU)
 ```
 
 Retriever : `PHARMAVIGIL_RETRIEVER=hybride|bm25|dense` (défaut hybride), `PHARMAVIGIL_DENSE=local|qdrant`.
@@ -52,12 +55,43 @@ Dans *Configuration*, passer *Request Timeout* à 60000, puis relancer (un appel
 modèle chargé, plus si la machine manque de mémoire). Les cases laissées vides comptent comme « pas de
 filtre ».
 
-**Claude Desktop** (ou un autre client MCP), dans sa configuration `mcpServers` :
+**Claude Desktop** (ou un autre client MCP), dans `claude_desktop_config.json` (Windows :
+`%APPDATA%\Claude\`, macOS : `~/Library/Application Support/Claude/`). Claude Desktop ne prend pas de
+dossier de travail (`cwd`) : c'est `PYTHONPATH` qui rend le paquet `mcp_server` importable ; les données sont
+retrouvées à partir de l'emplacement des fichiers du projet, quel que soit le dossier courant.
 
 ```json
-{"pharmavigil": {"command": "/chemin/vers/pharmavigil/.venv/bin/python",
-                 "args": ["-m", "mcp_server.server"], "cwd": "/chemin/vers/pharmavigil"}}
+{"mcpServers": {"pharmavigil": {
+  "command": "C:\\chemin\\vers\\pharmavigil\\.venv\\Scripts\\python.exe",
+  "args": ["-m", "mcp_server.server"],
+  "env": {"PYTHONPATH": "C:\\chemin\\vers\\pharmavigil", "PYTHONIOENCODING": "utf-8",
+          "PHARMAVIGIL_RETRIEVER": "bm25"}}}}
 ```
+
+Sous Linux ou macOS : `"command": "/chemin/vers/pharmavigil/.venv/bin/python"` et le même `PYTHONPATH`.
+`PHARMAVIGIL_RETRIEVER=bm25` fait démarrer le serveur en quelques secondes (sans bge-m3) ; on peut le retirer
+pour le retriever hybride. Vérifié le 20/11/2026 sous Windows : serveur lancé depuis un autre dossier avec ces
+seules variables, deux outils listés, 39 effets pour l'amoxicilline. Redémarrer Claude Desktop après
+modification du fichier.
+
+**Client de démonstration** (`mcp_server/demo_client.py`) : lance le serveur en stdio comme un client
+externe, liste les outils et appelle `extract_side_effects` puis `search_leaflets`, uniquement par le
+protocole MCP. Vérifié le 17/11/2026 (connexion en 4 s avec le retriever BM25, 39 effets pour l'amoxicilline
+en 0,4 s) ; sert aussi de secours pour la démo.
+
+```bash
+python -m mcp_server.demo_client --drug amoxicilline          # --retriever hybride pour le retriever complet
+python -m mcp_server.demo_client --url http://localhost:8001/mcp   # serveur HTTP déjà lancé (Docker)
+```
+
+**Serveur HTTP et Docker.** `docker compose --profile mcp up -d mcp` lance le serveur en streamable HTTP
+sur `http://localhost:8001/mcp` (même image que l'API, données montées en lecture seule ; retriever choisi
+par `PHARMAVIGIL_MCP_RETRIEVER`, `hybride` par défaut). Le SDK n'accepte par défaut que l'en-tête
+`Host: localhost` / `127.0.0.1` (protection contre le DNS rebinding) : un appel depuis le conteneur de
+l'API vers `http://mcp:8001/mcp` serait refusé (HTTP 421). `PHARMAVIGIL_MCP_HOTES` donne la liste des
+hôtes acceptés ; le service Docker la fixe à `mcp:*,localhost:*,127.0.0.1:*`. Pour que l'agent de l'API
+passe par ce serveur : `PHARMAVIGIL_AGENT_RETRIEVER=mcp` et `PHARMAVIGIL_MCP_URL=http://mcp:8001/mcp` dans
+`.env`.
 
 Tests sans index ni modèle (retriever factice ; dont un aller-retour client ↔ serveur par le protocole MCP,
 en mémoire) : `pytest tests/test_search_leaflets.py`.

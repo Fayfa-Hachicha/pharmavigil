@@ -30,6 +30,16 @@ langgraph>=1.2
 openai>=1.40
 python-dotenv>=1.0
 
+# --- API ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27           # client de test de FastAPI (tests/test_api.py)
+
+# --- Classifieur de gravité ---
+sentencepiece         # tokenizer de DistilCamemBERT (classifier/train.py)
+
 # --- Serveur MCP ---
 # v1 : langchain-mcp-adapters (branchement de l'agent) demande mcp < 2
 mcp>=1.24,<2
+langchain-mcp-adapters>=0.3,<0.4   # agent -> outil search_leaflets (agent/mcp_client.py, PHARMAVIGIL_AGENT_RETRIEVER=mcp)
+anyio>=4             # tests asynchrones du serveur MCP (pytest.mark.anyio)

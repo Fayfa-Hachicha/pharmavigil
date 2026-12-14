@@ -1,0 +1,11 @@
+# LLM local du benchmark « API contre local » (eval/llm_local.py, report/08b_experiences_cout_latence.md).
+#
+#   ollama pull qwen2.5:3b
+#   ollama create pharmavigil-qwen2.5-3b -f eval/Modelfile.qwen2.5-3b
+#   python -m eval.run_latency --llm ollama --mode 512 --n 8
+#
+# Seul changement : la fenêtre de contexte. Sur un GPU de moins de 24 Go, Ollama l'ouvre par défaut à
+# 4 096 tokens et tronque sans erreur au-delà ; un appel de l'agent (vérification des citations) dépasse
+# 4 000 tokens d'entrée.
+FROM qwen2.5:3b
+PARAMETER num_ctx 8192

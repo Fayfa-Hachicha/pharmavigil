@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "date": "2026-11-20T10:47:24",
+    "commit": "9a7e5ec",
+    "modele": "cmarkea/distilcamembert-base",
+    "etiquettes": "gravite_claude",
+    "nb_questions": 195,
+    "mode": "jeu de test",
+    "exemples": {
+      "entrainement": 913,
+      "validation": 197,
+      "test": 195
+    },
+    "classes": {
+      "modéré": 536,
+      "grave": 422,
+      "bénin": 347
+    },
+    "epoques": 6,
+    "taux_apprentissage": 5e-05,
+    "taille_lot": 16,
+    "graine": 0,
+    "historique": [
+      {
+        "epoque": 1,
+        "perte": 1.069360294843425,
+        "f1_macro_val": 0.4525297123712379,
+        "rappel_grave_val": 0.765625
+      },
+      {
+        "epoque": 2,
+        "perte": 0.8382524238064935,
+        "f1_macro_val": 0.6029746382369484,
+        "rappel_grave_val": 0.59375
+      },
+      {
+        "epoque": 3,
+        "perte": 0.591340082931166,
+        "f1_macro_val": 0.679423635945375,
+        "rappel_grave_val": 0.671875
+      },
+      {
+        "epoque": 4,
+        "perte": 0.3863734325020689,
+        "f1_macro_val": 0.6447089947089947,
+        "rappel_grave_val": 0.890625
+      },
+      {
+        "epoque": 5,
+        "perte": 0.2740443430898093,
+        "f1_macro_val": 0.6964313140686774,
+        "rappel_grave_val": 0.734375
+      },
+      {
+        "epoque": 6,
+        "perte": 0.19272362518757746,
+        "f1_macro_val": 0.6790407448302185,
+        "rappel_grave_val": 0.765625
+      }
+    ],
+    "duree_s": 43.2,
+    "device": "cuda",
+    "meilleure_f1_macro_val": 0.6964313140686774
+  },
+  "configs": {
+    "regles": {
+      "moyennes": {
+        "exactitude": 0.29743589743589743,
+        "f1_macro": 0.42469718833355197,
+        "precision_grave": 0.9629629629629629,
+        "rappel_grave": 0.4126984126984127,
+        "f1_grave": 0.5777777777777777,
+        "precision_modéré": 0.5121951219512195,
+        "rappel_modéré": 0.2625,
+        "f1_modéré": 0.34710743801652894,
+        "precision_bénin": 1.0,
+        "rappel_bénin": 0.21153846153846154,
+        "f1_bénin": 0.34920634920634924
+      },
+      "matrice_confusion": {
+        "classes": [
+          "grave",
+          "modéré",
+          "bénin",
+          "hors classes"
+        ],
+        "lignes": [
+          [
+            26,
+            10,
+            0,
+            27
+          ],
+          [
+            1,
+            21,
+            0,
+            58
+          ],
+          [
+            0,
+            10,
+            11,
+            31
+          ]
+        ]
+      }
+    },
+    "llm_zero_shot": {
+      "moyennes": {
+        "exactitude": 0.7435897435897436,
+        "f1_macro": 0.7456971677559913,
+        "precision_grave": 0.7916666666666666,
+        "rappel_grave": 0.9047619047619048,
+        "f1_grave": 0.8444444444444444,
+        "precision_modéré": 0.6777777777777778,
+        "rappel_modéré": 0.7625,
+        "f1_modéré": 0.7176470588235294,
+        "precision_bénin": 0.9642857142857143,
+        "rappel_bénin": 0.5192307692307693,
+        "f1_bénin": 0.6749999999999999
+      },
+      "matrice_confusion": {
+        "classes": [
+          "grave",
+          "modéré",
+          "bénin",
+          "hors classes"
+        ],
+        "lignes": [
+          [
+            57,
+            5,
+            0,
+            1
+          ],
+          [
+            15,
+            61,
+            1,
+            3
+          ],
+          [
+            0,
+            24,
+            27,
+            1
+          ]
+        ]
+      }
+    },
+    "fine_tune": {
+      "moyennes": {
+        "exactitude": 0.6974358974358974,
+        "f1_macro": 0.6988593596201725,
+        "precision_grave": 0.7,
+        "rappel_grave": 0.7777777777777778,
+        "f1_grave": 0.7368421052631577,
+        "precision_modéré": 0.6842105263157895,
+        "rappel_modéré": 0.65,
+        "f1_modéré": 0.6666666666666667,
+        "precision_bénin": 0.7142857142857143,
+        "rappel_bénin": 0.6730769230769231,
+        "f1_bénin": 0.6930693069306932
+      },
+      "matrice_confusion": {
+        "classes": [
+          "grave",
+          "modéré",
+          "bénin",
+          "hors classes"
+        ],
+        "lignes": [
+          [
+            49,
+            13,
+            1,
+            0
+          ],
+          [
+            15,
+            52,
+            13,
+            0
+          ],
+          [
+            6,
+            11,
+            35,
+            0
+          ]
+        ]
+      }
+    },
+    "fine_tune+regles": {
+      "moyennes": {
+        "exactitude": 0.717948717948718,
+        "f1_macro": 0.717000820327903,
+        "precision_grave": 0.7162162162162162,
+        "rappel_grave": 0.8412698412698413,
+        "f1_grave": 0.7737226277372262,
+        "precision_modéré": 0.7222222222222222,
+        "rappel_modéré": 0.65,
+        "f1_modéré": 0.6842105263157895,
+        "precision_bénin": 0.7142857142857143,
+        "rappel_bénin": 0.6730769230769231,
+        "f1_bénin": 0.6930693069306932
+      },
+      "matrice_confusion": {
+        "classes": [
+          "grave",
+          "modéré",
+          "bénin",
+          "hors classes"
+        ],
+        "lignes": [
+          [
+            53,
+            9,
+            1,
+            0
+          ],
+          [
+            15,
+            52,
+            13,
+            0
+          ],
+          [
+            6,
+            11,
+            35,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

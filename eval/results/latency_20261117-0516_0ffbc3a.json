@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "date": "2026-11-17T05:16:51",
+    "commit": "0ffbc3a",
+    "mode": "512",
+    "nb_questions": 8,
+    "type": null,
+    "fournisseur": "Groq",
+    "modele": "openai/gpt-oss-20b",
+    "prix_entree_usd_par_million": 0.0,
+    "prix_sortie_usd_par_million": 0.0,
+    "nb_cles": 3,
+    "note": "la latence inclut les attentes après une erreur 429 (quota par minute du fournisseur)"
+  },
+  "configs": {
+    "bm25": {
+      "moyennes": {
+        "latence_moyenne_s": 28.4407556999995,
+        "latence_p50_s": 16.40637400000196,
+        "latence_p95_s": 62.762020699999994,
+        "appels_llm": 5.0,
+        "tokens_entree": 11059.125,
+        "tokens_sortie": 3743.5,
+        "cout_usd": 0.0,
+        "taux_abstention": 0.5,
+        "router_s": 2.001671024999723,
+        "retrieve_s": 0.0955846124998061,
+        "grade_evidence_s": 10.779827037499672,
+        "generate_s": 3.5837235500011957,
+        "verify_citations_s": 11.979486337499111
+      },
+      "details": [
+        {
+          "id": "IG-001",
+          "total_s": 3.5286024999986694,
+          "noeuds_s": {
+            "router": 0.4813840999995591,
+            "retrieve": 0.06335309999849414,
+            "grade_evidence": 0.6610476999994717,
+            "generate": 1.1011311000038404,
+            "verify_citations": 1.2211970999960613,
+            "finaliser": 0.00041710000004968606
+          },
+          "appels_llm": 5,
+          "tokens_entree": 8203,
+          "tokens_sortie": 1414,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 2
+        },
+        {
+          "id": "EI-001",
+          "total_s": 37.845261200000095,
+          "noeuds_s": {
+            "router": 0.3899591999979748,
+            "retrieve": 0.06640210000114166,
+            "grade_evidence": 0.8271985999999742,
+            "generate": 5.180597400001716,
+            "verify_citations": 31.38085299999875,
+            "abstain": 0.00021740000011050142
+          },
+          "appels_llm": 7,
+          "tokens_entree": 19906,
+          "tokens_sortie": 8532,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "IG-002",
+          "total_s": 36.64064529999814,
+          "noeuds_s": {
+            "router": 0.4928766999983054,
+            "retrieve": 0.16576239999994868,
+            "grade_evidence": 34.786418499999854,
+            "generate": 0.44378490000235615,
+            "verify_citations": 0.7515477999986615,
+            "finaliser": 0.00022869999884278513
+          },
+          "appels_llm": 4,
+          "tokens_entree": 5542,
+          "tokens_sortie": 1299,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-002",
+          "total_s": 62.762020699999994,
+          "noeuds_s": {
+            "router": 0.5801237000014225,
+            "retrieve": 0.08722130000023753,
+            "grade_evidence": 0.9556890999992902,
+            "generate": 4.878959299996495,
+            "verify_citations": 56.25956530000258,
+            "abstain": 0.0004179999996267725
+          },
+          "appels_llm": 7,
+          "tokens_entree": 19499,
+          "tokens_sortie": 8306,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "IG-003",
+          "total_s": 15.345539499998267,
+          "noeuds_s": {
+            "router": 0.40741849999903934,
+            "retrieve": 0.07982419999825652,
+            "grade_evidence": 1.2590982000001532,
+            "generate": 12.328574800001661,
+            "verify_citations": 1.2701551999998628,
+            "finaliser": 0.0004239000008965377
+          },
+          "appels_llm": 4,
+          "tokens_entree": 11275,
+          "tokens_sortie": 1807,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-003",
+          "total_s": 40.53796399999919,
+          "noeuds_s": {
+            "router": 0.5370288000012806,
+            "retrieve": 0.09132759999920381,
+            "grade_evidence": 31.98311079999985,
+            "generate": 3.7317031000020506,
+            "verify_citations": 4.193738999998459,
+            "abstain": 0.0010249999977531843
+          },
+          "appels_llm": 7,
+          "tokens_entree": 11531,
+          "tokens_sortie": 5656,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "IG-004",
+          "total_s": 14.459638399999676,
+          "noeuds_s": {
+            "router": 12.73084359999848,
+            "retrieve": 0.09416890000284184,
+            "grade_evidence": 1.6343214999978954,
+            "abstain": 0.00026789999901666306
+          },
+          "appels_llm": 2,
+          "tokens_entree": 4399,
+          "tokens_sortie": 1312,
+          "abstention": "preuves_insuffisantes",
+          "erreur": null,
+          "tentatives": 0
+        },
+        {
+          "id": "EI-004",
+          "total_s": 16.40637400000196,
+          "noeuds_s": {
+            "router": 0.39373360000172397,
+            "retrieve": 0.1166172999983246,
+            "grade_evidence": 14.131731900000887,
+            "generate": 1.0050378000014462,
+            "verify_citations": 0.7588332999985141,
+            "finaliser": 0.00037940000038361177
+          },
+          "appels_llm": 4,
+          "tokens_entree": 8118,
+          "tokens_sortie": 1622,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        }
+      ]
+    },
+    "hybride": {
+      "moyennes": {
+        "latence_moyenne_s": 29.4386271999997,
+        "latence_p50_s": 28.423552899999777,
+        "latence_p95_s": 63.62238349999825,
+        "appels_llm": 5.125,
+        "tokens_entree": 11965.375,
+        "tokens_sortie": 4029.25,
+        "cout_usd": 0.0,
+        "taux_abstention": 0.125,
+        "router_s": 0.754377399999612,
+        "retrieve_s": 0.19029138750101993,
+        "grade_evidence_s": 9.527258087499376,
+        "generate_s": 10.30003914999861,
+        "verify_citations_s": 8.666291612501482
+      },
+      "details": [
+        {
+          "id": "IG-001",
+          "total_s": 4.730810000000929,
+          "noeuds_s": {
+            "router": 0.5980051000005915,
+            "retrieve": 0.1462654000024486,
+            "grade_evidence": 1.2407084999977087,
+            "generate": 1.695421600001282,
+            "verify_citations": 1.050145999997767,
+            "finaliser": 0.00021689999994123355
+          },
+          "appels_llm": 5,
+          "tokens_entree": 10730,
+          "tokens_sortie": 2260,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 2
+        },
+        {
+          "id": "EI-001",
+          "total_s": 46.72181619999901,
+          "noeuds_s": {
+            "router": 0.7624507999971684,
+            "retrieve": 0.16731700000309502,
+            "grade_evidence": 0.9795009999979811,
+            "generate": 40.719299799999135,
+            "verify_citations": 4.092940100003034,
+            "finaliser": 0.0002595999976620078
+          },
+          "appels_llm": 7,
+          "tokens_entree": 21081,
+          "tokens_sortie": 7163,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "IG-002",
+          "total_s": 29.878266600000643,
+          "noeuds_s": {
+            "router": 2.0131249999976717,
+            "retrieve": 0.23802150000119582,
+            "grade_evidence": 26.181161399999837,
+            "generate": 0.7937662000003911,
+            "verify_citations": 0.6518466000015906,
+            "finaliser": 0.00031089999902178533
+          },
+          "appels_llm": 4,
+          "tokens_entree": 5520,
+          "tokens_sortie": 1703,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-002",
+          "total_s": 35.5208633000002,
+          "noeuds_s": {
+            "router": 0.5254682000013418,
+            "retrieve": 0.2098322999991069,
+            "grade_evidence": 0.8237884000009217,
+            "generate": 5.785391499997786,
+            "verify_citations": 28.176032700001088,
+            "finaliser": 0.00030900000274414197
+          },
+          "appels_llm": 6,
+          "tokens_entree": 16266,
+          "tokens_sortie": 10242,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 2
+        },
+        {
+          "id": "IG-003",
+          "total_s": 63.62238349999825,
+          "noeuds_s": {
+            "router": 0.3338471999995818,
+            "retrieve": 0.18750849999923958,
+            "grade_evidence": 17.93339779999951,
+            "generate": 21.643506499996874,
+            "verify_citations": 23.523803700005374,
+            "abstain": 0.00028810000003431924
+          },
+          "appels_llm": 5,
+          "tokens_entree": 14284,
+          "tokens_sortie": 3782,
+          "abstention": "erreur_llm",
+          "erreur": "Groq : requête rejetée ou service indisponible (HTTP 400).",
+          "tentatives": 3
+        },
+        {
+          "id": "EI-003",
+          "total_s": 14.556265100000019,
+          "noeuds_s": {
+            "router": 0.4334290000006149,
+            "retrieve": 0.1936468000021705,
+            "grade_evidence": 0.872951400000602,
+            "generate": 9.781411999996635,
+            "verify_citations": 3.274127700002282,
+            "finaliser": 0.0006090999995649327
+          },
+          "appels_llm": 6,
+          "tokens_entree": 12256,
+          "tokens_sortie": 3751,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 2
+        },
+        {
+          "id": "IG-004",
+          "total_s": 28.423552899999777,
+          "noeuds_s": {
+            "router": 0.7160291000000143,
+            "retrieve": 0.1940089000017906,
+            "grade_evidence": 26.362325499998406,
+            "generate": 0.7744363999991037,
+            "verify_citations": 0.376410400000168,
+            "finaliser": 0.0003117000014754012
+          },
+          "appels_llm": 4,
+          "tokens_entree": 5551,
+          "tokens_sortie": 1133,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-004",
+          "total_s": 12.055059999998775,
+          "noeuds_s": {
+            "router": 0.6526647999999113,
+            "retrieve": 0.1857306999991124,
+            "grade_evidence": 1.8242307000000437,
+            "generate": 1.207079199997679,
+            "verify_citations": 8.185025700000551,
+            "finaliser": 0.0002964000013889745
+          },
+          "appels_llm": 4,
+          "tokens_entree": 10035,
+          "tokens_sortie": 2200,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        }
+      ]
+    },
+    "hybride+reranker": {
+      "moyennes": {
+        "latence_moyenne_s": 27.405489350001062,
+        "latence_p50_s": 23.82573499999853,
+        "latence_p95_s": 56.40554550000161,
+        "appels_llm": 4.75,
+        "tokens_entree": 12166.875,
+        "tokens_sortie": 3454.375,
+        "cout_usd": 0.0,
+        "taux_abstention": 0.25,
+        "router_s": 0.7619305000002896,
+        "retrieve_s": 5.303073937499903,
+        "grade_evidence_s": 8.213829075000376,
+        "generate_s": 10.428211987499708,
+        "verify_citations_s": 2.698093762499866
+      },
+      "details": [
+        {
+          "id": "IG-001",
+          "total_s": 21.420562999999675,
+          "noeuds_s": {
+            "router": 0.5816072999987227,
+            "retrieve": 6.855967200001032,
+            "grade_evidence": 1.3617785999995249,
+            "generate": 10.142341900002066,
+            "verify_citations": 2.4785684999988007,
+            "abstain": 0.0002566999974078499
+          },
+          "appels_llm": 6,
+          "tokens_entree": 15069,
+          "tokens_sortie": 2872,
+          "abstention": "erreur_llm",
+          "erreur": "Groq : requête rejetée ou service indisponible (HTTP 400).",
+          "tentatives": 3
+        },
+        {
+          "id": "EI-001",
+          "total_s": 56.40554550000161,
+          "noeuds_s": {
+            "router": 0.3556341000003158,
+            "retrieve": 5.771002000001317,
+            "grade_evidence": 15.25833689999854,
+            "generate": 26.817184600000473,
+            "verify_citations": 8.203054499997961,
+            "finaliser": 0.00029970000105095096
+          },
+          "appels_llm": 6,
+          "tokens_entree": 20339,
+          "tokens_sortie": 6324,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 2
+        },
+        {
+          "id": "IG-002",
+          "total_s": 25.515011600000435,
+          "noeuds_s": {
+            "router": 0.6053148999999394,
+            "retrieve": 5.33268390000012,
+            "grade_evidence": 17.48744599999918,
+            "generate": 1.0153580000005604,
+            "verify_citations": 1.0738333000008424,
+            "finaliser": 0.0003403999980946537
+          },
+          "appels_llm": 4,
+          "tokens_entree": 7482,
+          "tokens_sortie": 1707,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-002",
+          "total_s": 42.972311000001355,
+          "noeuds_s": {
+            "router": 0.7820336000004318,
+            "retrieve": 5.31198779999977,
+            "grade_evidence": 5.8071287000020675,
+            "generate": 26.371976200000063,
+            "verify_citations": 4.698936099997809,
+            "abstain": 0.00022109999918029644
+          },
+          "appels_llm": 6,
+          "tokens_entree": 16706,
+          "tokens_sortie": 8442,
+          "abstention": "citations_invalides",
+          "erreur": null,
+          "tentatives": 3
+        },
+        {
+          "id": "IG-003",
+          "total_s": 12.869568200003414,
+          "noeuds_s": {
+            "router": 1.7052641000009316,
+            "retrieve": 5.439143100000365,
+            "grade_evidence": 3.952082200001314,
+            "generate": 1.0023541999980807,
+            "verify_citations": 0.7701606000009633,
+            "finaliser": 0.0005238000012468547
+          },
+          "appels_llm": 4,
+          "tokens_entree": 6968,
+          "tokens_sortie": 1392,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-003",
+          "total_s": 23.82573499999853,
+          "noeuds_s": {
+            "router": 0.6657046000000264,
+            "retrieve": 5.90261019999889,
+            "grade_evidence": 15.04850609999994,
+            "generate": 1.1732603999989806,
+            "verify_citations": 1.0354053000010026,
+            "finaliser": 0.0002015999998548068
+          },
+          "appels_llm": 4,
+          "tokens_entree": 9057,
+          "tokens_sortie": 1338,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "IG-004",
+          "total_s": 24.969476600002963,
+          "noeuds_s": {
+            "router": 0.7198879000025045,
+            "retrieve": 5.206029799999669,
+            "grade_evidence": 1.1520583999990777,
+            "generate": 15.432203299998946,
+            "verify_citations": 2.459027100001549,
+            "finaliser": 0.00023860000146669336
+          },
+          "appels_llm": 4,
+          "tokens_entree": 11539,
+          "tokens_sortie": 3261,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        },
+        {
+          "id": "EI-004",
+          "total_s": 11.265703900000517,
+          "noeuds_s": {
+            "router": 0.6799974999994447,
+            "retrieve": 2.6051674999980605,
+            "grade_evidence": 5.643295700003364,
+            "generate": 1.4710172999984934,
+            "verify_citations": 0.8657646999999997,
+            "finaliser": 0.00042970000140485354
+          },
+          "appels_llm": 4,
+          "tokens_entree": 10175,
+          "tokens_sortie": 2299,
+          "abstention": null,
+          "erreur": null,
+          "tentatives": 1
+        }
+      ]
+    }
+  }
+}
