@@ -33,49 +33,13 @@ import numpy as np
 
 from eval.thesaurus import cle, interactions, lire_index_substances, lire_thesaurus, sujets_de
 from ingestion.dci_cibles import cibles_de
+from interactions.termes import SIGLES_CLASSES as ABREVIATIONS
+from interactions.termes import TERMES_RCP, en_regex, variantes_classe
 
 ROOT = Path(__file__).resolve().parents[1]
 PAIRES = ROOT / "eval" / "interaction_pairs.json"
 SECTIONS = {"4.3", "4.4", "4.5"}
-# Sigles usuels des classes du thésaurus (hors thésaurus, écrits tels quels dans les RCP)
-ABREVIATIONS = {
-    "ANTI-INFLAMMATOIRES NON STEROIDIENS": ["AINS"],
-    "ANTIVITAMINES K": ["AVK"],
-    "INHIBITEURS DE L'ENZYME DE CONVERSION": ["IEC"],
-    "INHIBITEURS SELECTIFS DE LA RECAPTURE DE LA SEROTONINE": ["ISRS"],
-    "ANTAGONISTES DES RECEPTEURS DE L'ANGIOTENSINE II": ["ARA II"],
-}
-# Termes de RCP demandés à la revue, qui ne sont pas des noms de classe du thésaurus
-TERMES_RCP = {
-    "SPIRONOLACTONE": ["ANTAGONISTES DE L'ALDOSTERONE"],
-    "DIGOXINE": ["DIGITALIQUES"],
-    "FLUCONAZOLE": ["AZOLES", "ANTIFONGIQUES AZOLES"],
-}
 K = (5, 10)
-
-
-def variantes_classe(nom: str) -> list[str]:
-    """« MACROLIDES (SAUF SPIRAMYCINE) » -> [MACROLIDES] ; « … REDUCTASE (STATINES) » -> [… REDUCTASE, STATINES]."""
-    parenthese = re.search(r"\(([^)]*)\)", nom)
-    base = re.sub(r"\s*\([^)]*\)", "", nom).strip()
-    noms = [base]
-    if parenthese and not re.match(r"(SAUF|Y COMPRIS|ET|SEULS|VOIE|VOIES)\b", parenthese.group(1)):
-        noms.append(parenthese.group(1).strip())
-    return [n for n in noms if n]
-
-
-def en_regex(nom: str) -> str:
-    """Nom normalisé (cle) -> motif : pluriel facultatif, espaces souples."""
-    mots = []
-    for mot in nom.split():
-        echappe = re.escape(mot)
-        if mot.endswith("X"):                   # « ORAUX » : pluriel en -X, gardé tel quel
-            mots.append(echappe)
-        elif len(mot) > 3 and mot.endswith("S"):
-            mots.append(echappe[:-1] + "S?")
-        else:
-            mots.append(echappe + "S?")
-    return r"\b" + r"[\s-]+".join(mots) + r"\b"
 
 
 @cache
