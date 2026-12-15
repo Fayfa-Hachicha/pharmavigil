@@ -3,10 +3,10 @@
 1. Les deux noms sont résolus en molécules du corpus (interactions/noms.py) ; un nom inconnu ou hors périmètre
    lève une ErreurNom, jamais de réponse inventée.
 2. Thésaurus ANSM : pour chaque paire de molécules (toutes les paires pour une association), entrées qui relient
-   les deux molécules, directement ou par leurs classes. Niveau d'une paire = règle `interaction_retenue` (le
-   plus grave de toutes ces entrées) ; pour une association, la paire la plus grave l'emporte. Les autres niveaux
-   donnés par les entrées de cette paire (ou par une entrée à plusieurs niveaux selon la dose) vont dans
-   niveaux_possibles. Aucune surcharge manuelle.
+   les deux molécules, directement ou par leurs classes. Niveau d'une paire = règle `entree_retenue` (l'entrée
+   la plus spécifique, puis la plus grave) ; pour une association, la paire la plus grave l'emporte. Les autres
+   niveaux donnés par les entrées de cette paire (ou par une entrée à plusieurs niveaux selon la dose) vont dans
+   niveaux_possibles, en information. Aucune surcharge manuelle.
 3. Passages RCP joints dans tous les cas : rubriques 4.5 des RCP de A qui citent B (son nom, ou une de ses
    classes, sigles compris), et inversement, lus directement dans les payloads ; au plus 3 par sens, ceux qui
    nomment B directement d'abord.
@@ -30,8 +30,8 @@ from interactions.termes import motif, noms_de_classes, noms_directs
 from interactions.thesaurus import (
     Thesaurus,
     entree_index,
+    entree_retenue,
     gravite,
-    interaction_retenue,
     interactions,
     sujets_de,
 )
@@ -228,7 +228,7 @@ def check_interaction(drug_a: str, drug_b: str, sources: SourcesInteractions) ->
     par_paire = []
     for i, (a, b) in enumerate(paires):
         if interactions(a, b, t.entrees, t.index_substances):
-            retenue, toutes = interaction_retenue(a, b, t.entrees, t.index_substances)
+            retenue, toutes = entree_retenue(a, b, t.entrees, t.index_substances)
             par_paire.append((gravite(retenue), i, (a, b), retenue, toutes))
 
     # 2. passages RCP (deux sens, toutes les paires)

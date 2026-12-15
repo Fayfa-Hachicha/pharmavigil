@@ -92,3 +92,22 @@ def interaction_retenue(a: str, b: str, entrees: list[Entree], index: dict[str, 
     cote_a = sujets_de(a, index)
     retenue = min(es, key=lambda e: (gravite(e), -specificite(e, substances), cle(e.sujet) not in cote_a, e.page))
     return retenue, es
+
+
+def entree_retenue(a: str, b: str, entrees: list[Entree], index: dict[str, dict]) -> tuple[Entree, list]:
+    """Entrée qui fixe le niveau donné par check_interaction, et toutes les entrées qui relient la paire.
+
+    Règle : l'entrée la plus spécifique d'abord (substance + substance > substance + classe > classe + classe),
+    car une entrée nommant la substance précise une entrée de classe (IEC + SPIRONOLACTONE, « précaution
+    d'emploi », l'emporte sur IEC + DIURÉTIQUES ÉPARGNEURS DE POTASSIUM, « déconseillée ») ; à spécificité
+    égale, la plus grave, puis celle dont le sujet est a ou une de ses classes, puis la page la plus basse.
+    Les niveaux des autres entrées restent donnés en information (niveaux_possibles).
+    `interaction_retenue` (la plus grave d'abord) reste la règle de construction des paires d'évaluation.
+    """
+    es = interactions(a, b, entrees, index)
+    if not es:
+        raise ValueError(f"aucune entrée du thésaurus pour {a} + {b}")
+    substances = {cle(a), cle(b)} | {t[0] for m in (a, b) if (t := entree_index(m, index))}
+    cote_a = sujets_de(a, index)
+    retenue = min(es, key=lambda e: (-specificite(e, substances), gravite(e), cle(e.sujet) not in cote_a, e.page))
+    return retenue, es

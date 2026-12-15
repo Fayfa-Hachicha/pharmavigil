@@ -128,9 +128,10 @@ def test_passages_rcp_joints_au_thesaurus(sources):
 
 def test_niveaux_possibles_selon_le_contexte(sources):
     r = check_interaction("ramipril", "spironolactone", sources)
-    assert r.niveau == "association déconseillée"           # règle : le plus grave, sans surcharge
-    assert r.niveaux_possibles == ["association déconseillée", "précaution d'emploi"]
+    assert r.niveau == "précaution d'emploi"                # entrée la plus spécifique : IEC + spironolactone
+    assert r.niveaux_possibles == ["association déconseillée", "précaution d'emploi"]   # en information
     assert {e.page for e in r.entrees_thesaurus} == {132, 133}
+    assert [e.page for e in r.entrees_thesaurus if e.retenue] == [133]
 
 
 def test_entree_a_plusieurs_niveaux(sources):

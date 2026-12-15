@@ -10,12 +10,12 @@ Mesures, par groupe (réglage, test, négatif, noms commerciaux) :
 - paires négatives : « aucune trouvée » attendu ;
 - cas d'erreur : nom inconnu, hors périmètre, ambigu, même substance, molécule hors corpus.
 
-ATTENTION, mesure non indépendante : le niveau attendu des paires a été construit avec la même règle que
-l'outil (interaction_retenue, le plus grave de toutes les entrées qui relient la paire), puis validé à la main
-dans le PDF. Le score mesure donc surtout la lecture du thésaurus, la résolution des noms et l'orchestration,
-pas la justesse de la règle elle-même. Seule exception connue : P06, dont le niveau attendu a été surchargé à la
-revue (eval/construire_paires.SURCHARGES) et que l'outil, qui applique la règle sans surcharge, ne peut trouver
-qu'en « compatible ».
+ATTENTION, mesure non indépendante : le niveau attendu des paires a été construit avec une règle voisine de
+celle de l'outil (interaction_retenue, le plus grave de toutes les entrées qui relient la paire), puis validé à
+la main dans le PDF, avec une surcharge (P06, eval/construire_paires.SURCHARGES : entrée spécifique IEC +
+spironolactone). L'outil applique la règle « entrée la plus spécifique d'abord » (entree_retenue), qui retrouve
+cette surcharge. Le score mesure donc surtout la lecture du thésaurus, la résolution des noms et
+l'orchestration, pas la justesse de la règle elle-même.
 
 Sortie : résumé dans le terminal (détail des paires de réglage, des noms commerciaux, des négatifs et des cas
 d'erreur ; les paires de test seulement avec --avec-test) et eval/results/check_interaction_<date>_<commit>.json.
@@ -137,8 +137,8 @@ def resumer(lignes: list[dict]) -> dict:
 
 
 def afficher(lignes: list[dict], cas: list[dict], resume: dict, avec_test: bool) -> None:
-    print("Rappel : niveau attendu construit avec la même règle que l'outil -> mesure de la lecture du thésaurus, "
-          "des noms et de l'orchestration, pas une validation indépendante.\n")
+    print("Rappel : niveau attendu construit avec une règle voisine de celle de l'outil -> mesure de la lecture "
+          "du thésaurus, des noms et de l'orchestration, pas une validation indépendante.\n")
     print(f"{'groupe':9} {'n':>3} {'strict':>7} {'compat.':>8} {'page ret.':>10} {'page citée':>11} {'aucune à tort':>14}")
     for groupe, s in resume.items():
         page = f"{s['page_retenue_exacte']}/{s['avec_page_attendue']}" if s["avec_page_attendue"] else "-"
@@ -178,9 +178,9 @@ def main() -> None:
     commit, modifie = commit_courant()
     meta = {"date": datetime.now().isoformat(timespec="seconds"), "commit": commit,
             "modifications_non_commitees": modifie, "paires": PAIRES.name, "thesaurus": sources.thesaurus.fichier,
-            "avertissement": "niveau attendu construit avec la même règle que l'outil (interaction_retenue) : "
-                             "mesure de la lecture, des noms et de l'orchestration, pas une validation "
-                             "indépendante ; P06 a un niveau attendu surchargé à la revue"}
+            "avertissement": "niveau attendu construit avec une règle voisine (interaction_retenue) et validé "
+                             "à la main (P06 surchargé à la revue) ; l'outil applique entree_retenue : mesure de "
+                             "la lecture, des noms et de l'orchestration, pas une validation indépendante"}
     RESULTATS.mkdir(parents=True, exist_ok=True)
     sortie = RESULTATS / f"check_interaction_{datetime.now():%Y%m%d-%H%M}_{commit}.json"
     sortie.write_text(json.dumps({"meta": meta, "resume": resume, "paires": lignes, "cas": cas},
