@@ -66,4 +66,5 @@ def test_fichier_gold_interactions_et_hors_corpus():
     assert not any(q["answerable"] for q in hc)
     assert {q["motif"] for q in hc} == {"molecule_hors_corpus", "information_absente", "hors_sujet"}
     assert all(q["auteur"] == "fayfa" for q in interactions + hc)
-    assert all(q["statut"] == "validée" and q["valide_par"] == "fayfa" for q in hc)
+    assert all(q["statut"] == "validée" and q["valide_par"] == "fayfa" for q in hc[:17])
+    assert all(q["statut"] == "brouillon" for q in hc[17:])
