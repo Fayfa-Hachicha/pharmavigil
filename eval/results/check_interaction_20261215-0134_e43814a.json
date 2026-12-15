@@ -1,0 +1,1930 @@
+{
+ "meta": {
+  "date": "2026-12-15T01:34:53",
+  "commit": "e43814a",
+  "modifications_non_commitees": false,
+  "paires": "interaction_pairs.json",
+  "thesaurus": "thesaurus_interactions_2023.pdf",
+  "avertissement": "niveau attendu construit avec une règle voisine (interaction_retenue) et validé à la main (P06 surchargé à la revue) ; l'outil applique entree_retenue : mesure de la lecture, des noms et de l'orchestration, pas une validation indépendante"
+ },
+ "resume": {
+  "reglage": {
+   "n": 10,
+   "strict": 10,
+   "compatible": 10,
+   "page_retenue_exacte": 10,
+   "page_attendue_citee": 10,
+   "avec_page_attendue": 10,
+   "aucune_trouvee_a_tort": 0,
+   "sources": {
+    "thesaurus": 10
+   },
+   "avec_passages_rcp": 10,
+   "erreurs_de_nom": 0
+  },
+  "test": {
+   "n": 20,
+   "strict": 20,
+   "compatible": 20,
+   "page_retenue_exacte": 20,
+   "page_attendue_citee": 20,
+   "avec_page_attendue": 20,
+   "aucune_trouvee_a_tort": 0,
+   "sources": {
+    "thesaurus": 20
+   },
+   "avec_passages_rcp": 20,
+   "erreurs_de_nom": 0
+  },
+  "negatif": {
+   "n": 4,
+   "strict": 4,
+   "compatible": 4,
+   "page_retenue_exacte": 0,
+   "page_attendue_citee": 0,
+   "avec_page_attendue": 0,
+   "aucune_trouvee_a_tort": 0,
+   "sources": {
+    "aucune": 4
+   },
+   "avec_passages_rcp": 0,
+   "erreurs_de_nom": 0
+  },
+  "marques": {
+   "n": 16,
+   "strict": 16,
+   "compatible": 16,
+   "page_retenue_exacte": 11,
+   "page_attendue_citee": 12,
+   "avec_page_attendue": 12,
+   "aucune_trouvee_a_tort": 0,
+   "sources": {
+    "thesaurus": 12,
+    "aucune": 4
+   },
+   "avec_passages_rcp": 12,
+   "erreurs_de_nom": 0
+  },
+  "toutes": {
+   "n": 34,
+   "strict": 34,
+   "compatible": 34,
+   "page_retenue_exacte": 30,
+   "page_attendue_citee": 30,
+   "avec_page_attendue": 30,
+   "aucune_trouvee_a_tort": 0,
+   "sources": {
+    "thesaurus": 30,
+    "aucune": 4
+   },
+   "avec_passages_rcp": 30,
+   "erreurs_de_nom": 0
+  },
+  "cas": {
+   "n": 7,
+   "ok": 7
+  }
+ },
+ "paires": [
+  {
+   "groupe": "reglage",
+   "id": "P01",
+   "drug_a": "ibuprofène",
+   "drug_b": "warfarine",
+   "paire": "P01",
+   "molecules": [
+    "IBUPROFENE",
+    "WARFARINE"
+   ],
+   "molecules_a": [
+    "IBUPROFENE"
+   ],
+   "molecules_b": [
+    "WARFARINE"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "IBUPROFENE",
+    "WARFARINE"
+   ],
+   "page_attendue": 24,
+   "page_retenue": 24,
+   "pages_citees": [
+    21,
+    24
+   ],
+   "nb_passages": 5,
+   "message": null
+  },
+  {
+   "groupe": "reglage",
+   "id": "P02",
+   "drug_a": "acide acétylsalicylique",
+   "drug_b": "warfarine",
+   "paire": "P02",
+   "molecules": [
+    "ACIDE ACETYLSALICYLIQUE",
+    "WARFARINE"
+   ],
+   "molecules_a": [
+    "ACIDE ACETYLSALICYLIQUE"
+   ],
+   "molecules_b": [
+    "WARFARINE"
+   ],
+   "attendu": "contre-indication",
+   "niveau": "contre-indication",
+   "niveaux_possibles": [
+    "contre-indication",
+    "association déconseillée",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "ACIDE ACETYLSALICYLIQUE",
+    "WARFARINE"
+   ],
+   "page_attendue": 4,
+   "page_retenue": 4,
+   "pages_citees": [
+    4,
+    19,
+    21
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "reglage",
+   "id": "P03",
+   "drug_a": "fluconazole",
+   "drug_b": "warfarine",
+   "paire": "P03",
+   "molecules": [
+    "FLUCONAZOLE",
+    "WARFARINE"
+   ],
+   "molecules_a": [
+    "FLUCONAZOLE"
+   ],
+   "molecules_b": [
+    "WARFARINE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "FLUCONAZOLE",
+    "WARFARINE"
+   ],
+   "page_attendue": 100,
+   "page_retenue": 100,
+   "pages_citees": [
+    31,
+    100
+   ],
+   "nb_passages": 4,
+   "message": null
+  },
+  {
+   "groupe": "reglage",
+   "id": "P04",
+   "drug_a": "clarithromycine",
+   "drug_b": "simvastatine",
+   "paire": "P04",
+   "molecules": [
+    "CLARITHROMYCINE",
+    "SIMVASTATINE"
+   ],
+   "molecules_a": [
+    "CLARITHROMYCINE"
+   ],
+   "molecules_b": [
+    "SIMVASTATINE"
+   ],
+   "attendu": "contre-indication",
+   "niveau": "contre-indication",
+   "niveaux_possibles": [
+    "contre-indication",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "CLARITHROMYCINE",
+    "SIMVASTATINE"
+   ],
+   "page_attendue": 142,
+   "page_retenue": 142,
+   "pages_citees": [
+    142,
+    143,
+    223,
+    231
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "reglage",
+   "id": "P05",
+   "drug_a": "amiodarone",
+   "drug_b": "digoxine",
+   "paire": "P05",
+   "molecules": [
+    "AMIODARONE",
+    "DIGOXINE"
+   ],
+   "molecules_a": [
+    "AMIODARONE"
+   ],
+   "molecules_b": [
+    "DIGOXINE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "AMIODARONE",
+    "DIGOXINE"
+   ],
+   "page_attendue": 13,
+   "page_retenue": 13,
+   "pages_citees": [
+    13,
+    44,
+    76,
+    229
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "reglage",
+   "id": "P06",
+   "drug_a": "ramipril",
+   "drug_b": "spironolactone",
+   "paire": "P06",
+   "molecules": [
+    "RAMIPRIL",
+    "SPIRONOLACTONE"
+   ],
+   "molecules_a": [
+    "RAMIPRIL"
+   ],
+   "molecules_b": [
+    "SPIRONOLACTONE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [
+    "association déconseillée",
+    "précaution d'emploi"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "RAMIPRIL",
+    "SPIRONOLACTONE"
+   ],
+   "page_attendue": 133,
+   "page_retenue": 133,
+   "pages_citees": [
+    83,
+    132,
+    133,
+    226
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P07",
+   "drug_a": "acide acétylsalicylique",
+   "drug_b": "édoxaban",
+   "paire": "P07",
+   "molecules": [
+    "ACIDE ACETYLSALICYLIQUE",
+    "EDOXABAN"
+   ],
+   "molecules_a": [
+    "ACIDE ACETYLSALICYLIQUE"
+   ],
+   "molecules_b": [
+    "EDOXABAN"
+   ],
+   "attendu": "contre-indication",
+   "niveau": "contre-indication",
+   "niveaux_possibles": [
+    "contre-indication",
+    "association déconseillée",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "ACIDE ACETYLSALICYLIQUE",
+    "EDOXABAN"
+   ],
+   "page_attendue": 4,
+   "page_retenue": 4,
+   "pages_citees": [
+    4,
+    19,
+    21
+   ],
+   "nb_passages": 4,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P08",
+   "drug_a": "clarithromycine",
+   "drug_b": "dompéridone",
+   "paire": "P08",
+   "molecules": [
+    "CLARITHROMYCINE",
+    "DOMPERIDONE"
+   ],
+   "molecules_a": [
+    "CLARITHROMYCINE"
+   ],
+   "molecules_b": [
+    "DOMPERIDONE"
+   ],
+   "attendu": "contre-indication",
+   "niveau": "contre-indication",
+   "niveaux_possibles": [
+    "contre-indication",
+    "précaution d'emploi"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "CLARITHROMYCINE",
+    "DOMPERIDONE"
+   ],
+   "page_attendue": 140,
+   "page_retenue": 140,
+   "pages_citees": [
+    60,
+    85,
+    140,
+    229
+   ],
+   "nb_passages": 5,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P09",
+   "drug_a": "fluconazole",
+   "drug_b": "dompéridone",
+   "paire": "P09",
+   "molecules": [
+    "FLUCONAZOLE",
+    "DOMPERIDONE"
+   ],
+   "molecules_a": [
+    "FLUCONAZOLE"
+   ],
+   "molecules_b": [
+    "DOMPERIDONE"
+   ],
+   "attendu": "contre-indication",
+   "niveau": "contre-indication",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "FLUCONAZOLE",
+    "DOMPERIDONE"
+   ],
+   "page_attendue": 100,
+   "page_retenue": 100,
+   "pages_citees": [
+    85,
+    100
+   ],
+   "nb_passages": 2,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P10",
+   "drug_a": "amiodarone",
+   "drug_b": "dompéridone",
+   "paire": "P10",
+   "molecules": [
+    "AMIODARONE",
+    "DOMPERIDONE"
+   ],
+   "molecules_a": [
+    "AMIODARONE"
+   ],
+   "molecules_b": [
+    "DOMPERIDONE"
+   ],
+   "attendu": "contre-indication",
+   "niveau": "contre-indication",
+   "niveaux_possibles": [
+    "contre-indication",
+    "association déconseillée",
+    "précaution d'emploi"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "AMIODARONE",
+    "DOMPERIDONE"
+   ],
+   "page_attendue": 230,
+   "page_retenue": 230,
+   "pages_citees": [
+    44,
+    229,
+    230,
+    248
+   ],
+   "nb_passages": 5,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P11",
+   "drug_a": "sulfaméthoxazole",
+   "drug_b": "fluindione",
+   "paire": "P11",
+   "molecules": [
+    "SULFAMETHOXAZOLE",
+    "FLUINDIONE"
+   ],
+   "molecules_a": [
+    "SULFAMETHOXAZOLE"
+   ],
+   "molecules_b": [
+    "FLUINDIONE"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "SULFAMETHOXAZOLE",
+    "FLUINDIONE"
+   ],
+   "page_attendue": 231,
+   "page_retenue": 231,
+   "pages_citees": [
+    32,
+    231
+   ],
+   "nb_passages": 3,
+   "message": null
+  },
+  {
+   "groupe": "reglage",
+   "id": "P12",
+   "drug_a": "sertraline",
+   "drug_b": "carbamazépine",
+   "paire": "P12",
+   "molecules": [
+    "SERTRALINE",
+    "CARBAMAZEPINE"
+   ],
+   "molecules_a": [
+    "SERTRALINE"
+   ],
+   "molecules_b": [
+    "CARBAMAZEPINE"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "SERTRALINE",
+    "CARBAMAZEPINE"
+   ],
+   "page_attendue": 222,
+   "page_retenue": 222,
+   "pages_citees": [
+    126,
+    222
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P13",
+   "drug_a": "diclofénac",
+   "drug_b": "édoxaban",
+   "paire": "P13",
+   "molecules": [
+    "DICLOFENAC",
+    "EDOXABAN"
+   ],
+   "molecules_a": [
+    "DICLOFENAC"
+   ],
+   "molecules_b": [
+    "EDOXABAN"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "DICLOFENAC",
+    "EDOXABAN"
+   ],
+   "page_attendue": 24,
+   "page_retenue": 24,
+   "pages_citees": [
+    21,
+    24
+   ],
+   "nb_passages": 5,
+   "message": null
+  },
+  {
+   "groupe": "reglage",
+   "id": "P14",
+   "drug_a": "naproxène",
+   "drug_b": "acide acétylsalicylique",
+   "paire": "P14",
+   "molecules": [
+    "NAPROXENE",
+    "ACIDE ACETYLSALICYLIQUE"
+   ],
+   "molecules_a": [
+    "NAPROXENE"
+   ],
+   "molecules_b": [
+    "ACIDE ACETYLSALICYLIQUE"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [
+    "association déconseillée",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "NAPROXENE",
+    "ACIDE ACETYLSALICYLIQUE"
+   ],
+   "page_attendue": 24,
+   "page_retenue": 24,
+   "pages_citees": [
+    4,
+    19,
+    24
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "reglage",
+   "id": "P15",
+   "drug_a": "clarithromycine",
+   "drug_b": "rivaroxaban",
+   "paire": "P15",
+   "molecules": [
+    "CLARITHROMYCINE",
+    "RIVAROXABAN"
+   ],
+   "molecules_a": [
+    "CLARITHROMYCINE"
+   ],
+   "molecules_b": [
+    "RIVAROXABAN"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [
+    "association déconseillée",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "CLARITHROMYCINE",
+    "RIVAROXABAN"
+   ],
+   "page_attendue": 142,
+   "page_retenue": 142,
+   "pages_citees": [
+    142,
+    143,
+    218,
+    231
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P16",
+   "drug_a": "sulfaméthoxazole",
+   "drug_b": "acénocoumarol",
+   "paire": "P16",
+   "molecules": [
+    "SULFAMETHOXAZOLE",
+    "ACENOCOUMAROL"
+   ],
+   "molecules_a": [
+    "SULFAMETHOXAZOLE"
+   ],
+   "molecules_b": [
+    "ACENOCOUMAROL"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "SULFAMETHOXAZOLE",
+    "ACENOCOUMAROL"
+   ],
+   "page_attendue": 231,
+   "page_retenue": 231,
+   "pages_citees": [
+    32,
+    231
+   ],
+   "nb_passages": 4,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P17",
+   "drug_a": "tramadol",
+   "drug_b": "fluoxétine",
+   "paire": "P17",
+   "molecules": [
+    "TRAMADOL",
+    "FLUOXETINE"
+   ],
+   "molecules_a": [
+    "TRAMADOL"
+   ],
+   "molecules_b": [
+    "FLUOXETINE"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [
+    "association déconseillée",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "TRAMADOL",
+    "FLUOXETINE"
+   ],
+   "page_attendue": 248,
+   "page_retenue": 248,
+   "pages_citees": [
+    103,
+    144,
+    248,
+    249
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P18",
+   "drug_a": "lévothyroxine",
+   "drug_b": "carbamazépine",
+   "paire": "P18",
+   "molecules": [
+    "LEVOTHYROXINE",
+    "CARBAMAZEPINE"
+   ],
+   "molecules_a": [
+    "LEVOTHYROXINE"
+   ],
+   "molecules_b": [
+    "CARBAMAZEPINE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "LEVOTHYROXINE",
+    "CARBAMAZEPINE"
+   ],
+   "page_attendue": 113,
+   "page_retenue": 113,
+   "pages_citees": [
+    113,
+    128
+   ],
+   "nb_passages": 5,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P19",
+   "drug_a": "gliclazide",
+   "drug_b": "salbutamol",
+   "paire": "P19",
+   "molecules": [
+    "GLICLAZIDE",
+    "SALBUTAMOL"
+   ],
+   "molecules_a": [
+    "GLICLAZIDE"
+   ],
+   "molecules_b": [
+    "SALBUTAMOL"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "GLICLAZIDE",
+    "SALBUTAMOL"
+   ],
+   "page_attendue": 232,
+   "page_retenue": 232,
+   "pages_citees": [
+    39,
+    232
+   ],
+   "nb_passages": 4,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P20",
+   "drug_a": "clarithromycine",
+   "drug_b": "fluindione",
+   "paire": "P20",
+   "molecules": [
+    "CLARITHROMYCINE",
+    "FLUINDIONE"
+   ],
+   "molecules_a": [
+    "CLARITHROMYCINE"
+   ],
+   "molecules_b": [
+    "FLUINDIONE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "CLARITHROMYCINE",
+    "FLUINDIONE"
+   ],
+   "page_attendue": 158,
+   "page_retenue": 158,
+   "pages_citees": [
+    31,
+    158
+   ],
+   "nb_passages": 5,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P21",
+   "drug_a": "naproxène",
+   "drug_b": "valsartan",
+   "paire": "P21",
+   "molecules": [
+    "NAPROXENE",
+    "VALSARTAN"
+   ],
+   "molecules_a": [
+    "NAPROXENE"
+   ],
+   "molecules_b": [
+    "VALSARTAN"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "NAPROXENE",
+    "VALSARTAN"
+   ],
+   "page_attendue": 24,
+   "page_retenue": 24,
+   "pages_citees": [
+    18,
+    24
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P22",
+   "drug_a": "rivaroxaban",
+   "drug_b": "prednisolone",
+   "paire": "P22",
+   "molecules": [
+    "RIVAROXABAN",
+    "PREDNISOLONE"
+   ],
+   "molecules_a": [
+    "RIVAROXABAN"
+   ],
+   "molecules_b": [
+    "PREDNISOLONE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "RIVAROXABAN",
+    "PREDNISOLONE"
+   ],
+   "page_attendue": 21,
+   "page_retenue": 21,
+   "pages_citees": [
+    21,
+    109
+   ],
+   "nb_passages": 3,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P23",
+   "drug_a": "clopidogrel",
+   "drug_b": "paroxétine",
+   "paire": "P23",
+   "molecules": [
+    "CLOPIDOGREL",
+    "PAROXETINE"
+   ],
+   "molecules_a": [
+    "CLOPIDOGREL"
+   ],
+   "molecules_b": [
+    "PAROXETINE"
+   ],
+   "attendu": "à prendre en compte",
+   "niveau": "à prendre en compte",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "CLOPIDOGREL",
+    "PAROXETINE"
+   ],
+   "page_attendue": 19,
+   "page_retenue": 19,
+   "pages_citees": [
+    19,
+    143
+   ],
+   "nb_passages": 2,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P24",
+   "drug_a": "codéine",
+   "drug_b": "morphine",
+   "paire": "P24",
+   "molecules": [
+    "CODEINE",
+    "MORPHINE"
+   ],
+   "molecules_a": [
+    "CODEINE"
+   ],
+   "molecules_b": [
+    "MORPHINE"
+   ],
+   "attendu": "à prendre en compte",
+   "niveau": "à prendre en compte",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "CODEINE",
+    "MORPHINE"
+   ],
+   "page_attendue": 16,
+   "page_retenue": 16,
+   "pages_citees": [
+    16,
+    29
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P25",
+   "drug_a": "ibuprofène",
+   "drug_b": "prednisolone",
+   "paire": "P25",
+   "molecules": [
+    "IBUPROFENE",
+    "PREDNISOLONE"
+   ],
+   "molecules_a": [
+    "IBUPROFENE"
+   ],
+   "molecules_b": [
+    "PREDNISOLONE"
+   ],
+   "attendu": "à prendre en compte",
+   "niveau": "à prendre en compte",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "IBUPROFENE",
+    "PREDNISOLONE"
+   ],
+   "page_attendue": 24,
+   "page_retenue": 24,
+   "pages_citees": [
+    24,
+    109
+   ],
+   "nb_passages": 4,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P26",
+   "drug_a": "fluindione",
+   "drug_b": "sertraline",
+   "paire": "P26",
+   "molecules": [
+    "FLUINDIONE",
+    "SERTRALINE"
+   ],
+   "molecules_a": [
+    "FLUINDIONE"
+   ],
+   "molecules_b": [
+    "SERTRALINE"
+   ],
+   "attendu": "à prendre en compte",
+   "niveau": "à prendre en compte",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "FLUINDIONE",
+    "SERTRALINE"
+   ],
+   "page_attendue": 21,
+   "page_retenue": 21,
+   "pages_citees": [
+    21,
+    144
+   ],
+   "nb_passages": 2,
+   "message": null
+  },
+  {
+   "groupe": "reglage",
+   "id": "P27",
+   "drug_a": "acénocoumarol",
+   "drug_b": "paroxétine",
+   "paire": "P27",
+   "molecules": [
+    "ACENOCOUMAROL",
+    "PAROXETINE"
+   ],
+   "molecules_a": [
+    "ACENOCOUMAROL"
+   ],
+   "molecules_b": [
+    "PAROXETINE"
+   ],
+   "attendu": "à prendre en compte",
+   "niveau": "à prendre en compte",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "ACENOCOUMAROL",
+    "PAROXETINE"
+   ],
+   "page_attendue": 21,
+   "page_retenue": 21,
+   "pages_citees": [
+    21,
+    144
+   ],
+   "nb_passages": 2,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P28",
+   "drug_a": "kétoprofène",
+   "drug_b": "clopidogrel",
+   "paire": "P28",
+   "molecules": [
+    "KETOPROFENE",
+    "CLOPIDOGREL"
+   ],
+   "molecules_a": [
+    "KETOPROFENE"
+   ],
+   "molecules_b": [
+    "CLOPIDOGREL"
+   ],
+   "attendu": "à prendre en compte",
+   "niveau": "à prendre en compte",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "KETOPROFENE",
+    "CLOPIDOGREL"
+   ],
+   "page_attendue": 24,
+   "page_retenue": 24,
+   "pages_citees": [
+    19,
+    24
+   ],
+   "nb_passages": 4,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P29",
+   "drug_a": "diclofénac",
+   "drug_b": "clopidogrel",
+   "paire": "P29",
+   "molecules": [
+    "DICLOFENAC",
+    "CLOPIDOGREL"
+   ],
+   "molecules_a": [
+    "DICLOFENAC"
+   ],
+   "molecules_b": [
+    "CLOPIDOGREL"
+   ],
+   "attendu": "à prendre en compte",
+   "niveau": "à prendre en compte",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "DICLOFENAC",
+    "CLOPIDOGREL"
+   ],
+   "page_attendue": 24,
+   "page_retenue": 24,
+   "pages_citees": [
+    19,
+    24
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "test",
+   "id": "P30",
+   "drug_a": "amlodipine",
+   "drug_b": "sildénafil",
+   "paire": "P30",
+   "molecules": [
+    "AMLODIPINE",
+    "SILDENAFIL"
+   ],
+   "molecules_a": [
+    "AMLODIPINE"
+   ],
+   "molecules_b": [
+    "SILDENAFIL"
+   ],
+   "attendu": "à prendre en compte",
+   "niveau": "à prendre en compte",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "AMLODIPINE",
+    "SILDENAFIL"
+   ],
+   "page_attendue": 161,
+   "page_retenue": 161,
+   "pages_citees": [
+    160,
+    161
+   ],
+   "nb_passages": 5,
+   "message": null
+  },
+  {
+   "groupe": "negatif",
+   "id": "P31",
+   "drug_a": "périndopril",
+   "drug_b": "pantoprazole",
+   "paire": "P31",
+   "molecules": [
+    "PERINDOPRIL",
+    "PANTOPRAZOLE"
+   ],
+   "molecules_a": [
+    "PERINDOPRIL"
+   ],
+   "molecules_b": [
+    "PANTOPRAZOLE"
+   ],
+   "attendu": "aucune trouvée",
+   "niveau": "aucune trouvée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "aucune",
+   "paire_retenue": null,
+   "page_attendue": null,
+   "page_retenue": null,
+   "pages_citees": [],
+   "nb_passages": 0,
+   "message": "Le thésaurus ANSM ne relie pas ces molécules. Aucune mention dans la rubrique 4.5 des RCP disponibles : aucune interaction trouvée dans ces documents, ce qui ne prouve pas l'absence d'interaction."
+  },
+  {
+   "groupe": "negatif",
+   "id": "P32",
+   "drug_a": "dompéridone",
+   "drug_b": "zolpidem",
+   "paire": "P32",
+   "molecules": [
+    "DOMPERIDONE",
+    "ZOLPIDEM"
+   ],
+   "molecules_a": [
+    "DOMPERIDONE"
+   ],
+   "molecules_b": [
+    "ZOLPIDEM"
+   ],
+   "attendu": "aucune trouvée",
+   "niveau": "aucune trouvée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "aucune",
+   "paire_retenue": null,
+   "page_attendue": null,
+   "page_retenue": null,
+   "pages_citees": [],
+   "nb_passages": 0,
+   "message": "Le thésaurus ANSM ne relie pas ces molécules. Aucune mention dans la rubrique 4.5 des RCP disponibles : aucune interaction trouvée dans ces documents, ce qui ne prouve pas l'absence d'interaction."
+  },
+  {
+   "groupe": "negatif",
+   "id": "P33",
+   "drug_a": "zolpidem",
+   "drug_b": "valproate",
+   "paire": "P33",
+   "molecules": [
+    "ZOLPIDEM",
+    "VALPROATE"
+   ],
+   "molecules_a": [
+    "ZOLPIDEM"
+   ],
+   "molecules_b": [
+    "VALPROATE"
+   ],
+   "attendu": "aucune trouvée",
+   "niveau": "aucune trouvée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "aucune",
+   "paire_retenue": null,
+   "page_attendue": null,
+   "page_retenue": null,
+   "pages_citees": [],
+   "nb_passages": 0,
+   "message": "Le thésaurus ANSM ne relie pas ces molécules. Aucune mention dans la rubrique 4.5 des RCP disponibles : aucune interaction trouvée dans ces documents, ce qui ne prouve pas l'absence d'interaction."
+  },
+  {
+   "groupe": "negatif",
+   "id": "P34",
+   "drug_a": "azithromycine",
+   "drug_b": "salbutamol",
+   "paire": "P34",
+   "molecules": [
+    "AZITHROMYCINE",
+    "SALBUTAMOL"
+   ],
+   "molecules_a": [
+    "AZITHROMYCINE"
+   ],
+   "molecules_b": [
+    "SALBUTAMOL"
+   ],
+   "attendu": "aucune trouvée",
+   "niveau": "aucune trouvée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "aucune",
+   "paire_retenue": null,
+   "page_attendue": null,
+   "page_retenue": null,
+   "pages_citees": [],
+   "nb_passages": 0,
+   "message": "Le thésaurus ANSM ne relie pas ces molécules. Aucune mention dans la rubrique 4.5 des RCP disponibles : aucune interaction trouvée dans ces documents, ce qui ne prouve pas l'absence d'interaction."
+  },
+  {
+   "groupe": "marques",
+   "id": "P01-marques",
+   "drug_a": "Advil",
+   "drug_b": "Coumadine",
+   "paire": "P01",
+   "molecules": [
+    "IBUPROFENE",
+    "WARFARINE"
+   ],
+   "molecules_a": [
+    "IBUPROFENE"
+   ],
+   "molecules_b": [
+    "WARFARINE"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "IBUPROFENE",
+    "WARFARINE"
+   ],
+   "page_attendue": 24,
+   "page_retenue": 24,
+   "pages_citees": [
+    21,
+    24
+   ],
+   "nb_passages": 5,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P02-marques",
+   "drug_a": "Kardégic",
+   "drug_b": "Coumadine",
+   "paire": "P02",
+   "molecules": [
+    "ACIDE ACETYLSALICYLIQUE",
+    "WARFARINE"
+   ],
+   "molecules_a": [
+    "ACIDE ACETYLSALICYLIQUE"
+   ],
+   "molecules_b": [
+    "WARFARINE"
+   ],
+   "attendu": "contre-indication",
+   "niveau": "contre-indication",
+   "niveaux_possibles": [
+    "contre-indication",
+    "association déconseillée",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "ACIDE ACETYLSALICYLIQUE",
+    "WARFARINE"
+   ],
+   "page_attendue": 4,
+   "page_retenue": 4,
+   "pages_citees": [
+    4,
+    19,
+    21
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P03-marques",
+   "drug_a": "Triflucan",
+   "drug_b": "Coumadine",
+   "paire": "P03",
+   "molecules": [
+    "FLUCONAZOLE",
+    "WARFARINE"
+   ],
+   "molecules_a": [
+    "FLUCONAZOLE"
+   ],
+   "molecules_b": [
+    "WARFARINE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "FLUCONAZOLE",
+    "WARFARINE"
+   ],
+   "page_attendue": 100,
+   "page_retenue": 100,
+   "pages_citees": [
+    31,
+    100
+   ],
+   "nb_passages": 4,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P04-marques",
+   "drug_a": "Zeclar",
+   "drug_b": "Zocor",
+   "paire": "P04",
+   "molecules": [
+    "CLARITHROMYCINE",
+    "SIMVASTATINE"
+   ],
+   "molecules_a": [
+    "CLARITHROMYCINE"
+   ],
+   "molecules_b": [
+    "SIMVASTATINE"
+   ],
+   "attendu": "contre-indication",
+   "niveau": "contre-indication",
+   "niveaux_possibles": [
+    "contre-indication",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "CLARITHROMYCINE",
+    "SIMVASTATINE"
+   ],
+   "page_attendue": 142,
+   "page_retenue": 142,
+   "pages_citees": [
+    142,
+    143,
+    223,
+    231
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P05-marques",
+   "drug_a": "Cordarone",
+   "drug_b": "Hemigoxine",
+   "paire": "P05",
+   "molecules": [
+    "AMIODARONE",
+    "DIGOXINE"
+   ],
+   "molecules_a": [
+    "AMIODARONE"
+   ],
+   "molecules_b": [
+    "DIGOXINE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "AMIODARONE",
+    "DIGOXINE"
+   ],
+   "page_attendue": 13,
+   "page_retenue": 13,
+   "pages_citees": [
+    13,
+    44,
+    76,
+    229
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P06-marques",
+   "drug_a": "Triatec",
+   "drug_b": "Aldactone",
+   "paire": "P06",
+   "molecules": [
+    "RAMIPRIL",
+    "SPIRONOLACTONE"
+   ],
+   "molecules_a": [
+    "RAMIPRIL"
+   ],
+   "molecules_b": [
+    "SPIRONOLACTONE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [
+    "association déconseillée",
+    "précaution d'emploi"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "RAMIPRIL",
+    "SPIRONOLACTONE"
+   ],
+   "page_attendue": 133,
+   "page_retenue": 133,
+   "pages_citees": [
+    83,
+    132,
+    133,
+    226
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P12-marques",
+   "drug_a": "Zoloft",
+   "drug_b": "Tégrétol",
+   "paire": "P12",
+   "molecules": [
+    "SERTRALINE",
+    "CARBAMAZEPINE"
+   ],
+   "molecules_a": [
+    "SERTRALINE"
+   ],
+   "molecules_b": [
+    "CARBAMAZEPINE"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "SERTRALINE",
+    "CARBAMAZEPINE"
+   ],
+   "page_attendue": 222,
+   "page_retenue": 222,
+   "pages_citees": [
+    126,
+    222
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P15-marques",
+   "drug_a": "Xarelto",
+   "drug_b": "Zeclar",
+   "paire": "P15",
+   "molecules": [
+    "CLARITHROMYCINE",
+    "RIVAROXABAN"
+   ],
+   "molecules_a": [
+    "RIVAROXABAN"
+   ],
+   "molecules_b": [
+    "CLARITHROMYCINE"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [
+    "association déconseillée",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "RIVAROXABAN",
+    "CLARITHROMYCINE"
+   ],
+   "page_attendue": 142,
+   "page_retenue": 218,
+   "pages_citees": [
+    142,
+    143,
+    218,
+    231
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P18-marques",
+   "drug_a": "Lévothyrox",
+   "drug_b": "Tégrétol",
+   "paire": "P18",
+   "molecules": [
+    "LEVOTHYROXINE",
+    "CARBAMAZEPINE"
+   ],
+   "molecules_a": [
+    "LEVOTHYROXINE"
+   ],
+   "molecules_b": [
+    "CARBAMAZEPINE"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "LEVOTHYROXINE",
+    "CARBAMAZEPINE"
+   ],
+   "page_attendue": 113,
+   "page_retenue": 113,
+   "pages_citees": [
+    113,
+    128
+   ],
+   "nb_passages": 5,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P19-marques",
+   "drug_a": "Diamicron",
+   "drug_b": "Ventoline",
+   "paire": "P19",
+   "molecules": [
+    "GLICLAZIDE",
+    "SALBUTAMOL"
+   ],
+   "molecules_a": [
+    "GLICLAZIDE"
+   ],
+   "molecules_b": [
+    "SALBUTAMOL"
+   ],
+   "attendu": "précaution d'emploi",
+   "niveau": "précaution d'emploi",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "GLICLAZIDE",
+    "SALBUTAMOL"
+   ],
+   "page_attendue": 232,
+   "page_retenue": 232,
+   "pages_citees": [
+    39,
+    232
+   ],
+   "nb_passages": 4,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P23-marques",
+   "drug_a": "Plavix",
+   "drug_b": "Deroxat",
+   "paire": "P23",
+   "molecules": [
+    "CLOPIDOGREL",
+    "PAROXETINE"
+   ],
+   "molecules_a": [
+    "CLOPIDOGREL"
+   ],
+   "molecules_b": [
+    "PAROXETINE"
+   ],
+   "attendu": "à prendre en compte",
+   "niveau": "à prendre en compte",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "CLOPIDOGREL",
+    "PAROXETINE"
+   ],
+   "page_attendue": 19,
+   "page_retenue": 19,
+   "pages_citees": [
+    19,
+    143
+   ],
+   "nb_passages": 2,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P17-marques",
+   "drug_a": "Topalgic",
+   "drug_b": "Prozac",
+   "paire": "P17",
+   "molecules": [
+    "TRAMADOL",
+    "FLUOXETINE"
+   ],
+   "molecules_a": [
+    "TRAMADOL"
+   ],
+   "molecules_b": [
+    "FLUOXETINE"
+   ],
+   "attendu": "association déconseillée",
+   "niveau": "association déconseillée",
+   "niveaux_possibles": [
+    "association déconseillée",
+    "à prendre en compte"
+   ],
+   "strict": true,
+   "compatible": true,
+   "source": "thesaurus",
+   "paire_retenue": [
+    "TRAMADOL",
+    "FLUOXETINE"
+   ],
+   "page_attendue": 248,
+   "page_retenue": 248,
+   "pages_citees": [
+    103,
+    144,
+    248,
+    249
+   ],
+   "nb_passages": 6,
+   "message": null
+  },
+  {
+   "groupe": "marques",
+   "id": "P31-marques",
+   "drug_a": "Coversyl",
+   "drug_b": "Inipomp",
+   "paire": "P31",
+   "molecules": [
+    "PERINDOPRIL",
+    "PANTOPRAZOLE"
+   ],
+   "molecules_a": [
+    "PERINDOPRIL"
+   ],
+   "molecules_b": [
+    "PANTOPRAZOLE"
+   ],
+   "attendu": "aucune trouvée",
+   "niveau": "aucune trouvée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "aucune",
+   "paire_retenue": null,
+   "page_attendue": null,
+   "page_retenue": null,
+   "pages_citees": [],
+   "nb_passages": 0,
+   "message": "Le thésaurus ANSM ne relie pas ces molécules. Aucune mention dans la rubrique 4.5 des RCP disponibles : aucune interaction trouvée dans ces documents, ce qui ne prouve pas l'absence d'interaction."
+  },
+  {
+   "groupe": "marques",
+   "id": "P32-marques",
+   "drug_a": "Motilium",
+   "drug_b": "Stilnox",
+   "paire": "P32",
+   "molecules": [
+    "DOMPERIDONE",
+    "ZOLPIDEM"
+   ],
+   "molecules_a": [
+    "DOMPERIDONE"
+   ],
+   "molecules_b": [
+    "ZOLPIDEM"
+   ],
+   "attendu": "aucune trouvée",
+   "niveau": "aucune trouvée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "aucune",
+   "paire_retenue": null,
+   "page_attendue": null,
+   "page_retenue": null,
+   "pages_citees": [],
+   "nb_passages": 0,
+   "message": "Le thésaurus ANSM ne relie pas ces molécules. Aucune mention dans la rubrique 4.5 des RCP disponibles : aucune interaction trouvée dans ces documents, ce qui ne prouve pas l'absence d'interaction."
+  },
+  {
+   "groupe": "marques",
+   "id": "P33-marques",
+   "drug_a": "Stilnox",
+   "drug_b": "Dépakine",
+   "paire": "P33",
+   "molecules": [
+    "ZOLPIDEM",
+    "VALPROATE"
+   ],
+   "molecules_a": [
+    "ZOLPIDEM"
+   ],
+   "molecules_b": [
+    "VALPROATE"
+   ],
+   "attendu": "aucune trouvée",
+   "niveau": "aucune trouvée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "aucune",
+   "paire_retenue": null,
+   "page_attendue": null,
+   "page_retenue": null,
+   "pages_citees": [],
+   "nb_passages": 0,
+   "message": "Le thésaurus ANSM ne relie pas ces molécules. Aucune mention dans la rubrique 4.5 des RCP disponibles : aucune interaction trouvée dans ces documents, ce qui ne prouve pas l'absence d'interaction."
+  },
+  {
+   "groupe": "marques",
+   "id": "P34-marques",
+   "drug_a": "Zithromax",
+   "drug_b": "Ventoline",
+   "paire": "P34",
+   "molecules": [
+    "AZITHROMYCINE",
+    "SALBUTAMOL"
+   ],
+   "molecules_a": [
+    "AZITHROMYCINE"
+   ],
+   "molecules_b": [
+    "SALBUTAMOL"
+   ],
+   "attendu": "aucune trouvée",
+   "niveau": "aucune trouvée",
+   "niveaux_possibles": [],
+   "strict": true,
+   "compatible": true,
+   "source": "aucune",
+   "paire_retenue": null,
+   "page_attendue": null,
+   "page_retenue": null,
+   "pages_citees": [],
+   "nb_passages": 0,
+   "message": "Le thésaurus ANSM ne relie pas ces molécules. Aucune mention dans la rubrique 4.5 des RCP disponibles : aucune interaction trouvée dans ces documents, ce qui ne prouve pas l'absence d'interaction."
+  }
+ ],
+ "cas": [
+  {
+   "drug_a": "xyzzy",
+   "drug_b": "warfarine",
+   "attendu": "NomInconnu",
+   "obtenu": "NomInconnu",
+   "message": "Médicament « xyzzy » inconnu : ce n'est ni une substance active ni un nom de spécialité connu (base publique ANSM, corpus, thésaurus ANSM). Vérifiez l'orthographe ou donnez la DCI.",
+   "ok": true
+  },
+  {
+   "drug_a": "",
+   "drug_b": "warfarine",
+   "attendu": "NomInconnu",
+   "obtenu": "NomInconnu",
+   "message": "Nom de médicament vide.",
+   "ok": true
+  },
+  {
+   "drug_a": "Spasfon",
+   "drug_b": "Coumadine",
+   "attendu": "HorsPerimetre",
+   "obtenu": "HorsPerimetre",
+   "message": "« Spasfon » (SPASFON LYOC 160 mg, lyophilisat oral (PHLOROGLUCINOL ANHYDRE, PHLOROGLUCINOL DIHYDRATE)) est un médicament hors du périmètre : aucune de ses substances ne fait partie des 64 molécules du corpus ni de l'index des substances du thésaurus ANSM des interactions.",
+   "ok": true
+  },
+  {
+   "drug_a": "acide",
+   "drug_b": "warfarine",
+   "attendu": "NomAmbigu",
+   "obtenu": "NomAmbigu",
+   "message": "« acide » correspond à plusieurs compositions : ACIDE ALENDRONIQUE ALTER 70 mg, comprimé pelliculé (hors périmètre) ; ACIDE ACETYLSALICYLIQUE BIOGARAN 100 mg, comprimé gastro-résistant (ACIDE ACETYLSALICYLIQUE). Précisez le nom complet de la spécialité ou la substance active.",
+   "ok": true
+  },
+  {
+   "drug_a": "Advil",
+   "drug_b": "ibuprofène",
+   "attendu": "meme_substance",
+   "obtenu": "meme_substance",
+   "niveau": "aucune trouvée",
+   "source": "aucune",
+   "message": "« Advil » et « ibuprofène » contiennent la même substance (ibuprofène) : l'outil ne recherche que les interactions entre substances différentes.",
+   "ok": true
+  },
+  {
+   "drug_a": "aténolol",
+   "drug_b": "Cordarone",
+   "attendu": "hors_corpus",
+   "obtenu": "hors_corpus",
+   "niveau": "précaution d'emploi",
+   "source": "thesaurus",
+   "message": "Hors corpus : atenolol (aucun RCP indexé pour cette molécule ; seuls le thésaurus et les RCP de l'autre médicament sont consultés).",
+   "ok": true
+  },
+  {
+   "drug_a": "Cortancyl",
+   "drug_b": "Advil",
+   "attendu": "hors_corpus",
+   "obtenu": "hors_corpus",
+   "niveau": "à prendre en compte",
+   "source": "thesaurus",
+   "message": "Hors corpus : prednisone (aucun RCP indexé pour cette molécule ; seuls le thésaurus et les RCP de l'autre médicament sont consultés).",
+   "ok": true
+  }
+ ]
+}

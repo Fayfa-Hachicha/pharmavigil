@@ -54,9 +54,11 @@ le dit.
 1. **Noms → molécules** (`interactions/noms.py`) : DCI, noms commerciaux du corpus et de la base publique
    ANSM. Une molécule absente du corpus mais présente dans l'index des substances du thésaurus est acceptée
    (`hors_corpus`) : réponse du thésaurus et RCP de l'autre médicament.
-2. **Thésaurus ANSM (septembre 2023)** : entrées qui relient la paire directement ou par une classe. Niveau
-   d'une paire = le plus grave de ces entrées (`interaction_retenue`) ; pour une association, la paire la
-   plus grave l'emporte. Aucune correction manuelle.
+2. **Thésaurus ANSM (septembre 2023)** : entrées qui relient la paire directement ou par une classe. Entrée
+   retenue (`entree_retenue`) = la plus spécifique (substance + substance > substance + classe > classe +
+   classe), puis la plus grave : une entrée qui nomme la substance précise une entrée de classe. Les niveaux
+   des autres entrées restent en information dans `niveaux_possibles`. Pour une association, la paire la plus
+   grave l'emporte. Aucune correction manuelle.
 3. **Passages RCP** joints dans tous les cas : rubriques 4.5 des RCP de A qui citent B (nom, classe, sigle),
    et inversement, lus directement dans les payloads.
 4. **Repli** quand le thésaurus ne relie pas la paire : niveau d'une entrée 4.5 structurée de RCP qui cite
@@ -64,29 +66,34 @@ le dit.
 
 ## Évaluation (34 paires validées à la main)
 
-`python -m eval.check_interaction` sur le commit fcd3ee4
-(`eval/results/check_interaction_20261215-0106_fcd3ee4.json`) :
+`python -m eval.check_interaction` sur le commit e43814a
+(`eval/results/check_interaction_20261215-0134_e43814a.json`) :
 
 | groupe | n | niveau strict | niveau compatible | page retenue exacte | page attendue citée |
 |---|---|---|---|---|---|
-| réglage | 10 | 9 | 10 | 9 | 10 |
+| réglage | 10 | 10 | 10 | 10 | 10 |
 | test | 20 | 20 | 20 | 20 | 20 |
 | sans interaction | 4 | 4 | 4 | | |
-| noms commerciaux | 16 | 15 | 16 | 10 / 12 | 12 / 12 |
+| noms commerciaux | 16 | 16 | 16 | 11 / 12 | 12 / 12 |
 | cas d'erreur | 7 | 7 / 7 | | | |
 
-Le seul écart strict est P06 (ramipril + spironolactone, et Triatec + Aldactone) : l'outil donne
-« association déconseillée » (entrée IEC + épargneurs de potassium, p. 132) avec « précaution d'emploi » dans
-`niveaux_possibles` ; le niveau attendu « précaution d'emploi » (entrée IEC + spironolactone, p. 133) avait
-été corrigé à la main lors de la validation. **Mesure non indépendante** : les niveaux attendus ont été
-construits avec la même règle, puis validés dans le PDF. Elle vérifie surtout la lecture du thésaurus, la
-résolution des noms et l'orchestration.
+Avec la règle « le plus grave d'abord » (commit fcd3ee4, résultat `check_interaction_20261215-0106_fcd3ee4.json`),
+P06 (ramipril + spironolactone, et Triatec + Aldactone) était le seul écart : « association déconseillée »
+(IEC + épargneurs de potassium, p. 132) au lieu de « précaution d'emploi » (IEC + spironolactone, p. 133,
+niveau corrigé à la main lors de la validation). La règle « entrée la plus spécifique d'abord » le corrige
+sans changer aucune autre paire. Seul écart de page restant : Xarelto + Zeclar (P15) cite l'entrée miroir de
+même niveau p. 218 au lieu de p. 142 (départage par le côté du sujet quand on inverse A et B).
+**Mesure non indépendante** : les niveaux attendus ont été construits avec une règle voisine (le plus grave),
+puis validés dans le PDF. Elle vérifie surtout la lecture du thésaurus, la résolution des noms et
+l'orchestration.
 
 ## Limites
 
 - Thésaurus de septembre 2023, plus mis à jour depuis : les RCP font référence pour les interactions récentes.
-- Le niveau dépend parfois de la dose (« CI - ASDEC - APEC ») : l'outil donne le plus grave et liste les
-  autres dans `niveaux_possibles` ; il ne connaît pas la dose du patient.
+- Le niveau dépend parfois de la dose (« CI - ASDEC - APEC ») : l'outil donne le plus grave de l'entrée
+  retenue et liste les autres dans `niveaux_possibles` ; il ne connaît pas la dose du patient.
+- Une entrée plus spécifique mais moins grave l'emporte (P06) : le niveau plus grave d'une entrée de classe
+  reste affiché dans `niveaux_possibles`, à lire avec la conduite à tenir.
 - Seule la rubrique 4.5 des RCP est citée (pas 4.3 / 4.4 ni les notices patient).
 - L'agent LangGraph n'appelle pas encore l'outil : il répond aux questions d'interaction avec
   `search_leaflets` (rubrique 4.5) ; la page Interactions et les clients MCP l'utilisent directement.
