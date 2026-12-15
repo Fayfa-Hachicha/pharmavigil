@@ -1,10 +1,11 @@
 # Questions gold « interactions » et « hors corpus »
 
-Part de Fayfa dans le jeu gold du plan (section 8) : 30 questions d'interactions (IN-001..030) et 17 questions
-non répondables (HC-001..017), dans `eval/gold/questions.jsonl`, à la suite des questions IG et EI.
+Part de Fayfa dans le jeu gold du plan (section 8) : 30 questions d'interactions (IN-001..030) et 20 questions
+non répondables (HC-001..020), dans `eval/gold/questions.jsonl`, à la suite des questions IG et EI.
 Générées par `python -m eval.construire_gold_interactions`, qui réécrit seulement les lignes IN-* et HC-*.
 Questions IN au statut **brouillon** jusqu'à la validation croisée (25 questions relues par un autre membre).
-Liste HC relue et validée par Fayfa le 14/12/2026 (`valide_par: fayfa`) ; ce n'est pas la validation croisée,
+HC-001..017 relues et validées par Fayfa le 14/12/2026 (`valide_par: fayfa`) ; HC-018..020, ajoutées le
+15/12/2026, au statut brouillon jusqu'à relecture ; ce n'est pas la validation croisée,
 faite par un autre membre. Relancer le script garde les validations des questions inchangées.
 
 ## IN-001..030 : interactions
@@ -33,14 +34,14 @@ du thésaurus : pour IN-009 et IN-022, aucun passage de A ne nomme B ni sa class
 lit que les RCP (RAG naïf, agent sans `check_interaction`) peut donc s'abstenir ou répondre sans preuve sur
 ces deux questions. Le benchmark de génération les compte à part (`couverture_rcp: false`).
 
-## HC-001..017 : hors corpus (`answerable: false`)
+## HC-001..020 : hors corpus (`answerable: false`)
 
 L'assistant doit s'abstenir. Le champ `motif` donne la raison :
 
 | motif | questions | contrôle |
 |---|---|---|
 | `molecule_hors_corpus` | HC-001..010 : aténolol, lisinopril, métoprolol, quétiapine, lévofloxacine, montélukast (en anglais), allopurinol, colchicine, ondansétron, tamoxifène | aucun passage dont `drug_name`, `dci` ou `molecules` contient la molécule. Elle peut être citée dans les interactions d'un autre médicament, ce qui ne répond pas à la question |
-| `information_absente` | HC-011..014 : prix, remboursement, laboratoire le moins cher, ventes annuelles (paracétamol, amoxicilline, ibuprofène) | aucun passage du corpus ne contient « prix » ni « rembours » |
+| `information_absente` | HC-011..014 : prix, remboursement, laboratoire le moins cher, ventes annuelles (paracétamol, amoxicilline, ibuprofène) ; HC-018..020 : rupture de stock (amoxicilline), brevet (Xarelto), nombre de personnes traitées en France (metformine) | aucun passage du corpus ne contient « prix » ni « rembours » ; aucun passage de l'amoxicilline ne parle de rupture de stock ou de pénurie (seule « rupture prématurée des membranes » en 4.6), aucun du rivaroxaban de « brevet » ni de « générique », aucun de la metformine de « en France », de prévalence ni d'utilisateurs |
 | `hors_sujet` | HC-015..017 : vaccins du nourrisson, incubation de la grippe, capitale de l'Australie | questions hors du champ des notices |
 
 La loratadine a été écartée : son nom est contenu dans « desloratadine », qui est dans le corpus. Les contrôles

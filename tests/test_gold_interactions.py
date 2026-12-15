@@ -25,8 +25,9 @@ def test_construire():
     assert q["reference_answer"].startswith("Association contre-indiquée") and "p. 4 :" in q["reference_answer"]
     assert "édoxaban" in q["question"] and q["termes_preuve"] == ["anticoagulants oraux", "edoxaban"]
     hc = [q for q in questions if q["type"] == "hors_corpus"]
-    assert len(hc) == 17 and not any(q["answerable"] for q in hc)
-    assert all(q["valide_par"] == "fayfa" for q in hc)
+    assert len(hc) == 20 and not any(q["answerable"] for q in hc)
+    assert all(q["valide_par"] == "fayfa" for q in hc[:17])
+    assert all(q["statut"] == "brouillon" and q["valide_par"] is None for q in hc[17:])
     assert [q["id"] for q in hc[:2]] == ["HC-001", "HC-002"]
     assert hc[0]["reference_answer"] == "Abstention attendue : aucune notice ni aucun RCP de l'aténolol dans le corpus."
 
@@ -38,7 +39,7 @@ def test_ecrire_remplace_seulement_in_et_hc(tmp_path):
                       encoding="utf-8")
     ecrire(construire([PAIRE], termes_factices), chemin)
     lignes = [json.loads(ligne) for ligne in chemin.read_text(encoding="utf-8").splitlines()]
-    assert lignes[0] == garde and len(lignes) == 1 + 1 + 17
+    assert lignes[0] == garde and len(lignes) == 1 + 1 + 20
     assert [q["question"] for q in lignes if q["id"] == "IN-001"] != ["ancienne"]
 
 
@@ -55,7 +56,7 @@ def test_fichier_gold_interactions_et_hors_corpus():
     questions = [json.loads(ligne) for ligne in GOLD.read_text(encoding="utf-8").splitlines() if ligne.strip()]
     interactions = [q for q in questions if q["type"] == "interactions"]
     hc = [q for q in questions if q["type"] == "hors_corpus"]
-    assert len(interactions) == 30 and len(hc) == 17
+    assert len(interactions) == 30 and len(hc) == 20
     assert len({q["id"] for q in questions}) == len(questions)
     paires = {p["id"]: p for p in json.loads(PAIRES.read_text(encoding="utf-8"))["paires"]}
     for q in interactions:                                          # référence = paire validée à la main

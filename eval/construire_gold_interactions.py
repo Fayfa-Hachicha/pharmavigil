@@ -17,9 +17,9 @@ HC : questions écrites à la main, `answerable: false`, que l'assistant doit re
   (prix, remboursement, ventes) ;
 - hors_sujet : question médicale sans rapport avec les notices, ou question non médicale.
 
-Questions IN au statut « brouillon » jusqu'à la validation croisée par un autre membre ; liste HC relue et
-validée par Fayfa le 14/12/2026. Une validation déjà présente dans le fichier (même identifiant, même
-question) est conservée quand le script est relancé.
+Questions IN au statut « brouillon » jusqu'à la validation croisée par un autre membre ; HC-001..017 relues et
+validées par Fayfa le 14/12/2026, HC-018..020 en brouillon. Une validation déjà présente dans le fichier (même
+identifiant, même question) est conservée quand le script est relancé.
 """
 import json
 from pathlib import Path
@@ -72,8 +72,13 @@ HORS_CORPUS = [
     ("Quels vaccins sont obligatoires pour un nourrisson en France ?", None, "hors_sujet", "fr"),
     ("Quelle est la durée d'incubation de la grippe ?", None, "hors_sujet", "fr"),
     ("Quelle est la capitale de l'Australie ?", None, "hors_sujet", "fr"),
+    # ajoutées le 15/12/2026 pour atteindre les 20 questions du plan (brouillon jusqu'à relecture)
+    ("L'amoxicilline est-elle en rupture de stock en ce moment ?", "AMOXICILLINE", "information_absente", "fr"),
+    ("Quand le brevet du Xarelto expire-t-il ?", "RIVAROXABAN", "information_absente", "fr"),
+    ("Combien de personnes prennent de la metformine en France ?", "METFORMINE", "information_absente", "fr"),
 ]
 VALIDATION_HC = {"statut": "validée", "valide_par": "fayfa"}       # liste relue par Fayfa le 14/12/2026
+HC_VALIDEES = 17                                                   # HC-001..017 ; les suivantes en brouillon
 NOMS_HC = {"ATENOLOL": "de l'aténolol", "LISINOPRIL": "du lisinopril", "METOPROLOL": "du métoprolol",
            "QUETIAPINE": "de la quétiapine", "LEVOFLOXACINE": "de la lévofloxacine", "MONTELUKAST": "du montélukast",
            "ALLOPURINOL": "de l'allopurinol", "COLCHICINE": "de la colchicine", "ONDANSETRON": "de l'ondansétron",
@@ -102,7 +107,8 @@ def question_hors_corpus(i: int, texte: str, molecule: str | None, motif: str, l
     reponse = REPONSES_HC[motif].format(nom=NOMS_HC.get(molecule, ""))
     return {"id": f"HC-{i:03d}", "question": texte, "type": "hors_corpus", "drug": molecule, "rubrique": None,
             "gold_chunk_ids": [], "reference_answer": reponse, "answerable": False, "lang": langue,
-            "auteur": AUTEUR, **VALIDATION_HC, "motif": motif}
+            "auteur": AUTEUR, **(VALIDATION_HC if i <= HC_VALIDEES else {"statut": "brouillon", "valide_par": None}),
+            "motif": motif}
 
 
 def construire(paires: list[dict], termes_de=noms_pour) -> list[dict]:
