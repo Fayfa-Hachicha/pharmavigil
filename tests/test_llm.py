@@ -131,3 +131,26 @@ def test_groq(monkeypatch, tmp_path):
     assert constructeur.call_args.kwargs["base_url"] == "https://api.groq.com/openai/v1"
     assert constructeur.call_args.kwargs["max_retries"] == 6
     assert instance.modele == "openai/gpt-oss-120b"
+
+
+def test_reponse_tronquee(llm):
+    from agent.llm import MARQUE_TRONQUEE
+    reponse(llm, "début", fin="length")
+    with pytest.raises(ErreurLLM, match=MARQUE_TRONQUEE):
+        llm.rediger("systeme", "question")
+
+
+def test_budget_de_sortie(llm, monkeypatch):
+    from agent.llm import BUDGET_SORTIE_MIN, CARACTERES_PAR_TOKEN
+    monkeypatch.delenv("PHARMAVIGIL_LIMITE_REQUETE", raising=False)
+    reponse(llm, "texte")
+    llm.rediger("systeme", "question")                                     # petite entrée : la limite moins l'entrée
+    assert llm.client.chat.completions.create.call_args.kwargs["max_completion_tokens"] == 8000 - 6   # 15 car.
+    long = "x" * int(6000 * CARACTERES_PAR_TOKEN)                          # ~6 000 tokens d'entrée
+    llm.rediger("", long)
+    assert llm.client.chat.completions.create.call_args.kwargs["max_completion_tokens"] == 2000
+    llm.rediger("", long * 2)                                              # au-delà de la limite : minimum
+    assert llm.client.chat.completions.create.call_args.kwargs["max_completion_tokens"] == BUDGET_SORTIE_MIN
+    assert llm.budget_sortie(500, long) == 500                             # jamais plus que demandé
+    monkeypatch.setenv("PHARMAVIGIL_LIMITE_REQUETE", "0")                  # limite désactivée
+    assert llm.budget_sortie(8000, long * 2) == 8000
