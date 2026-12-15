@@ -31,12 +31,17 @@ from datetime import datetime
 from pathlib import Path
 
 from eval.metriques import est_pertinent
-from eval.run_retrieval import GOLD, commit_courant, lire_questions
+from eval.run_retrieval import GOLD, commit_courant
 
 RACINE = Path(__file__).resolve().parents[1]
 RESULTATS = RACINE / "eval" / "results"
 GRAINE = 20261215
 K = 8   # passages gardés par l'agent (agent/nodes/retrieve.K_TOTAL)
+
+
+def lire_toutes(chemin: Path) -> list[dict]:
+    """Toutes les questions du jeu gold, non répondables comprises (eval.run_retrieval.lire_questions les écarte)."""
+    return [json.loads(ligne) for ligne in chemin.read_text(encoding="utf-8").splitlines() if ligne.strip()]
 
 
 def partager(questions: list[dict], graine: int = GRAINE) -> tuple[list[dict], list[dict]]:
@@ -129,7 +134,7 @@ def main() -> None:
     from rag.hybride import creer_retriever
     retriever = RetrieverRerank(creer_retriever("hybride", args.mode), scoreur)
 
-    questions = lire_questions(args.gold)
+    questions = lire_toutes(args.gold)
     calibration, test = partager(questions)
     print(f"{len(questions)} questions : {len(calibration)} calibration, {len(test)} test")
     lignes = scorer(questions, retriever)

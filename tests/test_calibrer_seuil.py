@@ -1,5 +1,5 @@
 """Calibration du seuil d'abstention : partage, choix du seuil et mesures, sans modèle."""
-from eval.calibrer_seuil import choisir_seuil, mesurer, partager, resume_scores, scorer
+from eval.calibrer_seuil import choisir_seuil, lire_toutes, mesurer, partager, resume_scores, scorer
 from rag.types import Passage
 
 
@@ -49,3 +49,12 @@ def test_scorer_garde_le_meilleur_passage():
     lignes = scorer(questions, Faux())
     assert lignes[0]["score_max"] == 0.73 and lignes[0]["meilleur_chunk_id"] == "a"
     assert lignes[1]["score_max"] == 0.0 and not lignes[1]["meilleur_pertinent"]
+
+
+def test_lire_toutes_garde_les_non_repondables(tmp_path):
+    import json
+    chemin = tmp_path / "q.jsonl"
+    chemin.write_text("\n".join(json.dumps(q) for q in [{"id": "IG-001", "answerable": True},
+                                                         {"id": "HC-001", "answerable": False}]) + "\n",
+                      encoding="utf-8")
+    assert [q["id"] for q in lire_toutes(chemin)] == ["IG-001", "HC-001"]
