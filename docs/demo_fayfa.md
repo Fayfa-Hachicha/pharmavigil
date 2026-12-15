@@ -38,8 +38,9 @@ docker ps                                     # api et mcp « healthy »
    des médicaments).
 3. Si le temps le permet : « paracétamol » + « amoxicilline » -> **aucune trouvée**, avec le message « ce qui ne
    prouve pas l'absence d'interaction ».
-4. À dire : sur les 34 paires validées à la main dans le thésaurus, 33 niveaux exacts et 34 compatibles ; le
-   seul écart (ramipril + spironolactone) est expliqué dans le rapport (section 6.b).
+4. À dire : sur les 34 paires validées à la main dans le thésaurus, 34 niveaux exacts ; pour ramipril +
+   spironolactone, l'entrée la plus spécifique (IEC + spironolactone) l'emporte sur l'entrée de classe
+   (rapport, section 6.b).
 
 ## Étape 3b : abstention (45 s)
 
@@ -48,7 +49,7 @@ Dans le chat, poser une question sur une molécule absente du corpus, par exempl
 
 - Attendu : l'agent s'abstient (aucun passage sur l'aténolol), dit qu'il ne trouve pas l'information dans les
   notices disponibles et renvoie vers un professionnel de santé ; aucune citation.
-- À dire : l'abstention est mesurée sur 17 questions hors corpus dans le benchmark de génération.
+- À dire : l'abstention est mesurée sur 20 questions hors corpus dans le benchmark de génération.
   [À COMPLÉTER : rappel d'abstention de l'agent, d'après eval/results/generation_*.json]
 
 [À COMPLÉTER : vérifier la réponse du chat à cette question la veille de la démo ; garder une capture]
