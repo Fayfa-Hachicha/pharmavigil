@@ -23,8 +23,10 @@ Le même code (`interactions/check.py`, indépendant de MCP) sert l'outil MCP, l
    molécule absente du corpus mais présente dans le thésaurus (aténolol, prednisone…) est acceptée, avec un
    message « Hors corpus ».
 2. **Thésaurus** : entrées qui relient la paire directement ou par une classe (index des substances et des
-   classes). Le niveau retenu est le **plus grave** de ces entrées (`interaction_retenue`) ; les autres niveaux
-   possibles (selon la dose ou le contexte) sont renvoyés dans `niveaux_possibles`.
+   classes). L'entrée retenue est la **plus spécifique** (substance + substance > substance + classe > classe
+   + classe), puis la plus grave (`entree_retenue`) : une entrée qui nomme la substance précise une entrée de
+   classe. Les niveaux des autres entrées (ou d'une entrée à plusieurs niveaux selon la dose) sont donnés en
+   information dans `niveaux_possibles`.
 3. **Passages RCP** : jusqu'à 3 passages 4.5 par sens (RCP de A qui citent B, puis l'inverse), ceux qui
    nomment directement l'autre molécule d'abord.
 4. **Repli** quand le thésaurus ne relie pas la paire : niveau d'une entrée 4.5 structurée d'un RCP ; sinon
@@ -33,24 +35,26 @@ Le même code (`interactions/check.py`, indépendant de MCP) sert l'outil MCP, l
 ## 6.b.3 Évaluation
 
 Sur les 34 paires validées à la main (`python -m eval.check_interaction`,
-`eval/results/check_interaction_20261215-0106_fcd3ee4.json`) :
+`eval/results/check_interaction_20261215-0134_e43814a.json`) :
 
 | Groupe | n | Niveau exact | Niveau compatible | Page de l'entrée retenue | Page attendue citée |
 |---|---|---|---|---|---|
-| réglage | 10 | 9 | 10 | 9 | 10 |
+| réglage | 10 | 10 | 10 | 10 | 10 |
 | test | 20 | 20 | 20 | 20 | 20 |
 | sans interaction (« aucune trouvée » attendu) | 4 | 4 | 4 | | |
-| noms commerciaux (Advil + Coumadine…) | 16 | 15 | 16 | 10 / 12 | 12 / 12 |
+| noms commerciaux (Advil + Coumadine…) | 16 | 16 | 16 | 11 / 12 | 12 / 12 |
 | cas d'erreur (nom inconnu, ambigu, hors périmètre…) | 7 | 7 | | | |
 
-Le seul écart est P06 (ramipril + spironolactone, Triatec + Aldactone) : l'outil donne « association
-déconseillée » (entrée IEC + épargneurs de potassium, p. 132) avec « précaution d'emploi » dans les niveaux
-possibles ; le niveau attendu « précaution d'emploi » (entrée plus spécifique IEC + spironolactone, p. 133) avait
-été corrigé à la main lors de la validation. Une règle « entrée la plus spécifique d'abord » corrigerait P06,
-mais n'a pas été retenue pour ne pas ajuster l'outil sur une paire du jeu.
+Avec la première règle (« la plus grave d'abord », `check_interaction_20261215-0106_fcd3ee4.json`), le seul
+écart était P06 (ramipril + spironolactone, Triatec + Aldactone) : « association déconseillée » (entrée IEC +
+épargneurs de potassium, p. 132) au lieu de « précaution d'emploi » (entrée plus spécifique IEC +
+spironolactone, p. 133, niveau corrigé à la main lors de la validation). La règle « entrée la plus spécifique
+d'abord », décidée par l'équipe, le corrige sans changer aucune autre paire ; le niveau plus grave reste
+affiché dans `niveaux_possibles`. Seul écart de page : Xarelto + Zeclar cite l'entrée miroir de même niveau
+(p. 218 au lieu de 142).
 
-**Limite de la mesure** : elle n'est pas indépendante, les niveaux attendus ayant été construits avec la même
-règle puis vérifiés dans le PDF. Elle valide la lecture du thésaurus, la résolution des noms et
+**Limite de la mesure** : elle n'est pas indépendante, les niveaux attendus ayant été construits avec une
+règle voisine (la plus grave) puis vérifiés dans le PDF. Elle valide la lecture du thésaurus, la résolution des noms et
 l'orchestration, pas la justesse de la règle. [À COMPLÉTER : comparaison avec DDInter (2e source), non faite]
 
 ## 6.b.4 Limites

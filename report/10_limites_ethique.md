@@ -15,7 +15,7 @@ l'avis d'un médecin ou d'un pharmacien. L'avertissement est affiché sur toutes
 | Risque | Mesure dans le projet | Ce qui reste |
 |---|---|---|
 | Réponse inventée (hallucination) | réponses fondées sur les seuls passages retrouvés, citations [n] contrôlées (`verify_citations`), fidélité mesurée par le benchmark de génération | le contrôle vérifie qu'une citation renvoie à un passage, pas que la phrase est juste ; le juge est un LLM |
-| Réponse donnée hors du corpus | abstention : `grade_evidence` (jugement du LLM, seuil sur le score du reranker), nœud `abstain` ; 17 questions hors corpus dans le jeu gold | fausses abstentions et abstentions manquées mesurées, pas nulles [À COMPLÉTER : chiffres du benchmark] |
+| Réponse donnée hors du corpus | abstention : `grade_evidence` (jugement du LLM, seuil sur le score du reranker), nœud `abstain` ; 20 questions hors corpus dans le jeu gold | fausses abstentions et abstentions manquées mesurées, pas nulles [À COMPLÉTER : chiffres du benchmark] |
 | Niveau d'interaction sous-estimé | niveau tiré du thésaurus ANSM (pas généré), le plus grave des entrées de la paire ; autres niveaux affichés | thésaurus de 2023 ; la dose n'est pas connue |
 | « Aucune interaction trouvée » lu comme « sans danger » | le message dit explicitement que l'absence d'entrée n'est pas une absence d'interaction | dépend de la lecture de l'utilisateur |
 | Information périmée | `revision_date` et URL de chaque passage, date du thésaurus affichée | instantané de novembre 2026, régénération manuelle |
