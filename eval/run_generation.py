@@ -170,14 +170,16 @@ def juger(question: dict, reponse: str, passages, juge) -> tuple[Jugement, bool]
 
 def traiter(question: dict, config: str, executer, juge, compteurs: dict) -> dict:
     """Une (question, configuration) : réponse, contrôle des citations, jugement. ArretQuota sur un 429."""
-    from agent.llm import ErreurLLM
+    from agent.llm import MARQUE_TRONQUEE, ErreurLLM
     from rag.citations import controler
 
+    etape = "generation"
     avant_gen, avant_juge = compteurs["gen"].releve(), compteurs["juge"].releve()
     debut = time.perf_counter()
     ligne = {"id": question["id"], "type": question.get("type"), "config": config,
              "answerable": question.get("answerable", True), "date": datetime.now().isoformat(timespec="seconds"),
-             "commit": commit_courant(), "erreur": None, "jugement": None}
+             "commit": commit_courant(), "erreur": None, "etape_erreur": None, "tronquee": False,
+             "jugement": None}
     try:
         sortie = executer(question["question"])
         latence = time.perf_counter() - debut
@@ -191,12 +193,13 @@ def traiter(question: dict, config: str, executer, juge, compteurs: dict) -> dic
                          passages_cites=[{"numero": n, "reference": sortie["passages"][n - 1].reference(),
                                           "texte": sortie["passages"][n - 1].texte}
                                          for n in controle.numeros if 1 <= n <= len(sortie["passages"])])
+            etape = "jugement"
             jugement, coupe = juger(question, reponse, sortie["passages"], juge)
             ligne.update(jugement=jugement.model_dump(), passages_juge_coupes=coupe)
     except ErreurLLM as e:
         if erreur_quota(str(e)):
             raise ArretQuota(str(e)) from e
-        ligne["erreur"] = str(e)
+        ligne.update(erreur=str(e), etape_erreur=etape, tronquee=MARQUE_TRONQUEE in str(e))
     apres_gen, apres_juge = compteurs["gen"].releve(), compteurs["juge"].releve()
     ligne.update(appels_llm=apres_gen[0] - avant_gen[0], tokens_entree=apres_gen[1] - avant_gen[1],
                  tokens_sortie=apres_gen[2] - avant_gen[2],
@@ -234,6 +237,11 @@ def resumer(lignes: list[dict], niveaux: dict[str, str], couverture: dict[str, b
     return {
         "nb_questions": len(lignes),
         "nb_erreurs": len(lignes) - len(ok),
+        # réponses coupées par le budget de sortie (agent.llm) : comptées dans les erreurs, exclues des moyennes
+        "nb_tronquees_generation": sum(bool(x.get("tronquee")) and x.get("etape_erreur") == "generation"
+                                       for x in lignes),
+        "nb_tronquees_jugement": sum(bool(x.get("tronquee")) and x.get("etape_erreur") == "jugement"
+                                     for x in lignes),
         "abstention_precision": _ratio(sum(not x["answerable"] for x in abst), len(abst)),
         "abstention_rappel": _ratio(sum(x["abstention"] for x in non_rep), len(non_rep)),
         "taux_fausses_abstentions": _ratio(sum(x["abstention"] for x in rep), len(rep)),

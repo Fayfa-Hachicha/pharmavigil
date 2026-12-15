@@ -19,7 +19,15 @@ Le dense utilise le cache local d'embeddings (`data/index/`), sans Qdrant.
 (question, configuration) déjà faite n'est pas refaite. Une erreur HTTP 429 qui persiste après les relances
 du client (quota) arrête le script proprement (code 2) : rien n'est enregistré pour la question en cours, et
 la même commande reprend plus tard. Une autre erreur du LLM (HTTP 400, réponse tronquée) est enregistrée pour
-la question (`erreur`), exclue des moyennes et comptée dans `nb_erreurs`.
+la question (`erreur`, avec `etape_erreur` = `generation` ou `jugement`), exclue des moyennes et comptée dans
+`nb_erreurs`.
+
+**Budget de sortie.** L'offre gratuite de Groq refuse (HTTP 413) une requête dont l'entrée et le budget de
+sortie demandé dépassent sa limite de 8 000 tokens par minute : à l'essai du 15/12/2026, avec 8 passages,
+6 réponses sur 10 du RAG naïf et toutes les réponses de l'agent essayées (`grade_evidence`) ont été refusées.
+`agent/llm.py` calcule donc le budget de sortie d'après la taille de l'entrée (limite moins entrée estimée,
+au moins 1 000 tokens). Une réponse coupée par ce budget (`finish_reason = length`, raisonnement du modèle
+compris) est marquée `tronquee` et comptée dans `nb_tronquees_generation` ou `nb_tronquees_jugement`.
 
 **Sorties**, quand toutes les réponses sont là : `eval/results/generation_<date>_<commit>.json` et `.csv`
 (format `{"meta", "configs": {nom: {"moyennes", "details"}}}` de la page Benchmarks), et
@@ -71,8 +79,11 @@ n'a pas de nœud d'abstention). Une métrique sans question pour la calculer vau
 - Le juge est un LLM, par défaut le même modèle que le générateur (`--modele-juge` pour en changer) : il
   peut favoriser ses propres formulations. L'échantillon de 30 réponses vérifiées à la main sert à mesurer cet
   écart.
-- Le quota gratuit de Groq limite le nombre de questions par jour ; les réponses d'un même benchmark peuvent
-  venir de plusieurs commits (`meta.commits_des_reponses`). Ordre de grandeur relevé pendant l'essai du
+- Le quota gratuit de Groq (en-têtes x-ratelimit du 15/12/2026 : 100 requêtes par jour, 8 000 tokens par
+  minute) limite le nombre de questions par jour : une question coûte 2 requêtes au RAG naïf (réponse,
+  jugement) et 4 à 6 à l'agent (router, grade_evidence, generate, verify_citations, relances, jugement). Les
+  réponses d'un même benchmark peuvent venir de plusieurs commits (`meta.commits_des_reponses`).
+- Le budget de sortie réduit peut couper des réponses longues : elles sont comptées, pas jugées. Ordre de grandeur relevé pendant l'essai du
   15/12/2026 (RAG naïf, 3 questions) : 3 700 à 8 200 tokens par génération, 4 800 à 7 400 par jugement.
 - Fidélité et exactitude des citations sont jugées sur les passages cités, éventuellement coupés : une
   affirmation soutenue par la partie coupée d'un passage peut être comptée comme non soutenue.

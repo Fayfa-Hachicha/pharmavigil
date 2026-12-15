@@ -113,6 +113,23 @@ def test_quota_arrete_les_autres_erreurs_sont_enregistrees():
     assert "HTTP 400" in ligne["erreur"]
 
 
+def test_reponse_tronquee_signalee():
+    from agent.llm import MARQUE_TRONQUEE
+
+    class LLMTronque:
+        def rediger(self, systeme, message):
+            raise ErreurLLM(f"Groq : {MARQUE_TRONQUEE} (budget de sortie de 1000 tokens atteint).")
+
+    ligne = traiter(question("IG-1"), "rag_naif", lambda t: repondre_naif(t, FauxRetriever(), LLMTronque()),
+                    FauxJuge(), COMPTEURS)
+    assert ligne["tronquee"] and ligne["etape_erreur"] == "generation"
+    ligne_juge = traiter(question("IG-1"), "rag_naif", lambda t: repondre_naif(t, FauxRetriever(), FauxLLM()),
+                         FauxJuge(ErreurLLM(f"Groq : {MARQUE_TRONQUEE}.")), COMPTEURS)
+    assert ligne_juge["tronquee"] and ligne_juge["etape_erreur"] == "jugement" and ligne_juge["reponse"]
+    resume = resumer([ligne, ligne_juge], {}, {})
+    assert (resume["nb_tronquees_generation"], resume["nb_tronquees_jugement"], resume["nb_erreurs"]) == (1, 1, 2)
+
+
 def test_agent_erreur_llm_n_est_pas_une_abstention():
     class Graphe:
         def invoke(self, etat):
