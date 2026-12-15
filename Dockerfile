@@ -19,6 +19,7 @@ COPY api/ api/
 COPY classifier/ classifier/
 COPY eval/ eval/
 COPY ingestion/ ingestion/
+COPY interactions/ interactions/
 COPY mcp_server/ mcp_server/
 COPY rag/ rag/
 COPY pyproject.toml .

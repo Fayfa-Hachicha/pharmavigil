@@ -67,16 +67,20 @@ async def demo(drug: str, retriever: str, url: str | None = None, interaction: l
             a, b = interaction
             debut = time.perf_counter()
             reponse = await session.call_tool("check_interaction", {"drug_a": a, "drug_b": b})
+            if reponse.isError:
+                texte = " ".join(c.text for c in reponse.content if getattr(c, "text", None))
+                print(f"\ncheck_interaction({a!r}, {b!r}) : erreur : {texte}")
+                return
             r = reponse.structuredContent or {}
-            print(f"\ncheck_interaction({a!r}, {b!r}) : {r.get('libelle_niveau')} [{r.get('methode')}] "
+            print(f"\ncheck_interaction({a!r}, {b!r}) : {r.get('niveau')} [{r.get('source')}] "
                   f"({time.perf_counter() - debut:.1f} s)")
-            for champ in ("conduite", "mecanisme", "message"):
+            for champ in ("conduite_a_tenir", "mecanisme", "message"):
                 if r.get(champ):
                     print(f"  {champ} : {r[champ]}")
             for e in r.get("entrees_thesaurus", [])[:3]:
                 print(f"  thésaurus : {e['sujet']} + {e['partenaire']} · {' / '.join(e['niveaux'])} · p. {e['page']}")
-            for p in r.get("passages", [])[:4]:
-                print(f"  [{p['rang']}] {p['reference']}")
+            for i, p in enumerate(r.get("passages", [])[:4], 1):
+                print(f"  [{i}] {p['drug_name']} · {p['section']}")
 
 
 def main() -> None:

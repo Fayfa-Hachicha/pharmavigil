@@ -7,17 +7,21 @@ import { api, type Medicament, type NiveauInteraction, type ResultatInteraction 
 
 // Le niveau n'est jamais porté par la couleur seule : symbole + libellé.
 const STYLE_NIVEAU: Record<NiveauInteraction, { symbole: string; classes: string }> = {
-  "contre-indiquée": { symbole: "⛔", classes: "border-red-400 bg-red-50 text-red-900" },
-  déconseillée: { symbole: "▲", classes: "border-orange-300 bg-orange-50 text-orange-900" },
+  "contre-indication": { symbole: "⛔", classes: "border-red-400 bg-red-50 text-red-900" },
+  "association déconseillée": { symbole: "▲", classes: "border-orange-300 bg-orange-50 text-orange-900" },
   "précaution d'emploi": { symbole: "◆", classes: "border-amber-300 bg-amber-50 text-amber-900" },
   "à prendre en compte": { symbole: "●", classes: "border-sky-300 bg-sky-50 text-sky-900" },
   "aucune trouvée": { symbole: "○", classes: "border-trait bg-plan text-encre-2" },
 };
-const METHODES: Record<ResultatInteraction["methode"], string> = {
+const SOURCES: Record<ResultatInteraction["source"], string> = {
   thesaurus: "Thésaurus des interactions médicamenteuses de l'ANSM",
-  notices: "rubriques interactions des notices (paire absente du thésaurus)",
+  rcp: "rubrique 4.5 des RCP (paire absente du thésaurus)",
   aucune: "aucune source",
 };
+
+function premiereMajuscule(texte: string): string {
+  return texte.charAt(0).toUpperCase() + texte.slice(1);
+}
 const EXEMPLES: [string, string][] = [
   ["ibuprofène", "warfarine"],
   ["simvastatine", "clarithromycine"],
@@ -132,13 +136,18 @@ export default function InteractionsPage() {
               className={`mt-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-lg font-semibold ${style.classes}`}
             >
               <span aria-hidden="true">{style.symbole}</span>
-              {resultat.libelle_niveau}
+              {premiereMajuscule(resultat.niveau)}
             </p>
-            <p className="mt-1 text-xs text-encre-2">Source du niveau : {METHODES[resultat.methode]}.</p>
-            {resultat.conduite && (
+            <p className="mt-1 text-xs text-encre-2">Source du niveau : {SOURCES[resultat.source]}.</p>
+            {resultat.niveaux_possibles.length > 0 && (
+              <p className="mt-1 text-sm text-encre-2">
+                Selon la dose ou le contexte : {resultat.niveaux_possibles.join(", ")}.
+              </p>
+            )}
+            {resultat.conduite_a_tenir && (
               <p className="mt-3">
                 <span className="font-medium">Conduite à tenir : </span>
-                {resultat.conduite}
+                {resultat.conduite_a_tenir}
               </p>
             )}
             {resultat.mecanisme && (
@@ -152,15 +161,18 @@ export default function InteractionsPage() {
 
           {resultat.entrees_thesaurus.length > 0 && (
             <div>
-              <h2 className="text-lg font-semibold">Thésaurus ANSM (septembre 2023)</h2>
+              <h2 className="text-lg font-semibold">
+                <a className="text-marque underline" href={resultat.url_thesaurus} target="_blank" rel="noreferrer">
+                  Thésaurus ANSM (septembre 2023)
+                </a>
+              </h2>
               <ul className="mt-2 space-y-2">
                 {resultat.entrees_thesaurus.map((e) => (
                   <li key={`${e.sujet}-${e.partenaire}-${e.page}`} className="rounded-md border border-trait bg-surface p-3 text-sm">
                     <p className="font-medium">
                       {e.sujet} + {e.partenaire} · {e.niveaux.join(" / ")} · p. {e.page}
+                      {e.retenue && " · entrée retenue"}
                     </p>
-                    {e.conduite && <p className="mt-1">{e.conduite}</p>}
-                    {e.mecanisme && <p className="mt-1 text-encre-2">{e.mecanisme}</p>}
                   </li>
                 ))}
               </ul>
@@ -169,12 +181,13 @@ export default function InteractionsPage() {
 
           {resultat.passages.length > 0 && (
             <div>
-              <h2 className="text-lg font-semibold">Ce que disent les notices</h2>
+              <h2 className="text-lg font-semibold">Ce que disent les RCP</h2>
               <ol className="mt-2 space-y-2">
-                {resultat.passages.map((p) => (
+                {resultat.passages.map((p, i) => (
                   <li key={p.chunk_id} className="rounded-md border border-trait bg-surface p-3 text-sm">
                     <a className="font-medium text-marque underline" href={p.url} target="_blank" rel="noreferrer">
-                      [{p.rang}] {p.reference}
+                      [{i + 1}] {p.drug_name} · {p.section}
+                      {p.page != null && ` · p. ${p.page}`}
                     </a>
                     {(p.niveau || p.interaction_avec) && (
                       <p className="mt-1 text-encre-2">

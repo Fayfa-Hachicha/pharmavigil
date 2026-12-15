@@ -8,7 +8,7 @@ mcp_server/tools/ (testable sans serveur), ce fichier ne fait que les déclarer 
 |------------------------|------------------------------------------|-------------------------------------------|
 | search_leaflets        | query + filtres (drug, section…) + k     | tools/search_leaflets.py (retriever)      |
 | extract_side_effects   | drug + filtres (source, doc_type) + tri  | tools/extract_side_effects.py (payloads)  |
-| check_interaction      | drug_a, drug_b                           | tools/check_interaction.py (thésaurus ANSM + notices) |
+| check_interaction      | drug_a, drug_b                           | interactions/check.py (thésaurus ANSM + RCP)  |
 
 Transports :
 
@@ -172,11 +172,14 @@ def check_interaction(
     drug_b: Annotated[str, Field(description="second médicament : substance (« ibuprofène ») ou nom commercial")],
 ) -> outil_interaction.ResultatInteraction:
     """Niveau d'interaction entre deux médicaments selon le Thésaurus des interactions médicamenteuses de
-    l'ANSM, complété par les rubriques 4.3, 4.4 et 4.5 de leurs RCP et notices.
+    l'ANSM (septembre 2023), complété par la rubrique 4.5 de leurs RCP ; repli sur les RCP quand le thésaurus
+    ne relie pas les deux substances.
 
-    Renvoie : niveau (contre-indiquée, déconseillée, précaution d'emploi, à prendre en compte, ou aucune
-    trouvée), mécanisme, conduite à tenir, entrées du thésaurus (page du PDF) et passages des notices à citer
-    (référence, URL). « aucune trouvée » n'est pas une preuve d'absence d'interaction.
+    Renvoie : niveau (contre-indication, association déconseillée, précaution d'emploi, à prendre en compte,
+    ou aucune trouvée), niveaux possibles selon la dose, mécanisme, conduite à tenir, source du niveau
+    (thesaurus, rcp, aucune), entrées du thésaurus (page du PDF) et passages des RCP à citer (URL). Un nom
+    inconnu, ambigu ou hors du périmètre du corpus renvoie une erreur explicite. « aucune trouvée » n'est pas
+    une preuve d'absence d'interaction.
     """
     try:
         return outil_interaction.check_interaction(etat.obtenir_payloads(), drug_a, drug_b)

@@ -1,14 +1,25 @@
 # Outil MCP `check_interaction`
 
-Code : `mcp_server/tools/check_interaction.py` (logique), déclaré dans `mcp_server/server.py`, exposé par
-`GET /api/interactions` (`api/main.py`) et affiché par la page Interactions (`frontend/src/pages/
-InteractionsPage.tsx`). Tests : `tests/test_check_interaction.py`.
+Logique : `interactions/` (`check.py`, `noms.py`, `thesaurus.py`, `termes.py`), indépendante de MCP.
+Lecture du thésaurus : `ingestion/thesaurus.py`, `ingestion/ingest_thesaurus.py`. Enveloppe MCP :
+`mcp_server/tools/check_interaction.py`, déclarée dans `mcp_server/server.py`, exposée par
+`GET /api/interactions` (`api/main.py`) et affichée par la page Interactions
+(`frontend/src/pages/InteractionsPage.tsx`). Tests : `tests/test_interactions_check.py`, `tests/test_noms.py`,
+`tests/test_thesaurus.py`, et les tests d'intégration de `tests/test_api.py` et `tests/test_mcp_server.py`.
+Évaluation : `eval/check_interaction.py`.
 
-Plan, section 6 : tâche de Fayfa (parsing du thésaurus ANSM + repli RAG). Fayfa avait écrit le lecteur du
-thésaurus (`eval/thesaurus.py`), le découpage des rubriques 4.5 par entrée et le jeu de 34 paires validées
-(`eval/interaction_pairs.json`, voir [`interaction_chunks.md`](interaction_chunks.md)). L'outil, la route et
-la page ont été réalisés le 20/11/2026 dans le cadre des tâches d'Anas (serveur MCP, API, intégration), avec
-l'assistant IA Claude, en réutilisant ce travail.
+Plan, section 6 : tâche de Fayfa (parsing du thésaurus ANSM + repli RAG). Le module `interactions/` est
+celui de Fayfa. La route, la page et l'enregistrement MCP viennent du travail d'Anas (20/11/2026), qui
+appelaient une première version de l'outil ; ils appellent désormais `interactions/check.py`.
+
+## Préparer les données
+
+```bash
+python -m ingestion.ingest_thesaurus      # PDF du thésaurus (data/sources/ansm/interactions/) -> data/processed/thesaurus.json
+```
+
+La résolution des noms commerciaux lit aussi la base publique des médicaments de l'ANSM (fichiers SA et FT
+dans `data/sources/`, voir [`SOURCES.md`](../SOURCES.md)).
 
 ```bash
 curl "http://localhost:8000/api/interactions?drug_a=ibuprofène&drug_b=warfarine"
@@ -19,66 +30,63 @@ python -m mcp_server.demo_client --interaction ibuprofène warfarine    # par le
 
 | Paramètre | Exemple | |
 |---|---|---|
-| `drug_a`, `drug_b` | « warfarine », « Coumadine », « aspirine » | substance (DCI) ou nom commercial ; résolus en molécules du corpus |
+| `drug_a`, `drug_b` | « warfarine », « Coumadine », « Kardégic » | substance (DCI) ou nom commercial |
 
 Sortie (`ResultatInteraction`) :
 
 | Champ | Contenu |
 |---|---|
-| `niveau` | `contre-indiquée`, `déconseillée`, `précaution d'emploi`, `à prendre en compte`, ou `aucune trouvée` |
-| `libelle_niveau` | libellé pour l'affichage (« Association déconseillée ») |
-| `methode` | `thesaurus` (niveau lu dans le thésaurus), `notices` (paire absente du thésaurus, niveau lu dans les rubriques 4.5), `aucune` |
-| `mecanisme`, `conduite` | colonnes gauche et droite de l'entrée retenue du thésaurus |
-| `entrees_thesaurus` | toutes les entrées qui relient la paire (sujet, partenaire, niveaux, conduite, mécanisme, page du PDF) |
-| `passages` | jusqu'à 3 passages par côté (RCP / notices de A qui nomment B, puis l'inverse), avec métadonnées de citation et `extrait` centré sur la phrase qui nomme l'autre médicament |
-| `sources`, `avertissement`, `message` | références lisibles ; rappel « pas un avis médical » ; explication quand rien n'est trouvé |
+| `niveau` | `contre-indication`, `association déconseillée`, `précaution d'emploi`, `à prendre en compte`, ou `aucune trouvée` |
+| `niveaux_possibles` | autres niveaux donnés par les entrées de la paire (selon la dose ou le contexte), du plus grave au moins grave |
+| `source` | `thesaurus` (niveau lu dans le thésaurus), `rcp` (paire absente du thésaurus, niveau lu dans une entrée 4.5 de RCP), `aucune` |
+| `mecanisme`, `conduite_a_tenir` | colonnes gauche et droite de l'entrée retenue du thésaurus |
+| `paire_retenue` | paire de molécules qui fixe le niveau (utile pour une association) |
+| `entrees_thesaurus` | entrées qui relient la paire (sujet, partenaire, niveaux, page du PDF, entrée retenue) |
+| `passages` | jusqu'à 3 passages 4.5 de RCP par sens (RCP de A qui citent B, puis l'inverse), nom direct d'abord, avec un extrait |
+| `url_thesaurus`, `avertissement`, `message` | lien vers le thésaurus ; rappel « pas un avis médical » ; explication (association, molécule hors corpus, repli) |
 
-« aucune trouvée » n'affirme pas l'absence d'interaction : le message le dit.
+Erreurs (message renvoyé par MCP, HTTP 400 pour l'API) : nom inconnu, médicament hors du périmètre du corpus,
+nom ambigu (plusieurs compositions). « aucune trouvée » n'affirme pas l'absence d'interaction : le message
+le dit.
 
 ## Méthode
 
-1. **Noms → molécules** : `filtre_medicament` (même résolution que `search_leaflets`) ; une spécialité à
-   plusieurs substances donne plusieurs molécules, et la paire la plus grave l'emporte.
-2. **Thésaurus ANSM (septembre 2023)** : `eval/thesaurus.py` lit le PDF (1 s, une fois par processus) ;
-   `interactions(a, b)` trouve les entrées qui relient la paire directement ou par une classe (« ANTICOAGULANTS
-   ORAUX + ANTI-INFLAMMATOIRES NON STÉROÏDIENS »). Le lecteur sépare maintenant la conduite à tenir (colonne de
-   droite) du mécanisme (colonne de gauche), selon la position du texte dans la page.
-3. **Entrée retenue : la plus spécifique**, puis la plus grave. Une entrée substance + substance précise une
-   entrée de classe : pour ramipril + spironolactone, « IEC + SPIRONOLACTONE » (précaution d'emploi) l'emporte
-   sur « IEC + DIURÉTIQUES ÉPARGNEURS DE POTASSIUM » (déconseillée). Sur les 30 paires validées à la main par
-   Fayfa, cette règle donne **30 niveaux justes sur 30** ; la règle « la plus grave d'abord »
-   (`interaction_retenue`, utilisée pour construire le jeu) en donne 29 (P06 avait été corrigée à la main).
-   Ce contrôle est un test (`test_paires_validees_a_la_main`, sauté si le PDF manque).
-4. **Passages des notices** (sources, et repli quand la paire n'est pas dans le thésaurus) : rubriques 4.5,
-   4.3 et 4.4 des documents de A qui nomment B par son nom, une classe de B présente dans les entrées du
-   thésaurus pour cette paire, un sigle usuel (AINS, AVK, IEC, ISRS, ARA II) ou un terme de RCP (motifs du
-   benchmark des interactions, `eval/interactions.py`). Sélection exacte, sans similarité vectorielle.
-   Ordre : entrée 4.5 qui nomme le partenaire, même niveau que le thésaurus, rubrique 4.5 > 4.3 > 4.4, RCP
-   avant notice, substance seule avant association, ANSM avant EMA. Les passages au texte identique
-   (génériques) ne sont gardés qu'une fois.
-5. **Sans thésaurus** (PDF absent de `data/sources/`) : niveau lu dans les champs `niveau` des passages 4.5
-   découpés par entrée, avec un message qui le signale.
+1. **Noms → molécules** (`interactions/noms.py`) : DCI, noms commerciaux du corpus et de la base publique
+   ANSM. Une molécule absente du corpus mais présente dans l'index des substances du thésaurus est acceptée
+   (`hors_corpus`) : réponse du thésaurus et RCP de l'autre médicament.
+2. **Thésaurus ANSM (septembre 2023)** : entrées qui relient la paire directement ou par une classe. Niveau
+   d'une paire = le plus grave de ces entrées (`interaction_retenue`) ; pour une association, la paire la
+   plus grave l'emporte. Aucune correction manuelle.
+3. **Passages RCP** joints dans tous les cas : rubriques 4.5 des RCP de A qui citent B (nom, classe, sigle),
+   et inversement, lus directement dans les payloads.
+4. **Repli** quand le thésaurus ne relie pas la paire : niveau d'une entrée 4.5 structurée de RCP qui cite
+   l'autre molécule ; sinon « aucune trouvée ».
 
-## Exemples (corpus du 20/11/2026)
+## Évaluation (34 paires validées à la main)
 
-| Paire | Niveau | Méthode | Entrée retenue |
-|---|---|---|---|
-| ibuprofène + warfarine | déconseillée | thésaurus | AINS + anticoagulants oraux, p. 21 et 24 |
-| Coumadine + aspirine | contre-indiquée | thésaurus | anticoagulants oraux + acide acétylsalicylique (selon la dose) |
-| simvastatine + clarithromycine | contre-indiquée | thésaurus | inhibiteurs puissants du CYP3A4 + simvastatine, p. 142 |
-| paracétamol + warfarine | précaution d'emploi | thésaurus | antivitamines K + paracétamol |
-| ramipril + spironolactone | précaution d'emploi | thésaurus | IEC + spironolactone |
-| fluconazole + dompéridone | contre-indiquée | thésaurus | |
-| paracétamol + amoxicilline | aucune trouvée | aucune | |
+`python -m eval.check_interaction` sur le commit fcd3ee4
+(`eval/results/check_interaction_20261215-0106_fcd3ee4.json`) :
 
-Un appel prend 0,1 à 0,4 s après le premier (2,8 s avec la lecture du PDF).
+| groupe | n | niveau strict | niveau compatible | page retenue exacte | page attendue citée |
+|---|---|---|---|---|---|
+| réglage | 10 | 9 | 10 | 9 | 10 |
+| test | 20 | 20 | 20 | 20 | 20 |
+| sans interaction | 4 | 4 | 4 | | |
+| noms commerciaux | 16 | 15 | 16 | 10 / 12 | 12 / 12 |
+| cas d'erreur | 7 | 7 / 7 | | | |
+
+Le seul écart strict est P06 (ramipril + spironolactone, et Triatec + Aldactone) : l'outil donne
+« association déconseillée » (entrée IEC + épargneurs de potassium, p. 132) avec « précaution d'emploi » dans
+`niveaux_possibles` ; le niveau attendu « précaution d'emploi » (entrée IEC + spironolactone, p. 133) avait
+été corrigé à la main lors de la validation. **Mesure non indépendante** : les niveaux attendus ont été
+construits avec la même règle, puis validés dans le PDF. Elle vérifie surtout la lecture du thésaurus, la
+résolution des noms et l'orchestration.
 
 ## Limites
 
-- Thésaurus de septembre 2023 : les interactions plus récentes manquent.
-- Le niveau dépend parfois de la dose (« CI - ASDEC - APEC ») : l'outil donne le plus grave et la conduite
-  détaille les doses ; il ne connaît pas la dose du patient.
-- Les passages des notices peuvent citer une entrée voisine de la même classe (par exemple les AINS
-  pyrazolés pour un autre AINS) : ils sont classés après ceux du même niveau que le thésaurus.
+- Thésaurus de septembre 2023, plus mis à jour depuis : les RCP font référence pour les interactions récentes.
+- Le niveau dépend parfois de la dose (« CI - ASDEC - APEC ») : l'outil donne le plus grave et liste les
+  autres dans `niveaux_possibles` ; il ne connaît pas la dose du patient.
+- Seule la rubrique 4.5 des RCP est citée (pas 4.3 / 4.4 ni les notices patient).
 - L'agent LangGraph n'appelle pas encore l'outil : il répond aux questions d'interaction avec
   `search_leaflets` (rubrique 4.5) ; la page Interactions et les clients MCP l'utilisent directement.

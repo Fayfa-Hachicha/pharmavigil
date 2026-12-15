@@ -90,10 +90,6 @@ class Entree:
     def conduite_texte(self) -> str:
         return _joindre(self.conduite)
 
-    # noms utilisés par mcp_server/tools/check_interaction.py
-    texte_mecanisme = mecanisme_texte
-    texte_conduite = conduite_texte
-
     def en_dict(self) -> dict:
         return {"sujet": self.sujet, "partenaire": self.partenaire, "niveaux": self.niveaux, "page": self.page,
                 "mecanisme": self.mecanisme_texte, "conduite_a_tenir": self.conduite_texte}

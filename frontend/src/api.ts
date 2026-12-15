@@ -41,9 +41,10 @@ export interface ResultatEffets {
   message: string | null;
 }
 
+// Sortie de check_interaction (interactions/check.py, schéma ResultatInteraction)
 export type NiveauInteraction =
-  | "contre-indiquée"
-  | "déconseillée"
+  | "contre-indication"
+  | "association déconseillée"
   | "précaution d'emploi"
   | "à prendre en compte"
   | "aucune trouvée";
@@ -51,27 +52,25 @@ export type NiveauInteraction =
 export interface EntreeThesaurus {
   sujet: string;
   partenaire: string;
+  niveau: string;
   niveaux: string[];
-  conduite: string;
-  mecanisme: string;
   page: number;
-  reference: string;
+  molecules: string[];
+  retenue: boolean;
 }
 
-export interface PassageTrouve {
-  rang: number;
+export interface PassageInteraction {
   chunk_id: string;
-  texte: string;
-  reference: string;
   drug_name: string;
-  source: string;
-  doc_type: string;
   section: string;
   url: string;
   page: number | null;
+  extrait: string;
+  molecule: string;
+  cite: string;
+  nomme_directement: boolean;
   niveau: string | null;
   interaction_avec: string | null;
-  extrait: string;
 }
 
 export interface ResultatInteraction {
@@ -80,15 +79,16 @@ export interface ResultatInteraction {
   molecules_a: string[];
   molecules_b: string[];
   niveau: NiveauInteraction;
-  libelle_niveau: string;
-  methode: "thesaurus" | "notices" | "aucune";
+  niveaux_possibles: string[];
   mecanisme: string | null;
-  conduite: string | null;
+  conduite_a_tenir: string | null;
+  source: "thesaurus" | "rcp" | "aucune";
+  paire_retenue: string[] | null;
   entrees_thesaurus: EntreeThesaurus[];
-  passages: PassageTrouve[];
-  sources: string[];
-  avertissement: string;
+  passages: PassageInteraction[];
+  url_thesaurus: string;
   message: string | null;
+  avertissement: string;
 }
 
 export interface ResumeBenchmark {

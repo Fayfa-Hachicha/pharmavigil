@@ -109,18 +109,22 @@ def test_side_effects(client):
     assert client.get("/api/side-effects", params={"drug": "paracétamol", "tri": "autre"}).status_code == 422
 
 
-def test_interactions(monkeypatch):
+def test_interactions():
+    from interactions.check import SourcesInteractions
     from mcp_server.tools import check_interaction as ci
-    from tests.test_check_interaction import ENTREES, INDEX
-    from tests.test_check_interaction import PAYLOADS as PAYLOADS_INTERACTIONS
+    from tests.test_interactions_check import _payloads, _repertoire, _thesaurus
 
-    monkeypatch.setattr(ci, "thesaurus", lambda: (ENTREES, INDEX))
-    client = TestClient(main.creer_app(graphe=FauxGraphe(), payloads=PAYLOADS_INTERACTIONS))
-    corps = client.get("/api/interactions", params={"drug_a": "ibuprofène", "drug_b": "warfarine"}).json()
-    assert (corps["niveau"], corps["methode"]) == ("déconseillée", "thesaurus") and corps["passages"]
-    inconnu = client.get("/api/interactions", params={"drug_a": "Zorglub", "drug_b": "warfarine"}).json()
-    assert inconnu["niveau"] == "aucune trouvée" and "Zorglub" in inconnu["message"]
-    assert client.get("/api/interactions", params={"drug_a": "a", "drug_b": "warfarine"}).status_code == 422
+    payloads = _payloads()
+    ci.definir_sources(SourcesInteractions(_thesaurus(), _repertoire(), payloads))
+    try:
+        client = TestClient(main.creer_app(graphe=FauxGraphe(), payloads=payloads))
+        corps = client.get("/api/interactions", params={"drug_a": "ibuprofène", "drug_b": "warfarine"}).json()
+        assert (corps["niveau"], corps["source"]) == ("association déconseillée", "thesaurus") and corps["passages"]
+        inconnu = client.get("/api/interactions", params={"drug_a": "Zorglub", "drug_b": "warfarine"})
+        assert inconnu.status_code == 400 and "Zorglub" in inconnu.json()["detail"]
+        assert client.get("/api/interactions", params={"drug_a": "a", "drug_b": "warfarine"}).status_code == 422
+    finally:
+        ci.definir_sources(None)
 
 
 def test_benchmarks(client, tmp_path, monkeypatch):
