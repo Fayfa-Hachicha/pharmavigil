@@ -17,6 +17,7 @@ pertinence (sigmoïde du logit, entre 0 et 1) : utilisable comme seuil de confia
 `RetrieverRerank` respecte le protocole `rag.types.Retriever` : l'agent et les benchmarks le reçoivent à la
 place d'un autre retriever, sans changer de code.
 """
+import os
 from collections.abc import Callable
 from dataclasses import replace
 
@@ -24,6 +25,8 @@ from rag.types import Filtres, Passage, Retriever
 
 MODELE = "BAAI/bge-reranker-v2-m3"
 MAX_TOKENS = 512
+# Seuil d'abstention de grade_evidence sur ce score, calibré par eval/calibrer_seuil.py (docs/seuil_abstention.md)
+SEUIL_ABSTENTION = None
 # (requête, textes des passages) -> un score par passage, plus haut = plus pertinent
 Scoreur = Callable[[str, list[str]], list[float]]
 
@@ -69,3 +72,14 @@ class RetrieverRerank:
     def rechercher(self, requete: str, filtres: Filtres | None = None, k: int = 5) -> list[Passage]:
         candidats = self.base.rechercher(requete, filtres, k=max(k, self.k_candidats))
         return reclasser(requete, candidats, self.scoreur, k)
+
+
+def seuil_abstention(retriever: Retriever) -> float | None:
+    """Seuil de score pour grade_evidence : seulement avec le reranker (score de probabilité, échelle stable) ;
+    None avec un score cosinus ou RRF. PHARMAVIGIL_SEUIL le remplace (« aucun » le désactive)."""
+    if not isinstance(retriever, RetrieverRerank):
+        return None
+    valeur = os.environ.get("PHARMAVIGIL_SEUIL", "").strip().lower()
+    if valeur in ("aucun", "none", "0"):
+        return None
+    return float(valeur) if valeur else SEUIL_ABSTENTION

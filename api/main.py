@@ -118,7 +118,10 @@ class Services:
                 from agent.graph import construire_graphe
                 from agent.llm import LLMCompatibleOpenAI
                 from mcp_server.server import etat
-                self._graphe = construire_graphe(LLMCompatibleOpenAI(), self._retriever_agent(etat))
+                from rag.reranker import seuil_abstention
+                retriever = self._retriever_agent(etat)
+                self._graphe = construire_graphe(LLMCompatibleOpenAI(), retriever,
+                                                 seuil_score=seuil_abstention(retriever))
         return self._graphe
 
     @staticmethod

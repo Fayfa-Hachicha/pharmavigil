@@ -44,3 +44,16 @@ def test_retriever_rerank_demande_plus_de_candidats():
     assert len(resultat) == 5 and resultat[0].chunk_id == "7"                 # remonté du rang 8 au rang 1
     retriever.rechercher("allergie", None, k=50)
     assert base.appels[-1][2] == 50
+
+
+def test_seuil_abstention(monkeypatch):
+    from rag import reranker
+    retriever = RetrieverRerank(FauxRetriever([]), scoreur_longueur)
+    monkeypatch.setattr(reranker, "SEUIL_ABSTENTION", 0.2)
+    monkeypatch.delenv("PHARMAVIGIL_SEUIL", raising=False)
+    assert reranker.seuil_abstention(retriever) == 0.2
+    assert reranker.seuil_abstention(FauxRetriever([])) is None            # score RRF ou cosinus : pas de seuil
+    monkeypatch.setenv("PHARMAVIGIL_SEUIL", "0.35")
+    assert reranker.seuil_abstention(retriever) == 0.35
+    monkeypatch.setenv("PHARMAVIGIL_SEUIL", "aucun")
+    assert reranker.seuil_abstention(retriever) is None

@@ -63,7 +63,7 @@ Tests sans réseau ni Qdrant (faux LLM, faux retriever) :
   `search_leaflets` (même protocole `rag.types.Retriever`) ;
 - brancher `check_interaction` et `extract_side_effects` pour les questions d'interaction et d'effets
   indésirables ;
-- seuil d'abstention sur le score du reranker (`construire_graphe(..., seuil_score=...)`) ;
+- calibrer le seuil d'abstention sur le score du reranker (branché dans l'API, voir [`seuil_abstention.md`](seuil_abstention.md)) ;
 - LLM local (Ollama) avec les deux méthodes du protocole `agent.llm.LLM`, pour le benchmark.
 
 Le fournisseur par défaut est `groq` (`PHARMAVIGIL_FOURNISSEUR=groq` dans `.env`, ou `--llm groq`).
