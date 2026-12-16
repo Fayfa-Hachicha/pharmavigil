@@ -38,7 +38,7 @@ class Passage:
         extrait = " ".join(self.texte.split())
         if len(extrait) > longueur_extrait:
             extrait = extrait[:longueur_extrait].rsplit(" ", 1)[0] + " …"
-        return {
+        source = {
             "numero": numero,
             "chunk_id": self.chunk_id,
             "reference": self.reference(),
@@ -50,6 +50,9 @@ class Passage:
             "page": m.get("page"),
             "url": m.get("url"),
         }
+        if m.get("doc_type") == "thesaurus":       # niveau d'interaction de la paire, affiché par le chat
+            source.update({cle: m[cle] for cle in ("niveau", "libelle_niveau", "paire") if m.get(cle)})
+        return source
 
 
 class Retriever(Protocol):

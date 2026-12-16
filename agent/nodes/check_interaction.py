@@ -35,9 +35,10 @@ OutilInteraction = Callable[[str, str], ResultatInteraction]
 journal = logging.getLogger("pharmavigil.agent")
 
 
-def passage_thesaurus(e: EntreeThesaurus, a: str, b: str) -> Passage:
+def passage_thesaurus(resultat: ResultatInteraction, a: str, b: str) -> Passage:
     """Entrée du thésaurus sous forme de passage citable. Le texte nomme la paire : l'entrée porte souvent sur
     des classes (« AINS + anticoagulants oraux »), que le LLM doit pouvoir relier aux médicaments demandés."""
+    e: EntreeThesaurus = resultat.entrees_thesaurus[0]      # la première fixe le niveau de la paire
     noms = " et ".join(NOMS_FR.get(m, m.lower()) for m in (a, b))
     lignes = [f"Entrée du thésaurus qui s'applique à {noms} : {e.sujet} + {e.partenaire}.",
               f"Niveau : {', '.join(e.niveaux)}" + (" (selon la dose ou la situation)." if len(e.niveaux) > 1 else ".")]
@@ -51,6 +52,8 @@ def passage_thesaurus(e: EntreeThesaurus, a: str, b: str) -> Passage:
         "text": texte, "text_hash": empreinte, "drug_name": f"{e.sujet} + {e.partenaire}", "molecules": [a, b],
         "source": "ANSM", "doc_type": "thesaurus", "section": "Interactions médicamenteuses (09/2023)",
         "page": e.page, "url": URL_THESAURUS,
+        # affichés par le chat au-dessus de la réponse
+        "niveau": resultat.niveau, "libelle_niveau": resultat.libelle_niveau, "paire": noms,
     })
 
 
@@ -69,8 +72,8 @@ def check_interaction(etat: EtatAgent, outil: OutilInteraction) -> EtatAgent:
         except Exception:  # noqa: BLE001 (complément : une panne de l'outil ne doit pas faire échouer la question)
             journal.warning("check_interaction a échoué pour %s + %s", a, b, exc_info=True)
             continue
-        if resultat.entrees_thesaurus:          # la première est celle qui fixe le niveau de la paire
-            entrees.append(passage_thesaurus(resultat.entrees_thesaurus[0], a, b))
+        if resultat.entrees_thesaurus:
+            entrees.append(passage_thesaurus(resultat, a, b))
         notices.append([passage_notice(p) for p in resultat.passages])
     recherche = etat.get("passages") or []
     return {"passages": entrees + fusionner([*notices, recherche], K_TOTAL - len(entrees))}

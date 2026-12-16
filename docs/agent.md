@@ -41,7 +41,8 @@ avec le vrai LLM.
 
 - `reponse` : texte avec citations `[n]` ;
 - `sources` : une entrée par numéro cité : `numero`, `chunk_id`, `reference`, `extrait`, `drug_name`,
-  `source`, `doc_type`, `section`, `page`, `url` ;
+  `source`, `doc_type`, `section`, `page`, `url` ; une entrée du thésaurus a aussi `niveau`, `libelle_niveau` et
+  `paire` (« ibuprofène et warfarine »), que le chat affiche au-dessus de la réponse ;
 - `abstention` : `None` ou la raison.
 
 ## Lancer

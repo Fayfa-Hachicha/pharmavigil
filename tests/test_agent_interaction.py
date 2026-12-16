@@ -40,6 +40,9 @@ def test_question_d_interaction_cite_le_thesaurus(outil):
     [source] = etat["sources"]
     assert (source["doc_type"], source["page"]) == ("thesaurus", 21)
     assert "ANSM Thésaurus" in source["reference"] and "p. 21" in source["reference"]
+    # le chat affiche le niveau de la paire à partir de la source citée
+    assert (source["niveau"], source["libelle_niveau"]) == ("déconseillée", "Association déconseillée")
+    assert set(source["paire"].split(" et ")) == {"ibuprofène", "warfarine"}
     # le passage relie les classes du thésaurus aux deux médicaments demandés
     texte = etat["passages"][0].texte
     assert "ibuprofène et warfarine" in texte or "warfarine et ibuprofène" in texte
