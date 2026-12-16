@@ -31,8 +31,9 @@ Raisons d'abstention (`etat["abstention"]`) : `hors_sujet`, `personnalise`, `auc
 `retrieve ──► check_interaction ──► grade_evidence` (code : `agent/nodes/check_interaction.py`). L'outil est injecté
 comme le retriever : `construire_graphe(llm, retriever, outil_interaction=...)`. L'API et la ligne de commande
 l'appellent directement, ou par le protocole MCP (`RetrieverMCP.check_interaction`) quand l'agent est branché sur
-le serveur MCP. Tests sans PDF ni index : `tests/test_agent_interaction.py`. Pas encore vérifié avec le vrai LLM et
-le vrai thésaurus.
+le serveur MCP. Tests sans PDF ni index : `tests/test_agent_interaction.py`. Vérifié sur le
+vrai corpus et le vrai thésaurus avec un LLM factice (ibuprofène + warfarine : « déconseillée ») ; reste à vérifier
+avec le vrai LLM.
 
 ## Sortie
 

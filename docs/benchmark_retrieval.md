@@ -86,7 +86,8 @@ questions EI permettront une mesure plus juste.
 ## Limites et suite
 
 - 75 questions sur 100 sont encore en **brouillon** ; les 50 IG sont à relire par Yosra, puis 25 à valider par un
-  autre membre. `reference_answer` est vide partout : à remplir pour le benchmark de génération (Fayfa).
+  autre membre. Leurs `reference_answer` sont des propositions de l'assistant IA Claude, à relire avec
+  [`relecture_IG.md`](../eval/gold/relecture_IG.md) ; celles des 50 EI restent à remplir.
 - Il manque 50 questions pour atteindre le plan : 30 interactions et 20 non répondables.
 - Une question pèse 0,01 de hit@5 (0,02 par type) : les petits écarts ne sont pas significatifs.
 - Modèles d'embeddings et tailles de passage : voir [`experiences_embeddings.md`](experiences_embeddings.md).
