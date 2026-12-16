@@ -19,6 +19,16 @@ const EXEMPLES = [
   "Peut-on prendre de la metformine pendant la grossesse ?",
 ];
 
+/** Titre de l'encart selon la raison d'abstention (agent/state.py). */
+const TITRES_ABSTENTION: Record<string, string> = {
+  hors_sujet: "Question hors du périmètre",
+  personnalise: "Demande personnalisée refusée",
+  erreur_llm: "Service momentanément indisponible",
+  citations_invalides: "Réponse non vérifiable",
+};
+
+const TYPES_DOCUMENT: Record<string, string> = { rcp: "RCP", notice: "Notice", thesaurus: "Thésaurus des interactions" };
+
 /** Lien vers la notice, ouvert à la bonne page quand c'est un PDF (EMA). */
 export function lienSource(s: SourceCitee): string | null {
   if (!s.url) return null;
@@ -93,7 +103,7 @@ function CarteSource({ source, active, surClic }: { source: SourceCitee; active:
   const lien = lienSource(source);
   const details = [
     source.source,
-    source.doc_type === "rcp" ? "RCP" : source.doc_type === "notice" ? "Notice" : source.doc_type,
+    source.doc_type ? (TYPES_DOCUMENT[source.doc_type] ?? source.doc_type) : null,
     source.page ? `page ${source.page}` : null,
   ].filter(Boolean);
   return (
@@ -121,7 +131,10 @@ function CarteSource({ source, active, surClic }: { source: SourceCitee; active:
           onClick={(e) => e.stopPropagation()}
           className="mt-2 inline-block text-marque underline"
         >
-          Ouvrir la notice{source.page ? ` (page ${source.page})` : ""} ↗
+          {source.doc_type === "thesaurus"
+            ? "Site de l'ANSM"
+            : `Ouvrir la notice${source.page ? ` (page ${source.page})` : ""}`}{" "}
+          ↗
         </a>
       )}
     </li>
@@ -230,7 +243,7 @@ export default function ChatPage() {
                   >
                     {e.reponse.abstention && (
                       <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-amber-900">
-                        Information non trouvée dans les notices
+                        {TITRES_ABSTENTION[e.reponse.abstention] ?? "Information non trouvée dans les notices"}
                       </p>
                     )}
                     <TexteCite

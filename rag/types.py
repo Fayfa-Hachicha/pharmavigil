@@ -26,7 +26,7 @@ class Passage:
     def reference(self) -> str:
         """Référence lisible pour une citation : « DOLIPRANE 1000 mg · ANSM RCP · 4.2. Posologie · p. 3 »."""
         m = self.meta
-        doc = "RCP" if m.get("doc_type") == "rcp" else "Notice"
+        doc = {"rcp": "RCP", "thesaurus": "Thésaurus"}.get(m.get("doc_type"), "Notice")
         parties = [m.get("drug_name", "?"), f"{m.get('source', '?')} {doc}", m.get("section", "?")]
         if m.get("page"):
             parties.append(f"p. {m['page']}")

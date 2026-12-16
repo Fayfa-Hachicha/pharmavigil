@@ -53,6 +53,7 @@ LIBELLES_ETAPES = {
     "chargement": "Chargement de l'agent (premier appel)",
     "router": "Analyse de la question",
     "retrieve": "Recherche dans les notices",
+    "check_interaction": "Vérification de l'interaction (thésaurus ANSM)",
     "grade_evidence": "Évaluation des passages",
     "generate": "Rédaction de la réponse citée",
     "verify_citations": "Vérification des citations",
@@ -118,7 +119,11 @@ class Services:
                 from agent.graph import construire_graphe
                 from agent.llm import LLMCompatibleOpenAI
                 from mcp_server.server import etat
-                self._graphe = construire_graphe(LLMCompatibleOpenAI(), self._retriever_agent(etat))
+                retriever = self._retriever_agent(etat)
+                # agent branché sur le serveur MCP : l'outil passe par la même session ; sinon, appel direct
+                outil = getattr(retriever, "check_interaction", None) or (
+                    lambda a, b: check_interaction(self.payloads(), a, b))
+                self._graphe = construire_graphe(LLMCompatibleOpenAI(), retriever, outil_interaction=outil)
         return self._graphe
 
     @staticmethod

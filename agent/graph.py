@@ -6,6 +6,9 @@
       └── hors sujet /           └── preuves                     │
           personnalisé               insuffisantes ──► abstain ◄─┘ citations toujours invalides
 
+Question d'interaction entre au moins deux molécules, si `outil_interaction` est donné :
+retrieve ──► check_interaction (thésaurus ANSM, nodes/check_interaction.py) ──► grade_evidence.
+
 Le LLM et le retriever sont injectés : `construire_graphe(llm, retriever)`. Le retriever est soit appelé
 directement (hybride, bm25, dense), soit l'outil MCP search_leaflets (`--retriever mcp`, même protocole :
 agent/mcp_client.py).
@@ -19,7 +22,16 @@ import json
 from langgraph.graph import END, START, StateGraph
 
 from agent.llm import LLM, ErreurLLM, LLMCompatibleOpenAI
-from agent.nodes import abstain, generate, grade_evidence, retrieve, router, verify_citations
+from agent.nodes import (
+    abstain,
+    check_interaction,
+    generate,
+    grade_evidence,
+    retrieve,
+    router,
+    verify_citations,
+)
+from agent.nodes.check_interaction import OutilInteraction
 from agent.prompts import AVERTISSEMENT
 from agent.state import EtatAgent
 from rag.types import Retriever
@@ -42,6 +54,12 @@ def apres_router(etat: EtatAgent) -> str:
     return "retrieve"
 
 
+def apres_retrieve(etat: EtatAgent) -> str:
+    if etat.get("type_question") == "interaction" and len(etat.get("molecules") or []) >= 2:
+        return "check_interaction"
+    return "grade_evidence"
+
+
 def apres_grade(etat: EtatAgent) -> str:
     return "abstain" if etat.get("abstention") else "generate"
 
@@ -61,7 +79,10 @@ def finaliser(etat: EtatAgent) -> EtatAgent:
     return {"reponse": f"{etat['reponse']}\n\n{AVERTISSEMENT}"}
 
 
-def construire_graphe(llm: LLM, retriever: Retriever, seuil_score: float | None = None):
+def construire_graphe(llm: LLM, retriever: Retriever, seuil_score: float | None = None,
+                      outil_interaction: OutilInteraction | None = None):
+    """`outil_interaction(a, b)` : outil check_interaction ; sans lui, les questions d'interaction passent
+    seulement par la recherche dans les notices."""
     g = StateGraph(EtatAgent)
     g.add_node("router", _abstenir_si_erreur_llm(functools.partial(router, llm=llm)))
     g.add_node("retrieve", functools.partial(retrieve, retriever=retriever))
@@ -74,7 +95,12 @@ def construire_graphe(llm: LLM, retriever: Retriever, seuil_score: float | None 
 
     g.add_edge(START, "router")
     g.add_conditional_edges("router", apres_router, ["retrieve", "abstain"])
-    g.add_edge("retrieve", "grade_evidence")
+    if outil_interaction is None:
+        g.add_edge("retrieve", "grade_evidence")
+    else:
+        g.add_node("check_interaction", functools.partial(check_interaction, outil=outil_interaction))
+        g.add_conditional_edges("retrieve", apres_retrieve, ["check_interaction", "grade_evidence"])
+        g.add_edge("check_interaction", "grade_evidence")
     g.add_conditional_edges("grade_evidence", apres_grade, ["generate", "abstain"])
     g.add_conditional_edges("generate", apres_generate, ["verify_citations", "abstain"])
     g.add_conditional_edges("verify_citations", apres_verification,
@@ -107,10 +133,14 @@ def main() -> None:
     if args.retriever == "mcp":
         from agent.mcp_client import RetrieverMCP
         retriever = RetrieverMCP(url=args.mcp_url)
+        outil = retriever.check_interaction
     else:
+        from mcp_server.tools.check_interaction import check_interaction as outil_direct
+        from rag.corpus import charger_payloads
         from rag.hybride import creer_retriever
         retriever = creer_retriever(args.retriever, args.mode, args.dense)
-    graphe = construire_graphe(LLMCompatibleOpenAI(args.llm), retriever)
+        outil = functools.partial(outil_direct, list(charger_payloads(args.mode).values()))
+    graphe = construire_graphe(LLMCompatibleOpenAI(args.llm), retriever, outil_interaction=outil)
     etat = repondre(graphe, args.question)
 
     if args.json:

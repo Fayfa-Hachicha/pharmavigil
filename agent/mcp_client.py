@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Self
 
 from ingestion.schema import empreinte_texte
+from mcp_server.tools.check_interaction import ResultatInteraction
 from rag.rubriques import SECTIONS
 from rag.types import Filtres, Passage
 
@@ -128,7 +129,7 @@ class RetrieverMCP:
         self._boucle = asyncio.new_event_loop()
         self._pret = threading.Event()
         self._arret: asyncio.Event | None = None
-        self._outil = None
+        self._outils: dict = {}
         self._erreur: BaseException | None = None
         self._fil = threading.Thread(target=self._tourner, name="pharmavigil-mcp", daemon=True)
         self._fil.start()
@@ -156,25 +157,33 @@ class RetrieverMCP:
             outils = {o.name: o for o in await load_mcp_tools(session)}
             if "search_leaflets" not in outils:
                 raise ErreurMCP("le serveur MCP n'expose pas l'outil search_leaflets")
-            self._outil = outils["search_leaflets"]
+            self._outils = outils
             self._pret.set()
             await self._arret.wait()
 
-    async def _appeler(self, args: dict) -> list[dict]:
-        message = await self._outil.ainvoke({"type": "tool_call", "id": "recherche", "name": "search_leaflets",
-                                             "args": args})
+    async def _invoquer(self, nom: str, args: dict) -> dict:
+        message = await self._outils[nom].ainvoke({"type": "tool_call", "id": nom, "name": nom, "args": args})
         if getattr(message, "status", "success") == "error":
-            raise ErreurMCP(f"search_leaflets : {message.content}")
-        structure = (message.artifact or {}).get("structured_content") or {}
-        return structure.get("passages", [])
+            raise ErreurMCP(f"{nom} : {message.content}")
+        return (message.artifact or {}).get("structured_content") or {}
+
+    def _appeler(self, nom: str, args: dict) -> dict:
+        """Appelle un outil depuis un nœud synchrone et renvoie sa sortie structurée."""
+        if not self._outils or not self._fil.is_alive():
+            raise ErreurMCP("la session MCP est fermée")
+        if nom not in self._outils:
+            raise ErreurMCP(f"le serveur MCP n'expose pas l'outil {nom}")
+        return asyncio.run_coroutine_threadsafe(self._invoquer(nom, args), self._boucle).result(self._delai_appel)
+
+    def check_interaction(self, drug_a: str, drug_b: str) -> ResultatInteraction:
+        """Outil check_interaction par le protocole (nœud check_interaction de l'agent)."""
+        return ResultatInteraction.model_validate(
+            self._appeler("check_interaction", {"drug_a": drug_a, "drug_b": drug_b}))
 
     def rechercher(self, requete: str, filtres: Filtres | None = None, k: int = 5) -> list[Passage]:
-        if self._outil is None or not self._fil.is_alive():
-            raise ErreurMCP("la session MCP est fermée")
         passages: dict[str, Passage] = {}
         for args in arguments_outil(requete, filtres, k):
-            futur = asyncio.run_coroutine_threadsafe(self._appeler(args), self._boucle)
-            for p in futur.result(self._delai_appel):
+            for p in self._appeler("search_leaflets", args).get("passages", []):
                 passages.setdefault(p["chunk_id"], passage_depuis_outil(p))
         # un seul appel : l'ordre de l'outil est gardé ; plusieurs : tri stable par score décroissant
         resultat = list(passages.values())
