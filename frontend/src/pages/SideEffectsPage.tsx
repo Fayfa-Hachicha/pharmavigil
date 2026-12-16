@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { api, type EffetIndesirable, type Frequence, type Gravite, type Medicament, type ResultatEffets } from "../api";
+import { Attente, ChampsMedicaments, DeuxColonnes, Titre } from "../components/Recherche";
+import { dateLongue } from "../dates";
 
 const GRAVITES: Gravite[] = ["grave", "modéré", "bénin", "non classé"];
 const FREQUENCES: Frequence[] = [
@@ -15,10 +17,10 @@ const FREQUENCES: Frequence[] = [
 ];
 // La gravité n'est jamais portée par la couleur seule : symbole + libellé.
 const STYLE_GRAVITE: Record<Gravite, { symbole: string; classes: string }> = {
-  grave: { symbole: "▲", classes: "border-red-300 bg-red-50 text-red-900" },
-  modéré: { symbole: "◆", classes: "border-amber-300 bg-amber-50 text-amber-900" },
-  bénin: { symbole: "●", classes: "border-emerald-300 bg-emerald-50 text-emerald-900" },
-  "non classé": { symbole: "○", classes: "border-trait bg-plan text-encre-2" },
+  grave: { symbole: "▲", classes: "text-red-700" },
+  modéré: { symbole: "◆", classes: "text-amber-800" },
+  bénin: { symbole: "●", classes: "text-emerald-800" },
+  "non classé": { symbole: "○", classes: "text-encre-2" },
 };
 
 type Tri = "gravite" | "frequence";
@@ -67,142 +69,143 @@ export default function SideEffectsPage() {
     [resultat, tri, filtre],
   );
 
-  return (
-    <section>
-      <h1 className="text-2xl font-semibold">Effets indésirables</h1>
-      <p className="mt-1 text-encre-2">
-        Liste extraite de la rubrique « effets indésirables » de la notice officielle, avec la fréquence indiquée par la
-        notice et une gravité estimée.
-      </p>
-
-      <form
-        className="mt-4 flex flex-wrap items-end gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void chercher(saisie);
-        }}
-      >
-        <div>
-          <label htmlFor="medicament" className="block text-sm font-medium">
-            Médicament (substance ou nom commercial)
-          </label>
-          <input
-            id="medicament"
-            list="liste-medicaments"
-            value={saisie}
-            onChange={(e) => setSaisie(e.target.value)}
-            className="mt-1 w-72 rounded-md border border-trait bg-surface px-3 py-2"
-          />
-          <datalist id="liste-medicaments">
-            {medicaments.map((m) => (
-              <option key={m.cle} value={m.nom} />
-            ))}
-          </datalist>
-        </div>
-        <button type="submit" disabled={charge} className="rounded-md bg-marque px-4 py-2 text-white disabled:opacity-50">
-          {charge ? "Recherche…" : "Afficher"}
-        </button>
-      </form>
-
-      <div aria-live="polite" className="mt-4">
-        {erreur && <p className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">{erreur}</p>}
-        {resultat?.message && (
-          <p className="rounded-md border border-trait bg-surface p-3 text-sm">{resultat.message}</p>
-        )}
-      </div>
-
-      {resultat && resultat.nb_effets > 0 && (
+  const trouve = resultat && resultat.nb_effets > 0 ? resultat : null;
+  const formulaire = (
+    <>
+      <ChampsMedicaments
+        champs={[{ id: "medicament", libelle: "Substance ou nom commercial", valeur: saisie, changer: setSaisie }]}
+        medicaments={medicaments}
+        charge={charge}
+        action="Afficher"
+        soumettre={() => void chercher(saisie)}
+      />
+      {trouve && (
         <>
-          <div className="mt-2 rounded-md border border-trait bg-surface p-4 text-sm">
-            <p>
-              <span className="font-medium">{resultat.drug_name}</span> · {resultat.source}{" "}
-              {resultat.doc_type === "rcp" ? "RCP" : "Notice"}
-              {resultat.revision_date && ` · révisé le ${resultat.revision_date}`} · {resultat.nb_effets} effets
-            </p>
-            <ul className="mt-1 list-inside list-disc text-encre-2">
-              {resultat.sources.map((s) => (
-                <li key={s.chunk_id}>
-                  <a className="text-marque underline" href={s.url} target="_blank" rel="noreferrer">
-                    {s.reference}
-                    {s.page ? ` · p. ${s.page}` : ""}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            {resultat.methode === "texte" && (
-              <p className="mt-2 text-encre-2">
-                Extraction à partir du texte de la notice : certaines fréquences peuvent manquer (« non précisée »).
-              </p>
-            )}
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <fieldset className="flex items-center gap-2">
-              <legend className="sr-only">Filtrer par gravité</legend>
-              <span className="text-encre-2">Gravité :</span>
-              {(["toutes", ...GRAVITES] as const).map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  aria-pressed={filtre === g}
-                  onClick={() => setFiltre(g)}
-                  className={`rounded-full border px-3 py-1 ${filtre === g ? "border-marque bg-marque text-white" : "border-trait bg-surface"}`}
-                >
-                  {g === "toutes" ? `toutes (${resultat.nb_effets})` : `${g} (${compte[g] ?? 0})`}
-                </button>
-              ))}
-            </fieldset>
-            <label className="flex items-center gap-2">
-              <span className="text-encre-2">Trier par :</span>
-              <select
-                value={tri}
-                onChange={(e) => setTri(e.target.value as Tri)}
-                className="rounded-md border border-trait bg-surface px-2 py-1"
+          <fieldset className="mt-6">
+            <legend className="pb-1 text-xs text-encre-2">Gravité estimée</legend>
+            {(["toutes", ...GRAVITES] as const).map((g) => (
+              <button
+                key={g}
+                type="button"
+                aria-pressed={filtre === g}
+                onClick={() => setFiltre(g)}
+                className={`flex w-full items-center justify-between py-1.5 text-left text-sm transition-colors ${
+                  filtre === g ? "text-[#a8144f]" : "text-encre-2 hover:text-encre"
+                }`}
               >
-                <option value="gravite">gravité, puis fréquence</option>
-                <option value="frequence">fréquence, puis gravité</option>
-              </select>
-            </label>
-          </div>
-
-          <div className="mt-3 overflow-x-auto rounded-md border border-trait bg-surface">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="border-b border-trait text-encre-2">
-                <tr>
-                  <th scope="col" className="px-3 py-2 font-medium">Effet</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Gravité (estimée)</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Fréquence</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Classe d'organes</th>
-                </tr>
-              </thead>
-              <tbody>
-                {lignes.map((e, i) => (
-                  <tr key={`${e.effet}-${e.frequence}-${i}`} className="border-b border-trait last:border-0">
-                    <td className="px-3 py-2">{e.effet}</td>
-                    <td className="px-3 py-2">
-                      <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 ${STYLE_GRAVITE[e.gravite].classes}`}>
-                        <span aria-hidden="true">{STYLE_GRAVITE[e.gravite].symbole}</span>
-                        {e.gravite}
-                      </span>
-                    </td>
-                    <td className="px-3 py-2" title={resultat.definitions_frequence[e.frequence] ?? ""}>
-                      {e.frequence}
-                    </td>
-                    <td className="px-3 py-2 text-encre-2">{e.classe_organe ?? "—"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-2 text-xs text-encre-2">
-            La gravité est une estimation automatique par mots-clés, pas une information de la notice. Fréquences :{" "}
-            {Object.entries(resultat.definitions_frequence)
-              .map(([f, d]) => `${f} (${d})`)
-              .join(" ; ")}
-            .
-          </p>
+                {g}
+                <span className="tabular-nums">{g === "toutes" ? trouve.nb_effets : (compte[g] ?? 0)}</span>
+              </button>
+            ))}
+          </fieldset>
+          <label className="mt-5 block text-xs text-encre-2">
+            Trier par
+            <select
+              value={tri}
+              onChange={(e) => setTri(e.target.value as Tri)}
+              className="-ml-1 mt-1 block w-full border-b border-[#e2e2e6] bg-transparent pb-1.5 text-sm text-encre"
+            >
+              <option value="gravite">gravité, puis fréquence</option>
+              <option value="frequence">fréquence, puis gravité</option>
+            </select>
+          </label>
         </>
       )}
+    </>
+  );
+
+  return (
+    <section>
+      <Titre>Effets indésirables</Titre>
+      <DeuxColonnes
+        gauche={formulaire}
+        droite={
+          <div aria-live="polite">
+            {!trouve && (
+              <Attente>
+                {erreur ??
+                  resultat?.message ??
+                  "Choisissez un médicament pour voir les effets listés dans sa notice, avec leur fréquence."}
+              </Attente>
+            )}
+            {trouve && (
+              <div className="apparait" key={trouve.drug}>
+                <p className="text-sm text-encre-2">
+                  {trouve.source} {trouve.doc_type === "rcp" ? "RCP" : "Notice"}
+                  {trouve.revision_date && ` · révisé le ${dateLongue(trouve.revision_date)}`}
+                </p>
+                <h2 className="mt-1 text-balance text-[1.75rem] font-light leading-tight">
+                  {trouve.drug_name}
+                </h2>
+                <ul className="mt-2 text-sm">
+                  {trouve.sources.map((s) => (
+                    <li key={s.chunk_id}>
+                      <a className="text-[#a8144f] hover:underline" href={s.url} title={s.reference} target="_blank" rel="noreferrer">
+                        Voir la notice{s.page ? `, page ${s.page}` : ""} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {trouve.methode === "texte" && (
+                  <p className="mt-2 text-sm text-encre-2">
+                    Extraction à partir du texte de la notice : certaines fréquences peuvent manquer (« non précisée »).
+                  </p>
+                )}
+                <ul className="mt-4 sm:hidden">
+                  {lignes.map((e, i) => (
+                    <li key={`${e.effet}-${e.frequence}-${i}`} className="border-b border-[#ececef] py-3 last:border-0">
+                      <p>{e.effet}</p>
+                      <p className="mt-0.5 text-sm text-encre-2">
+                        <span className={STYLE_GRAVITE[e.gravite].classes}>
+                          <span aria-hidden="true">{STYLE_GRAVITE[e.gravite].symbole}</span> {e.gravite}
+                        </span>{" "}
+                        · {e.frequence}
+                      </p>
+                      {e.classe_organe && <p className="mt-0.5 text-xs text-encre-2">{e.classe_organe}</p>}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-3 hidden overflow-x-auto sm:block">
+                  <table className="w-full min-w-[640px] text-left text-sm">
+                    <thead className="border-b border-[#e2e2e6] text-encre-2">
+                      <tr>
+                        <th scope="col" className="px-3 py-3 first:pl-0 text-xs font-normal">Effet</th>
+                        <th scope="col" className="px-3 py-3 first:pl-0 text-xs font-normal">Gravité</th>
+                        <th scope="col" className="px-3 py-3 first:pl-0 text-xs font-normal">Fréquence</th>
+                        <th scope="col" className="px-3 py-3 first:pl-0 text-xs font-normal">Classe d'organes</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {lignes.map((e, i) => (
+                        <tr key={`${e.effet}-${e.frequence}-${i}`} className="border-b border-[#ececef] last:border-0">
+                          <td className="px-3 py-3 first:pl-0">{e.effet}</td>
+                          <td className="px-3 py-3 first:pl-0">
+                            <span className={`inline-flex items-center gap-2 whitespace-nowrap ${STYLE_GRAVITE[e.gravite].classes}`}>
+                              <span aria-hidden="true">{STYLE_GRAVITE[e.gravite].symbole}</span>
+                              {e.gravite}
+                            </span>
+                          </td>
+                          <td className="px-3 py-3 first:pl-0" title={trouve.definitions_frequence[e.frequence] ?? ""}>
+                            {e.frequence}
+                          </td>
+                          <td className="px-3 py-3 first:pl-0 text-encre-2">{e.classe_organe ?? "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-2 text-xs text-encre-2">
+                  La gravité est une estimation automatique par mots-clés, pas une information de la notice. Fréquences :{" "}
+                  {Object.entries(trouve.definitions_frequence)
+                    .map(([f, d]) => `${f} (${d})`)
+                    .join(" ; ")}
+                  .
+                </p>
+              </div>
+            )}
+          </div>
+        }
+      />
     </section>
   );
 }

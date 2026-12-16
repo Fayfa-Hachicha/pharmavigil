@@ -8,6 +8,8 @@ import { useSearchParams } from "react-router-dom";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { api, type ResumeBenchmark } from "../api";
+import { Titre } from "../components/Recherche";
+import { dateLongue, heure } from "../dates";
 
 // Couleurs de série : ordre fixe (la couleur suit la série, pas son rang), palette validée pour le
 // daltonisme. Trois teintes ont un contraste < 3:1 sur fond clair : le tableau sous le graphique donne les
@@ -20,6 +22,21 @@ const SCORES: Record<string, string[]> = {
 };
 const NOEUDS = ["router", "retrieve", "grade_evidence", "generate", "verify_citations"];
 const SEPARATEUR = " · ";
+const TYPES: Record<string, string> = {
+  retrieval: "Recherche des passages",
+  embeddings: "Embeddings et découpage",
+  classifier: "Classifieur de gravité",
+  latency: "Temps de réponse",
+};
+// La rubrique attendue y est donnée par le jeu de test (docs/benchmark_retrieval.md).
+const PLAFOND = "hybride+molecule+rubrique";
+
+/** « Recherche des passages, 20 novembre 2026 », avec l'heure s'il y a deux mesures du même type ce jour-là. */
+function libelle(x: ResumeBenchmark, tous: ResumeBenchmark[]): string {
+  const jour = dateLongue(x.date);
+  const double = tous.some((y) => y !== x && y.type === x.type && dateLongue(y.date) === jour);
+  return `${TYPES[x.type] ?? x.type}, ${jour}${double ? `, ${heure(x.date)}` : ""}`;
+}
 
 type Moyennes = Record<string, Record<string, number>>;
 interface Vue {
@@ -94,9 +111,9 @@ function vueLatence(moyennes: Moyennes): Vue {
 
 function Tuile({ libelle, valeur, detail }: { libelle: string; valeur: string; detail?: string }) {
   return (
-    <div className="rounded-md border border-trait bg-surface px-3 py-2">
+    <div className="rounded-2xl border border-[#ececef] px-4 py-3">
       <div className="text-xs text-encre-2">{libelle}</div>
-      <div className="text-xl font-semibold tabular-nums">{valeur}</div>
+      <div className="font-titre text-xl font-light tabular-nums">{valeur}</div>
       {detail && <div className="text-xs text-encre-2">{detail}</div>}
     </div>
   );
@@ -108,7 +125,7 @@ function ChiffresLatence({ moyennes, meta }: { moyennes: Moyennes; meta: Record<
     <div className="mt-4 space-y-3">
       {Object.entries(moyennes).map(([config, m]) => (
         <section key={config} aria-label={`Chiffres clés, retriever ${config}`}>
-          <h2 className="mb-1 text-sm font-medium">Retriever {config}</h2>
+          <h2 className="mb-1 text-sm font-normal">Retriever {config}</h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             <Tuile libelle="Latence médiane (p50)" valeur={`${nombre(m.latence_p50_s, "_s")} s`} />
             <Tuile libelle="Latence p95" valeur={`${nombre(m.latence_p95_s, "_s")} s`} />
@@ -157,7 +174,7 @@ export default function BenchmarksPage() {
     return null;
   }, [b, scores, metrique]);
 
-  if (erreur) return <p className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">{erreur}</p>;
+  if (erreur) return <p className="text-[#a8144f]">{erreur}</p>;
   if (!benchmarks) return <p className="text-encre-2">Chargement…</p>;
   if (!b) return <p className="text-encre-2">Aucun résultat dans eval/results/.</p>;
 
@@ -179,18 +196,18 @@ export default function BenchmarksPage() {
 
   return (
     <section>
-      <h1 className="text-2xl font-semibold">Benchmarks</h1>
-      <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+      <Titre>Benchmarks</Titre>
+      <div className="mt-7 flex flex-wrap items-center gap-3 text-sm">
         <label className="flex items-center gap-2">
           <span className="text-encre-2">Résultat :</span>
           <select
             value={choisi}
             onChange={(e) => setParametres({ resultat: benchmarks[Number(e.target.value)].nom }, { replace: true })}
-            className="rounded-md border border-trait bg-surface px-2 py-1"
+            className="border-b border-[#e2e2e6] bg-transparent py-1"
           >
             {benchmarks.map((x, i) => (
               <option key={x.nom} value={i}>
-                {x.nom}
+                {libelle(x, benchmarks)}
               </option>
             ))}
           </select>
@@ -204,7 +221,7 @@ export default function BenchmarksPage() {
                 type="button"
                 aria-pressed={m === metrique}
                 onClick={() => setMetriqueChoisie(m)}
-                className={`rounded-md border px-2 py-1 ${m === metrique ? "border-marque bg-marque text-white" : "border-trait bg-surface text-encre-2 hover:bg-plan"}`}
+                className={`rounded-md border px-2 py-1 ${m === metrique ? "border-transparent bg-[#fbe4ed] text-[#a8144f]" : "border-transparent text-encre-2 hover:bg-[#f4f4f5]"}`}
               >
                 {m}
               </button>
@@ -222,8 +239,8 @@ export default function BenchmarksPage() {
       {b.type === "latency" && <ChiffresLatence moyennes={b.moyennes} meta={b.meta} />}
 
       {vue && (
-        <figure className="mt-4 rounded-md border border-trait bg-surface p-4">
-          <figcaption className="mb-2 font-medium">{vue.legende}</figcaption>
+        <figure className="mt-8">
+          <figcaption className="mb-2 font-normal">{vue.legende}</figcaption>
           <div style={{ height: vue.horizontal ? 110 + 56 * vue.donnees.length : 320 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
@@ -262,14 +279,20 @@ export default function BenchmarksPage() {
         </figure>
       )}
 
-      <div className="mt-4 overflow-x-auto rounded-md border border-trait bg-surface">
+      {PLAFOND in b.moyennes && (
+        <p className="mt-4 text-xs text-encre-2">
+          {PLAFOND} : plafond théorique, la bonne rubrique est fournie par le jeu de test. Ce n'est pas un score de l'agent.
+        </p>
+      )}
+
+      <div className="mt-8 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Toutes les métriques par configuration</caption>
-          <thead className="border-b border-trait text-encre-2">
+          <thead className="border-b border-[#ececef] text-encre-2">
             <tr>
-              <th scope="col" className="px-3 py-2 font-medium">Configuration</th>
+              <th scope="col" className="px-3 py-2 font-normal">Configuration</th>
               {toutesMetriques.map((m) => (
-                <th key={m} scope="col" className="px-3 py-2 text-right font-medium">
+                <th key={m} scope="col" className="px-3 py-2 text-right font-normal">
                   {m}
                 </th>
               ))}
@@ -277,7 +300,7 @@ export default function BenchmarksPage() {
           </thead>
           <tbody>
             {configs.map((c) => (
-              <tr key={c} className="border-b border-trait last:border-0">
+              <tr key={c} className="border-b border-[#ececef] last:border-0">
                 <th scope="row" className="whitespace-nowrap px-3 py-2 font-normal">
                   {c}
                 </th>

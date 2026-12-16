@@ -1,16 +1,74 @@
 @import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/outfit";
 
 @theme {
-  --color-plan: #f9f9f7;
-  --color-surface: #fcfcfb;
-  --color-encre: #0b0b0b;
-  --color-encre-2: #52514e;
-  --color-trait: #e4e3de;
-  --color-marque: #0d366b;
+  --font-sans: "Figtree Variable", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-titre: "Outfit Variable", "Figtree Variable", system-ui, sans-serif;
+  --radius-md: 0.875rem;
+  --color-plan: #fdf1f5;
+  --color-surface: #ffffff;
+  --color-encre: #2a1840;
+  --color-encre-2: #65567a;
+  --color-trait: #f2e1e9;
+  --color-marque: #5a2a82;
+  --color-framboise: #cf2069;
 }
 
 body {
-  background: var(--color-plan);
   color: var(--color-encre);
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  background: #ffffff;
+}
+
+.degrade {
+  background: linear-gradient(105deg, #6d2fa0, #cf2069);
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-titre);
+    letter-spacing: -0.015em;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-framboise);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes flotter {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.flotte {
+  animation: flotter 7s ease-in-out infinite;
+}
+.flotte-2 {
+  animation: flotter 9s ease-in-out -3s infinite;
+}
+
+/* Apparition douce des messages. */
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.apparait {
+  animation: apparaitre 0.45s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

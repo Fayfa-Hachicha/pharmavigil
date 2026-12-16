@@ -112,6 +112,10 @@ export interface SourceCitee {
   section?: string | null;
   url: string | null;
   page: number | null;
+  /** Seulement pour une entrée du thésaurus : niveau de l'interaction et médicaments concernés. */
+  niveau?: NiveauInteraction;
+  libelle_niveau?: string;
+  paire?: string;
 }
 
 export interface ReponseChat {
