@@ -13,10 +13,13 @@ const PAGES = [
   { chemin: "/benchmarks", libelle: "Benchmarks" },
 ];
 
-/** Cadre centré des pages de consultation ; le chat occupe toute la largeur. */
+/** Largeur commune à l'en-tête et aux pages. */
+const CADRE = "mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12";
+
+/** Cadre des pages de consultation ; le chat occupe toute la hauteur. */
 function PageCentree() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-10 sm:px-6">
+    <div className={`${CADRE} pb-24 pt-10 sm:pt-16`}>
       <Outlet />
     </div>
   );
@@ -24,22 +27,22 @@ function PageCentree() {
 
 export default function App() {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col overflow-x-clip">
       <header>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-4 py-3 sm:px-6 lg:px-10">
+        <div className={`${CADRE} flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 sm:py-5`}>
           <span className="flex items-center gap-2.5 font-titre text-lg font-normal tracking-tight text-encre">
             <Logo />
             PharmaVigil
           </span>
-          <nav className="flex max-w-full overflow-x-auto max-sm:w-full max-sm:justify-between max-sm:gap-2 sm:gap-1" aria-label="Pages">
+          <nav className="flex max-w-full overflow-x-auto max-sm:w-full max-sm:justify-between sm:-mr-3 sm:gap-3" aria-label="Pages">
             {PAGES.map((p) => (
               <NavLink
                 key={p.chemin}
                 to={p.chemin}
                 end={p.chemin === "/"}
                 className={({ isActive }) =>
-                  `shrink-0 rounded-full py-1.5 text-sm sm:px-3 -outline-offset-2 transition-colors sm:px-4 ${
-                    isActive ? "text-[#a8144f]" : "text-encre-2 hover:bg-plan hover:text-encre"
+                  `relative shrink-0 px-1 pb-2.5 pt-1 text-[13px] -outline-offset-2 transition-colors sm:px-3 sm:text-sm ${
+                    isActive ? "actif text-encre" : "text-encre-2 hover:text-framboise"
                   }`
                 }
               >

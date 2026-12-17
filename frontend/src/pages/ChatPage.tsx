@@ -4,7 +4,7 @@
 import { type FormEvent, Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { chatEnFlux, type ReponseChat, type SourceCitee } from "../api";
-import { GeluleOuverte, Icone, type NomIcone } from "../components/Illustrations";
+import { GeluleOuverte } from "../components/Illustrations";
 import { Niveau } from "../components/Niveau";
 
 interface Echange {
@@ -15,31 +15,11 @@ interface Echange {
   erreur: string | null;
 }
 
-const EXEMPLES: { theme: string; question: string; icone: NomIcone; teinte: string }[] = [
-  {
-    theme: "Posologie",
-    question: "Quelle est la posologie du paracétamol chez l'adulte ?",
-    icone: "gelule",
-    teinte: "bg-[#ffe9d6] text-[#9a4308]",
-  },
-  {
-    theme: "Interaction",
-    question: "Puis-je prendre de l'ibuprofène avec de la warfarine ?",
-    icone: "interaction",
-    teinte: "bg-[#ffe0eb] text-[#a8144f]",
-  },
-  {
-    theme: "Contre-indications",
-    question: "Quelles sont les contre-indications de l'ibuprofène ?",
-    icone: "interdit",
-    teinte: "bg-[#eae2ff] text-[#5a2a9a]",
-  },
-  {
-    theme: "Grossesse",
-    question: "Peut-on prendre de la metformine pendant la grossesse ?",
-    icone: "coeur",
-    teinte: "bg-[#d6f3f8] text-[#0a5f73]",
-  },
+const EXEMPLES: { theme: string; question: string }[] = [
+  { theme: "Posologie", question: "Quelle est la posologie du paracétamol chez l'adulte ?" },
+  { theme: "Interaction", question: "Puis-je prendre de l'ibuprofène avec de la warfarine ?" },
+  { theme: "Contre-indications", question: "Quelles sont les contre-indications de l'ibuprofène ?" },
+  { theme: "Grossesse", question: "Peut-on prendre de la metformine pendant la grossesse ?" },
 ];
 
 const TYPES_DOCUMENT: Record<string, string> = { rcp: "RCP", notice: "Notice", thesaurus: "Thésaurus des interactions" };
@@ -115,7 +95,7 @@ function LigneCitee({ texte, sources, active, surCitation }: PropsTexte) {
               onClick={() => surCitation(n)}
               aria-label={`Voir la source ${n}`}
               className={`mx-0.5 inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full px-1 align-[0.12em] text-[11px] font-medium transition-colors ${
-                active === n ? "bg-framboise text-white" : "text-[#a8144f] ring-1 ring-framboise/40 hover:bg-framboise hover:text-white"
+                active === n ? "bg-framboise text-white" : "bg-[#fdeef4] text-[#a8144f] hover:bg-framboise hover:text-white"
               }`}
             >
               {n}
@@ -178,7 +158,7 @@ function CarteSource({ source, active, surClic }: { source: SourceCitee; active:
       <button type="button" onClick={surClic} aria-expanded={active} className="flex w-full items-start gap-3 rounded-2xl p-3 text-left">
         <span
           className={`mt-px flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
-            active ? "bg-framboise text-white" : "text-[#a8144f] ring-1 ring-framboise/40"
+            active ? "bg-framboise text-white" : "bg-[#fdeef4] text-[#a8144f]"
           }`}
         >
           {source.numero}
@@ -199,7 +179,7 @@ function CarteSource({ source, active, surClic }: { source: SourceCitee; active:
               href={lien}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 inline-block font-medium text-[#a8144f] underline decoration-framboise/40 underline-offset-4 hover:decoration-framboise"
+              className="btn btn-doux mt-3"
             >
               {source.doc_type === "thesaurus"
                 ? "Site de l'ANSM"
@@ -223,25 +203,25 @@ function Etapes({ etapes }: { etapes: string[] }) {
   );
 }
 
-/** Questions d'exemple avec leur icône (accueil et réponses impossibles). */
-function Suggestions({ envoyer, enCours, classe }: { envoyer: (q: string) => void; enCours: boolean; classe: string }) {
+/** Questions d'exemple de l'accueil. */
+function Suggestions({ envoyer, enCours }: { envoyer: (q: string) => void; enCours: boolean }) {
   return (
-    <ul aria-label="Exemples de questions" className={`grid w-full gap-2 text-left sm:grid-cols-2 ${classe}`}>
+    <ul aria-label="Exemples de questions" className="grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
       {EXEMPLES.map((ex) => (
         <li key={ex.theme}>
           <button
             type="button"
             disabled={enCours}
             onClick={() => envoyer(ex.question)}
-            className="flex h-full w-full items-start gap-3 rounded-2xl p-3 text-left transition-colors hover:bg-plan"
+            className="group flex h-full w-full flex-col border-t border-trait py-4 text-left transition-colors hover:border-framboise disabled:opacity-50 sm:py-5"
           >
-            <span className={`flex size-9 shrink-0 items-center justify-center rounded-full ${ex.teinte}`}>
-              <Icone nom={ex.icone} />
+            <span className="flex w-full items-center justify-between font-titre text-[17px] font-light transition-colors group-hover:text-framboise">
+              {ex.theme}
+              <svg viewBox="0 0 20 20" className="size-4 text-framboise transition-transform group-hover:translate-x-1" aria-hidden="true">
+                <path d="M4 10h12m-4.500-4.500L16 10l-4.500 4.500" fill="none" stroke="currentColor" strokeWidth="1.200" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </span>
-            <span className="min-w-0">
-              <span className="block text-[15px] font-medium">{ex.theme}</span>
-              <span className="mt-0.5 block text-pretty text-sm leading-snug text-encre-2">{ex.question}</span>
-            </span>
+            <span className="mt-1 block text-pretty text-sm leading-relaxed text-encre-2">{ex.question}</span>
           </button>
         </li>
       ))}
@@ -249,14 +229,11 @@ function Suggestions({ envoyer, enCours, classe }: { envoyer: (q: string) => voi
   );
 }
 
-const ACTION =
-  "flex h-8 items-center gap-1.5 rounded-lg px-2 text-[13px] text-encre-2 transition-colors hover:bg-[#f4f4f5] hover:text-encre disabled:opacity-40";
-
 /** Petite icône au trait (20 × 20). */
 function Trait({ d }: { d: string }) {
   return (
     <svg viewBox="0 0 20 20" className="size-[1.1rem]" aria-hidden="true">
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.500" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.200" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -281,9 +258,9 @@ function BoutonCopier({ reponse }: { reponse: ReponseChat }) {
     <button
       type="button"
       onClick={() => void copier()}
-      className={ACTION}
+      className="btn btn-doux"
     >
-      <Trait d="M7.500 7.500h9v9h-9zM12.500 7.500v-4h-9v9h4" />
+      <Trait d={etat === "copie" ? "m4 10.500 4 4 8-9" : "M7.500 7.500h9v9h-9zM12.500 7.500v-4h-9v9h4"} />
       {etat === "copie" ? "Copié" : etat === "echec" ? "Copie impossible" : "Copier"}
     </button>
   );
@@ -303,7 +280,7 @@ function Saisie({
   return (
     <form
       onSubmit={soumettre}
-      className="flex items-center gap-2 rounded-full bg-surface p-1.5 shadow-[0_4px_16px_-6px_rgb(0_0_0/0.12)] ring-1 ring-[#e8e8ea] transition-shadow focus-within:ring-framboise/60"
+      className="flex items-center gap-2 rounded-full bg-surface p-1.5 shadow-[0_16px_36px_-26px_rgb(60_15_80/0.4)] ring-1 ring-trait transition-shadow focus-within:ring-framboise"
     >
       <label htmlFor="question" className="sr-only">
         Question
@@ -319,11 +296,11 @@ function Saisie({
       <button
         type="submit"
         disabled={enCours || valeur.trim().length < 3}
-        className="degrade flex size-11 shrink-0 items-center justify-center rounded-full text-white transition hover:brightness-110"
+        className="btn btn-principal group size-10 shrink-0 disabled:bg-[#f1ebf3] disabled:text-[#8d7f97]"
       >
         <span className="sr-only">Envoyer</span>
-        <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true">
-          <path d="M10 16V4m-5 5 5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 20 20" className="size-5 group-enabled:group-hover:-translate-y-0.5" aria-hidden="true">
+          <path d="M10 16V4m-5 5 5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.300" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
     </form>
@@ -391,19 +368,24 @@ export default function ChatPage() {
 
   if (echanges.length === 0) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center px-4 pb-8 sm:px-6">
-        <GeluleOuverte className="w-full max-w-[34rem]" />
-        <h1 className="-mt-2 text-balance text-center text-3xl font-light leading-[1.12] sm:text-[2.75rem]">
-          Que dit la notice de votre médicament ?
-        </h1>
-        <p className="mt-3 text-balance text-center text-base text-encre-2">
-          Réponses tirées uniquement des notices officielles (ANSM, EMA), avec leurs sources.
-        </p>
-        <div className="mt-8 w-full max-w-xl">{saisie}</div>
-        <p className="mt-3 text-center text-[13px] text-encre-2">
-          Cet outil ne remplace pas l'avis d'un médecin ou d'un pharmacien.
-        </p>
-        <Suggestions envoyer={(q) => void envoyer(q)} enCours={enCours} classe="mt-9 max-w-5xl lg:grid-cols-4" />
+      <div className="relative mx-auto flex w-full max-w-[84rem] flex-1 flex-col px-5 sm:px-8 lg:px-12">
+        {/* petit écran : la gélule est couchée au-dessus du titre ; grand écran : debout, à droite */}
+        <div className="flex h-52 items-center justify-center sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:items-start xl:right-6">
+          <GeluleOuverte className="w-64 max-lg:rotate-[38deg] sm:w-[27rem] lg:-mt-6 lg:w-[min(46vw,66vh,39rem)]" />
+        </div>
+        <div className="relative flex flex-1 flex-col justify-center py-6 lg:w-[56%] lg:py-10">
+          <h1 className="text-balance text-[clamp(2.5rem,min(5.3vw,10vh),5rem)] leading-[1.04] font-[250] tracking-[-0.035em]">
+            Que dit la notice de votre médicament&nbsp;?
+          </h1>
+          <p className="mt-6 max-w-[44ch] text-pretty leading-relaxed text-encre-2 sm:text-[17px]">
+            Réponses tirées uniquement des notices officielles (ANSM, EMA), avec leurs sources.
+          </p>
+          <div className="mt-8 w-full max-w-xl">{saisie}</div>
+          <p className="mt-4 text-sm text-encre-2">Cet outil ne remplace pas l'avis d'un médecin ou d'un pharmacien.</p>
+        </div>
+        <div className="relative pb-8">
+          <Suggestions envoyer={(q) => void envoyer(q)} enCours={enCours} />
+        </div>
       </div>
     );
   }
@@ -423,7 +405,7 @@ export default function ChatPage() {
           }}
           aria-label="Nouvelle conversation"
           title="Nouvelle conversation"
-          className="absolute left-2 top-2 z-10 flex size-10 items-center justify-center rounded-xl text-encre-2 transition-colors hover:bg-[#f4f4f5] hover:text-encre disabled:opacity-40 lg:left-8"
+          className="absolute left-2 top-2 btn btn-icone z-10 lg:left-8"
         >
           <Trait d="M10 3.500H5.500a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V10M8 12l.5-2.500 6.500-6.500 2 2-6.500 6.500z" />
         </button>
@@ -433,7 +415,7 @@ export default function ChatPage() {
               const actif = selection?.echange === e.id;
               return (
                 <article key={e.id} ref={i === echanges.length - 1 ? dernierRef : null} className="scroll-mt-8 space-y-7">
-                  <h2 className="ml-auto w-fit max-w-[80%] break-words rounded-3xl bg-[#f4f4f5] px-5 py-2.5 font-sans text-base font-normal leading-relaxed tracking-normal">
+                  <h2 className="ml-auto w-fit max-w-[80%] break-words rounded-3xl bg-[#f6f0f8] px-5 py-2.5 font-sans text-base font-normal leading-relaxed tracking-normal">
                     {e.question}
                   </h2>
                   {!e.reponse && !e.erreur && <Etapes etapes={e.etapes} />}
@@ -445,7 +427,7 @@ export default function ChatPage() {
                           s.niveau &&
                           s.paire && (
                             <div key={s.numero} className="mb-5">
-                              <Niveau compact paire={s.paire} niveau={s.niveau} libelle={s.libelle_niveau ?? s.niveau} />
+                              <Niveau paire={s.paire} niveau={s.niveau} libelle={s.libelle_niveau ?? s.niveau} />
                             </div>
                           ),
                       )}
@@ -456,14 +438,14 @@ export default function ChatPage() {
                         surCitation={(n) => setSelection({ echange: e.id, numero: n })}
                       />
                       {!e.reponse.abstention && (
-                        <div className="-ml-2 mt-3 flex items-center gap-1">
+                        <div className="mt-5 flex flex-wrap items-center gap-2">
                           <BoutonCopier reponse={e.reponse} />
                           {e.reponse.sources.length > 0 && (
                             <button
                               type="button"
                               onClick={() => setSelection(actif ? null : { echange: e.id, numero: null })}
                               aria-expanded={actif}
-                              className={ACTION}
+                              className="btn btn-doux"
                             >
                               <Trait d="M4 5.500h12M4 10h12M4 14.500h7" />
                               {e.reponse.sources.length} source{e.reponse.sources.length > 1 ? "s" : ""}
@@ -495,7 +477,7 @@ export default function ChatPage() {
         <aside className="apparait hidden w-80 shrink-0 overflow-y-auto border-l border-trait px-4 py-6 lg:block">
           <div className="mb-2 flex items-center justify-between pl-3">
             <h2 className="font-sans text-base font-medium tracking-normal">Sources</h2>
-            <button type="button" onClick={() => setSelection(null)} aria-label="Fermer les sources" className={ACTION}>
+            <button type="button" onClick={() => setSelection(null)} aria-label="Fermer les sources" className="btn btn-icone">
               <Trait d="m5 5 10 10M15 5 5 15" />
             </button>
           </div>
