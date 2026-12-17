@@ -1,0 +1,9 @@
+# LLM local du benchmark de génération (eval/run_generation.py --llm ollama), générateur et juge.
+#
+#   ollama pull qwen2.5:7b
+#   ollama create pharmavigil-qwen2.5-7b -f eval/Modelfile.qwen2.5-7b
+#
+# Même réglage que eval/Modelfile.qwen2.5-3b : Ollama ouvre par défaut une fenêtre de 4 096 tokens et tronque
+# sans erreur au-delà ; un appel de l'agent (vérification des citations) ou du juge dépasse 4 000 tokens d'entrée.
+FROM qwen2.5:7b
+PARAMETER num_ctx 8192
