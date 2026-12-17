@@ -11,7 +11,8 @@ retrieve ──► check_interaction (thésaurus ANSM, nodes/check_interaction.p
 Question sur les effets indésirables d'une molécule reconnue, si `outil_effets` est donné :
 retrieve ──► effets_indesirables (tableau par fréquence, nodes/effets_indesirables.py) ──► grade_evidence.
 Si la rédaction échoue alors qu'un de ces outils a donné l'information, la réponse reprend le texte officiel
-(nodes/repli_officiel.py) au lieu d'une abstention.
+(nodes/repli_officiel.py) au lieu d'une abstention. Il le reprend aussi, sans rédaction, quand le niveau d'une
+interaction dépend de la dose ou de la situation.
 
 Le LLM et le retriever sont injectés : `construire_graphe(llm, retriever)`. Le retriever est soit appelé
 directement (hybride, bm25, dense), soit l'outil MCP search_leaflets (`--retriever mcp`, même protocole :
@@ -39,6 +40,7 @@ from agent.nodes import (
 )
 from agent.nodes.check_interaction import OutilInteraction
 from agent.nodes.effets_indesirables import OutilEffets
+from agent.nodes.grade_evidence import niveau_selon_cas
 from agent.nodes.repli_officiel import passages_officiels
 from agent.prompts import AVERTISSEMENT
 from agent.state import EtatAgent
@@ -71,7 +73,9 @@ def apres_retrieve(etat: EtatAgent) -> str:
 
 
 def apres_grade(etat: EtatAgent) -> str:
-    return "abstain" if etat.get("abstention") else "generate"
+    if etat.get("abstention"):
+        return "abstain"
+    return "repli_officiel" if niveau_selon_cas(etat) else "generate"
 
 
 def echec_redaction(etat: EtatAgent) -> str:
@@ -127,7 +131,7 @@ def construire_graphe(llm: LLM, retriever: Retriever, seuil_score: float | None 
         return suite if suite in outils else "grade_evidence"
 
     g.add_conditional_edges("retrieve", apres_retrieve_avec_outils, [*outils, "grade_evidence"])
-    g.add_conditional_edges("grade_evidence", apres_grade, ["generate", "abstain"])
+    g.add_conditional_edges("grade_evidence", apres_grade, ["generate", "repli_officiel", "abstain"])
     g.add_conditional_edges("generate", apres_generate, ["verify_citations", "repli_officiel", "abstain"])
     g.add_conditional_edges("verify_citations", apres_verification,
                             {"generate": "generate", "repli_officiel": "repli_officiel", "abstain": "abstain",

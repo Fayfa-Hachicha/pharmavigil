@@ -1,6 +1,6 @@
 """repli_officiel : réponse sans LLM, quand un outil a déjà donné l'information officielle.
 
-Utilisé quand la rédaction échoue (citations toujours refusées, LLM indisponible) alors que les passages retenus
+Utilisé quand le niveau d'une interaction dépend de la dose ou de la situation, et quand la rédaction échoue (citations toujours refusées, LLM indisponible) alors que les passages retenus
 contiennent l'entrée du thésaurus ANSM ou le tableau des effets indésirables : il serait dommage, et moins sûr, de
 ne rien donner. Le texte est celui de la source, sans reformulation. Ces passages portent une phrase
 d'introduction dans `meta["repli"]` (nodes/check_interaction.py, nodes/effets_indesirables.py).

@@ -39,6 +39,13 @@ def paire_du_thesaurus(etat: EtatAgent, passages: list[Passage]) -> bool:
             and passages[0].meta.get("doc_type") == "thesaurus")
 
 
+def niveau_selon_cas(etat: EtatAgent) -> bool:
+    """Paire dont le niveau officiel dépend de la dose ou de la situation (aspirine + anticoagulant). Reformulés par le
+    LLM, ces cas étaient mélangés sans que la vérification le voie : l'agent donne le texte officiel."""
+    passages = etat.get("passages_retenus") or []
+    return bool(passages) and paire_du_thesaurus(etat, passages) and bool(passages[0].meta.get("niveau_selon_cas"))
+
+
 class Evaluation(BaseModel):
     pertinents: list[int] = Field(description="numéros des passages utiles pour répondre")
     suffisant: bool = Field(description="les passages pertinents permettent de répondre au moins en partie")

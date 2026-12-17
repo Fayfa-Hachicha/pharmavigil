@@ -6,6 +6,7 @@ from agent.llm import ErreurLLM
 from agent.nodes.effets_indesirables import effets_indesirables, passage_liste
 from agent.nodes.grade_evidence import Evaluation
 from agent.nodes.router import Routage
+from agent.nodes.verify_citations import frequences_deplacees
 from mcp_server.tools.extract_side_effects import EffetIndesirable, ResultatEffets, SourceEffets
 from rag.types import correspond
 from tests.test_agent import OK, FauxLLM, FauxRetriever, passage
@@ -73,6 +74,26 @@ def test_frequence_inventee_refusee_sans_llm():
     etat = repondre(construire_graphe(llm, FauxRetriever([]), outil_effets=lambda m: resultat(EFFETS)), QUESTION)
     assert etat["tentatives"] == 2 and etat["reponse"].startswith(REPONSE)
     assert llm.appels.count("Verification") == 1
+
+
+@pytest.mark.parametrize(("phrase", "fautifs"), [
+    ("- Anaphylaxie et nausées (très rare) [1]", ["nausee"]),                          # nausées : fréquent
+    ("Les effets fréquents sont la diarrhée et les nausées [1].", []),
+    ("Fréquents : diarrhée ; très rares : anaphylaxie [1].", []),                      # deux catégories : non contrôlé
+    ("Dans de rares cas, une diarrhée peut durer [1].", []),
+    ("La diarrhée sévère est très rare [1].", []),                                     # autre effet que « diarrhée »
+])
+def test_effet_avec_la_frequence_d_un_autre(phrase, fautifs):
+    etat = {"type_question": "effets_indesirables", "passages_retenus": [passage_liste(resultat(EFFETS), "AMOXICILLINE")]}
+    problemes = frequences_deplacees(etat, phrase)
+    assert len(problemes) == len(fautifs) and all(f"« {f} »" in p for f, p in zip(fautifs, problemes, strict=True))
+
+
+def test_frequence_deplacee_corrigee_sans_llm():
+    llm = FauxLLM([ROUTAGE, Evaluation(pertinents=[1], suffisant=True), OK],
+                  ["Les effets fréquents sont la diarrhée et l'anaphylaxie [1].", REPONSE])
+    etat = repondre(construire_graphe(llm, FauxRetriever([]), outil_effets=lambda m: resultat(EFFETS)), QUESTION)
+    assert etat["tentatives"] == 2 and llm.appels.count("Verification") == 1
 
 
 def test_repli_sur_le_tableau_officiel():

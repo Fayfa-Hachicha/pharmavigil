@@ -76,6 +76,22 @@ def test_repli_sur_le_texte_du_thesaurus(outil, panne):
     assert controler(etat["reponse"].removesuffix(AVERTISSEMENT), 1).valide
 
 
+def test_niveau_selon_la_dose_donne_le_texte_officiel():
+    """Aspirine + anticoagulant : un cas par dose, repris tel quel, sans rédaction par le LLM."""
+    entree = ci.EntreeThesaurus(
+        sujet="ACIDE ACETYLSALICYLIQUE", partenaire="ANTICOAGULANTS ORAUX", niveaux=["contre-indiquée", "déconseillée"],
+        mecanisme="Majoration du risque hémorragique.", page=4, reference="p. 4",
+        conduite="Contre-indication avec : - des doses de 1 g - des doses de 500 mg avec ulcère "
+                 "Association déconseillée avec : - des doses de 500 mg sans ulcère")
+    r = ci.check_interaction(PAYLOADS, "IBUPROFENE", "WARFARINE").model_copy(update={"entrees_thesaurus": [entree]})
+    llm = FauxLLM([ROUTAGE])
+    etat = repondre(construire_graphe(llm, FauxRetriever([]), outil_interaction=lambda a, b: r), QUESTION)
+    assert llm.appels == ["Routage"] and etat["abstention"] is None
+    assert etat["reponse"].startswith("Le niveau dépend de la dose ou de la situation.")
+    assert "- Contre-indication avec : des doses de 1 g ; des doses de 500 mg avec ulcère [1]" in etat["reponse"]
+    assert "- Association déconseillée avec : des doses de 500 mg sans ulcère [1]" in etat["reponse"]
+
+
 def test_niveau_officiel_obligatoire(outil):
     """« n'est pas recommandée » affaiblit le niveau officiel : la réponse est refusée avant même le LLM."""
     llm = FauxLLM([ROUTAGE, OK], ["L'association de ces deux médicaments n'est pas recommandée [1].", REPONSE])

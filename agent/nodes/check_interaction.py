@@ -12,6 +12,7 @@ Ils passent devant les résultats de la recherche, qui complètent jusqu'à K_TO
 s'il échoue ou ne trouve rien, les passages de `retrieve` sont gardés tels quels.
 """
 import logging
+import re
 from collections.abc import Callable
 from itertools import combinations
 
@@ -35,6 +36,19 @@ OutilInteraction = Callable[[str, str], ResultatInteraction]
 journal = logging.getLogger("pharmavigil.agent")
 
 
+# « Contre-indication avec : - … Association déconseillée avec : - … » : un cas par niveau, sur une seule ligne du PDF
+_CAS = re.compile(r"\s+(?=(?:Contre-indication|Association déconseillée|Précaution d['’]emploi|A prendre en compte)\b)")
+
+
+def conduite_par_cas(conduite: str) -> list[str]:
+    """Une ligne par niveau, quand le niveau dépend de la dose ou de la situation."""
+    lignes = []
+    for cas in _CAS.split(conduite):
+        tete, *points = re.split(r"\s+-\s+", cas)
+        lignes.append(f"{tete} {' ; '.join(points)}".strip())
+    return lignes
+
+
 def passage_thesaurus(resultat: ResultatInteraction, a: str, b: str) -> Passage:
     """Entrée du thésaurus sous forme de passage citable. Le texte nomme la paire : l'entrée porte souvent sur
     des classes (« AINS + anticoagulants oraux »), que le LLM doit pouvoir relier aux médicaments demandés."""
@@ -44,7 +58,10 @@ def passage_thesaurus(resultat: ResultatInteraction, a: str, b: str) -> Passage:
               f"Niveau : {', '.join(e.niveaux)}" + (" (selon la dose ou la situation)." if len(e.niveaux) > 1 else ".")]
     if e.mecanisme:
         lignes.append(f"Mécanisme ou risque : {e.mecanisme}")
-    if e.conduite:
+    plusieurs = len(e.niveaux) > 1
+    if e.conduite and plusieurs:
+        lignes += conduite_par_cas(e.conduite)
+    elif e.conduite:
         lignes.append(f"Conduite à tenir : {e.conduite}")
     texte = "\n".join(lignes)
     empreinte = empreinte_texte(texte)
@@ -55,7 +72,8 @@ def passage_thesaurus(resultat: ResultatInteraction, a: str, b: str) -> Passage:
         # affichés par le chat au-dessus de la réponse
         "niveau": resultat.niveau, "libelle_niveau": resultat.libelle_niveau, "paire": noms,
         # texte repris tel quel si la rédaction échoue (nodes/repli_officiel.py)
-        "repli": "Voici ce qu'indique le thésaurus des interactions médicamenteuses de l'ANSM :",
+        "niveau_selon_cas": plusieurs,
+        "repli": ("Le niveau dépend de la dose ou de la situation. " if plusieurs else "") + "Voici ce qu'indique le thésaurus des interactions médicamenteuses de l'ANSM :",
     })
 
 
