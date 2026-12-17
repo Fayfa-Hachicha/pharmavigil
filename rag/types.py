@@ -26,7 +26,7 @@ class Passage:
     def reference(self) -> str:
         """Référence lisible pour une citation : « DOLIPRANE 1000 mg · ANSM RCP · 4.2. Posologie · p. 3 »."""
         m = self.meta
-        doc = "RCP" if m.get("doc_type") == "rcp" else "Notice"
+        doc = {"rcp": "RCP", "thesaurus": "Thésaurus"}.get(m.get("doc_type"), "Notice")
         parties = [m.get("drug_name", "?"), f"{m.get('source', '?')} {doc}", m.get("section", "?")]
         if m.get("page"):
             parties.append(f"p. {m['page']}")
@@ -38,7 +38,7 @@ class Passage:
         extrait = " ".join(self.texte.split())
         if len(extrait) > longueur_extrait:
             extrait = extrait[:longueur_extrait].rsplit(" ", 1)[0] + " …"
-        return {
+        source = {
             "numero": numero,
             "chunk_id": self.chunk_id,
             "reference": self.reference(),
@@ -50,6 +50,9 @@ class Passage:
             "page": m.get("page"),
             "url": m.get("url"),
         }
+        if m.get("doc_type") == "thesaurus":       # niveau d'interaction de la paire, affiché par le chat
+            source.update({cle: m[cle] for cle in ("niveau", "libelle_niveau", "paire") if m.get(cle)})
+        return source
 
 
 class Retriever(Protocol):

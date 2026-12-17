@@ -34,7 +34,7 @@ Exemple (« Quelle est la posologie du paracétamol chez l'adulte ? ») :
 | dense | Paracétamol VJ-Pharm, RCP 4.2 | Paracétamol VJ-Pharm, notice 3 | Paralyoc 250 mg (enfant), RCP 4.2 |
 | hybride | Dafalgan 1000 mg gélule, RCP 4.2 | Dafalgan 1000 mg, notice 3 | Paracétamol VJ-Pharm, RCP 4.2 |
 
-La mesure chiffrée (Recall@k, MRR, nDCG@10 sur le jeu gold) viendra avec le runner de récupération (S4).
+Mesure chiffrée (Recall@k, MRR, nDCG@10 sur le jeu gold) : voir [`benchmark_retrieval.md`](benchmark_retrieval.md).
 
 ## Lancer
 

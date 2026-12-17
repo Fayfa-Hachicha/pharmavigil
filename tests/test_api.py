@@ -135,3 +135,10 @@ def test_benchmarks(client, tmp_path, monkeypatch):
     assert client.get("/api/benchmarks/retrieval_20261113-1633_bb9ba10").json()["meta"]["commit"] == "bb9ba10"
     assert client.get("/api/benchmarks/inconnu").status_code == 404
     assert client.get("/api/benchmarks/..%2Fsecret").status_code in (400, 404)
+
+
+def test_etapes_du_graphe_ont_un_libelle():
+    """Chaque nœud du graphe, check_interaction compris, a un libellé lisible dans le flux SSE."""
+    from agent.graph import construire_graphe
+    graphe = construire_graphe(None, None, outil_interaction=lambda a, b: None, outil_effets=lambda m: None)
+    assert set(graphe.get_graph().nodes) - {"__start__", "__end__"} <= set(main.LIBELLES_ETAPES)

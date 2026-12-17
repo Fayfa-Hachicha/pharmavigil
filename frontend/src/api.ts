@@ -100,12 +100,27 @@ export interface ResumeBenchmark {
   moyennes: Record<string, Record<string, number>>;
 }
 
+/** Fichier de résultat complet ; seuls les champs lus par la page Benchmarks sont décrits. */
+export interface DetailBenchmark {
+  configs: Record<string, { details?: { id: string; mrr: number }[] }>;
+}
+
+/** Une citation [numero] de la réponse (Passage.source_ui côté backend, rag/types.py). */
 export interface SourceCitee {
   numero: number;
+  chunk_id?: string;
   reference: string;
   extrait: string;
+  drug_name?: string | null;
+  source?: string | null;
+  doc_type?: string | null;
+  section?: string | null;
   url: string | null;
   page: number | null;
+  /** Seulement pour une entrée du thésaurus : niveau de l'interaction et médicaments concernés. */
+  niveau?: NiveauInteraction;
+  libelle_niveau?: string;
+  paire?: string;
 }
 
 export interface ReponseChat {
@@ -133,6 +148,7 @@ export const api = {
   interaction: (a: string, b: string) =>
     lire<ResultatInteraction>(`/api/interactions?drug_a=${encodeURIComponent(a)}&drug_b=${encodeURIComponent(b)}`),
   benchmarks: () => lire<ResumeBenchmark[]>("/api/benchmarks"),
+  benchmark: (nom: string) => lire<DetailBenchmark>(`/api/benchmarks/${encodeURIComponent(nom)}`),
 };
 
 /** POST /api/chat/stream : lit le flux SSE et appelle `surEtape` à chaque nœud du graphe. */

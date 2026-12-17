@@ -14,7 +14,8 @@ et passage source (chunk_id, référence, URL) pour la citation.
    b. sinon, lecture ligne à ligne du texte des passages : en-têtes de fréquence (« Fréquent : … »,
       « Effets indésirables rares : … »), classes d'organes (« Affections gastro-intestinales »), listes.
       Dans un tableau linéarisé, la colonne d'un effet est perdue : la fréquence est alors « non précisée »
-      plutôt que devinée.
+      plutôt que devinée ;
+   c. notices EMA : lecture puce par puce (effets_notice_ema), car le texte du PDF a perdu ses retours à la ligne.
 """
 import re
 import unicodedata
@@ -69,18 +70,26 @@ _BRUIT = re.compile(
 # en plus, pour un libellé seul (pas pour une ligne entière, qui peut contenir un renvoi après un effet)
 _BRUIT_EFFET = re.compile(r"rubrique|paragraphe|\bvoir\b|informations|etudes? cliniques?|effets? indesirables?|"
                           r"\d\s*/\s*\d|\b(?:19|20)\d\d\b|voies? d'administration|^frequemment$")
-_DEFINITION = re.compile(r"^[:(\s]*(?:peu(?:t|vent) (?:affecter|toucher|concerner)|[≥>≤<³]|\d[\d\s]*/|"
+_DEFINITION = re.compile(r"^[:(\s]*(?:(?:peu(?:t|vent)|pouvant) (?:affecter|toucher|concerner)|[≥>≤<³]|\d[\d\s]*/|"
                          r"la frequence ne peut|ne peut etre estimee|affecte|plus d.?1|moins d.?1|jusqu)")
 _VERBE = re.compile(r"\b(?:a ete|ont ete|impose|imposent|peut|peuvent|doit|doivent|est|sont|ont|"
                     r"survenir|rapporte|rapportes|observe|observes|signale|signales|consultez|arretez|"
                     r"arreter|avertir|prenez|contactez)\b")
 _DEBUT_DE_PHRASE = re.compile(r"^(?:leur|il|elle|ils|elles|ce|cet|cette|ces|vous|si|en cas|dans ce cas|voir|"
-                              r"chez|lors|pendant|apres|avant|prenant|utilisant|presentant|ayant|recevant|"
+                              r"chez|lors|pendant|depuis|apres|avant|prenant|utilisant|presentant|ayant|recevant|"
                               r"ceci|cela|susceptibles?|pouvant)\b")
 _FIN_INCOMPLETE = re.compile(r"\b(?:de|du|des|et|ou|a|la|le|les|au|aux|par|pour|avec|sans|en)$")
 _EN_TETE_TABLEAU = re.compile(r"classe|systeme|organe|meddra|soc\b|^frequence|effets? indesirables?$")
-_EN_TETE_DANS_LIGNE = re.compile(r"(?<=\S)\s+(?=(?:Très fréquents?|Peu fréquents?|Fréquents?|Très rares?|Rares?|"
-                                 r"Fréquence indéterminée)\s*\()")
+# en-tête au milieu d'une ligne (notices PDF) : « … démangeaisons. Effets indésirables peu fréquents (peuvent
+# affecter … » ou « … rapportés : Très rares : pouvant affecter … ». Manqué, il donnerait aux effets qui suivent la
+# fréquence du groupe précédent : « choc allergique » deviendrait fréquent au lieu de rare.
+_EN_TETE_DANS_LIGNE = re.compile(
+    r"(?<=\S)\s+(?="
+    r"(?:Très fréquents?|Peu fréquents?|Fréquents?|Très rares?|Rares?|Fréquence (?:indéterminée|inconnue))"
+    r"\s*(?:\(|:\s*(?:peu(?:t|vent)|pouvant|la fréquence|chez))"
+    r"|Effets (?:indésirables|secondaires) (?:très |peu )?(?:fréquents?|rares?)\s*(?:\(|:)"
+    r"|Effets (?:indésirables|secondaires) (?:à|de) fréquence (?:indéterminée|inconnue)"
+    r"|Depuis la commercialisation)")
 _MOT_FREQUENCE =re.compile(r"\b(?:frequents?|rares?|indetermine[es]?|common|uncommon)\b")
 _RENVOI = re.compile(r"\(?\s*(?:voir|cf\.?|see)\s+(?:(?:la|les|aux?|en)\s+)?(?:rubriques?|sections?|paragraphes?)\s*"
                      r"\d{1,2}(?:\.\d{1,2})?(?:\s*(?:,|et|and)\s*\d{1,2}(?:\.\d{1,2})?)*\s*\)?", re.IGNORECASE)
@@ -310,7 +319,8 @@ def effets_tableau(table) -> list[tuple[str, Frequence, str | None]]:
         classe = premiere if est_classe else classe_courante
         if colonnes:
             for j, f in colonnes.items():
-                if 0 < j < len(ligne):
+                # la 1re colonne est une fréquence (« Très fréquent ») quand les classes ont leur propre ligne
+                if j < len(ligne) and not (j == 0 and est_classe):
                     resultat += [(e, f, classe) for bloc in ligne[j].split("\n") for e in libelles(bloc)]
         elif len(frequences) == 1:                    # orientation en lignes : « classe | fréquence | effets »
             (jf, f), = frequences.items()
@@ -382,6 +392,194 @@ def effets_texte(passages: list[Passage]) -> list[tuple[str, Frequence, str | No
     return resultat
 
 
+# ---------------------------------------------------------------- 3c. Notices EMA
+_MOTS_FREQUENCE = r"très fréquente?s?|peu fréquente?s?|fréquente?s?|très rares?|rares?|fréquence (?:indéterminée|inconnue)"
+# puce ou en-tête de fréquence, où qu'il soit dans la ligne
+_JETON_EMA = re.compile(
+    r"(?:^|(?<=\s))(?P<puce>[•▪■·]|-(?=\s))\s*"
+    r"|(?:^|(?<=[\s.;)]))(?:Effets (?:indésirables|secondaires) (?:(?:à|de) )?(?P<long>" + _MOTS_FREQUENCE + r")\b"
+    r"|(?P<court>(?=[TPFR])(?i:" + _MOTS_FREQUENCE + r"))(?=\s*(?:\(|:|•|-\s|chez\b|$)))")
+_DEFINITION_EMA = re.compile(r"^\W*(?:\([^()]*\)|[^•]*?\bsur [\d\s]+\d|la fréquence[^•]*?disponibles)?[\s:.)]*")
+_UNE_PERSONNE_SUR = re.compile(r"(plus\s+d[e’']\s*)?(?:une|1)\s+(?:personne|patient|enfant)s?\s+sur\s+(\d[\d\s]*)")
+_PAR_NOMBRE: dict[int, Frequence] = {10: "fréquent", 100: "peu fréquent", 1000: "rare", 10000: "très rare"}
+_PAR_ADVERBE = re.compile(r"\b(?:vue?s?|observée?s?|constatée?s?) (très )?(rarement|fréquemment)\b")
+_EFFET_ET_FREQUENCE = re.compile(r"^(.+?), (" + _MOTS_FREQUENCE + r") \(")          # « Acidocétose, peu fréquent (… »
+_ANNONCE_SIGNES = re.compile(r"\b(?:signes?|symptômes?)\b[^.]*:$", re.IGNORECASE)
+_FREQUENCE_DU_GROUPE = re.compile(r"fréquence de ces [^.]*? est (" + _MOTS_FREQUENCE + r")\b")
+_FREQUENCE_ET_EFFETS = re.compile(r"\b(" + _MOTS_FREQUENCE + r") \(([^();]+);")     # « très rares (choc… ; pouvant… »
+_COMPLEMENT = re.compile(r"^(?:dans|de|d[’']|du|des|à|au|aux|en|sur|sous|votre|vos|provenant|survenant)(?:\s|\b(?<=[’']))", re.IGNORECASE)
+# ce qui suit explique l'effet (cause, conséquence, circonstances) : hors du libellé
+_EXPLICATION = re.compile(
+    r"\s*,?\s+(?:qui|pouvant|peut|entraînant|provoquant|lorsque|lors d|se traduisant|mise? en évidence|en cas d|"
+    r"en complication|avec parfois|par exemple|y compris|notamment|comme|tel(?:le)?s? que?|dont|"
+    r"vue?s?|observée?s?|constatée?s?|chez)(?=[\s’']|$).*$|\s+[–—]\s.*$", re.DOTALL)
+_PARENTHESE_EXPLICATIVE = re.compile(
+    r"\s*\((?:ce qui|visible|les s|pouvant|peu(?:t|vent)\b|voir|jusqu|dont la|la fréquence|sécrétion|t[aâ]ches)[^()]*\)")
+_ANALYSES = re.compile(r"^analyses?\b.{0,30}? pouvant montrer\s*:?\s*", re.IGNORECASE)
+_LIEUX = re.compile(r"^(.+?) pouvant survenir (.+)$", re.DOTALL)        # « Saignement pouvant survenir au niveau du nez, … »
+# phrase collée à la dernière puce : le PDF a perdu le retour à la ligne
+_PHRASE_COLLEE = re.compile(r"\s(?=(?:Depuis la commercialisation|Dans (?:une étude|le programme|les essais|les études)|"
+                            r"Les? fréquences? d|La fréquence d)\b)")
+_CONSIGNE = re.compile(r"^(?:informez|prevenez|contactez|consultez|arretez)\b")
+_SI_REACTION = re.compile(r"^Si vous avez une ([^,(]+) \((" + _MOTS_FREQUENCE + r")\)")
+LONGUEUR_MAX_EMA = 100
+
+
+def _frequence_exacte(mot: str) -> Frequence:
+    return frequence_de(mot)[0] or "non précisée"
+
+
+def frequence_de_phrase(texte: str) -> Frequence | None:
+    """Fréquence écrite dans la phrase de l'effet : « vu très rarement (jusqu'à 1 personne sur 10 000) »."""
+    if m := _UNE_PERSONNE_SUR.search(texte):
+        sur = int(re.sub(r"\s", "", m.group(2)))
+        return "très fréquent" if m.group(1) and sur == 10 else _PAR_NOMBRE.get(sur)
+    if m := _PAR_ADVERBE.search(texte):
+        return _frequence_exacte((m.group(1) or "") + {"rarement": "rare", "fréquemment": "fréquent"}[m.group(2)])
+    return None
+
+
+def libelles_ema(texte: str, enumeration: bool = False) -> list[str]:
+    """Libellés d'une puce de notice EMA : « Éruption cutanée pouvant former des cloques (…) (érythème
+    polymorphe) ; » -> « Éruption cutanée (érythème polymorphe) ». La virgule sépare deux effets, sauf devant
+    un complément (« gonflement du visage, des lèvres ») ou une apposition (« bilirubine, un produit… »).
+    `enumeration` : liste sans puces (« Fréquents : grippe, arthrose »), lue jusqu'au bout."""
+    texte = _ANALYSES.sub("", _RENVOI.sub("", texte).strip())
+    texte = re.split(r"(?<=[\wà-ÿ)])\.\s+(?=[A-ZÉÈÀ])", texte)[0].strip(" .;:,")
+    texte = _PARENTHESE_EXPLICATIVE.sub("", texte)
+    if "par exemple" not in texte:
+        texte = texte.split(" : ")[0]          # « acidocétose diabétique : elle est rare… »
+    if m := _LIEUX.match(texte):
+        lieux = re.sub(r"\bsurvenir\b", "survenant", re.sub(r"\bprovenir\b", "provenant", m.group(2)))
+        return [nettoyer(f"{m.group(1)} {lieu.strip()}") for lieu in _sans_parentheses_externes(lieux)
+                if _COMPLEMENT.match(lieu.strip())]
+    # le nom médical est souvent donné à la fin, entre parenthèses
+    fin = re.search(r"\(([^()]{3,90})\)$", texte)
+    effets: list[str] = []
+    for i, partie in enumerate(_sans_parentheses_externes(texte)):
+        partie = partie.strip()
+        if i and re.match(r"(?:une?|la|le|les|ainsi)\s", partie):
+            break
+        court = _EXPLICATION.sub("", " " + partie).strip()
+        if i and _COMPLEMENT.match(partie):
+            effets[-1] += ", " + court
+        elif court:
+            effets.append(court)
+        if court != partie and not enumeration:
+            break
+    if effets and fin and fin.group(1) not in texte[:len(texte) - len(fin.group(0))] \
+            and not any(fin.group(0) in e for e in effets):
+        effets[-1] += " " + fin.group(0)
+    propres = []
+    for effet in effets:
+        effet = nettoyer(re.sub(r"\s(?:ou|et)$", "", effet))
+        if len(effet) > LONGUEUR_MAX_EMA and fin:
+            effet = nettoyer(fin.group(1))
+        norm = normaliser(effet)
+        if re.search(r"[^\W\d_]{3,}", effet) and len(effet) <= LONGUEUR_MAX_EMA and not _BRUIT.search(norm) \
+                and not _CONSIGNE.match(norm) and not _DEBUT_DE_PHRASE.match(norm) and not _FIN_INCOMPLETE.search(norm):
+            propres.append(effet)
+    return propres
+
+
+def _lignes_ema(texte: str) -> list[str]:
+    """Lignes du PDF recollées quand la phrase continue (« … ou une\nodeur anormale »)."""
+    lignes: list[str] = []
+    for ligne in filter(None, (" ".join(li.split()) for li in texte.split("\n"))):
+        if lignes and ligne[0].islower():
+            lignes[-1] += " " + ligne
+        else:
+            lignes.append(ligne)
+    return lignes
+
+
+def effets_notice_ema(passages: list[Passage]) -> list[tuple[str, Frequence, str | None, Passage]]:
+    """Lecture puce par puce d'une notice EMA : en-têtes de fréquence, sous-listes (« Saignements : - dans vos
+    yeux ; - de votre nez »), fréquence écrite avec l'effet, et signes d'un effet (qui ne sont pas des effets)."""
+    resultat: list[tuple[str, Frequence, str | None, Passage]] = []
+    frequence: Frequence | None = None
+    parent: str | None = None                  # « Saignements », en attente de ses compléments
+    ignorer: str | None = None                 # puce des signes à sauter ; "?" : la prochaine
+    groupe: tuple[str, list[str]] | None = None   # « • Signes de réactions cutanées sévères » : (puce, sous-puces)
+    puce_precedente = ""
+    deja_lu = ""                               # passage précédent : le découpage répète ses dernières phrases
+
+    def ajouter(texte: str, f: Frequence | None, passage: Passage, enumeration: bool = False) -> None:
+        texte = _PHRASE_COLLEE.split(texte)[0]
+        resultat.extend((e, f or "non précisée", None, passage) for e in libelles_ema(texte, enumeration))
+
+    def clore_groupe(passage: Passage) -> None:
+        nonlocal groupe
+        if groupe:
+            entier = " ".join(groupe[1])
+            if m := _FREQUENCE_DU_GROUPE.search(entier):
+                for texte in groupe[1]:
+                    ajouter(texte, _frequence_exacte(m.group(1)), passage)
+            for mot, effets in _FREQUENCE_ET_EFFETS.findall(entier):
+                for effet in re.split(r", y compris | et ", effets):
+                    ajouter(effet, _frequence_exacte(mot), passage)
+        groupe = None
+
+    for passage in passages:
+        for ligne in _lignes_ema(passage.texte):
+            if re.match(r"Déclaration des effets", ligne):
+                clore_groupe(passage)
+                return resultat
+            jetons = list(_JETON_EMA.finditer(ligne))
+            avant = ligne[:jetons[0].start()].strip() if jetons else ligne
+            if avant and avant not in deja_lu:   # phrase ou titre hors liste
+                clore_groupe(passage)
+                parent, frequence = None, None
+                ignorer = "?" if _ANNONCE_SIGNES.search(avant) else None
+                puce_precedente = ""
+                titre = avant.rsplit(" : ", 1)[-1]
+                if re.match(r"Signes? d", titre) and not titre.endswith((".", ":")):
+                    groupe = ("", [])          # titre sans puce : toutes les puces qui suivent en font partie
+                if m := _EFFET_ET_FREQUENCE.match(titre) or _SI_REACTION.match(titre):
+                    ajouter(m.group(1), _frequence_exacte(m.group(2)), passage)
+            for jeton, suivant in zip(jetons, [*jetons, None][1:], strict=True):
+                texte = ligne[jeton.end():suivant.start() if suivant else len(ligne)].strip()
+                complet, texte = texte, _PHRASE_COLLEE.split(texte)[0].strip()
+                puce = jeton.group("puce")
+                if not puce:
+                    clore_groupe(passage)
+                    frequence, parent, ignorer = _frequence_exacte(jeton.group("long") or jeton.group("court")), None, None
+                    if reste := _DEFINITION_EMA.sub("", texte):
+                        ajouter(reste, frequence, passage, enumeration=True)
+                    continue
+                if ignorer == "?":
+                    ignorer = puce if puce != puce_precedente else None
+                if groupe and puce != groupe[0]:
+                    groupe[1].append(complet)
+                    continue
+                clore_groupe(passage)
+                if puce == ignorer:
+                    continue
+                ignorer, puce_precedente = None, puce
+                if re.match(r"signes? d", texte, re.IGNORECASE):
+                    groupe = (puce, [])
+                    continue
+                if _ANNONCE_SIGNES.search(texte):
+                    ignorer = "?"
+                elif texte.endswith(":"):      # « Saignements, notamment : »
+                    parent = re.sub(r",? notamment\b", "", texte.rstrip(": ")).strip()
+                    parent = None if _ANALYSES.match(parent + " ") else parent
+                    continue
+                if _COMPLEMENT.match(texte):
+                    if not parent:
+                        continue               # complément dont on a perdu le début : on ne devine pas
+                    texte = f"{parent} {texte}"
+                m = _EFFET_ET_FREQUENCE.match(texte)
+                if m:
+                    ajouter(m.group(1), _frequence_exacte(m.group(2)), passage)
+                else:
+                    ajouter(texte, frequence_de_phrase(texte) or frequence, passage)
+        deja_lu = " ".join(passage.texte.split())
+    if passages:
+        clore_groupe(passages[-1])
+    return resultat
+
+
 # ---------------------------------------------------------------- 4. Assemblage
 def _passage_qui_contient(effet: str, passages: list[Passage]) -> Passage:
     cle = normaliser(effet)
@@ -412,7 +610,8 @@ def extract_side_effects(payloads: list[dict], drug: str, source: Literal["ANSM"
         trouves = [(e, f, c, _passage_qui_contient(e, passages)) for e, f, c in effets_html(html)]
         methode = "tableaux_html" if trouves else methode
     if len(trouves) < MIN_EFFETS_TABLEAUX:       # pas de tableau, ou un petit tableau dans une rubrique rédigée
-        du_texte = effets_texte(passages)
+        notice_ema = (passages[0].meta.get("source"), passages[0].meta.get("doc_type")) == ("EMA", "notice")
+        du_texte = (effets_notice_ema(passages) if notice_ema else []) or effets_texte(passages)
         if len(du_texte) > len(trouves):
             trouves, methode = du_texte, "texte"
 

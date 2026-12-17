@@ -80,5 +80,5 @@ Un appel prend 0,1 à 0,4 s après le premier (2,8 s avec la lecture du PDF).
   détaille les doses ; il ne connaît pas la dose du patient.
 - Les passages des notices peuvent citer une entrée voisine de la même classe (par exemple les AINS
   pyrazolés pour un autre AINS) : ils sont classés après ceux du même niveau que le thésaurus.
-- L'agent LangGraph n'appelle pas encore l'outil : il répond aux questions d'interaction avec
-  `search_leaflets` (rubrique 4.5) ; la page Interactions et les clients MCP l'utilisent directement.
+- L'agent LangGraph appelle l'outil pour les questions qui citent au moins deux molécules du corpus (nœud
+  `check_interaction`, voir [`agent.md`](agent.md)) ; l'effet sur la qualité des réponses n'est pas encore mesuré.

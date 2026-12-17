@@ -1,16 +1,585 @@
 @import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/outfit";
 
 @theme {
-  --color-plan: #f9f9f7;
-  --color-surface: #fcfcfb;
-  --color-encre: #0b0b0b;
-  --color-encre-2: #52514e;
-  --color-trait: #e4e3de;
-  --color-marque: #0d366b;
+  --font-sans: "Figtree Variable", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-titre: "Outfit Variable", "Figtree Variable", system-ui, sans-serif;
+  --radius-md: 0.875rem;
+  --color-plan: #faf6fa;
+  --color-surface: #ffffff;
+  --color-encre: #24102f;
+  --color-encre-2: #6d6077;
+  --color-trait: #ebe4ee;
+  --color-prune: #2c1138;
+  --color-lilas: #c7a6f3;
+  --color-framboise: #cf2069;
+  --color-violet: #4a1c80;
+  --color-lavande: #f1e9fc;
 }
 
 body {
-  background: var(--color-plan);
   color: var(--color-encre);
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  background: #ffffff;
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-titre);
+    letter-spacing: -0.025em;
+  }
+  strong {
+    font-weight: 600;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-framboise);
+    outline-offset: 2px;
+  }
+}
+
+/* Boutons : une seule famille pour toute l'application. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s,
+      transform 0.15s;
+  }
+  .btn:not(:disabled):active {
+    transform: scale(0.96);
+  }
+  .btn:disabled {
+    cursor: default;
+  }
+
+  /* Action principale d'une page. */
+  .btn-principal {
+    color: #ffffff;
+    background: var(--color-prune);
+  }
+  .btn-principal:not(:disabled):hover {
+    background: var(--color-framboise);
+  }
+
+  .btn-violet {
+    color: #ffffff;
+    background: var(--color-violet);
+  }
+  .btn-violet:hover {
+    background: #5f2a9c;
+  }
+
+  /* Envoi d'une question. */
+  .btn-envoi {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--color-violet) 10%, #8c1f74 60%, var(--color-framboise));
+    box-shadow: 0 14px 26px -14px rgb(140 31 116 / 0.8);
+  }
+  .btn-envoi:not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+  .btn-envoi svg {
+    transition: transform 0.25s;
+  }
+  .btn-envoi:not(:disabled):hover svg {
+    transform: translateY(-2px);
+  }
+  .btn-envoi:disabled {
+    color: #7a6490;
+    background: var(--color-lavande);
+    box-shadow: none;
+  }
+
+  /* Action mise en valeur sur la page Interactions. */
+  .btn-framboise {
+    color: #ffffff;
+    background: linear-gradient(120deg, #b3185f, var(--color-framboise));
+    box-shadow: 0 14px 26px -16px rgb(207 32 105 / 0.9);
+  }
+  .btn-framboise:not(:disabled):hover {
+    filter: brightness(1.08);
+    box-shadow: 0 18px 30px -16px rgb(207 32 105 / 1);
+  }
+  .btn-framboise:disabled {
+    opacity: 0.85;
+  }
+
+  /* Choix, filtres, exemples, liens vers une notice. */
+  .btn-doux {
+    min-height: 2.125rem;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid var(--color-trait);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    color: var(--color-encre-2);
+    background: #ffffff;
+  }
+  .btn-doux:not(:disabled):hover {
+    border-color: #e9a3c0;
+    color: #a8144f;
+    background: #fff8fb;
+  }
+  .btn-doux[aria-pressed="true"],
+  .btn-doux[aria-expanded="true"] {
+    border-color: #f3c3d6;
+    color: #a8144f;
+    background: #fdeef4;
+  }
+  .btn-doux:disabled {
+    opacity: 0.5;
+  }
+
+  /* Icône seule. */
+  .btn-icone {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-encre-2);
+  }
+  .btn-icone:not(:disabled):hover {
+    color: #a8144f;
+    background: #fdeef4;
+  }
+  .btn-icone:disabled {
+    opacity: 0.4;
+  }
+
+  /* Liste déroulante à l'allure d'un bouton doux. */
+  .liste {
+    appearance: none;
+    padding-right: 2.1rem;
+    text-overflow: ellipsis;
+    color: var(--color-encre);
+    background: #ffffff
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23a8144f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.500 8 4.500 4.500L14.500 8'/%3E%3C/svg%3E")
+      no-repeat right 0.7rem center / 1rem;
+  }
+  .liste:not(:disabled):hover {
+    background-color: #fff8fb;
+  }
+}
+
+/* Gélule de l'accueil : fermée au départ, elle s'ouvre quand ses trois calques sont chargés. Les décalages de
+   départ ramènent chaque moitié au centre, le long de l'axe du rendu. */
+.gelule {
+  position: relative;
+  aspect-ratio: 1300 / 1408;
+  pointer-events: none;
+  opacity: 0;
+}
+.gelule > div {
+  position: absolute;
+  inset: 0;
+  translate: calc(var(--sx, 0) * var(--profondeur)) calc(var(--sy, 0) * var(--profondeur));
+  transition: translate 0.6s ease-out;
+}
+.gelule img {
+  width: 100%;
+  height: 100%;
+}
+.gelule-verre {
+  --profondeur: 10px;
+}
+.gelule-rose {
+  --profondeur: 18px;
+}
+.gelule-perles {
+  --profondeur: 34px;
+}
+.gelule-prete {
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+.gelule-prete .gelule-verre {
+  animation: ouvrir-verre 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
+}
+.gelule-prete .gelule-rose {
+  animation: ouvrir-rose 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
+}
+.gelule-prete .gelule-perles {
+  animation: jaillir 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+}
+.gelule-rose,
+.gelule-verre,
+.gelule-perles {
+  transition:
+    translate 0.6s ease-out,
+    opacity 0.4s,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gelule-fermee .gelule-verre {
+  transform: translate(-13.3%, 15.8%);
+}
+.gelule-fermee .gelule-rose {
+  transform: translate(13.3%, -15.8%);
+}
+.gelule-fermee .gelule-perles {
+  opacity: 0;
+  transform: scale(0.25);
+}
+@keyframes ouvrir-verre {
+  from {
+    transform: translate(-13.3%, 15.8%);
+  }
+}
+@keyframes ouvrir-rose {
+  from {
+    transform: translate(13.3%, -15.8%);
+  }
+}
+@keyframes jaillir {
+  from {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+}
+
+@keyframes flotter {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.flotte {
+  animation: flotter 7s ease-in-out infinite;
+}
+.flotte-2 {
+  animation: flotter 9s ease-in-out -3s infinite;
+}
+
+/* Les graphiques se dessinent de gauche à droite à l'affichage. */
+@keyframes derouler {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.deroule {
+  animation: derouler 0.8s ease-out;
+}
+
+/* Page Interactions : bandeau violet, ombre des cartes, jauge qui se remplit, attente du résultat. */
+.bandeau {
+  background:
+    radial-gradient(60% 120% at 88% 110%, rgb(236 110 165 / 0.6), transparent 70%),
+    radial-gradient(50% 110% at 70% -10%, rgb(205 175 250 / 0.6), transparent 70%),
+    linear-gradient(115deg, #7440b0, #9668d6);
+}
+/* le texte occupe toute la largeur : reflet en haut seulement, pour garder le contraste */
+@media (width < 40rem) {
+  .bandeau {
+    background:
+      radial-gradient(70% 34% at 80% 0%, rgb(205 175 250 / 0.6), transparent 70%),
+      linear-gradient(160deg, #7440b0, #8450bf 60%, #9a4fae);
+  }
+}
+.ombre {
+  box-shadow: 0 1px 2px rgb(44 17 56 / 0.04), 0 18px 40px -26px rgb(44 17 56 / 0.35);
+}
+@keyframes remplir {
+  from {
+    transform: scaleX(0);
+  }
+}
+.remplit {
+  transform-origin: left;
+  animation: remplir 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes patienter {
+  50% {
+    opacity: 0.45;
+  }
+}
+.attend {
+  background: #f5effc;
+  animation: patienter 1.4s ease-in-out infinite;
+}
+
+/* Page Effets indésirables : fond lavande, illustration en trois calques, propositions. */
+.fond-lavande {
+  background:
+    radial-gradient(38rem 30rem at 82% 34%, rgb(214 190 250 / 0.75), transparent 72%),
+    radial-gradient(34rem 26rem at 12% 8%, rgb(250 214 229 / 0.6), transparent 70%),
+    linear-gradient(#f1e8fd, #f8f3fe 55%, #ffffff);
+}
+.signe {
+  position: relative;
+  aspect-ratio: 1300 / 1218;
+  pointer-events: none;
+  opacity: 0;
+}
+.signe > div {
+  position: absolute;
+  inset: 0;
+  translate: calc(var(--sx, 0) * var(--profondeur)) calc(var(--sy, 0) * var(--profondeur));
+  transition: translate 0.6s ease-out;
+}
+.signe img {
+  width: 100%;
+  height: 100%;
+}
+.signe-plaque {
+  --profondeur: 8px;
+}
+.signe-signe {
+  --profondeur: 20px;
+}
+.signe-orbite {
+  --profondeur: 36px;
+}
+.signe-pret {
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+.signe-pret .signe-plaque {
+  animation: poser 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.signe-pret .signe-signe {
+  animation: tomber 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+.signe-pret .signe-orbite {
+  animation: jaillir 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
+}
+.signe-signe img {
+  animation: flotter 7s ease-in-out infinite;
+}
+.signe-orbite img {
+  animation: balancer 16s ease-in-out infinite;
+}
+@keyframes poser {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-10deg);
+  }
+}
+@keyframes tomber {
+  from {
+    opacity: 0;
+    transform: translateY(-22%);
+  }
+}
+@keyframes balancer {
+  50% {
+    transform: rotate(5deg);
+  }
+}
+.propositions {
+  animation: apparaitre 0.22s ease-out;
+}
+
+/* Page Benchmarks : chiffre principal, plafond théorique (hachuré, jamais plein), tableau à en-tête fixe. */
+.kpi-principal {
+  color: #ffffff;
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgb(236 110 165 / 0.5), transparent 70%),
+    linear-gradient(135deg, #4a1c80, #7440b0);
+}
+.hachures {
+  background: repeating-linear-gradient(135deg, #f4eefb 0 5px, #ffffff 5px 10px);
+}
+.tableau-scores {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.tableau-scores thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f8f3fd;
+}
+.tableau-scores th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.tableau-scores thead th:first-child {
+  z-index: 3;
+}
+
+/* Chat : fond lumineux, scène de la gélule, barre de conversation, cartes des questions suggérées. */
+.lumiere {
+  background:
+    radial-gradient(46rem 34rem at 100% 0%, rgb(222 203 250 / 0.55), transparent 72%),
+    radial-gradient(40rem 30rem at 0% 100%, rgb(250 222 235 / 0.5), transparent 70%),
+    #ffffff;
+}
+.scene {
+  border-radius: 2rem;
+  background:
+    radial-gradient(60% 55% at 88% 100%, rgb(226 80 148 / 0.75), transparent 72%),
+    radial-gradient(60% 60% at 62% 12%, rgb(170 122 236 / 0.75), transparent 70%),
+    linear-gradient(150deg, #2f0f58, #5a249a);
+  box-shadow: 0 40px 70px -44px rgb(58 18 112 / 0.75);
+}
+@media (width >= 64rem) {
+  .scene {
+    border-radius: 3rem;
+  }
+}
+@keyframes flotter-scene {
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+.flotte-scene {
+  animation: flotter-scene 8s ease-in-out 2s infinite;
+}
+.verre-depoli {
+  border: 1px solid rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.88);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 48px -28px rgb(24 6 52 / 0.7);
+}
+
+.saisie {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(120deg, #cdb5ee, #efc3d7) border-box;
+  box-shadow: 0 24px 48px -32px rgb(74 28 128 / 0.55);
+  transition: box-shadow 0.25s;
+}
+.saisie:focus-within {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(120deg, #6d33b5, var(--color-framboise)) border-box;
+  box-shadow:
+    0 0 0 5px rgb(150 104 214 / 0.16),
+    0 28px 52px -30px rgb(74 28 128 / 0.65);
+}
+.saisie textarea:focus-visible {
+  outline: none;
+}
+
+.theme {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border: 1px solid var(--color-trait);
+  border-radius: 1.5rem;
+  text-align: left;
+  background: rgb(255 255 255 / 0.85);
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme-icone {
+  display: grid;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 1rem;
+  color: var(--color-violet);
+  background: var(--color-lavande);
+  transition:
+    color 0.25s,
+    background-color 0.25s;
+}
+.theme-question {
+  display: block;
+  margin-top: 0.3rem;
+  padding-right: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-encre-2);
+  transition: color 0.25s;
+}
+.theme-fleche {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 1.1rem;
+  color: var(--color-framboise);
+  transition:
+    color 0.25s,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme:not(:disabled):is(:hover, :focus-visible) {
+  color: #ffffff;
+  border-color: var(--color-violet);
+  background: var(--color-violet);
+  box-shadow: 0 26px 44px -26px rgb(74 28 128 / 0.9);
+  transform: translateY(-4px);
+}
+.theme:not(:disabled):is(:hover, :focus-visible) .theme-icone {
+  color: #ffffff;
+  background: var(--color-framboise);
+}
+.theme:not(:disabled):is(:hover, :focus-visible) .theme-question {
+  color: #e9dcfb;
+}
+.theme:not(:disabled):is(:hover, :focus-visible) .theme-fleche {
+  color: #ffffff;
+  transform: translate(3px, -3px);
+}
+
+/* La conversation s'efface avant l'en-tête et la barre de saisie. */
+@media (width < 64rem) {
+  .fondu {
+    background: linear-gradient(transparent, #ffffff 1.5rem);
+  }
+}
+@media (width >= 64rem) {
+  .defile {
+    mask-image: linear-gradient(transparent, #000 1rem calc(100% - 1.5rem), transparent);
+  }
+}
+@keyframes tourner {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.tourne {
+  animation: tourner 0.9s linear infinite;
+}
+@keyframes refleter {
+  to {
+    background-position: -200% 0;
+  }
+}
+.reflet {
+  background: linear-gradient(100deg, #f3ecfb 30%, #fdf3f8 50%, #f3ecfb 70%) 0 0 / 200% 100%;
+  animation: refleter 1.8s linear infinite;
+}
+
+/* Apparition douce des messages. */
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.apparait {
+  animation: apparaitre 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

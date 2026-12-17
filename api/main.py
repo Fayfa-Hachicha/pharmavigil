@@ -53,9 +53,12 @@ LIBELLES_ETAPES = {
     "chargement": "Chargement de l'agent (premier appel)",
     "router": "Analyse de la question",
     "retrieve": "Recherche dans les notices",
+    "check_interaction": "Vérification de l'interaction (thésaurus ANSM)",
+    "effets_indesirables": "Lecture des effets indésirables par fréquence",
     "grade_evidence": "Évaluation des passages",
     "generate": "Rédaction de la réponse citée",
     "verify_citations": "Vérification des citations",
+    "repli_officiel": "Reprise du texte officiel",
     "abstain": "Abstention",
     "finaliser": "Finalisation",
 }
@@ -116,9 +119,18 @@ class Services:
         with self._verrou:
             if self._graphe is None:
                 from agent.graph import construire_graphe
-                from agent.llm import LLMCompatibleOpenAI
+                from agent.llm import EFFORT_AGENT, LLMCompatibleOpenAI
                 from mcp_server.server import etat
-                self._graphe = construire_graphe(LLMCompatibleOpenAI(), self._retriever_agent(etat))
+                from rag.marques import marques_du_corpus
+                retriever = self._retriever_agent(etat)
+                # agent branché sur le serveur MCP : l'outil passe par la même session ; sinon, appel direct
+                outil = getattr(retriever, "check_interaction", None) or (
+                    lambda a, b: check_interaction(self.payloads(), a, b))
+                outil_effets = getattr(retriever, "extract_side_effects", None) or (
+                    lambda molecule: extract_side_effects(self.payloads(), molecule))
+                self._graphe = construire_graphe(LLMCompatibleOpenAI(effort=EFFORT_AGENT), retriever,
+                                                 outil_interaction=outil, outil_effets=outil_effets,
+                                                 marques=marques_du_corpus(self.payloads()))
         return self._graphe
 
     @staticmethod

@@ -6,11 +6,13 @@ from classifier.regles import gravite_par_regles
 from mcp_server.tools.extract_side_effects import (
     ErreurParametre,
     effets_html,
+    effets_notice_ema,
     effets_tableau,
     effets_texte,
     extract_side_effects,
     frequence_de,
     libelles,
+    libelles_ema,
     passages_effets,
 )
 from rag.types import Passage
@@ -256,3 +258,119 @@ def test_notice_pdf_puces_et_en_tetes_sur_une_ligne():
 ])
 def test_libelles_cas_reels(texte, attendu):
     assert libelles(texte) == attendu
+
+
+def test_en_tetes_de_frequence_au_milieu_d_une_ligne():
+    """Notices EMA de Lixiana et d'Aerius : un en-tête manqué donnait « choc allergique : fréquent »."""
+    lixiana = ("Effets indésirables fréquents (peuvent affecter jusqu’à 1 patient sur 10) • nausées ; • démangeaisons. "
+               "Effets indésirables peu fréquents (peuvent affecter jusqu’à 1 patient sur 100) • urticaire. "
+               "Effets indésirables rares (peuvent affecter jusqu’à 1 patient sur 1 000) • choc allergique ;")
+    aerius = ("Fréquent : pouvant affecter jusqu’à 1 personne sur 10 • fatigue • insomnie Depuis la commercialisation "
+              "d’Aerius, les effets indésirables suivants ont été rapportés : Très rares : pouvant affecter jusqu’à "
+              "1 personne sur 10 000 • convulsions Fréquence indéterminée : la fréquence de survenue ne peut être "
+              "estimée sur la base des données disponibles • yeux secs")
+
+    def lire(texte):
+        return {e: f for e, f, _, _ in effets_texte([Passage("a" * 16, texte, 1.0, {})])}
+
+    assert lire(lixiana) == {"Nausées": "fréquent", "Démangeaisons": "fréquent", "Urticaire": "peu fréquent",
+                             "Choc allergique": "rare"}
+    assert lire(aerius) == {"Fatigue": "fréquent", "Insomnie": "fréquent", "Convulsions": "très rare",
+                            "Yeux secs": "fréquence indéterminée"}
+
+
+def test_tableau_dont_la_premiere_colonne_est_une_frequence():
+    """RCP de la sertraline : les classes d'organes ont leur propre ligne, « Très fréquent » est la 1re colonne."""
+    tableau = BeautifulSoup("""<table>
+        <tr><td>Très fréquent (≥ 1/10)</td><td>Fréquent (≥ 1/100 à &lt; 1/10)</td><td>Rare</td></tr>
+        <tr><td colspan="3">Affections gastro-intestinales</td></tr>
+        <tr><td>Nausées, diarrhée.</td><td>Dyspepsie.</td><td></td></tr></table>""", "html.parser").table
+    assert effets_tableau(tableau) == [
+        ("Nausées", "très fréquent", "Affections gastro-intestinales"),
+        ("Diarrhée", "très fréquent", "Affections gastro-intestinales"),
+        ("Dyspepsie", "fréquent", "Affections gastro-intestinales")]
+
+
+# ---------------------------------------------------------------- notices EMA (extraits réels)
+def _ema(*textes: str) -> set[tuple[str, str]]:
+    passages = [Passage(chunk_id=str(i), texte=t, score=1.0, meta={}) for i, t in enumerate(textes)]
+    return {(e, f) for e, f, _, _ in effets_notice_ema(passages)}
+
+
+def test_notice_ema_sous_liste_rattachee_a_son_titre():
+    eliquis = (
+        "Effets indésirables rares (pouvant affecter jusqu'à une personne sur 1 000)\n"
+        "- Réactions allergiques (hypersensibilité) pouvant provoquer un gonflement du visage, des lèvres, de la "
+        "bouche. Contactez votre médecin immédiatement. - Saignements : - dans un muscle ; - de votre rectum ; "
+        "- Chute de cheveux.\n"
+        "Fréquence indéterminée (la fréquence ne peut être estimée à partir des seules données disponibles)\n"
+        "- Éruption cutanée pouvant former des cloques (tâches sombres, avec un anneau) (érythème polymorphe) ; "
+        "- Inflammation des vaisseaux sanguins (vascularite) pouvant entraîner des taches pointues, plates, rouges.")
+    assert _ema(eliquis) == {
+        ("Réactions allergiques (hypersensibilité)", "rare"), ("Saignements dans un muscle", "rare"),
+        ("Saignements de votre rectum", "rare"), ("Chute de cheveux", "rare"),
+        ("Éruption cutanée (érythème polymorphe)", "fréquence indéterminée"),
+        ("Inflammation des vaisseaux sanguins (vascularite)", "fréquence indéterminée")}
+
+
+def test_notice_ema_en_tetes_au_milieu_des_puces():
+    """Jardiance : un en-tête manqué rendait la fasciite nécrosante « fréquente » au lieu de rare."""
+    jardiance = (
+        "Fréquent • soif • constipation Peu fréquent • urticaire\n"
+        "• augmentation du nombre de globules rouges dans le sang mise en évidence par des analyses (hématocrite). "
+        "Rare • fasciite nécrosante du périnée ou gangrène de Fournier, une grave infection des tissus mous "
+        "Très rare • inflammation des reins (néphrite tubulo-interstitielle)\n"
+        "Déclaration des effets secondaires\nSi vous ressentez un quelconque effet • bruit")
+    assert _ema(jardiance) == {
+        ("Soif", "fréquent"), ("Constipation", "fréquent"), ("Urticaire", "peu fréquent"),
+        ("Augmentation du nombre de globules rouges dans le sang (hématocrite)", "peu fréquent"),
+        ("Fasciite nécrosante du périnée ou gangrène de Fournier", "rare"),
+        ("Inflammation des reins (néphrite tubulo-interstitielle)", "très rare")}
+
+
+def test_notice_ema_frequence_dans_la_phrase_et_signes_ignores():
+    forxiga = (
+        "Contactez immédiatement un médecin si vous remarquez l’un des effets indésirables suivants :\n"
+        "• angio-œdème, vu très rarement (peut affecter jusqu’à 1 personne sur 10 000). Les signes cliniques sont :\n"
+        "- gonflement du visage, de la langue ou de la gorge - difficultés à avaler "
+        "• acidocétose diabétique : elle est rare (peut affecter jusqu’à 1 personne sur 1000).\n"
+        "• hypoglycémie constatée très fréquemment (peut affecter plus d’1 personne sur 10)\n"
+        "Acidocétose, peu fréquent (peut affecter jusqu’à 1 personne sur 100)\n"
+        "Les signes de l’acidocétose sont : - perte de poids rapide - confusion")
+    assert _ema(forxiga) == {("Angio-œdème", "très rare"), ("Acidocétose diabétique", "rare"),
+                             ("Hypoglycémie", "très fréquent"), ("Acidocétose", "peu fréquent")}
+
+
+@pytest.mark.parametrize("puce", ["• ", ""])
+def test_notice_ema_frequence_donnee_pour_un_groupe(puce):
+    """Xarelto : la fréquence du syndrome de Stevens-Johnson est écrite après la liste des signes."""
+    xarelto = (
+        f"{puce}Signes d’un saignement\n- saignement abondant, - pâleur\n"
+        f"{puce}Signes de réactions cutanées sévères\n"
+        "- une réaction médicamenteuse provoquant éruption cutanée, fièvre (syndrome DRESS). "
+        "La fréquence de ces effets indésirables est très rare (jusqu’à une personne sur 10 000).\n"
+        f"{puce}Signes de réactions allergiques sévères\n- gonflement du visage ; difficulté à avaler. "
+        "Les fréquences de ces réactions allergiques sévères sont très rares (réactions anaphylactiques, y compris "
+        "choc anaphylactique ; pouvant toucher jusqu’à une personne sur 10 000) et peu fréquentes (Oedème de Quincke "
+        "et oedème allergique ; pouvant toucher 1 personne sur 100).\nListe globale des effets indésirables")
+    assert _ema(xarelto) == {
+        ("Réaction médicamenteuse (syndrome DRESS)", "très rare"), ("Réactions anaphylactiques", "très rare"),
+        ("Choc anaphylactique", "très rare"), ("Oedème de Quincke", "peu fréquent"),
+        ("Oedème allergique", "peu fréquent")}
+
+
+def test_notice_ema_frequence_gardee_apres_une_phrase_repetee():
+    """Le passage suivant répète la dernière phrase du précédent : la fréquence en cours reste valable."""
+    assert _ema("Peu fréquents (jusqu'à 1 personne sur 100)\n- Démangeaisons. Contactez votre médecin.",
+                "Contactez votre médecin. - Chute de cheveux") == {
+        ("Démangeaisons", "peu fréquent"), ("Chute de cheveux", "peu fréquent")}
+
+
+def test_libelles_ema():
+    assert libelles_ema("prise de poids, augmentation de l’appétit") == ["Prise de poids", "Augmentation de l’appétit"]
+    assert libelles_ema("une augmentation de la bilirubine, un produit de dégradation, ce qui peut jaunir la peau") == [
+        "Augmentation de la bilirubine"]
+    assert libelles_ema("Saignement pouvant survenir au niveau du nez, sous la peau ou survenir après une opération") \
+        == ["Saignement au niveau du nez", "Saignement sous la peau ou survenant après une opération"]
+    assert libelles_ema("grippe, nez encombré ou qui coule, arthrose", enumeration=True) == [
+        "Grippe", "Nez encombré", "Arthrose"]
