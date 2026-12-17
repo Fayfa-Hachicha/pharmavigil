@@ -10,6 +10,7 @@ export const aPlafond = (m: Moyennes) => PLAFOND in m;
 export const SCORES: Record<string, string[]> = {
   retrieval: ["hit@5", "recall@5", "recall@10", "mrr", "ndcg@10"],
   embeddings: ["hit@5", "mrr", "ndcg@10", "recall@5", "recall@10"],
+  generation: ["fidelite", "exactitude_citations", "couverture_citations", "pertinence", "accord_reference", "niveau_exact", "abstention_precision", "abstention_rappel"],
   classifier: ["f1_macro", "rappel_grave", "precision_grave", "exactitude"],
 };
 export const NOEUDS = ["router", "retrieve", "grade_evidence", "generate", "verify_citations"];
@@ -20,6 +21,14 @@ export const TITRES: Record<string, string> = {
   "ndcg@10": "nDCG@10",
   "filtre_molecule@5": "bonne molécule@5",
   "tokens_contexte@5": "tokens lus@5",
+  fidelite: "fidélité",
+  exactitude_citations: "citations exactes",
+  couverture_citations: "phrases citées",
+  accord_reference: "accord référence",
+  niveau_exact: "niveau officiel",
+  abstention_precision: "précision abstention",
+  abstention_rappel: "rappel abstention",
+  fausses_abstentions: "fausses abstentions",
   f1_macro: "F1 macro",
   exactitude: "exactitude",
   precision_grave: "précision grave",
@@ -46,6 +55,7 @@ export const titre = (m: string) => TITRES[m] ?? m;
 /** -1 : plus bas = meilleur ; 0 : pas de « meilleur » ; absent : plus haut = meilleur. */
 export const SENS: Record<string, -1 | 0 | undefined> = {
   ...Object.fromEntries([...NOEUDS.map((n) => `${n}_s`), "latence_moyenne_s", "latence_p50_s", "latence_p95_s"].map((m) => [m, -1 as const])),
+  fausses_abstentions: -1,
   appels_llm: 0,
   tokens_entree: 0,
   tokens_sortie: 0,
@@ -112,6 +122,8 @@ const COULEURS: Record<string, string> = {
   hybride: PALETTE[2],
   "hybride+molecule": PALETTE[3],
   "hybride+reranker": PALETTE[4],
+  rag_naif: PALETTE[0],
+  agent: PALETTE[4],
   [PLAFOND]: COULEUR_PLAFOND,
 };
 export function couleur(serie: string, series: string[]): string {

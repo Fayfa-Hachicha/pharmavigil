@@ -2,6 +2,7 @@
 // (préfixe du fichier), les mesures du plus récent au plus ancien, puis : chiffres clés, graphiques, tableau.
 //   retrieval  : hit@k (k de 1 à 10) tiré du détail par question, scores par configuration ;
 //   embeddings : une métrique choisie, par taille de passage et par retriever, et le classement ;
+//   generation : agent complet contre RAG naïf, réponses notées par un LLM-juge (eval/run_generation.py) ;
 //   classifier : entraînement (meta.historique), perte, scores par configuration ;
 //   latency    : temps par nœud de l'agent, latences p50 et p95.
 import { type ReactNode, useEffect, useState } from "react";
@@ -17,6 +18,7 @@ import { classer, couleur, meilleure, type Moyennes, nombre, NOEUDS, PLAFOND, po
 const ONGLETS: { type: string; nom: string; icone: NomIcone }[] = [
   { type: "retrieval", nom: "Retrieval", icone: "loupe" },
   { type: "embeddings", nom: "Embeddings", icone: "couches" },
+  { type: "generation", nom: "Génération", icone: "message" },
   { type: "classifier", nom: "Classifieur", icone: "cible" },
   { type: "latency", nom: "Latence", icone: "chrono" },
 ];
@@ -26,10 +28,21 @@ const ICONES: Record<string, NomIcone> = {
   "recall@10": "couches",
   mrr: "rang",
   "ndcg@10": "courbe",
+  fidelite: "bouclier",
+  exactitude_citations: "sceau",
+  accord_reference: "cible",
+  abstention_rappel: "interdit",
+  fausses_abstentions: "info",
   f1_macro: "trophee",
   rappel_grave: "alerte",
   precision_grave: "cible",
   exactitude: "sceau",
+};
+const NOMS_TYPES: Record<string, string> = {
+  info_generale: "infos générales",
+  effets_indesirables: "effets indésirables",
+  interaction: "interactions",
+  non_repondable: "sans réponse possible",
 };
 const REFERENCE = "bm25";
 const SEPARATEUR = " · ";
@@ -246,6 +259,41 @@ function VueClassifieur({ b, scores }: { b: ResumeBenchmark; scores: string[] })
   );
 }
 
+const NAIF = "rag_naif";
+/** Notes du juge dans le graphique, avec un nom court ; le reste est dans les cartes et le tableau. */
+const NOTES_JUGE: Record<string, string> = {
+  fidelite: "fidélité",
+  exactitude_citations: "citations",
+  pertinence: "pertinence",
+  accord_reference: "référence",
+};
+
+/** Une métrique mesurée pour une seule configuration ne se compare pas : elle reste dans le tableau. */
+function VueGeneration({ b, choisie }: { b: ResumeBenchmark; choisie: string }) {
+  const comparables = (metriques: string[]) => metriques.filter((m) => Object.values(b.moyennes).every((v) => m in v));
+  const parType = Object.entries((b.meta.questions_par_type ?? {}) as Record<string, number>);
+  return (
+    <>
+      <Grille colonnes="grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+        {comparables(["fidelite", "exactitude_citations", "accord_reference", "abstention_rappel", "fausses_abstentions"]).map((m, i) => (
+          <Kpi key={m} icone={ICONES[m]} moyennes={b.moyennes} metrique={m} config={choisie} reference={NAIF} principal={i === 0} delai={i} enPourcent />
+        ))}
+      </Grille>
+      <Grille colonnes="lg:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <Carte
+          titre="Qualité des réponses"
+          texte={`De 0 à 1, plus haut = meilleur. Notes d'un LLM-juge, sur les réponses données : à lire avec les fausses abstentions.${parType.length ? ` Questions : ${parType.map(([t, n]) => `${n} ${NOMS_TYPES[t] ?? t}`).join(", ")}.` : ""}`}
+        >
+          <GraphiqueScores lignes={lignesScores(b.moyennes, comparables(Object.keys(NOTES_JUGE)))} series={Object.keys(b.moyennes)} etiquette={(m) => NOTES_JUGE[m]} />
+        </Carte>
+        <Carte titre="Latence médiane (p50) et p95" texte="Secondes par question, plus bas = meilleur.">
+          <GraphiqueDurees moyennes={b.moyennes} series={["latence_p50_s", "latence_p95_s"]} empile={false} />
+        </Carte>
+      </Grille>
+    </>
+  );
+}
+
 function VueLatence({ b, choisie }: { b: ResumeBenchmark; choisie: string }) {
   const m = b.moyennes[choisie];
   const commun = { moyennes: b.moyennes, config: choisie, reference: REFERENCE };
@@ -303,12 +351,12 @@ export default function BenchmarksPage() {
     benchmarks.some((x) => x.type === o.type),
   );
   const configs = Object.keys(b.moyennes);
-  const toutesMetriques = Object.keys(Object.values(b.moyennes)[0] ?? {});
+  const toutesMetriques = [...new Set(Object.values(b.moyennes).flatMap((m) => Object.keys(m)))];
   const scores = (SCORES[b.type] ?? []).filter((m) => toutesMetriques.includes(m));
   const metrique = metriqueChoisie && scores.includes(metriqueChoisie) ? metriqueChoisie : scores[0];
   const principale = b.type === "latency" ? "latence_p50_s" : ((b.type === "embeddings" ? metrique : scores[0]) ?? toutesMetriques[0]);
-  const avecConfig = b.type === "retrieval" || b.type === "latency";
-  const choisie = configChoisie && configs.includes(configChoisie) ? configChoisie : (classer(b.moyennes, principale)[0]?.nom ?? configs[0]);
+  const avecConfig = b.type === "retrieval" || b.type === "latency" || b.type === "generation";
+  const choisie = configChoisie && configs.includes(configChoisie) ? configChoisie : b.type === "generation" && "agent" in b.moyennes ? "agent" : (classer(b.moyennes, principale)[0]?.nom ?? configs[0]);
   const ouvrir = (x: ResumeBenchmark) => setParametres({ resultat: x.nom }, { replace: true });
 
   return (
@@ -368,6 +416,7 @@ export default function BenchmarksPage() {
         {b.type === "retrieval" && scores.length > 0 && <VueRetrieval b={b} scores={scores} choisie={choisie} />}
         {b.type === "embeddings" && metrique && <VueEmbeddings b={b} scores={scores} metrique={metrique} changer={setMetriqueChoisie} />}
         {b.type === "classifier" && scores.length > 0 && <VueClassifieur b={b} scores={scores} />}
+        {b.type === "generation" && <VueGeneration b={b} choisie={choisie} />}
         {b.type === "latency" && <VueLatence b={b} choisie={choisie} />}
         {typeof b.meta.note === "string" && (
           <p className="flex items-start gap-2.5 px-2 text-[13px] text-encre-2">
