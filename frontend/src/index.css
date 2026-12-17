@@ -14,6 +14,8 @@
   --color-prune: #2c1138;
   --color-lilas: #c7a6f3;
   --color-framboise: #cf2069;
+  --color-violet: #4a1c80;
+  --color-lavande: #f1e9fc;
 }
 
 body {
@@ -70,8 +72,34 @@ body {
   .btn-principal:not(:disabled):hover {
     background: var(--color-framboise);
   }
-  .btn-principal svg {
+
+  .btn-violet {
+    color: #ffffff;
+    background: var(--color-violet);
+  }
+  .btn-violet:hover {
+    background: #5f2a9c;
+  }
+
+  /* Envoi d'une question. */
+  .btn-envoi {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--color-violet) 10%, #8c1f74 60%, var(--color-framboise));
+    box-shadow: 0 14px 26px -14px rgb(140 31 116 / 0.8);
+  }
+  .btn-envoi:not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+  .btn-envoi svg {
     transition: transform 0.25s;
+  }
+  .btn-envoi:not(:disabled):hover svg {
+    transform: translateY(-2px);
+  }
+  .btn-envoi:disabled {
+    color: #7a6490;
+    background: var(--color-lavande);
+    box-shadow: none;
   }
 
   /* Action mise en valeur sur la page Interactions. */
@@ -140,18 +168,6 @@ body {
   .liste:not(:disabled):hover {
     background-color: #fff8fb;
   }
-}
-
-/* Repère de la page active : une petite gélule aux deux couleurs du logo. */
-.actif::after {
-  content: "";
-  position: absolute;
-  inset: auto 50% 0 auto;
-  width: 1.125rem;
-  height: 0.2rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-framboise) 50%, var(--color-lilas) 50%);
-  transform: translateX(50%);
 }
 
 /* Gélule de l'accueil : fermée au départ, elle s'ouvre quand ses trois calques sont chargés. Les décalages de
@@ -390,6 +406,161 @@ body {
 }
 .tableau-scores thead th:first-child {
   z-index: 3;
+}
+
+/* Chat : fond lumineux, scène de la gélule, barre de conversation, cartes des questions suggérées. */
+.lumiere {
+  background:
+    radial-gradient(46rem 34rem at 100% 0%, rgb(222 203 250 / 0.55), transparent 72%),
+    radial-gradient(40rem 30rem at 0% 100%, rgb(250 222 235 / 0.5), transparent 70%),
+    #ffffff;
+}
+.scene {
+  border-radius: 2rem;
+  background:
+    radial-gradient(60% 55% at 88% 100%, rgb(226 80 148 / 0.75), transparent 72%),
+    radial-gradient(60% 60% at 62% 12%, rgb(170 122 236 / 0.75), transparent 70%),
+    linear-gradient(150deg, #2f0f58, #5a249a);
+  box-shadow: 0 40px 70px -44px rgb(58 18 112 / 0.75);
+}
+@media (width >= 64rem) {
+  .scene {
+    border-radius: 3rem;
+  }
+}
+@keyframes flotter-scene {
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+.flotte-scene {
+  animation: flotter-scene 8s ease-in-out 2s infinite;
+}
+.verre-depoli {
+  border: 1px solid rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.88);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 48px -28px rgb(24 6 52 / 0.7);
+}
+
+.saisie {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(120deg, #cdb5ee, #efc3d7) border-box;
+  box-shadow: 0 24px 48px -32px rgb(74 28 128 / 0.55);
+  transition: box-shadow 0.25s;
+}
+.saisie:focus-within {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(120deg, #6d33b5, var(--color-framboise)) border-box;
+  box-shadow:
+    0 0 0 5px rgb(150 104 214 / 0.16),
+    0 28px 52px -30px rgb(74 28 128 / 0.65);
+}
+.saisie textarea:focus-visible {
+  outline: none;
+}
+
+.theme {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border: 1px solid var(--color-trait);
+  border-radius: 1.5rem;
+  text-align: left;
+  background: rgb(255 255 255 / 0.85);
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme-icone {
+  display: grid;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 1rem;
+  color: var(--color-violet);
+  background: var(--color-lavande);
+  transition:
+    color 0.25s,
+    background-color 0.25s;
+}
+.theme-question {
+  display: block;
+  margin-top: 0.3rem;
+  padding-right: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-encre-2);
+  transition: color 0.25s;
+}
+.theme-fleche {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 1.1rem;
+  color: var(--color-framboise);
+  transition:
+    color 0.25s,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme:not(:disabled):is(:hover, :focus-visible) {
+  color: #ffffff;
+  border-color: var(--color-violet);
+  background: var(--color-violet);
+  box-shadow: 0 26px 44px -26px rgb(74 28 128 / 0.9);
+  transform: translateY(-4px);
+}
+.theme:not(:disabled):is(:hover, :focus-visible) .theme-icone {
+  color: #ffffff;
+  background: var(--color-framboise);
+}
+.theme:not(:disabled):is(:hover, :focus-visible) .theme-question {
+  color: #e9dcfb;
+}
+.theme:not(:disabled):is(:hover, :focus-visible) .theme-fleche {
+  color: #ffffff;
+  transform: translate(3px, -3px);
+}
+
+/* La conversation s'efface avant l'en-tête et la barre de saisie. */
+@media (width < 64rem) {
+  .fondu {
+    background: linear-gradient(transparent, #ffffff 1.5rem);
+  }
+}
+@media (width >= 64rem) {
+  .defile {
+    mask-image: linear-gradient(transparent, #000 1rem calc(100% - 1.5rem), transparent);
+  }
+}
+@keyframes tourner {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.tourne {
+  animation: tourner 0.9s linear infinite;
+}
+@keyframes refleter {
+  to {
+    background-position: -200% 0;
+  }
+}
+.reflet {
+  background: linear-gradient(100deg, #f3ecfb 30%, #fdf3f8 50%, #f3ecfb 70%) 0 0 / 200% 100%;
+  animation: refleter 1.8s linear infinite;
 }
 
 /* Apparition douce des messages. */

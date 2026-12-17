@@ -6,10 +6,11 @@ import ChatPage from "./pages/ChatPage";
 import InteractionsPage from "./pages/InteractionsPage";
 import SideEffectsPage from "./pages/SideEffectsPage";
 
-const PAGES = [
+/** `suite` : fin du libellé, masquée sur téléphone. */
+const PAGES: { chemin: string; libelle: string; suite?: string }[] = [
   { chemin: "/", libelle: "Chat" },
   { chemin: "/interactions", libelle: "Interactions" },
-  { chemin: "/effets-indesirables", libelle: "Effets indésirables" },
+  { chemin: "/effets-indesirables", libelle: "Effets", suite: "indésirables" },
   { chemin: "/benchmarks", libelle: "Benchmarks" },
 ];
 
@@ -29,24 +30,28 @@ export default function App() {
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
       <header>
-        <div className={`${CADRE} flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 sm:py-5`}>
-          <span className="flex items-center gap-2.5 font-titre text-lg font-normal tracking-tight text-encre">
+        <div className={`${CADRE} flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4 sm:py-5`}>
+          <NavLink to="/" className="flex items-center gap-2.5 rounded-full pr-2 font-titre text-xl tracking-tight text-encre">
             <Logo />
             PharmaVigil
-          </span>
-          <nav className="flex max-w-full overflow-x-auto max-sm:w-full max-sm:justify-between sm:-mr-3 sm:gap-3" aria-label="Pages">
+          </NavLink>
+          <nav
+            className="flex rounded-full border border-trait bg-white/80 p-1 max-sm:w-full max-sm:justify-between"
+            aria-label="Pages"
+          >
             {PAGES.map((p) => (
               <NavLink
                 key={p.chemin}
                 to={p.chemin}
                 end={p.chemin === "/"}
                 className={({ isActive }) =>
-                  `relative shrink-0 px-1 pb-2.5 pt-1 text-[13px] -outline-offset-2 transition-colors sm:px-3 sm:text-sm ${
-                    isActive ? "actif text-encre" : "text-encre-2 hover:text-framboise"
+                  `shrink-0 rounded-full px-3 py-2 text-[13px] transition-colors sm:px-4 sm:text-sm ${
+                    isActive ? "bg-violet text-white" : "text-encre-2 hover:bg-lavande hover:text-violet"
                   }`
                 }
               >
                 {p.libelle}
+                {p.suite && <span className="max-sm:sr-only"> {p.suite}</span>}
               </NavLink>
             ))}
           </nav>
