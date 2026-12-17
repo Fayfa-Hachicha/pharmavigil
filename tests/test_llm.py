@@ -47,6 +47,16 @@ def test_structure(llm):
     assert schema["required"] == ["valide"]
 
 
+def test_effort_de_raisonnement(llm):
+    reponse(llm, "texte")
+    llm.effort = "low"
+    llm.rediger("systeme", "question")                # « modele-test » : le paramètre n'est pas envoyé
+    assert "reasoning_effort" not in llm.client.chat.completions.create.call_args.kwargs
+    llm.modele = "openai/gpt-oss-120b"
+    llm.rediger("systeme", "question")
+    assert llm.client.chat.completions.create.call_args.kwargs["reasoning_effort"] == "low"
+
+
 def test_redaction(llm):
     reponse(llm, " texte ")
     assert llm.rediger("systeme", "question") == "texte"
@@ -76,6 +86,24 @@ def test_erreur_api(llm):
     )
     with pytest.raises(ErreurLLM):
         llm.rediger("systeme", "question")
+
+
+@pytest.mark.parametrize("code, appels", [("json_validate_failed", 2), ("invalid_request", 1)])
+def test_json_refuse_par_groq_relance_une_fois(llm, code, appels):
+    import httpx
+    import openai
+
+    requete = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
+    erreur = openai.BadRequestError("refus", response=httpx.Response(400, request=requete), body={"code": code})
+    reponse(llm, '{"valide": true}')
+    bonne = llm.client.chat.completions.create.return_value
+    llm.client.chat.completions.create.side_effect = [erreur, bonne]
+    if appels == 2:
+        assert llm.structurer("systeme", "question", Resultat).valide is True
+    else:
+        with pytest.raises(ErreurLLM, match="400"):
+            llm.structurer("systeme", "question", Resultat)
+    assert llm.client.chat.completions.create.call_count == appels
 
 
 def test_cle_absente(monkeypatch, tmp_path):

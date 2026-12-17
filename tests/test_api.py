@@ -140,5 +140,5 @@ def test_benchmarks(client, tmp_path, monkeypatch):
 def test_etapes_du_graphe_ont_un_libelle():
     """Chaque nœud du graphe, check_interaction compris, a un libellé lisible dans le flux SSE."""
     from agent.graph import construire_graphe
-    graphe = construire_graphe(None, None, outil_interaction=lambda a, b: None)
+    graphe = construire_graphe(None, None, outil_interaction=lambda a, b: None, outil_effets=lambda m: None)
     assert set(graphe.get_graph().nodes) - {"__start__", "__end__"} <= set(main.LIBELLES_ETAPES)

@@ -9,11 +9,15 @@ Fournisseurs prévus (choisi par PHARMAVIGIL_FOURNISSEUR, « groq » par défaut
 |-------------|---------------|-------------------------|-------------------|
 | groq        | GROQ_API_KEY  | https://api.groq.com/openai/v1 | openai/gpt-oss-120b |
 | meta        | MODEL_API_KEY | https://api.meta.ai/v1  | muse-spark-1.3    |
-| groq        | GROQ_API_KEY  | https://api.groq.com/openai/v1 | openai/gpt-oss-120b |
 | xai         | XAI_API_KEY   | https://api.x.ai/v1     | grok-4.7          |
 
-Groq a une offre gratuite mais limitée (pour gpt-oss-120b : ~8 000 tokens/minute, 200 000/jour) ; une
-question coûte ~10 000 tokens, d'où des relances automatiques après une erreur 429 (max_retries).
+Groq a une offre gratuite mais limitée (pour gpt-oss-120b : 8 000 tokens/minute, 200 000/jour et 100
+requêtes/jour), d'où des relances automatiques après une erreur 429 (max_retries). Une requête qui dépasse à
+elle seule la limite par minute est refusée (HTTP 413), sans relance possible : voir MAX_CARACTERES dans
+nodes/grade_evidence.py.
+
+`effort` (low, medium, high) règle la longueur du raisonnement des modèles gpt-oss ; sans valeur, le réglage
+du fournisseur s'applique (medium). L'agent utilise EFFORT_AGENT.
 
 PHARMAVIGIL_MODELE remplace le modèle par défaut (ex. « muse-ember-1.0 », moins cher). Les clés sont lues
 dans le .env à la racine du projet, jamais commité.
@@ -28,6 +32,8 @@ from pydantic import BaseModel, ValidationError
 
 T = TypeVar("T", bound=BaseModel)
 ENV_PATH = Path(__file__).resolve().parents[1] / ".env"
+
+EFFORT_AGENT = "low"
 
 
 class ErreurLLM(RuntimeError):
@@ -83,7 +89,9 @@ def schema_strict(schema: type[BaseModel]) -> dict:
 
 
 class LLMCompatibleOpenAI:
-    def __init__(self, fournisseur: str | None = None, modele: str | None = None):
+    effort: str | None = None
+
+    def __init__(self, fournisseur: str | None = None, modele: str | None = None, effort: str | None = None):
         import openai
         from dotenv import dotenv_values
 
@@ -103,11 +111,24 @@ class LLMCompatibleOpenAI:
         self.client = openai.OpenAI(api_key=cle, base_url=self.fournisseur.base_url, timeout=120.0,
                                     max_retries=self.fournisseur.max_retries)
         self.modele = modele or os.environ.get("PHARMAVIGIL_MODELE") or self.fournisseur.modele_par_defaut
+        self.effort = effort
+
+    def _creer(self, **requete):
+        """Groq répond parfois 400 « json_validate_failed » : le modèle a écrit un JSON non conforme au schéma.
+        L'erreur vient du tirage, pas de la requête : un second essai suffit en général."""
+        try:
+            return self.client.chat.completions.create(**requete)
+        except self._openai.BadRequestError as e:
+            if e.code != "json_validate_failed":
+                raise
+            return self.client.chat.completions.create(**requete)
 
     def _demander(self, systeme: str, message: str, max_sortie: int, **options) -> str:
         nom = self.fournisseur.nom
+        if self.effort and "gpt-oss" in self.modele:       # paramètre refusé par les autres modèles
+            options["reasoning_effort"] = self.effort
         try:
-            reponse = self.client.chat.completions.create(
+            reponse = self._creer(
                 model=self.modele,
                 messages=[{"role": "system", "content": systeme}, {"role": "user", "content": message}],
                 **{self.fournisseur.parametre_max: max_sortie},

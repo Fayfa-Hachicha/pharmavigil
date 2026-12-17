@@ -5,11 +5,11 @@ import pytest
 
 from agent.graph import construire_graphe, repondre
 from agent.llm import ErreurLLM
-from agent.nodes.grade_evidence import Evaluation
+from agent.nodes.grade_evidence import Evaluation, limiter
 from agent.nodes.retrieve import fusionner, recherches, substance_seule_d_abord
 from agent.nodes.router import Routage, molecules_reconnues
 from agent.nodes.verify_citations import Verification
-from agent.prompts import AVERTISSEMENT
+from agent.prompts import AVERTISSEMENT, message_verify
 from rag.types import Passage, correspond
 
 
@@ -131,6 +131,39 @@ def test_affirmation_non_soutenue_puis_abstention():
     assert etat["tentatives"] == 3  # 1 génération + 2 régénérations
     assert etat["abstention"] == "citations_invalides"
     assert etat["sources"] == []
+
+
+def test_regeneration_avec_la_reponse_precedente():
+    faux = Verification(affirmations_non_soutenues=["Ne pas dépasser 4 g par jour [2]."], raisons=["4 g au lieu de 3 g"])
+    messages = []
+
+    class Espion(FauxLLM):
+        def rediger(self, systeme, message):
+            messages.append(message)
+            return super().rediger(systeme, message)
+
+    mauvaise = "La posologie usuelle est de 1 g par prise [1]. Ne pas dépasser 4 g par jour [2]."
+    llm = Espion([ROUTAGE_POSOLOGIE, Evaluation(pertinents=[1, 2], suffisant=True), faux, OK], [mauvaise, BONNE_REPONSE])
+    etat = repondre(construire_graphe(llm, FauxRetriever()), "Posologie du paracétamol chez l'adulte ?")
+    assert etat["abstention"] is None and etat["tentatives"] == 2
+    assert "Réponse précédente" not in messages[0]
+    assert mauvaise in messages[1] and "4 g au lieu de 3 g" in messages[1]
+
+
+def test_verification_seulement_des_passages_cites():
+    message = message_verify("La posologie est de 1 g [3].", PASSAGES, [3])
+    assert "[3] DOLIPRANE" in message and "30 °C" in message       # le numéro ne change pas
+    assert "3 g par jour" not in message
+
+
+def test_passages_limites_sans_etre_coupes():
+    longs = [passage(str(i) * 16, str(i) * taille) for i, taille in enumerate([5000, 5000, 3000, 500])]
+    assert [len(p.texte) for p in limiter(longs, 9000)] == [5000, 3000, 500]
+    assert limiter([longs[0]], 100) == [longs[0]]                   # au moins un passage
+    llm = FauxLLM([ROUTAGE_POSOLOGIE, Evaluation(pertinents=[2], suffisant=True), OK], ["Texte exact de la notice [1]."])
+    retriever = FauxRetriever([passage("a" * 16, "a" * 8000), passage("b" * 16, "b" * 8000), passage("c" * 16, "Utile.")])
+    etat = repondre(construire_graphe(llm, retriever), "Posologie du paracétamol ?")
+    assert etat["sources"][0]["chunk_id"] == "c" * 16               # les numéros suivent les passages gardés
 
 
 def test_erreur_llm_donne_une_abstention():

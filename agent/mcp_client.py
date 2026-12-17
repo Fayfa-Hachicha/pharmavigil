@@ -35,6 +35,7 @@ from typing import Self
 
 from ingestion.schema import empreinte_texte
 from mcp_server.tools.check_interaction import ResultatInteraction
+from mcp_server.tools.extract_side_effects import ResultatEffets
 from rag.rubriques import SECTIONS
 from rag.types import Filtres, Passage
 
@@ -179,6 +180,10 @@ class RetrieverMCP:
         """Outil check_interaction par le protocole (nœud check_interaction de l'agent)."""
         return ResultatInteraction.model_validate(
             self._appeler("check_interaction", {"drug_a": drug_a, "drug_b": drug_b}))
+
+    def extract_side_effects(self, drug: str) -> ResultatEffets:
+        """Outil extract_side_effects par le protocole (nœud effets_indesirables de l'agent)."""
+        return ResultatEffets.model_validate(self._appeler("extract_side_effects", {"drug": drug}))
 
     def rechercher(self, requete: str, filtres: Filtres | None = None, k: int = 5) -> list[Passage]:
         passages: dict[str, Passage] = {}

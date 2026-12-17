@@ -54,6 +54,8 @@ def passage_thesaurus(resultat: ResultatInteraction, a: str, b: str) -> Passage:
         "page": e.page, "url": URL_THESAURUS,
         # affichés par le chat au-dessus de la réponse
         "niveau": resultat.niveau, "libelle_niveau": resultat.libelle_niveau, "paire": noms,
+        # texte repris tel quel si la rédaction échoue (nodes/repli_officiel.py)
+        "repli": "Voici ce qu'indique le thésaurus des interactions médicamenteuses de l'ANSM :",
     })
 
 

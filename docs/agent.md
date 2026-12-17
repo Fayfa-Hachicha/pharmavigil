@@ -14,12 +14,14 @@ router ──► retrieve ──► grade_evidence ──► generate ──► 
 
 | Nœud | Rôle | LLM |
 |---|---|---|
-| `router` | type de question (`info_generale`, `interaction`, `effets_indesirables`, `hors_sujet`), demande personnalisée (dosage pour soi, diagnostic), DCI des médicaments cités ; les molécules sont ensuite reconnues de façon déterministe avec `cibles_de` | oui (sortie structurée) |
+| `router` | type de question (`info_generale`, `interaction`, `effets_indesirables`, `hors_sujet`), demande personnalisée (dosage pour soi, diagnostic), DCI des médicaments cités ; les molécules sont ensuite reconnues de façon déterministe avec `cibles_de`, et les noms commerciaux du corpus avec `rag/marques.py` (le LLM avait pris Lixiana, édoxaban, pour du dabigatran) | oui (sortie structurée) |
 | `retrieve` | une recherche par molécule (filtre `molecules`), rubrique 4.8/4 pour les effets indésirables, 4.5/2 pour les interactions ; fusion alternée et déduplication par `chunk_id` et `text_hash` | non |
 | `check_interaction` | questions d'interaction avec au moins deux molécules : ajoute en tête l'entrée du thésaurus ANSM qui fixe le niveau de chaque paire (passage citable, page du PDF), puis les passages des notices qui nomment l'autre médicament ; en cas de panne de l'outil, les passages de `retrieve` sont gardés | non |
-| `grade_evidence` | seuil de score optionnel (pour le futur reranker), puis le LLM garde les passages pertinents et dit s'ils suffisent | oui |
-| `generate` | réponse en français, chaque phrase citée `[n]`, uniquement à partir des passages retenus | oui |
-| `verify_citations` | contrôle structurel (numéros valides, aucune phrase sans citation), puis contrôle du contenu par le LLM ; en cas d'échec, le problème est renvoyé à `generate` | oui, si le contrôle structurel passe |
+| `effets_indesirables` | questions sur les effets d'un médicament reconnu : ajoute en tête le tableau officiel du RCP, une ligne par fréquence (outil `extract_side_effects`) ; sans tableau, les passages d'origine de la rubrique passent devant ; en cas de panne de l'outil, les passages de `retrieve` sont gardés | non |
+| `grade_evidence` | seuil de score optionnel (pour le futur reranker) ; passages entiers dans l'ordre du classement, jusqu'à 9 000 caractères au total (`MAX_CARACTERES`) ; puis le LLM garde les passages pertinents et dit s'ils suffisent | oui, sauf pour une paire présente dans le thésaurus |
+| `generate` | réponse en français, chaque phrase citée `[n]`, uniquement à partir des passages retenus ; après un refus, le LLM reçoit sa réponse précédente et ne corrige que les phrases en cause | oui |
+| `verify_citations` | contrôle structurel (numéros valides, aucune phrase sans citation), le niveau officiel doit être donné et cité si la paire est dans le thésaurus, pas de catégorie de fréquence absente des passages cités, puis contrôle du contenu par le LLM, qui ne reçoit que les passages cités ; en cas d'échec, le problème est renvoyé à `generate` | oui, si le contrôle structurel passe |
+| `repli_officiel` | la rédaction a échoué (citations refusées, LLM indisponible) mais un outil a donné l'information (thésaurus, tableau des effets) : réponse avec le texte officiel, sans LLM | non |
 | `abstain` | message selon la raison : hors sujet, demande personnalisée, information absente des notices (+ suggestions), service indisponible | non |
 | `finaliser` | ajoute l'avertissement « ne remplace pas l'avis d'un médecin ou d'un pharmacien » | non |
 
@@ -32,8 +34,25 @@ Raisons d'abstention (`etat["abstention"]`) : `hors_sujet`, `personnalise`, `auc
 comme le retriever : `construire_graphe(llm, retriever, outil_interaction=...)`. L'API et la ligne de commande
 l'appellent directement, ou par le protocole MCP (`RetrieverMCP.check_interaction`) quand l'agent est branché sur
 le serveur MCP. Tests sans PDF ni index : `tests/test_agent_interaction.py`. Vérifié sur le
-vrai corpus et le vrai thésaurus avec un LLM factice (ibuprofène + warfarine : « déconseillée ») ; reste à vérifier
-avec le vrai LLM.
+vrai corpus et le vrai thésaurus, et avec le vrai LLM (ibuprofène + warfarine : « déconseillée »).
+
+Pour une paire présente dans le thésaurus, `grade_evidence` n'appelle pas le LLM et, si la rédaction échoue,
+`repli_officiel` remplace l'abstention.
+
+### Quota du LLM
+
+Offre gratuite de Groq pour `gpt-oss-120b` : 8 000 tokens par minute, 200 000 par jour, 100 requêtes par jour. Une
+requête qui dépasse à elle seule 8 000 tokens est refusée (HTTP 413). D'où `MAX_CARACTERES`, et un raisonnement court
+(`EFFORT_AGENT = "low"`, modèles gpt-oss). Mesuré le 17 décembre 2026, une question à la fois, BM25, `gpt-oss-120b` :
+
+| Question | Avant | Après |
+|---|---|---|
+| ibuprofène + warfarine | 13 743 et 20 916 tokens (35 s et 130 s) | 4 815 tokens (8 s) |
+| effets indésirables de l'amoxicilline | échec, HTTP 413 | 9 916 tokens (79 s, dont l'attente du quota) |
+
+Mesures faites juste avant les derniers réglages (niveau officiel obligatoire, 5 000 caractères au plus pour une
+paire du thésaurus). Les durées dépendent surtout du quota déjà consommé dans la minute. Contrôle de `verify_citations` avec ce réglage :
+six erreurs ajoutées exprès dans deux réponses (niveau, effet inversé, dose, intervalle, indication, conseil inventé), six détectées.
 
 ## Sortie
 
@@ -72,7 +91,6 @@ Tests sans réseau ni Qdrant (faux LLM, faux retriever) :
 
 - remplacer `rag.dense.RetrieverDense` par le retriever hybride (dense + BM25 + RRF), puis par l'outil MCP
   `search_leaflets` (même protocole `rag.types.Retriever`) ;
-- brancher `extract_side_effects` pour les questions d'effets indésirables ;
 - seuil d'abstention sur le score du reranker (`construire_graphe(..., seuil_score=...)`) ;
 - LLM local (Ollama) avec les deux méthodes du protocole `agent.llm.LLM`, pour le benchmark.
 

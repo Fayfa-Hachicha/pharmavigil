@@ -1,18 +1,62 @@
 """verify_citations : chaque [n] doit exister et soutenir réellement la phrase qui le cite.
 
 1. contrôle structurel, sans LLM (rag.citations.controler) : numéros valides, aucune phrase sans citation ;
-2. contrôle du contenu par le LLM, seulement si le premier passe.
+2. question d'interaction dont la paire est dans le thésaurus ANSM : la réponse doit donner le niveau officiel et
+   citer l'entrée (« non recommandé » ne remplace pas « contre-indiquée ») ;
+   question sur les effets indésirables : pas de fréquence (« très fréquent ») absente des passages cités ;
+3. contrôle du contenu par le LLM, seulement si les premiers passent ; il ne reçoit que les passages cités.
 En cas d'échec, `retour_verification` explique le problème à la génération suivante : generate est relancé
 au plus MAX_REGENERATIONS fois, puis l'agent s'abstient (« citations_invalides »).
 """
+import re
+
 from pydantic import BaseModel, Field
 
 from agent import prompts
 from agent.llm import LLM
 from agent.state import EtatAgent
-from rag.citations import controler
+from classifier.regles import normaliser
+from rag.citations import controler, numeros_cites
 
 MAX_REGENERATIONS = 2
+
+
+# début du mot attendu dans la réponse pour chaque niveau du thésaurus
+MOTS_NIVEAU = {"contre-indiquée": "contre-indiq", "déconseillée": "déconseill",
+               "précaution d'emploi": "précaution", "à prendre en compte": "prendre en compte"}
+
+
+def niveaux_absents(etat: EtatAgent, reponse: str) -> list[str]:
+    """Problèmes à corriger : niveaux officiels que la réponse ne donne pas, ou sans citer l'entrée."""
+    if etat.get("type_question") != "interaction":
+        return []
+    texte = re.sub(r"[\u2010\u2011]", "-", reponse.lower()).replace("’", "'").replace("contre indiq", "contre-indiq")
+    cites, problemes = numeros_cites(reponse), []
+    for n, p in enumerate(etat["passages_retenus"], start=1):
+        if p.meta.get("doc_type") != "thesaurus":       # les passages de notices ont parfois aussi un « niveau »
+            continue
+        mot = MOTS_NIVEAU.get(p.meta.get("niveau") or "")
+        if mot and (mot not in texte or n not in cites):
+            problemes.append(f"La réponse doit donner le niveau officiel de l'interaction entre {p.meta['paire']}, "
+                             f"avec ce mot exact : « {p.meta['niveau']} » [{n}].")
+    return problemes
+
+
+_FREQUENCE = re.compile(r"\b(tres|peu)\s+(frequent|rare)")
+
+
+def frequences_inventees(etat: EtatAgent, reponse: str) -> list[str]:
+    """« très fréquent » dans la réponse alors qu'aucun passage cité n'emploie cette catégorie. Le LLM confond
+    facilement « fréquent » et « très fréquent », et sa propre relecture ne le voit pas toujours."""
+    if etat.get("type_question") != "effets_indesirables":
+        return []
+    passages = etat["passages_retenus"]
+    cites = normaliser(" ".join(passages[n - 1].texte for n in numeros_cites(reponse)))
+    connues = set(_FREQUENCE.findall(cites))
+    noms = {("tres", "frequent"): "très fréquent", ("peu", "frequent"): "peu fréquent", ("tres", "rare"): "très rare",
+            ("peu", "rare"): "peu rare"}
+    return [f"La catégorie « {noms[f]} » n'existe pas dans les passages cités : reprends la fréquence exacte."
+            for f in sorted(set(_FREQUENCE.findall(normaliser(reponse))) - connues)]
 
 
 def echec(etat: EtatAgent, retour: str) -> EtatAgent:
@@ -32,8 +76,11 @@ def verify_citations(etat: EtatAgent, llm: LLM) -> EtatAgent:
     controle = controler(reponse, len(passages))
     if not controle.valide:
         return echec(etat, controle.probleme())
+    if problemes := niveaux_absents(etat, reponse) + frequences_inventees(etat, reponse):
+        return echec(etat, "\n".join(problemes))
 
-    verification = llm.structurer(prompts.VERIFY, prompts.message_verify(reponse, passages), Verification)
+    verification = llm.structurer(prompts.VERIFY,
+                                  prompts.message_verify(reponse, passages, controle.numeros), Verification)
     if verification.affirmations_non_soutenues:
         raisons = verification.raisons + [""] * len(verification.affirmations_non_soutenues)
         lignes = [f"Affirmation non soutenue par sa citation : « {a} »" + (f" ({r})" if r else "")

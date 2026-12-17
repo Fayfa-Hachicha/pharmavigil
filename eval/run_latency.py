@@ -168,7 +168,7 @@ def main() -> None:
     args = parser.parse_args()
 
     from agent.graph import construire_graphe
-    from agent.llm import LLMCompatibleOpenAI
+    from agent.llm import EFFORT_AGENT, LLMCompatibleOpenAI
     from rag.hybride import creer_retriever
 
     questions = lire_questions(GOLD, args.n, args.type_question)
@@ -181,7 +181,7 @@ def main() -> None:
         from eval.llm_local import LLMOllama
         llm = LLMOllama()
     else:
-        llm = LLMCompatibleOpenAI(fournisseur)
+        llm = LLMCompatibleOpenAI(fournisseur, effort=EFFORT_AGENT)
     compteur = Compteur(cles)
     compteur.brancher(llm)
     resultats: dict = {"configs": {}}

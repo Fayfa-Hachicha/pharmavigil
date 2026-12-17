@@ -4,13 +4,17 @@ import functools
 import pytest
 
 from agent.graph import construire_graphe, repondre
+from agent.llm import ErreurLLM
 from agent.mcp_client import ErreurMCP, RetrieverMCP
 from agent.nodes.check_interaction import K_TOTAL, check_interaction
 from agent.nodes.grade_evidence import Evaluation
 from agent.nodes.router import Routage
+from agent.nodes.verify_citations import Verification, niveaux_absents
+from agent.prompts import AVERTISSEMENT
 from ingestion.dci_cibles import DCI_CIBLES, cibles_de
 from ingestion.schema import normaliser_nom
 from mcp_server.tools import check_interaction as ci
+from rag.citations import controler
 from tests.test_agent import OK, FauxLLM, FauxRetriever, passage
 from tests.test_check_interaction import ENTREES, INDEX, PAYLOADS
 
@@ -47,6 +51,46 @@ def test_question_d_interaction_cite_le_thesaurus(outil):
     texte = etat["passages"][0].texte
     assert "ibuprofène et warfarine" in texte or "warfarine et ibuprofène" in texte
     assert "Niveau : déconseillée." in texte and "hémorragique" in texte and "surveillance clinique" in texte
+
+
+def test_paire_du_thesaurus_sans_jugement_du_llm(outil):
+    llm = llm_interaction()
+    repondre(construire_graphe(llm, FauxRetriever([]), outil_interaction=outil), QUESTION)
+    assert llm.appels == ["Routage", "rediger", "Verification"]
+
+
+@pytest.mark.parametrize("panne", ["redaction", "verification", "citations refusées"])
+def test_repli_sur_le_texte_du_thesaurus(outil, panne):
+    refus = Verification(affirmations_non_soutenues=[REPONSE], raisons=["refus"])
+    llm = FauxLLM([ROUTAGE, refus, refus, refus], [REPONSE] * 3)
+    if panne == "verification":
+        llm.structures[Verification] = [ErreurLLM("panne")]
+    if panne == "redaction":
+        def en_panne(systeme, message):
+            raise ErreurLLM("panne")
+        llm.rediger = en_panne
+    etat = repondre(construire_graphe(llm, FauxRetriever([]), outil_interaction=outil), QUESTION)
+    assert etat["abstention"] is None
+    assert "Niveau : déconseillée. [1]" in etat["reponse"] and etat["reponse"].endswith(AVERTISSEMENT)
+    assert [(s["numero"], s["niveau"]) for s in etat["sources"]] == [(1, "déconseillée")]
+    assert controler(etat["reponse"].removesuffix(AVERTISSEMENT), 1).valide
+
+
+def test_niveau_officiel_obligatoire(outil):
+    """« n'est pas recommandée » affaiblit le niveau officiel : la réponse est refusée avant même le LLM."""
+    llm = FauxLLM([ROUTAGE, OK], ["L'association de ces deux médicaments n'est pas recommandée [1].", REPONSE])
+    etat = repondre(construire_graphe(llm, FauxRetriever([]), outil_interaction=outil), QUESTION)
+    assert etat["reponse"].startswith(REPONSE) and etat["tentatives"] == 2
+    assert llm.appels.count("Verification") == 1
+
+
+def test_niveau_avec_tiret_insecable():
+    p = passage("t" * 16, "Niveau : contre-indiquée.")
+    p.meta.update(doc_type="thesaurus", niveau="contre-indiquée", paire="a et b")
+    etat = {"type_question": "interaction", "passages_retenus": [p]}
+    assert niveaux_absents(etat, "Association contre\u2011indiquée [1].") == []
+    assert len(niveaux_absents(etat, "Association contre-indiquée.")) == 1      # entrée non citée
+    assert niveaux_absents({**etat, "type_question": "info_generale"}, "Rien.") == []
 
 
 def test_thesaurus_puis_notices_puis_recherche(outil):
