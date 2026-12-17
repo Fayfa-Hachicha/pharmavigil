@@ -3,6 +3,9 @@
     python -m eval.run_generation --n 16                      # 16 questions, 4 par type
     python -m eval.run_generation --n 16                      # même commande : reprend là où le quota s'est arrêté
     python -m eval.run_generation --n 150 --retriever hybride # jeu complet (plusieurs jours avec l'offre gratuite)
+    python -m eval.run_generation --llm ollama --modele pharmavigil-qwen2.5-7b --configs agent \
+        --gold eval/gold/benchmark_100.jsonl --n 100 --retriever hybride --sortie generation_benchmark100
+        # LLM local (eval/llm_local.py), sans quota ; résultats réécrits après chaque mesure
 
 Configurations :
 - rag_naif : une recherche sans filtre (K_NAIF passages), un seul appel au LLM, sans vérification ;
@@ -33,9 +36,11 @@ import argparse
 import csv
 import functools
 import json
+import os
 import random
 import re
 import time
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 
@@ -57,6 +62,7 @@ CONFIGS = ["rag_naif", "agent"]
 JUGE = "qwen/qwen3.8-27b"
 K_NAIF = 5
 MAX_ERREURS = 2                  # erreurs de suite avant l'arrêt : le quota du jour est sans doute épuisé
+MAX_ERREURS_LOCAL = 10           # LLM local : pas de quota, une erreur vient d'une sortie invalide ; on continue
 ABSENT = "Cette information ne figure pas dans les notices disponibles."
 
 NAIF = f"""Tu réponds en français à une question sur les médicaments, uniquement à partir des passages numérotés \
@@ -248,9 +254,11 @@ def lire_journal(chemin: Path, parametres: dict) -> dict[tuple[str, str], dict]:
 
 
 def executer(questions: list[dict], repondeurs: dict, juge, compteur: Compteur | None, parametres: dict,
-             journal: Path, commit: str, pause: float = 0.0) -> tuple[dict[tuple[str, str], dict], bool]:
+             journal: Path, commit: str, pause: float = 0.0, max_erreurs: int = MAX_ERREURS,
+             apres_mesure: Callable[[dict], None] | None = None) -> tuple[dict[tuple[str, str], dict], bool]:
     """Mesure ce qui manque, question par question (les deux configurations à la suite, pour rester comparables).
-    Renvoie (mesures, fini) ; `fini` est faux si une erreur a laissé des questions de côté."""
+    Renvoie (mesures, fini) ; `fini` est faux si une erreur a laissé des questions de côté.
+    `apres_mesure(mesures)` est appelé après chaque mesure ajoutée au journal (sauvegarde au fil de l'eau)."""
     faites = lire_journal(journal, parametres)
     journal.parent.mkdir(parents=True, exist_ok=True)
     erreurs, fini = 0, True
@@ -263,7 +271,7 @@ def executer(questions: list[dict], repondeurs: dict, juge, compteur: Compteur |
             except ErreurLLM as e:
                 erreurs, fini = erreurs + 1, False
                 print(f"{config:8} {q['id']}  non mesurée : {e}", flush=True)
-                if erreurs >= MAX_ERREURS:
+                if erreurs >= max_erreurs:
                     print("Plusieurs erreurs de suite (quota ?) : arrêt. Relancer la même commande plus tard.")
                     return faites, False
                 continue
@@ -272,6 +280,8 @@ def executer(questions: list[dict], repondeurs: dict, juge, compteur: Compteur |
             faites[(config, q["id"])] = x
             with open(journal, "a", encoding="utf-8") as f:
                 f.write(json.dumps(x, ensure_ascii=False) + "\n")
+            if apres_mesure:
+                apres_mesure(faites)
             notes = " ".join(f"{k}={v:.2f}" for k, v in mesure["notes"].items())
             print(f"{config:8} {q['id']}  {mesure['total_s']:6.1f} s  {mesure['abstention'] or notes}", flush=True)
             time.sleep(pause)
@@ -288,17 +298,30 @@ def assembler(questions: list[dict], faites: dict, configs: list[str]) -> dict:
     return resultats
 
 
-def enregistrer(resultats: dict, meta: dict, dossier: Path = RESULTATS) -> Path:
+def enregistrer(resultats: dict, meta: dict, dossier: Path = RESULTATS, nom: str | None = None) -> Path:
+    """JSON + CSV dans `dossier`. `nom` fixe le nom des fichiers (réécrits à chaque sauvegarde d'un même run) ;
+    sinon generation_<date>_<commit>. Écriture dans un fichier temporaire puis remplacement : un arrêt brutal
+    laisse toujours la version précédente, complète."""
     dossier.mkdir(parents=True, exist_ok=True)
-    base = dossier / f"generation_{datetime.now():%Y%m%d-%H%M}_{meta['commit']}"
-    with open(base.with_suffix(".json"), "w", encoding="utf-8") as f:
-        json.dump({"meta": meta, "configs": resultats}, f, ensure_ascii=False, indent=2)
+    base = dossier / (nom or f"generation_{datetime.now():%Y%m%d-%H%M}_{meta['commit']}")
+
+    def ecrire(chemin: Path, remplir) -> None:
+        temporaire = chemin.with_name(chemin.name + ".tmp")
+        with open(temporaire, "w", encoding="utf-8", newline="") as f:
+            remplir(f)
+        os.replace(temporaire, chemin)
+
+    ecrire(base.with_suffix(".json"),
+           lambda f: json.dump({"meta": meta, "configs": resultats}, f, ensure_ascii=False, indent=2))
     colonnes = list(dict.fromkeys(c for r in resultats.values() for c in r["moyennes"]))
-    with open(base.with_suffix(".csv"), "w", encoding="utf-8", newline="") as f:
+
+    def remplir_csv(f) -> None:
         ecrivain = csv.writer(f)
         ecrivain.writerow(["configuration", *colonnes])
-        for nom, r in resultats.items():
-            ecrivain.writerow([nom, *(round(r["moyennes"][c], 6) if c in r["moyennes"] else "" for c in colonnes)])
+        for config, r in resultats.items():
+            ecrivain.writerow([config, *(round(r["moyennes"][c], 6) if c in r["moyennes"] else "" for c in colonnes)])
+
+    ecrire(base.with_suffix(".csv"), remplir_csv)
     return base.with_suffix(".json")
 
 
@@ -319,24 +342,64 @@ def exporter_verification(resultats: dict, chemin: Path, n: int = 30, graine: in
     return len(lignes)
 
 
+def creer_llms(fournisseur: str | None, modele: str | None = None, juge: str | None = None):
+    """(générateur, juge). Fournisseurs d'API (groq, meta, xai) : juge `juge`, sinon JUGE, chez le même fournisseur.
+    « ollama » : serveur local (eval/llm_local.py) ; sans `juge`, le juge est le modèle du générateur."""
+    if (fournisseur or "").strip().lower() == "ollama":
+        from eval.llm_local import LLMOllama
+        llm = LLMOllama(modele)
+        return llm, LLMOllama(juge or llm.modele)
+    from agent.llm import EFFORT_AGENT, LLMCompatibleOpenAI
+    return (LLMCompatibleOpenAI(fournisseur, modele=modele, effort=EFFORT_AGENT),
+            LLMCompatibleOpenAI(fournisseur, modele=juge or JUGE))
+
+
+def decrire(questions: list[dict], faites: dict, configs: list[str], parametres: dict, commit: str, graine: int,
+            local: bool) -> tuple[dict, dict]:
+    """(résultats, meta) des questions mesurées dans toutes les configurations."""
+    resultats = assembler(questions, faites, configs)
+    details = resultats[configs[0]]["details"]
+    mesurees = {d["id"] for d in details}
+    par_type: dict[str, int] = {}
+    for d in details:
+        par_type[d["type"]] = par_type.get(d["type"], 0) + 1
+    note = (f"{len(details)} questions, en partie au statut brouillon ; réponses notées par un "
+            f"LLM-juge ({parametres['juge']}), sans contrôle humain ; ")
+    note += "LLM local, aucune attente de quota" if local else "les latences incluent l'attente du quota"
+    if parametres["juge"] == parametres["modele"]:
+        note += (" ; limite : le générateur et le juge sont le même modèle, qui note donc ses propres réponses "
+                 "(scores sans doute optimistes)")
+    meta = {"date": datetime.now().isoformat(timespec="seconds"), "commit": commit, **parametres,
+            "configs": configs, "nb_questions": len(details), "nb_demandees": len(questions),
+            "questions_par_type": par_type, "graine": graine, "k_naif": K_NAIF,
+            "commits_des_mesures": sorted({x["commit"] for (_, i), x in faites.items() if i in mesurees}),
+            "note": note}
+    return resultats, meta
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark de génération : RAG naïf contre agent")
     parser.add_argument("--n", type=int, default=16, help="nombre de questions, types alternés")
-    parser.add_argument("--configs", nargs="+", default=CONFIGS, choices=CONFIGS)
+    parser.add_argument("--configs", nargs="+", default=CONFIGS, choices=CONFIGS,
+                        help="--configs agent : agent seul, sans la comparaison avec le RAG naïf")
     parser.add_argument("--retriever", default="bm25", choices=["bm25", "dense", "hybride", "hybride+reranker"])
     parser.add_argument("--mode", default="section", choices=["section", "512", "1024"])
-    parser.add_argument("--llm", help="fournisseur (défaut : PHARMAVIGIL_FOURNISSEUR, sinon groq)")
-    parser.add_argument("--juge", default=JUGE, help="modèle du juge, chez le même fournisseur")
+    parser.add_argument("--llm", help="fournisseur : groq, meta, xai ou ollama (LLM local, eval/llm_local.py) ; "
+                                      "défaut : PHARMAVIGIL_FOURNISSEUR, sinon groq")
+    parser.add_argument("--modele", help="modèle du générateur (défaut : celui du fournisseur ; ollama : OLLAMA_MODELE)")
+    parser.add_argument("--juge", help=f"modèle du juge, chez le même fournisseur (défaut : {JUGE} ; "
+                                       "ollama : le modèle du générateur)")
     parser.add_argument("--gold", type=Path, nargs="+", default=[GOLD, GOLD_COMPLEMENT])
     parser.add_argument("--graine", type=int, default=0)
     parser.add_argument("--journal", type=Path, default=JOURNAL)
+    parser.add_argument("--sortie", help="nom fixe des résultats dans eval/results/ (sans extension), réécrits après "
+                                         "chaque mesure ; relancer la même commande reprend et complète ce fichier")
     parser.add_argument("--pause", type=float, default=0.0, help="secondes entre deux mesures (quota par minute)")
     parser.add_argument("--export-verification", action="store_true",
                         help="écrire 30 phrases citées à contrôler à la main dans eval/verification/")
     args = parser.parse_args()
 
     from agent.graph import construire_graphe
-    from agent.llm import EFFORT_AGENT, LLMCompatibleOpenAI
     from mcp_server.tools.check_interaction import check_interaction
     from mcp_server.tools.extract_side_effects import extract_side_effects
     from rag.corpus import charger_payloads
@@ -344,8 +407,8 @@ def main() -> None:
     from rag.marques import marques_du_corpus
 
     questions = echantillon(lire_gold(args.gold), args.n, args.graine)
-    llm = LLMCompatibleOpenAI(args.llm, effort=EFFORT_AGENT)
-    juge = LLMCompatibleOpenAI(args.llm, modele=args.juge)
+    local = (args.llm or "").strip().lower() == "ollama"
+    llm, juge = creer_llms(args.llm, args.modele, args.juge)
     compteur = Compteur()
     compteur.brancher(llm)
     retriever = creer_retriever(args.retriever, args.mode)
@@ -358,25 +421,22 @@ def main() -> None:
     parametres = {"fournisseur": llm.fournisseur.nom, "modele": llm.modele, "juge": juge.modele,
                   "retriever": args.retriever, "mode": args.mode}
     commit = commit_courant()
+
+    def sauver(faites: dict) -> Path | None:
+        resultats, meta = decrire(questions, faites, args.configs, parametres, commit, args.graine, local)
+        if not resultats[args.configs[0]]["details"]:
+            return None
+        return enregistrer(resultats, meta, nom=args.sortie)
+
     faites, fini = executer(questions, {c: repondeurs[c] for c in args.configs}, juge, compteur, parametres,
-                            args.journal, commit, args.pause)
-    resultats = assembler(questions, faites, args.configs)
-    details = resultats[args.configs[0]]["details"]
-    if not details:
+                            args.journal, commit, args.pause, max_erreurs=MAX_ERREURS_LOCAL if local else MAX_ERREURS,
+                            apres_mesure=sauver if args.sortie else None)
+    chemin = sauver(faites)
+    if chemin is None:
         raise SystemExit("Aucune question mesurée dans toutes les configurations : rien à enregistrer.")
-    mesurees = {d["id"] for d in details}
-    par_type: dict[str, int] = {}
-    for d in details:
-        par_type[d["type"]] = par_type.get(d["type"], 0) + 1
-    meta = {"date": datetime.now().isoformat(timespec="seconds"), "commit": commit, **parametres,
-            "nb_questions": len(details), "nb_demandees": len(questions), "questions_par_type": par_type,
-            "graine": args.graine, "k_naif": K_NAIF,
-            "commits_des_mesures": sorted({x["commit"] for (_, i), x in faites.items() if i in mesurees}),
-            "note": (f"{len(details)} questions, en partie au statut brouillon ; réponses notées par un "
-                     f"LLM-juge ({juge.modele}), sans contrôle humain ; les latences incluent l'attente du quota")}
-    chemin = enregistrer(resultats, meta)
     print(f"\n{'terminé' if fini else 'INCOMPLET : relancer la même commande'} ; résultats : {chemin.relative_to(RACINE)}")
     if args.export_verification:
+        resultats, _ = decrire(questions, faites, args.configs, parametres, commit, args.graine, local)
         cible = VERIFICATION / f"{chemin.stem}.csv"
         print(f"{exporter_verification(resultats, cible, graine=args.graine)} phrases à contrôler : {cible.relative_to(RACINE)}")
 

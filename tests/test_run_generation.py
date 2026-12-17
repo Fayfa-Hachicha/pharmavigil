@@ -10,6 +10,8 @@ from eval.run_generation import (
     Jugement,
     JugementPhrase,
     assembler,
+    creer_llms,
+    decrire,
     echantillon,
     enregistrer,
     executer,
@@ -171,3 +173,62 @@ def test_jeu_gold_complementaire():
     assert all(q["reference_answer"] and q["niveau_attendu"] and len(q["drugs"]) == 2 for q in interactions)
     assert all(not q["answerable"] and q["motif"] for q in impossibles)
     assert len(lire_questions()) == 100
+
+
+def test_llm_local_pour_le_generateur_et_le_juge():
+    """--llm ollama : client local (sans clé ni appel réseau à la création) ; sans --juge, même modèle."""
+    from eval.llm_local import LLMOllama
+
+    llm, juge = creer_llms("ollama", "gen-local")
+    assert isinstance(llm, LLMOllama) and isinstance(juge, LLMOllama)
+    assert llm.modele == juge.modele == "gen-local"
+    assert creer_llms("Ollama", "gen-local", "juge-local")[1].modele == "juge-local"
+
+
+def test_note_quand_le_juge_est_le_generateur():
+    faites = {("agent", "IG-1"): {"commit": "abc", "mesure": {**mesure(True, fidelite=1.0), "id": "IG-1",
+                                                              "type": "info_generale"}}}
+    parametres = {"modele": "m", "juge": "m", "fournisseur": "Ollama (local)", "retriever": "hybride", "mode": "section"}
+    _, meta = decrire([{"id": "IG-1"}], faites, ["agent"], parametres, "abc", 0, local=True)
+    assert meta["nb_questions"] == 1 and meta["configs"] == ["agent"] and meta["commit"] == "abc"
+    assert "même modèle" in meta["note"] and "aucune attente de quota" in meta["note"]
+    assert "même modèle" not in decrire([{"id": "IG-1"}], faites, ["agent"], {**parametres, "juge": "autre"},
+                                        "abc", 0, local=False)[1]["note"]
+
+
+def test_sauvegarde_apres_chaque_mesure_et_erreurs_locales(tmp_path):
+    questions = [{**Q, "id": f"IG-{i}"} for i in range(6)]
+    tailles = []
+
+    def repondre(question):
+        if question.endswith("?") and len(tailles) in (1, 2, 3):      # trois erreurs de suite après la 1re mesure
+            tailles.append(-1)
+            raise ErreurLLM("sortie invalide")
+        return etat("La dose est de 1 g par prise [1].")
+
+    faites, fini = executer(questions, {"agent": repondre}, Juge((True, True)), None, {"modele": "m"},
+                            tmp_path / "j.jsonl", "abc", max_erreurs=10,
+                            apres_mesure=lambda f: tailles.append(len(f)))
+    assert not fini and len(faites) == 3                                # pas d'arrêt avant 10 erreurs de suite
+    assert [t for t in tailles if t > 0] == [1, 2, 3]                   # une sauvegarde par mesure
+
+
+def test_resultats_a_nom_fixe_reecrits(tmp_path):
+    r = {"agent": {"moyennes": {"fidelite": 0.5}, "details": []}}
+    premier = enregistrer(r, {"commit": "abc"}, tmp_path, nom="generation_essai")
+    r["agent"]["moyennes"]["fidelite"] = 1.0
+    second = enregistrer(r, {"commit": "abc"}, tmp_path, nom="generation_essai")
+    assert premier == second == tmp_path / "generation_essai.json"
+    assert json.loads(second.read_text(encoding="utf-8"))["configs"]["agent"]["moyennes"]["fidelite"] == 1.0
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["generation_essai.csv", "generation_essai.json"]
+
+
+def test_jeu_de_100_questions():
+    from eval.construire_benchmark_100 import construire
+
+    gold, complement = lire_gold([GOLD]), lire_gold([GOLD_COMPLEMENT])
+    questions = construire(gold, complement)
+    types = [q["type"] for q in questions]
+    assert len(questions) == len({q["id"] for q in questions}) == 100
+    assert types.count("info_generale") == types.count("effets_indesirables") == 25
+    assert [q["id"] for q in questions] == [q["id"] for q in construire(gold, complement)]   # graine fixe
