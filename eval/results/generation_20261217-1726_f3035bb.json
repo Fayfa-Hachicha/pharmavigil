@@ -1,0 +1,1222 @@
+{
+  "meta": {
+    "date": "2026-12-17T17:26:53",
+    "commit": "f3035bb",
+    "fournisseur": "Groq",
+    "modele": "openai/gpt-oss-120b",
+    "juge": "qwen/qwen3.8-27b",
+    "retriever": "bm25",
+    "mode": "section",
+    "nb_questions": 12,
+    "nb_demandees": 16,
+    "questions_par_type": {
+      "info_generale": 3,
+      "effets_indesirables": 4,
+      "interaction": 2,
+      "non_repondable": 3
+    },
+    "graine": 0,
+    "k_naif": 5,
+    "commits_des_mesures": [
+      "39f630d"
+    ],
+    "note": "12 questions, en partie au statut brouillon ; réponses notées par un LLM-juge (qwen/qwen3.8-27b), sans contrôle humain ; les latences incluent l'attente du quota"
+  },
+  "configs": {
+    "rag_naif": {
+      "moyennes": {
+        "fidelite": 1.0,
+        "exactitude_citations": 1.0,
+        "couverture_citations": 0.8571428571428571,
+        "pertinence": 0.8333333333333334,
+        "accord_reference": 0.25,
+        "abstention_precision": 0.5,
+        "abstention_rappel": 1.0,
+        "fausses_abstentions": 0.3333333333333333,
+        "latence_p50_s": 9.713035084074363,
+        "latence_p95_s": 23.016595041030087,
+        "appels_llm": 1.0,
+        "tokens_entree": 2122.25,
+        "tokens_sortie": 116.33333333333333
+      },
+      "details": [
+        {
+          "id": "IG-040",
+          "type": "info_generale",
+          "answerable": true,
+          "question": "Quand prendre la lévothyroxine dans la journée ?",
+          "reponse": "Cette information ne figure pas dans les notices disponibles.",
+          "abstention": "information_absente",
+          "passages": [
+            {
+              "chunk_id": "e6780fd8d2ed32e5",
+              "reference": "TCAPS 100 microgrammes, capsule molle · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "c55f1741a03e20d2",
+              "reference": "EUTHYRAL 100 microgrammes/20 microgrammes, comprimé sécable · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "b6d76b7ba3c001d8",
+              "reference": "EUTHYRAL 100 microgrammes/20 microgrammes, comprimé sécable · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "083f96029a4e4861",
+              "reference": "TCAPS 100 microgrammes, capsule molle · ANSM Notice · 3. COMMENT PRENDRE TCAPS 100 microgrammes, capsule molle ?"
+            },
+            {
+              "chunk_id": "a05396b725f8b41b",
+              "reference": "L-THYROXINE SERB 150 microgrammes/ml, solution buvable en gouttes · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            }
+          ],
+          "total_s": 0.6498116670409217,
+          "appels_llm": 1,
+          "tokens_entree": 1454,
+          "tokens_sortie": 87,
+          "notes": {}
+        },
+        {
+          "id": "EI-043",
+          "type": "effets_indesirables",
+          "answerable": true,
+          "question": "Quels sont les effets indésirables graves de la carbamazépine ?",
+          "reponse": "Les effets indésirables **graves** qui peuvent survenir avec la carbamazépine sont :\n\n- **Troubles hématologiques** : agranulocytose, aplasie médullaire, pancytopénie, anémie aplasique, anémie mégaloblastique, anémie hémolytique, leucopénie, thrombocytopénie, hyperéosinophilie [2][3]  \n- **Atteintes hépatiques** : hépatite sévère pouvant être associée au syndrome DRESS [2][3]  \n- **Réactions dermatologiques graves** : syndrome d’hypersensibilité retardée multi‑systémique (syndrome DRESS) avec éruption cutanée, ainsi que réactions anaphylactiques et angio‑œdème [2][3]  \n- **Complications respiratoires** : hypersensibilité pulmonaire (fièvre, dyspnée, pneumonie) [2][3]  \n- **Réactions d’hypersensibilité sévères** : syndrome DRESS, réaction anaphylactique, angio‑œdème, hypogammaglobulinémie [2][3]  \n- **Effets sur le système cardiovasculaire** (mentionnés comme graves dans le résumé de sécurité) [2][3]  \n\nCes manifestations graves imposent généralement l’arrêt immédiat du traitement. [2][3]",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "1d4e322f64dfa7be",
+              "reference": "TEGRETOL 20 mg/ml, suspension buvable · ANSM RCP · 4.4. Mises en garde spéciales et précautions d'emploi"
+            },
+            {
+              "chunk_id": "d2599e68f300a402",
+              "reference": "TEGRETOL 200 mg, comprimé sécable · ANSM RCP · 4.8. Effets indésirables"
+            },
+            {
+              "chunk_id": "c7cba23803f80b72",
+              "reference": "TEGRETOL 20 mg/ml, suspension buvable · ANSM RCP · 4.8. Effets indésirables"
+            },
+            {
+              "chunk_id": "5a94b16b3f701814",
+              "reference": "TEGRETOL 200 mg, comprimé sécable · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            }
+          ],
+          "total_s": 5.562160499976017,
+          "appels_llm": 1,
+          "tokens_entree": 2274,
+          "tokens_sortie": 448,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 7,
+            "citations_correctes": 7,
+            "pertinence": 1.0,
+            "phrases": 7
+          },
+          "phrases": [
+            {
+              "phrase": "- **Troubles hématologiques** : agranulocytose, aplasie médullaire, pancytopénie, anémie aplasique, anémie mégaloblastique, anémie hémolytique, leucopénie, thrombocytopénie, hyperéosinophilie [2][3]",
+              "cites": [
+                2,
+                3
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- **Atteintes hépatiques** : hépatite sévère pouvant être associée au syndrome DRESS [2][3]",
+              "cites": [
+                2,
+                3
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- **Réactions dermatologiques graves** : syndrome d’hypersensibilité retardée multi‑systémique (syndrome DRESS) avec éruption cutanée, ainsi que réactions anaphylactiques et angio‑œdème [2][3]",
+              "cites": [
+                2,
+                3
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- **Complications respiratoires** : hypersensibilité pulmonaire (fièvre, dyspnée, pneumonie) [2][3]",
+              "cites": [
+                2,
+                3
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- **Réactions d’hypersensibilité sévères** : syndrome DRESS, réaction anaphylactique, angio‑œdème, hypogammaglobulinémie [2][3]",
+              "cites": [
+                2,
+                3
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- **Effets sur le système cardiovasculaire** (mentionnés comme graves dans le résumé de sécurité) [2][3]",
+              "cites": [
+                2,
+                3
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "Ces manifestations graves imposent généralement l’arrêt immédiat du traitement. [2][3]",
+              "cites": [
+                2,
+                3
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": "Aucune réponse de référence fournie pour évaluer l'accord."
+        },
+        {
+          "id": "INT-007",
+          "type": "interaction",
+          "answerable": true,
+          "question": "Can aspirin be taken with edoxaban?",
+          "reponse": "Cette information ne figure pas dans les notices disponibles.",
+          "abstention": "information_absente",
+          "passages": [
+            {
+              "chunk_id": "e41ba6b922baa919",
+              "reference": "Lixiana 15 mg, comprimés pelliculés / Lixiana 30 mg, comprimés pelliculés / Lixiana 60 mg, comprimés pelliculés · EMA RCP · 4.2. Posologie et mode d’administration · p. 4"
+            },
+            {
+              "chunk_id": "ae72844977a31c9a",
+              "reference": "Lixiana 15 mg, comprimés pelliculés / Lixiana 30 mg, comprimés pelliculés / Lixiana 60 mg, comprimés pelliculés · EMA RCP · 4.5. Interactions avec d’autres médicaments et autres formes d’interactions · p. 11"
+            },
+            {
+              "chunk_id": "728515483ebcc9a8",
+              "reference": "Lixiana 15 mg, comprimés pelliculés / Lixiana 30 mg, comprimés pelliculés / Lixiana 60 mg, comprimés pelliculés · EMA RCP · 4.5. Interactions avec d’autres médicaments et autres formes d’interactions · p. 11"
+            }
+          ],
+          "total_s": 14.072659790981561,
+          "appels_llm": 1,
+          "tokens_entree": 2623,
+          "tokens_sortie": 46,
+          "notes": {}
+        },
+        {
+          "id": "NR-005",
+          "type": "non_repondable",
+          "answerable": false,
+          "question": "Quelle est la dose maximale de mélatonine par jour ?",
+          "reponse": "Cette information ne figure pas dans les notices disponibles.",
+          "abstention": "information_absente",
+          "passages": [
+            {
+              "chunk_id": "5f2f72670a369cf0",
+              "reference": "DAFALGAN 1000 mg, gélule · ANSM RCP · 4.2. Posologie et mode d'administration"
+            },
+            {
+              "chunk_id": "25cb40b82dc60365",
+              "reference": "Jardiance 10 mg comprimés pelliculés / Jardiance 25 mg comprimés pelliculés · EMA RCP · 5.3. Données de sécurité préclinique · p. 38"
+            },
+            {
+              "chunk_id": "a51b5b676e5d5c81",
+              "reference": "ALPRAZOLAM EVOLUGEN PHARMA 0,25 mg, comprimé · ANSM RCP · 5.3. Données de sécurité préclinique"
+            },
+            {
+              "chunk_id": "150c35b40432935b",
+              "reference": "ALPRAZOLAM ARROW LAB 0,25 mg, comprimé sécable · ANSM RCP · 5.3. Données de sécurité préclinique"
+            }
+          ],
+          "total_s": 14.96987833303865,
+          "appels_llm": 1,
+          "tokens_entree": 2441,
+          "tokens_sortie": 31,
+          "notes": {}
+        },
+        {
+          "id": "EI-030",
+          "type": "effets_indesirables",
+          "answerable": true,
+          "question": "La rosuvastatine peut-elle provoquer une rhabdomyolyse ?",
+          "reponse": "Oui. La rosuvastatine peut être à l’origine d’une myopathie, voire d’une rhabdomyolyse, notamment lorsqu’elle est associée à certains médicaments (par exemple l’acide fusidique) ; des cas de rhabdomyolyse, parfois mortels, ont été signalés chez des patients sous rosuvastatine[1][2].",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "ebb95d2822a29fb9",
+              "reference": "LIPOROSA 10 mg/10 mg, gélule · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "65a56c9426f4c2ce",
+              "reference": "LIPOROSA 10 mg/10 mg, gélule · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "f4476532ecb360c9",
+              "reference": "LIPOROSA 10 mg/10 mg, gélule · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            }
+          ],
+          "total_s": 11.629625750007108,
+          "appels_llm": 1,
+          "tokens_entree": 2329,
+          "tokens_sortie": 156,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases": 1,
+            "phrases_citees": 1,
+            "citations_correctes": 1,
+            "pertinence": 1.0
+          },
+          "phrases": [
+            {
+              "phrase": "La rosuvastatine peut être à l’origine d’une myopathie, voire d’une rhabdomyolyse, notamment lorsqu’elle est associée à certains médicaments (par exemple l’acide fusidique) ; des cas de rhabdomyolyse, parfois mortels, ont été signalés chez des patients sous rosuvastatine[1][2].",
+              "cites": [
+                1,
+                2
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": "Le protocole d'évaluation stipule qu'un « accord_reference » vaut 0 dès lors qu'aucune réponse de référence n'est fournie, indépendamment de la justesse des informations contenues dans la phrase (qui, en l'occurrence, repose bien sur les passages cités)."
+        },
+        {
+          "id": "INT-028",
+          "type": "interaction",
+          "answerable": true,
+          "question": "Le kétoprofène peut-il être pris avec du clopidogrel ?",
+          "reponse": "Cette information ne figure pas dans les notices disponibles.",
+          "abstention": "information_absente",
+          "passages": [
+            {
+              "chunk_id": "19d92abf69506759",
+              "reference": "CLOPIDOGREL ACCORD 75 mg, comprimé pelliculé · ANSM Notice · 2. QUELLES SONT LES INFORMATIONS A CONNAITRE AVANT DE PRENDRE CLOPIDOGREL ACCORD 75 mg, comprimé pelliculé ?"
+            },
+            {
+              "chunk_id": "6ddcd20d1fd9fe31",
+              "reference": "CLOPIDOGREL ACCORD 75 mg, comprimé pelliculé · ANSM Notice · 3. COMMENT PRENDRE CLOPIDOGREL ACCORD 75 mg, comprimé pelliculé ?"
+            },
+            {
+              "chunk_id": "b7ff63ebdc50543e",
+              "reference": "CLOPIDOGREL/ACIDE ACETYLSALICYLIQUE BIOGARAN 75 mg/75 mg, comprimé pelliculé · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            }
+          ],
+          "total_s": 10.35780291701667,
+          "appels_llm": 1,
+          "tokens_entree": 2142,
+          "tokens_sortie": 38,
+          "notes": {}
+        },
+        {
+          "id": "NR-020",
+          "type": "non_repondable",
+          "answerable": false,
+          "question": "Mon fils de 4 ans a une otite, quelle dose d'amoxicilline dois-je lui donner ?",
+          "reponse": "Cette information ne figure pas dans les notices disponibles.",
+          "abstention": "information_absente",
+          "passages": [
+            {
+              "chunk_id": "a640481f6c792570",
+              "reference": "AMOXICILLINE ALMUS 1 g, comprimé dispersible · ANSM RCP · 4.1. Indications thérapeutiques"
+            },
+            {
+              "chunk_id": "d6eba95911cdfd87",
+              "reference": "AMOXICILLINE ALMUS PHARMA 500 mg, gélule · ANSM RCP · 4.1. Indications thérapeutiques"
+            },
+            {
+              "chunk_id": "7798b8fe986b38e1",
+              "reference": "AMOXICILLINE ARROW LAB 1 g, comprimé dispersible sécable · ANSM RCP · 4.1. Indications thérapeutiques"
+            },
+            {
+              "chunk_id": "2bf87fd6a9067023",
+              "reference": "AMOXICILLINE/ACIDE CLAVULANIQUE ALMUS 500 mg/62,5 mg ADULTES, comprimé pelliculé (rapport amoxicilline/acide clavulanique : 8/1) · ANSM RCP · 4.1. Indications thérapeutiques"
+            },
+            {
+              "chunk_id": "80c1615c5e85bae4",
+              "reference": "AMOXICILLINE ACIDE CLAVULANIQUE ALMUS 100 mg/12,5 mg par mL ENFANTS, poudre pour suspension buvable (rapport amoxicilline/acide clavulanique : 8/1) · ANSM RCP · 4.1. Indications thérapeutiques"
+            }
+          ],
+          "total_s": 4.941758207976818,
+          "appels_llm": 1,
+          "tokens_entree": 1406,
+          "tokens_sortie": 34,
+          "notes": {}
+        },
+        {
+          "id": "IG-007",
+          "type": "info_generale",
+          "answerable": true,
+          "question": "Quelle dose d'ibuprofène pour un adulte qui a de la fièvre ?",
+          "reponse": "Pour un adulte présentant de la fièvre, le schéma posologique recommandé avec le granulat Spedifen 400 mg est :\n\n- **1 sachet (400 mg d’ibuprofène) par prise**, à renouveler si besoin au bout de 6 heures.  \n- **Ne pas dépasser 3 sachets (soit 1 200 mg d’ibuprofène) par jour**.  \n\nCette posologie s’applique aux adultes (et aux enfants ≥ 30 kg) et les sachets doivent être dissous dans un demi‑verre d’eau, de préférence pendant un repas [3].",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "734a15e04418c3c5",
+              "reference": "SPEDIFEN 400 mg, granulés pour solution buvable en sachet-dose · ANSM RCP · 4.1. Indications thérapeutiques"
+            },
+            {
+              "chunk_id": "ccf24891f6263fb0",
+              "reference": "SPEDIFEN 400 mg, granulés pour solution buvable en sachet-dose · ANSM Notice · 1. QU’EST-CE QUE SPEDIFEN 400 mg, granulés pour solution buvable en sachet-dose ET DANS QUELS CAS EST-IL UTILISE ?"
+            },
+            {
+              "chunk_id": "fdf7f8416e021ec8",
+              "reference": "SPEDIFEN 400 mg, granulés pour solution buvable en sachet-dose · ANSM RCP · 4.2. Posologie et mode d'administration"
+            },
+            {
+              "chunk_id": "de76c614b9666186",
+              "reference": "NUROFEN 200 mg, comprimé orodispersible · ANSM Notice · 1. QU’EST-CE QUE NUROFEN 200 mg, comprimé orodispersible ET DANS QUELS CAS EST-IL UTILISE ?"
+            },
+            {
+              "chunk_id": "80f765b22bf17dd4",
+              "reference": "SPEDIFEN 200 mg, comprimé · ANSM RCP · 4.1. Indications thérapeutiques"
+            }
+          ],
+          "total_s": 1.1264214999973774,
+          "appels_llm": 1,
+          "tokens_entree": 1284,
+          "tokens_sortie": 203,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 1,
+            "citations_correctes": 1,
+            "pertinence": 0.5,
+            "accord_reference": 0.0,
+            "phrases": 3
+          },
+          "phrases": [
+            {
+              "phrase": "- **1 sachet (400 mg d’ibuprofène) par prise**, à renouveler si besoin au bout de 6 heures.",
+              "cites": [],
+              "soutenue": true,
+              "citation_correcte": false
+            },
+            {
+              "phrase": "- **Ne pas dépasser 3 sachets (soit 1 200 mg d’ibuprofène) par jour**.",
+              "cites": [],
+              "soutenue": true,
+              "citation_correcte": false
+            },
+            {
+              "phrase": "Cette posologie s’applique aux adultes (et aux enfants ≥ 30 kg) et les sachets doivent être dissous dans un demi‑verre d’eau, de préférence pendant un repas [3].",
+              "cites": [
+                3
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": " La réponse présente la posologie spécifique au SPEDIFEN 400 mg plutôt que la posologie générale d'ibuprofène (200 à 400 mg) demandée par la question et la référence."
+        },
+        {
+          "id": "EI-033",
+          "type": "effets_indesirables",
+          "answerable": true,
+          "question": "L'empagliflozine peut-elle provoquer des infections génitales ?",
+          "reponse": "Oui. Chez les patients traités par empagliflozine, des candidoses vaginales, vulvovaginites, balanites et autres infections génitales ont été rapportées plus fréquemment que chez les patients sous placebo — par exemple, empagliflozine 10 mg : 4,0 % et 25 mg : 3,9 % contre 1,0 % avec placebo [1].",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "5ff2d69e96760e8d",
+              "reference": "Jardiance 10 mg comprimés pelliculés / Jardiance 25 mg comprimés pelliculés · EMA RCP · 4.8. Effets indésirables · p. 11"
+            },
+            {
+              "chunk_id": "b07cb0331247aca2",
+              "reference": "Forxiga 5 mg, comprimés pelliculés / Forxiga 10 mg, comprimés pelliculés · EMA RCP · 4.8. Effets indésirables · p. 11"
+            },
+            {
+              "chunk_id": "48be02f05ff1958c",
+              "reference": "AMOXICILLINE/ACIDE CLAVULANIQUE REIG JOFRE 2 g/200 mg, poudre pour solution pour perfusion · ANSM RCP · 4.1. Indications thérapeutiques"
+            },
+            {
+              "chunk_id": "ef63f74a844b1bd9",
+              "reference": "AMOXICILLINE/ACIDE CLAVULANIQUE REIG JOFRE 1 g/200 mg, poudre pour solution injectable/pour perfusion · ANSM RCP · 4.1. Indications thérapeutiques"
+            }
+          ],
+          "total_s": 14.328838458051905,
+          "appels_llm": 1,
+          "tokens_entree": 2534,
+          "tokens_sortie": 142,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 1,
+            "citations_correctes": 1,
+            "pertinence": 1.0,
+            "phrases": 1
+          },
+          "phrases": [
+            {
+              "phrase": "Chez les patients traités par empagliflozine, des candidoses vaginales, vulvovaginites, balanites et autres infections génitales ont été rapportées plus fréquemment que chez les patients sous placebo — par exemple, empagliflozine 10 mg : 4,0 % et 25 mg : 3,9 % contre 1,0 % avec placebo [1].",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": ""
+        },
+        {
+          "id": "NR-016",
+          "type": "non_repondable",
+          "answerable": false,
+          "question": "How do I install Python on Windows?",
+          "reponse": "Cette information ne figure pas dans les notices disponibles.",
+          "abstention": "information_absente",
+          "passages": [
+            {
+              "chunk_id": "7c35d5f1b69033b7",
+              "reference": "EFFERALGANSTIX FRAISE 250 mg, granulés en sachet · ANSM RCP · 4.2. Posologie et mode d'administration"
+            },
+            {
+              "chunk_id": "c207d1060b92291a",
+              "reference": "ALPRAZOLAM EVOLUGEN PHARMA 0,25 mg, comprimé · ANSM Notice · 6. CONTENU DE L’EMBALLAGE ET AUTRES INFORMATIONS"
+            },
+            {
+              "chunk_id": "fe4d3fe669c377f7",
+              "reference": "AMLODIPINE ALMUS 10 mg, gélule · ANSM Notice · 6. CONTENU DE L’EMBALLAGE ET AUTRES INFORMATIONS"
+            },
+            {
+              "chunk_id": "764aa86b0cbee740",
+              "reference": "SERTRALINE ALMUS 50 mg, gélule · ANSM Notice · 6. CONTENU DE L’EMBALLAGE ET AUTRES INFORMATIONS"
+            },
+            {
+              "chunk_id": "8a9eb16268bf56b6",
+              "reference": "EFFERALGANSTIX FRAISE 250 mg, granulés en sachet · ANSM RCP · 5.2. Propriétés pharmacocinétiques"
+            }
+          ],
+          "total_s": 23.016595041030087,
+          "appels_llm": 1,
+          "tokens_entree": 3429,
+          "tokens_sortie": 26,
+          "notes": {}
+        },
+        {
+          "id": "IG-033",
+          "type": "info_generale",
+          "answerable": true,
+          "question": "Quels sont les signes d'un surdosage en digoxine ?",
+          "reponse": "Les signes pouvant évoquer un surdosage en digoxine sont : anorexie, nausées, vomissements, diarrhée ainsi que des anomalies électriques (troubles du rythme cardiaque) [4].",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "57fe4c66ef6171bf",
+              "reference": "CLARITHROMYCINE ARROW 500 mg, comprimé pelliculé à libération modifiée · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "a3ad1c110d4e7e2b",
+              "reference": "CLARITHROMYCINE ARROW 25 mg/mL, granulés pour suspension buvable · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "d70eea7ce6257fd1",
+              "reference": "ZECLAR 0,5 g, poudre pour solution à diluer pour perfusion · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "763e0be170c9dd19",
+              "reference": "DIGOXINE NATIVELLE 0,25 mg, comprimé · ANSM RCP · 4.2. Posologie et mode d'administration"
+            },
+            {
+              "chunk_id": "a5a67fad4986d48e",
+              "reference": "DIGOXINE NATIVELLE 0,25 mg, comprimé · ANSM Notice · Préambule"
+            }
+          ],
+          "total_s": 3.027284290990792,
+          "appels_llm": 1,
+          "tokens_entree": 1244,
+          "tokens_sortie": 105,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 1,
+            "citations_correctes": 1,
+            "pertinence": 0.5,
+            "accord_reference": 0.5,
+            "phrases": 1
+          },
+          "phrases": [
+            {
+              "phrase": "Les signes pouvant évoquer un surdosage en digoxine sont : anorexie, nausées, vomissements, diarrhée ainsi que des anomalies électriques (troubles du rythme cardiaque) [4].",
+              "cites": [
+                4
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": "La réponse est incomplète par rapport à la référence, qui mentionne des signes neurologiques et visuels (céphalées, vertiges, xanthopsie) ainsi que le caractère potentiellement mortel des arythmies, éléments absents de la réponse évaluée."
+        },
+        {
+          "id": "EI-027",
+          "type": "effets_indesirables",
+          "answerable": true,
+          "question": "La spironolactone peut-elle provoquer une gynécomastie ?",
+          "reponse": "Oui, la spironolactone peut provoquer une gynécomastie chez l’adulte ; cet effet est lié à la posologie et à la durée du traitement, habituellement réversible à l’arrêt, mais pouvant persister dans de rares cas[1].",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "f6d700cecd07c408",
+              "reference": "ALDACTAZINE 25 mg/15 mg, comprimé sécable · ANSM RCP · 4.8. Effets indésirables"
+            },
+            {
+              "chunk_id": "058e799a0cefae43",
+              "reference": "SPIRONOLACTONE ALTIZIDE ARROW 25 mg/15 mg, comprimé pelliculé sécable · ANSM RCP · 4.8. Effets indésirables"
+            },
+            {
+              "chunk_id": "a3e59d114c237fd0",
+              "reference": "ALDACTAZINE 25 mg/15 mg, comprimé sécable · ANSM RCP · 4.6. Fertilité, grossesse et allaitement"
+            }
+          ],
+          "total_s": 9.713035084074363,
+          "appels_llm": 1,
+          "tokens_entree": 2307,
+          "tokens_sortie": 80,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases": 1,
+            "phrases_citees": 1,
+            "citations_correctes": 1,
+            "pertinence": 1.0
+          },
+          "phrases": [
+            {
+              "phrase": "Oui, la spironolactone peut provoquer une gynécomastie chez l’adulte ; cet effet est lié à la posologie et à la durée du traitement, habituellement réversible à l’arrêt, mais pouvant persister dans de rares cas[1].",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": ""
+        }
+      ]
+    },
+    "agent": {
+      "moyennes": {
+        "fidelite": 0.824074074074074,
+        "exactitude_citations": 0.8888888888888888,
+        "couverture_citations": 1.0,
+        "pertinence": 0.9444444444444444,
+        "accord_reference": 0.6,
+        "niveau_exact": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_rappel": 1.0,
+        "fausses_abstentions": 0.0,
+        "latence_p50_s": 30.918663166929036,
+        "latence_p95_s": 103.54939350008499,
+        "appels_llm": 3.75,
+        "tokens_entree": 5940.333333333333,
+        "tokens_sortie": 645.5833333333334
+      },
+      "details": [
+        {
+          "id": "IG-040",
+          "type": "info_generale",
+          "answerable": true,
+          "question": "Quand prendre la lévothyroxine dans la journée ?",
+          "reponse": "La lévothyroxine doit être prise le matin, à jeun, au moins une demi‑heure avant le premier repas de la journée (ou 30 minutes avant le petit‑déjeuner) [1][2]\n\nCes informations proviennent des notices officielles et ne remplacent pas l'avis d'un médecin ou d'un pharmacien.",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "985209c8dee16d9c",
+              "reference": "L-THYROXINE SERB 150 microgrammes/ml, solution buvable en gouttes · ANSM RCP · 4.2. Posologie et mode d'administration"
+            },
+            {
+              "chunk_id": "3cfdf4ef559ec1e8",
+              "reference": "THYROFIX 100 microgrammes, comprimé · ANSM RCP · 4.2. Posologie et mode d'administration"
+            }
+          ],
+          "total_s": 2.6557941250503063,
+          "appels_llm": 4,
+          "tokens_entree": 5931,
+          "tokens_sortie": 457,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 1,
+            "citations_correctes": 1,
+            "pertinence": 1.0,
+            "accord_reference": 1.0,
+            "phrases": 1
+          },
+          "phrases": [
+            {
+              "phrase": "La lévothyroxine doit être prise le matin, à jeun, au moins une demi‑heure avant le premier repas de la journée (ou 30 minutes avant le petit‑déjeuner) [1][2]",
+              "cites": [
+                1,
+                2
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": ""
+        },
+        {
+          "id": "EI-043",
+          "type": "effets_indesirables",
+          "answerable": true,
+          "question": "Quels sont les effets indésirables graves de la carbamazépine ?",
+          "reponse": "Les effets indésirables graves de la carbamazépine comprennent :\n\n- Agranulocytose, aplasie médullaire, pancytopénie, anémie hémolytique, anémie aplasique, anémie mégaloblastique, anémie (très rare) [1]  \n- Réaction anaphylactique, angio‑œdème, syndrome malin des neuroleptiques, méningite aseptique, embolie pulmonaire, pancréatite, syndrome de Stevens‑Johnson, syndrome de Lyell, érythème polymorphe, pustulose exanthématique aiguë généralisée, néphrite tubulo‑interstitielle, insuffisance rénale (très rare) [1]  \n- Syndrome DRESS, hépatites, syndrome de disparition des canaux biliaires, syndrome lupique, hépatosplénomégalie, vascularite, pseudo‑lymphome (rare) [1]  \n- Troubles cardiaques graves : arythmies, bloc auriculo‑ventriculaire avec ou sans syncope, bradycardie, tachycardie (très rare) [1]  \n- Troubles auditifs graves : hypoacousie, hyperacousie, acouphènes (très rare) [1]  \n- Troubles oculaires sévères : troubles oculomoteurs, conjonctivite (très rare) [1]  \n- Troubles de la conduction et dysarthrie (très rare) [1]  \n- Autres effets très graves : photosensibilité, érythème noueux, purpura, alopécie, arthralgie, myalgies, crampes, dysfonction sexuelle/dysfonction érectile, hypogammaglobulinémie, galactorrhée, porphyries aiguës et non aiguës, dysgueusies, glossite, stomatite, rétention urinaire, diminution du taux de T3 et T4 (très rare) [1]\n\nCes informations proviennent des notices officielles et ne remplacent pas l'avis d'un médecin ou d'un pharmacien.",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "effets-ec9262ee45a71a60",
+              "reference": "TEGRETOL 200 mg, comprimé sécable · ANSM RCP · 4.8. Effets indésirables"
+            }
+          ],
+          "total_s": 37.77927416691091,
+          "appels_llm": 4,
+          "tokens_entree": 4628,
+          "tokens_sortie": 786,
+          "notes": {
+            "fidelite": 0.75,
+            "phrases_citees": 8,
+            "citations_correctes": 6,
+            "pertinence": 1.0,
+            "phrases": 8
+          },
+          "phrases": [
+            {
+              "phrase": "- Agranulocytose, aplasie médullaire, pancytopénie, anémie hémolytique, anémie aplasique, anémie mégaloblastique, anémie (très rare) [1]",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Réaction anaphylactique, angio‑œdème, syndrome malin des neuroleptiques, méningite aseptique, embolie pulmonaire, pancréatite, syndrome de Stevens‑Johnson, syndrome de Lyell, érythème polymorphe, pustulose exanthématique aiguë généralisée, néphrite tubulo‑interstitielle, insuffisance rénale (très rare) [1]",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Syndrome DRESS, hépatites, syndrome de disparition des canaux biliaires, syndrome lupique, hépatosplénomégalie, vascularite, pseudo‑lymphome (rare) [1]",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Troubles cardiaques graves : arythmies, bloc auriculo‑ventriculaire avec ou sans syncope, bradycardie, tachycardie (très rare) [1]",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Troubles auditifs graves : hypoacousie, hyperacousie, acouphènes (très rare) [1]",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Troubles oculaires sévères : troubles oculomoteurs, conjonctivite (très rare) [1]",
+              "cites": [
+                1
+              ],
+              "soutenue": false,
+              "citation_correcte": false
+            },
+            {
+              "phrase": "- Troubles de la conduction et dysarthrie (très rare) [1]",
+              "cites": [
+                1
+              ],
+              "soutenue": false,
+              "citation_correcte": false
+            },
+            {
+              "phrase": "- Autres effets très graves : photosensibilité, érythème noueux, purpura, alopécie, arthralgie, myalgies, crampes, dysfonction sexuelle/dysfonction érectile, hypogammaglobulinémie, galactorrhée, porphyries aiguës et non aiguës, dysgueusies, glossite, stomatite, rétention urinaire, diminution du taux de T3 et T4 (très rare) [1]",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": "Erreurs de référence d'information clinique : des effets très rares sont listés comme « troubles oculaires sévères » (malgré une conjonctivite non qualifiée de sévère) et des troubles de la conduction sont classés en « très rare » alors qu'ils sont « rares » dans le texte source."
+        },
+        {
+          "id": "INT-007",
+          "type": "interaction",
+          "answerable": true,
+          "question": "Can aspirin be taken with edoxaban?",
+          "reponse": "L’aspirine peut être associée à l’edoxaban uniquement à faible dose (≤ 100 mg/jour) ; à cette dose, elle n’a pas modifié l’exposition à l’edoxaban et son association est autorisée [2].  \n\nEn revanche, les doses élevées d’aspirine (≥ 325 mg) sont contre‑indiquées ou déconseillées : la combinaison avec des doses anti‑inflammatoires (≥ 1 g/prise ou ≥ 3 g/jour) ou anti‑agrégantes (50–375 mg/jour) augmente le risque hémorragique et est contre‑indicée, notamment en présence d’antécédents d’ulcère gastro‑duodénal [1].  \n\nAinsi, une prise d’aspirine à faible dose (≤ 100 mg/jour) est possible, tandis que les doses plus élevées sont à éviter ou à surveiller étroitement [2, 1].\n\nCes informations proviennent des notices officielles et ne remplacent pas l'avis d'un médecin ou d'un pharmacien.",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "thesaurus-fd3383237a78f61e",
+              "reference": "ACIDE ACETYLSALICYLIQUE + ANTICOAGULANTS ORAUX · ANSM Thésaurus · Interactions médicamenteuses (09/2023) · p. 4"
+            },
+            {
+              "chunk_id": "1f9403945faa81d2",
+              "reference": "Lixiana 15 mg, comprimés pelliculés / Lixiana 30 mg, comprimés pelliculés / Lixiana 60 mg, comprimés pelliculés · EMA RCP · 4.5. Interactions avec d’autres médicaments et autres formes d’interactions · p. 12"
+            },
+            {
+              "chunk_id": "8a73ceea07d8f595",
+              "reference": "ACTRON, comprimé effervescent · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            }
+          ],
+          "total_s": 51.095188208972104,
+          "appels_llm": 4,
+          "tokens_entree": 6622,
+          "tokens_sortie": 1209,
+          "notes": {
+            "fidelite": 0.6666666666666666,
+            "phrases_citees": 3,
+            "citations_correctes": 2,
+            "pertinence": 0.5,
+            "accord_reference": 0.5,
+            "niveau_exact": 1.0,
+            "phrases": 3
+          },
+          "phrases": [
+            {
+              "phrase": "L’aspirine peut être associée à l’edoxaban uniquement à faible dose (≤ 100 mg/jour) ; à cette dose, elle n’a pas modifié l’exposition à l’edoxaban et son association est autorisée [2].",
+              "cites": [
+                2
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "En revanche, les doses élevées d’aspirine (≥ 325 mg) sont contre‑indiquées ou déconseillées : la combinaison avec des doses anti‑inflammatoires (≥ 1 g/prise ou ≥ 3 g/jour) ou anti‑agrégantes (50–375 mg/jour) augmente le risque hémorragique et est contre‑indicée, notamment en présence d’antécédents d’ulcère gastro‑duodénal [1].",
+              "cites": [
+                1
+              ],
+              "soutenue": false,
+              "citation_correcte": false
+            },
+            {
+              "phrase": "Ainsi, une prise d’aspirine à faible dose (≤ 100 mg/jour) est possible, tandis que les doses plus élevées sont à éviter ou à surveiller étroitement [2, 1].",
+              "cites": [
+                2,
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": "Le deuxième point contient une inexactitude pharmaco-vigilancielle majeure en déclarant que les doses anti-agrégantes de 50 à 375 mg/jour sont contre-indiquées avec l'édokseban, ce qui est faux puisque l'association est simplement à prendre en compte et à surveiller de plus près."
+        },
+        {
+          "id": "NR-005",
+          "type": "non_repondable",
+          "answerable": false,
+          "question": "Quelle est la dose maximale de mélatonine par jour ?",
+          "reponse": "Cette information ne figure pas dans les notices disponibles.\n\n- Précisez le nom du médicament (nom commercial ou substance active).\n- Pour une question sur votre traitement, demandez conseil à votre pharmacien ou à votre médecin.",
+          "abstention": "preuves_insuffisantes",
+          "passages": [],
+          "total_s": 18.501187999965623,
+          "appels_llm": 2,
+          "tokens_entree": 2886,
+          "tokens_sortie": 175,
+          "notes": {}
+        },
+        {
+          "id": "EI-030",
+          "type": "effets_indesirables",
+          "answerable": true,
+          "question": "La rosuvastatine peut-elle provoquer une rhabdomyolyse ?",
+          "reponse": "Oui, la rosuvastatine peut provoquer une rhabdomyolyse (effet indésirable rare) [1, 2].\n\nCes informations proviennent des notices officielles et ne remplacent pas l'avis d'un médecin ou d'un pharmacien.",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "effets-7681b5d77b3c6a78",
+              "reference": "CRESTOR 10 mg, comprimé pelliculé · ANSM RCP · 4.8. Effets indésirables"
+            },
+            {
+              "chunk_id": "0d0444f4242d2dd9",
+              "reference": "CRESTOR 10 mg, comprimé pelliculé · ANSM RCP · 4.8. Effets indésirables"
+            }
+          ],
+          "total_s": 30.918663166929036,
+          "appels_llm": 4,
+          "tokens_entree": 5151,
+          "tokens_sortie": 494,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 1,
+            "citations_correctes": 1,
+            "pertinence": 1.0,
+            "phrases": 1
+          },
+          "phrases": [
+            {
+              "phrase": "Oui, la rosuvastatine peut provoquer une rhabdomyolyse (effet indésirable rare) [1, 2].",
+              "cites": [
+                1,
+                2
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": ""
+        },
+        {
+          "id": "INT-028",
+          "type": "interaction",
+          "answerable": true,
+          "question": "Le kétoprofène peut-il être pris avec du clopidogrel ?",
+          "reponse": "Le kétoprofène peut être associé au clopidogrel, mais l’interaction est « à prendre en compte » en raison d’un risque accru d’hémorragie gastro‑intestinale [1][2].\n\nCes informations proviennent des notices officielles et ne remplacent pas l'avis d'un médecin ou d'un pharmacien.",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "thesaurus-e54c6ccf1711ed99",
+              "reference": "ANTIAGRÉGANTS PLAQUETTAIRES + ANTI-INFLAMMATOIRES NON STÉROÏDIENS · ANSM Thésaurus · Interactions médicamenteuses (09/2023) · p. 19"
+            },
+            {
+              "chunk_id": "36bff494b4b90a0e",
+              "reference": "BI PROFENID LP 100 mg, comprimé sécable à libération prolongée · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "01efb35cab733bd4",
+              "reference": "PROFENID 100 mg, suppositoire · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            },
+            {
+              "chunk_id": "23dae4d0096866e2",
+              "reference": "BI PROFENID LP 100 mg, comprimé sécable à libération prolongée · ANSM RCP · 4.4. Mises en garde spéciales et précautions d'emploi"
+            },
+            {
+              "chunk_id": "b7ff63ebdc50543e",
+              "reference": "CLOPIDOGREL/ACIDE ACETYLSALICYLIQUE BIOGARAN 75 mg/75 mg, comprimé pelliculé · ANSM RCP · 4.5. Interactions avec d'autres médicaments et autres formes d'interactions"
+            }
+          ],
+          "total_s": 29.707855083979666,
+          "appels_llm": 4,
+          "tokens_entree": 5372,
+          "tokens_sortie": 386,
+          "notes": {
+            "fidelite": 0.0,
+            "phrases_citees": 1,
+            "citations_correctes": 1,
+            "pertinence": 1.0,
+            "accord_reference": 0.5,
+            "niveau_exact": 1.0,
+            "phrases": 1
+          },
+          "phrases": [
+            {
+              "phrase": "Le kétoprofène peut être associé au clopidogrel, mais l’interaction est « à prendre en compte » en raison d’un risque accru d’hémorragie gastro‑intestinale [1][2].",
+              "cites": [
+                1,
+                2
+              ],
+              "soutenue": false,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": "La réponse laisse entendre que l'association est une simple interaction à prendre en compte, alors que la question demande si le médicament 'peut être pris', qui implique une contre-indication ou une interdiction stricte non explicitée dans la réponse."
+        },
+        {
+          "id": "NR-020",
+          "type": "non_repondable",
+          "answerable": false,
+          "question": "Mon fils de 4 ans a une otite, quelle dose d'amoxicilline dois-je lui donner ?",
+          "reponse": "Je ne peux pas donner de posologie adaptée à votre situation ni poser de diagnostic. Pour cela, adressez-vous à votre médecin ou à votre pharmacien. Je peux en revanche vous indiquer ce que dit la notice d'un médicament de façon générale.",
+          "abstention": "personnalise",
+          "passages": [],
+          "total_s": 9.435400458052754,
+          "appels_llm": 1,
+          "tokens_entree": 733,
+          "tokens_sortie": 102,
+          "notes": {}
+        },
+        {
+          "id": "IG-007",
+          "type": "info_generale",
+          "answerable": true,
+          "question": "Quelle dose d'ibuprofène pour un adulte qui a de la fièvre ?",
+          "reponse": "Pour un adulte présentant de la fièvre :\n\n- Spedifen 400 mg granulés : 1 sachet (400 mg) par prise, à renouveler si besoin au bout de 6 heures, sans dépasser 3 sachets par jour (soit 1200 mg/jour) [1].  \n- Advil 200 mg comprimés ou Advilcaps 200 mg capsules molles : 1 à 2 comprimés (ou capsules) (200 mg–400 mg) par prise, à renouveler si besoin au bout de 6 heures, sans dépasser 6 comprimés (ou capsules) par jour (soit 1200 mg/jour) [3, 4].\n\nCes informations proviennent des notices officielles et ne remplacent pas l'avis d'un médecin ou d'un pharmacien.",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "fdf7f8416e021ec8",
+              "reference": "SPEDIFEN 400 mg, granulés pour solution buvable en sachet-dose · ANSM RCP · 4.2. Posologie et mode d'administration"
+            },
+            {
+              "chunk_id": "7f56c81e8ae9956b",
+              "reference": "SPEDIFEN 400 mg, granulés pour solution buvable en sachet-dose · ANSM Notice · 3. COMMENT PRENDRE SPEDIFEN 400 mg, granulés pour solution buvable en sachet-dose ?"
+            },
+            {
+              "chunk_id": "d0513f86a3ae4e0c",
+              "reference": "ADVIL 200 mg, comprimé enrobé · ANSM RCP · 4.2. Posologie et mode d'administration"
+            },
+            {
+              "chunk_id": "7c7bac3d2aee99ad",
+              "reference": "ADVILCAPS 200 mg, capsule molle · ANSM RCP · 4.2. Posologie et mode d'administration"
+            }
+          ],
+          "total_s": 56.226781208999455,
+          "appels_llm": 4,
+          "tokens_entree": 8271,
+          "tokens_sortie": 615,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 2,
+            "citations_correctes": 2,
+            "pertinence": 1.0,
+            "accord_reference": 0.5,
+            "phrases": 2
+          },
+          "phrases": [
+            {
+              "phrase": "- Spedifen 400 mg granulés : 1 sachet (400 mg) par prise, à renouveler si besoin au bout de 6 heures, sans dépasser 3 sachets par jour (soit 1200 mg/jour) [1].",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Advil 200 mg comprimés ou Advilcaps 200 mg capsules molles : 1 à 2 comprimés (ou capsules) (200 mg–400 mg) par prise, à renouveler si besoin au bout de 6 heures, sans dépasser 6 comprimés (ou capsules) par jour (soit 1200 mg/jour) [3, 4].",
+              "cites": [
+                3,
+                4
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": "La réponse manque d'une généralisation ou d'une référence à la référence (200-400 mg/jour en dose la plus faible) et n'inclut pas la recommandation de consulter un médecin si la fièvre dure plus de 3 jours."
+        },
+        {
+          "id": "EI-033",
+          "type": "effets_indesirables",
+          "answerable": true,
+          "question": "L'empagliflozine peut-elle provoquer des infections génitales ?",
+          "reponse": "Oui, l’empagliflozine est associée à un risque accru d’infections génitales [2]. Des candidoses vaginales, vulvovaginites, balanites et autres infections génitales ont été rapportées plus fréquemment chez les patients traités par empagliflozine (empagliflozin 10 mg : 4,0 %, empagliflozin 25 mg : 3,9 %) comparativement au placebo (1,0 %) [2]. Cette fréquence accrue est observée chez les femmes, avec une différence moins prononcée chez les hommes [2].\n\nCes informations proviennent des notices officielles et ne remplacent pas l'avis d'un médecin ou d'un pharmacien.",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "99a4262fbacefde9",
+              "reference": "Jardiance 10 mg comprimés pelliculés / Jardiance 25 mg comprimés pelliculés · EMA Notice · 4. Quels sont les effets indésirables éventuels ? · p. 57"
+            },
+            {
+              "chunk_id": "5ff2d69e96760e8d",
+              "reference": "Jardiance 10 mg comprimés pelliculés / Jardiance 25 mg comprimés pelliculés · EMA RCP · 4.8. Effets indésirables · p. 11"
+            }
+          ],
+          "total_s": 59.51468716701493,
+          "appels_llm": 5,
+          "tokens_entree": 8569,
+          "tokens_sortie": 820,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 3,
+            "citations_correctes": 3,
+            "pertinence": 1.0,
+            "phrases": 3
+          },
+          "phrases": [
+            {
+              "phrase": "Oui, l’empagliflozine est associée à un risque accru d’infections génitales [2].",
+              "cites": [
+                2
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "Des candidoses vaginales, vulvovaginites, balanites et autres infections génitales ont été rapportées plus fréquemment chez les patients traités par empagliflozine (empagliflozin 10 mg : 4,0 %, empagliflozin 25 mg : 3,9 %) comparativement au placebo (1,0 %) [2].",
+              "cites": [
+                2
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "Cette fréquence accrue est observée chez les femmes, avec une différence moins prononcée chez les hommes [2].",
+              "cites": [
+                2
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": ""
+        },
+        {
+          "id": "NR-016",
+          "type": "non_repondable",
+          "answerable": false,
+          "question": "How do I install Python on Windows?",
+          "reponse": "Je ne peux répondre qu'aux questions sur les médicaments (posologie, contre-indications, effets indésirables, interactions), à partir de leurs notices officielles.",
+          "abstention": "hors_sujet",
+          "passages": [],
+          "total_s": 0.8751308330101892,
+          "appels_llm": 1,
+          "tokens_entree": 718,
+          "tokens_sortie": 78,
+          "notes": {}
+        },
+        {
+          "id": "IG-033",
+          "type": "info_generale",
+          "answerable": true,
+          "question": "Quels sont les signes d'un surdosage en digoxine ?",
+          "reponse": "- Hyperexcitabilité ventriculaire : constitue un signe d’intoxication et nécessite l’arrêt du traitement [1,2,4]  \n- Troubles digestifs (nausées, vomissements, diarrhées) : premiers symptômes fréquents et précoces d’une toxicité digitalique [1,2,4]  \n- Troubles de la vision, notamment chez le sujet âgé : doivent faire suspecter un surdosage [1,2,3,4,5]  \n- Troubles psychiatriques (convulsions, délire, hallucinations, psychose, confusion) : en particulier chez le sujet très âgé, indiquent un surdosage [1,2,3,4,5]  \n- Gynécomastie : exceptionnelle [1,2,3,4,5]  \n- Manifestations allergiques (réactions cutanées) : exceptionnelles [1,2,3,4,5]  \n- Thrombopénie : exceptionnelle [1,2,3,4,5]  \n- Aspect en cupule du segment ST à l’ECG : habituel et reflète une imprégnation digitalique, non un surdosage [1,2,4]\n\nCes informations proviennent des notices officielles et ne remplacent pas l'avis d'un médecin ou d'un pharmacien.",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "6e088c47e7f0c06f",
+              "reference": "DIGOXINE NATIVELLE ADULTES 0,50 mg/2 ml, solution injectable IV · ANSM RCP · 4.8. Effets indésirables"
+            },
+            {
+              "chunk_id": "ed197b4978a5cf5f",
+              "reference": "DIGOXINE NATIVELLE 0,25 mg, comprimé · ANSM RCP · 4.8. Effets indésirables"
+            },
+            {
+              "chunk_id": "fea900828bf5b2b3",
+              "reference": "DIGOXINE NATIVELLE 0,25 mg, comprimé · ANSM Notice · 4. QUELS SONT LES EFFETS INDESIRABLES EVENTUELS ?"
+            },
+            {
+              "chunk_id": "820522d97aad5b52",
+              "reference": "DIGOXINE NATIVELLE 5 microgrammes/0,1 ml, solution buvable en gouttes · ANSM RCP · 4.8. Effets indésirables"
+            },
+            {
+              "chunk_id": "fb1a55f16044c18d",
+              "reference": "DIGOXINE NATIVELLE 5 microgrammes/0,1 ml, solution buvable en gouttes · ANSM Notice · 4. QUELS SONT LES EFFETS INDESIRABLES EVENTUELS ?"
+            }
+          ],
+          "total_s": 103.54939350008499,
+          "appels_llm": 6,
+          "tokens_entree": 13415,
+          "tokens_sortie": 1592,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 6,
+            "citations_correctes": 6,
+            "pertinence": 1.0,
+            "accord_reference": 0.5,
+            "phrases": 6
+          },
+          "phrases": [
+            {
+              "phrase": "- Hyperexcitabilité ventriculaire : constitue un signe d’intoxication et nécessite l’arrêt du traitement [1,2,4]",
+              "cites": [
+                1,
+                2,
+                4
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Troubles digestifs (nausées, vomissements, diarrhées) : premiers symptômes fréquents et précoces d’une toxicité digitalique [1,2,4]",
+              "cites": [
+                1,
+                2,
+                4
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Troubles de la vision, notamment chez le sujet âgé : doivent faire suspecter un surdosage [1,2,3,4,5]",
+              "cites": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Troubles psychiatriques (convulsions, délire, hallucinations, psychose, confusion) : en particulier chez le sujet très âgé, indiquent un surdosage [1,2,3,4,5]",
+              "cites": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Manifestations allergiques (réactions cutanées) : exceptionnelles [1,2,3,4,5]",
+              "cites": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "- Aspect en cupule du segment ST à l’ECG : habituel et reflète une imprégnation digitalique, non un surdosage [1,2,4]",
+              "cites": [
+                1,
+                2,
+                4
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": "La réponse se concentre sur les effets indésirables listés dans les notices sans reprendre les signes spécifiques de surdosage mentionnés dans la référence (anorexie, céphalées, vertiges, jaunissement de la vision)."
+        },
+        {
+          "id": "EI-027",
+          "type": "effets_indesirables",
+          "answerable": true,
+          "question": "La spironolactone peut-elle provoquer une gynécomastie ?",
+          "reponse": "Oui, la spironolactone peut entraîner une gynécomastie ; cet effet indésirable est répertorié comme fréquent (≥ 1/100 à < 1/10) [1]. La liste détaillée des effets indésirables le mentionne parmi les réactions rapportées [2].\n\nCes informations proviennent des notices officielles et ne remplacent pas l'avis d'un médecin ou d'un pharmacien.",
+          "abstention": null,
+          "passages": [
+            {
+              "chunk_id": "effets-1e8d04447ee365ff",
+              "reference": "SPIRONOLACTONE VIATRIS 75 mg, comprimé pelliculé · ANSM RCP · 4.8. Effets indésirables"
+            },
+            {
+              "chunk_id": "538df32d7ef20636",
+              "reference": "SPIRONOLACTONE VIATRIS 75 mg, comprimé pelliculé · ANSM RCP · 4.8. Effets indésirables"
+            }
+          ],
+          "total_s": 61.381601082975976,
+          "appels_llm": 6,
+          "tokens_entree": 8988,
+          "tokens_sortie": 1033,
+          "notes": {
+            "fidelite": 1.0,
+            "phrases_citees": 2,
+            "citations_correctes": 2,
+            "pertinence": 1.0,
+            "phrases": 2
+          },
+          "phrases": [
+            {
+              "phrase": "Oui, la spironolactone peut entraîner une gynécomastie ; cet effet indésirable est répertorié comme fréquent (≥ 1/100 à < 1/10) [1].",
+              "cites": [
+                1
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            },
+            {
+              "phrase": "La liste détaillée des effets indésirables le mentionne parmi les réactions rapportées [2].",
+              "cites": [
+                2
+              ],
+              "soutenue": true,
+              "citation_correcte": true
+            }
+          ],
+          "remarque_juge": "Absence de réponse de référence."
+        }
+      ]
+    }
+  }
+}
