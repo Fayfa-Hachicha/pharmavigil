@@ -159,3 +159,70 @@ def test_groq(monkeypatch, tmp_path):
     assert constructeur.call_args.kwargs["base_url"] == "https://api.groq.com/openai/v1"
     assert constructeur.call_args.kwargs["max_retries"] == 6
     assert instance.modele == "openai/gpt-oss-120b"
+
+
+def erreur_http(statut, entetes=None):
+    import httpx
+    import openai
+
+    requete = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
+    classe = {401: openai.AuthenticationError, 429: openai.RateLimitError, 503: openai.InternalServerError}[statut]
+    return classe("refus", response=httpx.Response(statut, request=requete, headers=entetes), body=None)
+
+
+@pytest.mark.parametrize("statut, entetes, attente", [
+    (429, {"retry-after": "312"}, 312.0), (429, None, 60.0), (503, None, 60.0), (401, None, None),
+])
+def test_attente_apres_saturation(llm, statut, entetes, attente):
+    llm.client.chat.completions.create.side_effect = erreur_http(statut, entetes)
+    with pytest.raises(ErreurLLM) as e:
+        llm.rediger("systeme", "question")
+    assert e.value.attente == attente
+
+
+def test_secours_pendant_l_attente_puis_retour():
+    from agent.llm import LLMAvecSecours
+
+    heure = [0.0]
+    principal, secours = Mock(), Mock()
+    principal.rediger.side_effect = [ErreurLLM("quota", attente=100), "principal"]
+    secours.rediger.return_value = "secours"
+    llm = LLMAvecSecours(principal, secours, horloge=lambda: heure[0])
+    assert llm.rediger("s", "q") == "secours"
+    heure[0] = 99
+    assert llm.rediger("s", "q") == "secours"
+    assert principal.rediger.call_count == 1           # pas d'appel inutile pendant l'attente
+    heure[0] = 100
+    assert llm.rediger("s", "q") == "principal"
+
+
+def test_pas_de_secours_pour_une_autre_erreur():
+    from agent.llm import LLMAvecSecours
+
+    principal, secours = Mock(), Mock()
+    principal.structurer.side_effect = ErreurLLM("sortie invalide")
+    with pytest.raises(ErreurLLM, match="invalide"):
+        LLMAvecSecours(principal, secours).structurer("s", "q", Resultat)
+    secours.structurer.assert_not_called()
+
+
+@pytest.mark.parametrize("reglage, secours", [
+    (None, "openai/gpt-oss-20b"), ("autre-modele", "autre-modele"), ("aucun", None), ("openai/gpt-oss-120b", None),
+])
+def test_modele_de_secours_du_chat(monkeypatch, tmp_path, reglage, secours):
+    import openai
+
+    import agent.llm
+
+    monkeypatch.setattr(agent.llm, "ENV_PATH", tmp_path / ".env")
+    monkeypatch.setattr(openai, "OpenAI", Mock())
+    monkeypatch.setenv("GROQ_API_KEY", "cle-fictive")
+    for var in ("PHARMAVIGIL_FOURNISSEUR", "PHARMAVIGIL_MODELE", "PHARMAVIGIL_MODELE_SECOURS"):
+        monkeypatch.delenv(var, raising=False)
+    if reglage:
+        monkeypatch.setenv("PHARMAVIGIL_MODELE_SECOURS", reglage)
+    llm = agent.llm.creer_llm_chat()
+    if secours:
+        assert (llm.principal.modele, llm.secours.modele) == ("openai/gpt-oss-120b", secours)
+    else:
+        assert llm.modele == "openai/gpt-oss-120b"

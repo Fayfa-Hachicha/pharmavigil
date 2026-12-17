@@ -73,7 +73,9 @@ python -m agent.graph "..." --retriever dense      # Qdrant (docker compose up -
 python -m agent.graph "Puis-je prendre de l'ibuprofène avec de la warfarine ?" --json
 ```
 
-LLM : Groq (`openai/gpt-oss-120b` par défaut, `PHARMAVIGIL_MODELE` pour changer).
+LLM : Groq (`openai/gpt-oss-120b` par défaut, `PHARMAVIGIL_MODELE` pour changer). Dans le chat, quand son quota est épuisé, `openai/gpt-oss-20b`
+prend le relais jusqu'au délai annoncé par Groq (`PHARMAVIGIL_MODELE_SECOURS`, « aucun » pour le désactiver). Les benchmarks
+n'utilisent qu'un seul modèle.
 Le fichier `.env` à la racine est chargé automatiquement ; ses valeurs non vides passent avant les variables
 exportées dans le terminal (un ancien `export GROQ_API_KEY=...` ne masque donc pas la clé du projet).
 Autres fournisseurs : `--llm meta` (`MODEL_API_KEY`, Meta Model API) ou `--llm xai` (`XAI_API_KEY`, Grok).
