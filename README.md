@@ -54,7 +54,6 @@ Les deux derniers appellent le LLM et consomment son quota.
 
 ## Documentation
 
-Rapport : sections dans [`report/`](report/), assemblées en PDF par `./report/construire_pdf.sh` (pandoc et Chrome).
 
 Détails : [`docs/api.md`](docs/api.md) (API, effets indésirables, frontend), [`docs/mcp.md`](docs/mcp.md),
 [`docs/agent.md`](docs/agent.md), [`docs/demo_anas.md`](docs/demo_anas.md) (démo : effets indésirables, MCP, benchmarks). Tests et lint : `pytest` et `ruff check .`.
