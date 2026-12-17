@@ -21,9 +21,15 @@ du fournisseur s'applique (medium). L'agent utilise EFFORT_AGENT.
 
 PHARMAVIGIL_MODELE remplace le modèle par défaut (ex. « muse-ember-1.0 », moins cher). Les clés sont lues
 dans le .env à la racine du projet, jamais commité.
+
+Le chat utilise `creer_llm_chat` : quand le quota du modèle principal est épuisé, un modèle de secours du même
+fournisseur, qui a son propre quota, prend le relais (PHARMAVIGIL_MODELE_SECOURS, « aucun » pour le désactiver). Les
+benchmarks gardent un seul modèle, pour que leurs mesures restent comparables.
 """
 import copy
+import logging
 import os
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol, TypeVar
@@ -34,10 +40,17 @@ T = TypeVar("T", bound=BaseModel)
 ENV_PATH = Path(__file__).resolve().parents[1] / ".env"
 
 EFFORT_AGENT = "low"
+journal = logging.getLogger("pharmavigil.agent")
 
 
 class ErreurLLM(RuntimeError):
-    """Le LLM n'a pas pu répondre (refus, réponse tronquée, erreur d'API) : l'agent s'abstient."""
+    """Le LLM n'a pas pu répondre (refus, réponse tronquée, erreur d'API) : l'agent s'abstient.
+
+    `attente` : secondes avant un nouvel essai quand le modèle est saturé (quota, panne du service), sinon None."""
+
+    def __init__(self, message: str, attente: float | None = None):
+        super().__init__(message)
+        self.attente = attente
 
 
 class LLM(Protocol):
@@ -58,12 +71,13 @@ class Fournisseur:
     modele_par_defaut: str
     parametre_max: str = "max_completion_tokens"   # max_tokens est un alias déprécié chez Meta
     max_retries: int = 2                           # relances du client openai (429, 5xx), avec attente
+    modele_secours: str | None = None              # chat seulement : quota distinct de celui du modèle principal
 
 
 FOURNISSEURS = {
     "meta": Fournisseur("Meta Model API", "MODEL_API_KEY", "https://api.meta.ai/v1", "muse-spark-1.3"),
     "groq": Fournisseur("Groq", "GROQ_API_KEY", "https://api.groq.com/openai/v1", "openai/gpt-oss-120b",
-                        max_retries=6),
+                        max_retries=6, modele_secours="openai/gpt-oss-20b"),
     "xai": Fournisseur("Grok (xAI)", "XAI_API_KEY", "https://api.x.ai/v1", "grok-4.7", parametre_max="max_tokens"),
 }
 
@@ -88,10 +102,25 @@ def schema_strict(schema: type[BaseModel]) -> dict:
     return resultat
 
 
+ATTENTE_PAR_DEFAUT = 60.0
+
+
+def _attente(erreur: Exception) -> float | None:
+    """Délai annoncé par le fournisseur (en-tête retry-after) après un 429 ou une panne (5xx)."""
+    statut = getattr(erreur, "status_code", None)
+    if statut != 429 and not (statut and statut >= 500):
+        return None
+    try:
+        return float(erreur.response.headers["retry-after"])
+    except (KeyError, ValueError):
+        return ATTENTE_PAR_DEFAUT
+
+
 class LLMCompatibleOpenAI:
     effort: str | None = None
 
-    def __init__(self, fournisseur: str | None = None, modele: str | None = None, effort: str | None = None):
+    def __init__(self, fournisseur: str | None = None, modele: str | None = None, effort: str | None = None,
+                 relances: int | None = None):
         import openai
         from dotenv import dotenv_values
 
@@ -109,7 +138,7 @@ class LLMCompatibleOpenAI:
             raise ErreurLLM(f"Ajoutez {self.fournisseur.variable_cle} dans le fichier .env à la racine du projet.")
         self._openai = openai
         self.client = openai.OpenAI(api_key=cle, base_url=self.fournisseur.base_url, timeout=120.0,
-                                    max_retries=self.fournisseur.max_retries)
+                                    max_retries=self.fournisseur.max_retries if relances is None else relances)
         self.modele = modele or os.environ.get("PHARMAVIGIL_MODELE") or self.fournisseur.modele_par_defaut
         self.effort = effort
 
@@ -138,7 +167,7 @@ class LLMCompatibleOpenAI:
             # Ne pas exposer le contenu de la requête ni la clé dans le message d'erreur.
             statut = getattr(e, "status_code", None)
             raise ErreurLLM(f"{nom} : requête rejetée ou service indisponible"
-                            + (f" (HTTP {statut})" if statut else "") + ".") from e
+                            + (f" (HTTP {statut})" if statut else "") + ".", attente=_attente(e)) from e
         if not reponse.choices:
             raise ErreurLLM(f"{nom} : réponse absente.")
         choix = reponse.choices[0]
@@ -163,6 +192,41 @@ class LLMCompatibleOpenAI:
 
     def rediger(self, systeme: str, message: str) -> str:
         return self._demander(systeme, message, 8000)
+
+
+class LLMAvecSecours:
+    """Passe au modèle de secours quand le principal est saturé, puis revient au principal après le délai annoncé.
+    Les autres erreurs (clé refusée, réponse inutilisable) ne changent pas de modèle."""
+
+    def __init__(self, principal: LLM, secours: LLM, horloge=time.monotonic):
+        self.principal, self.secours, self._horloge = principal, secours, horloge
+        self._reprise = 0.0
+
+    def _appeler(self, methode: str, *args):
+        if self._horloge() >= self._reprise:
+            try:
+                return getattr(self.principal, methode)(*args)
+            except ErreurLLM as e:
+                if e.attente is None:
+                    raise
+                self._reprise = self._horloge() + e.attente
+                journal.warning("modèle principal saturé, modèle de secours pendant %.0f s", e.attente)
+        return getattr(self.secours, methode)(*args)
+
+    def structurer(self, systeme: str, message: str, schema: type[T]) -> T:
+        return self._appeler("structurer", systeme, message, schema)
+
+    def rediger(self, systeme: str, message: str) -> str:
+        return self._appeler("rediger", systeme, message)
+
+
+def creer_llm_chat() -> LLM:
+    """LLM du chat : modèle principal sans relance, pour passer tout de suite au secours s'il est saturé."""
+    principal = LLMCompatibleOpenAI(effort=EFFORT_AGENT, relances=0)      # lit aussi le .env
+    nom = os.environ.get("PHARMAVIGIL_MODELE_SECOURS") or principal.fournisseur.modele_secours
+    if not nom or nom.strip().lower() == "aucun" or nom == principal.modele:
+        return LLMCompatibleOpenAI(effort=EFFORT_AGENT)
+    return LLMAvecSecours(principal, LLMCompatibleOpenAI(modele=nom, effort=EFFORT_AGENT))
 
 
 class GrokLLM(LLMCompatibleOpenAI):

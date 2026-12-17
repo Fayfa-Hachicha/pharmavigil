@@ -119,7 +119,7 @@ class Services:
         with self._verrou:
             if self._graphe is None:
                 from agent.graph import construire_graphe
-                from agent.llm import EFFORT_AGENT, LLMCompatibleOpenAI
+                from agent.llm import creer_llm_chat
                 from mcp_server.server import etat
                 from rag.marques import marques_du_corpus
                 retriever = self._retriever_agent(etat)
@@ -128,7 +128,7 @@ class Services:
                     lambda a, b: check_interaction(self.payloads(), a, b))
                 outil_effets = getattr(retriever, "extract_side_effects", None) or (
                     lambda molecule: extract_side_effects(self.payloads(), molecule))
-                self._graphe = construire_graphe(LLMCompatibleOpenAI(effort=EFFORT_AGENT), retriever,
+                self._graphe = construire_graphe(creer_llm_chat(), retriever,
                                                  outil_interaction=outil, outil_effets=outil_effets,
                                                  marques=marques_du_corpus(self.payloads()))
         return self._graphe

@@ -103,7 +103,8 @@ function LigneCitee({ texte, sources, active, surCitation }: PropsTexte) {
 function TexteCite(props: PropsTexte) {
   return (
     <div className="max-w-[68ch] space-y-4 text-base sm:text-[17px] leading-[1.7]">
-      {decouperBlocs(props.texte).map((b, i) =>
+      {/* le LLM met parfois des espaces fines (« 50 kg »), presque invisibles dans la police de l'interface */}
+      {decouperBlocs(props.texte.replace(/[\u2009\u202f]/g, "\u00a0")).map((b, i) =>
         b.type === "ul" ? (
           <ul key={i} className="list-disc space-y-2 pl-5 marker:text-framboise">
             {b.lignes.map((l, k) => (
