@@ -88,7 +88,9 @@ questions EI permettront une mesure plus juste.
 - 75 questions sur 100 sont encore en **brouillon** ; les 50 IG sont à relire par Yosra, puis 25 à valider par un
   autre membre. Leurs `reference_answer` sont des propositions de l'assistant IA Claude, à relire avec
   [`relecture_IG.md`](../eval/gold/relecture_IG.md) ; celles des 50 EI restent à remplir.
-- Il manque 50 questions pour atteindre le plan : 30 interactions et 20 non répondables.
+- Les 50 autres questions du plan (30 interactions, 20 non répondables) sont dans
+  `eval/gold/questions_interactions_abstention.jsonl`, à l'état de brouillon. Elles servent au benchmark de génération
+  et ne changent pas celui-ci : une question sur deux médicaments n'a pas une seule « bonne molécule ».
 - Une question pèse 0,01 de hit@5 (0,02 par type) : les petits écarts ne sont pas significatifs.
 - Modèles d'embeddings et tailles de passage : voir [`experiences_embeddings.md`](experiences_embeddings.md).
 - À ajouter : **justesse du router** (rubrique choisie par le LLM).
