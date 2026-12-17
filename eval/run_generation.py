@@ -13,6 +13,8 @@ Métriques :
 - fidelite             : part des phrases soutenues par les passages fournis, moyenne par réponse (juge) ;
 - exactitude_citations : part des phrases citées dont les passages cités soutiennent vraiment le contenu ; une
                          citation vers un passage inexistant compte comme fausse (juge + contrôle structurel) ;
+- couverture_citations : part des phrases qui portent une citation (sans LLM) ; les phrases sans citation n'entrent pas
+                         dans exactitude_citations ;
 - pertinence           : la réponse traite-t-elle la question ? 0, 0,5 ou 1 (juge), questions répondables ;
 - accord_reference     : accord avec `reference_answer`, quand elle existe, 0, 0,5 ou 1 (juge) ;
 - niveau_exact         : niveau officiel du thésaurus présent dans la réponse (interactions, sans LLM) ;
@@ -32,6 +34,7 @@ import csv
 import functools
 import json
 import random
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -121,6 +124,7 @@ def echantillon(questions: list[dict], n: int, graine: int = 0) -> list[dict]:
 def repondre_naif(llm, retriever, question: str) -> dict:
     passages = limiter(retriever.rechercher(question, k=K_NAIF))
     texte = llm.rediger(NAIF, f"Passages :\n\n{formater_passages(passages)}\n\nQuestion : {question}")
+    texte = re.sub(r"【(\d+)[^】]*】", r"[\1]", texte)         # gpt-oss écrit parfois ses citations 【1】
     absent = ABSENT.rstrip(".").lower() in texte.lower() and not numeros_cites(texte)
     return {"reponse": texte, "passages_retenus": passages, "abstention": "information_absente" if absent else None}
 
@@ -167,7 +171,7 @@ def noter(juge, question: dict, etat: dict) -> dict:
                        "citation_correcte": bool(cites) and existe and avis[i].citation_correcte})
     citees = [x for x in lignes if x["cites"]]
     notes = {"fidelite": sum(x["soutenue"] for x in lignes) / len(lignes),
-             "phrases_citees": len(citees), "citations_correctes": sum(x["citation_correcte"] for x in citees)}
+             "phrases": len(lignes), "phrases_citees": len(citees), "citations_correctes": sum(x["citation_correcte"] for x in citees)}
     if question["answerable"]:
         notes["pertinence"] = min(max(jugement.pertinence, 0), 2) / 2
         if question.get("reference_answer"):
@@ -210,6 +214,8 @@ def resumer(details: list[dict]) -> dict[str, float]:
     moyenne_des_notes("fidelite")
     ajouter("exactitude_citations", sum(d["notes"].get("citations_correctes", 0) for d in details),
             sum(d["notes"].get("phrases_citees", 0) for d in details))
+    ajouter("couverture_citations", sum(d["notes"].get("phrases_citees", 0) for d in details),
+            sum(d["notes"].get("phrases", 0) for d in details))
     for nom in ("pertinence", "accord_reference", "niveau_exact"):
         moyenne_des_notes(nom)
     abstentions = [d for d in details if d["abstention"]]

@@ -49,7 +49,7 @@ def etat(reponse, abstention=None):
 def test_noter():
     reponse = "La dose est de 1 g par prise [1]. Le maximum est 3 g par jour [2]. Il se prend le soir [9]. Rien de plus ici."
     r = noter(Juge((True, True), (True, False), (True, True), (False, True)), Q, etat(reponse))
-    assert r["notes"] == {"fidelite": 0.75, "phrases_citees": 3, "citations_correctes": 1,     # [9] n'existe pas
+    assert r["notes"] == {"fidelite": 0.75, "phrases": 4, "phrases_citees": 3, "citations_correctes": 1,     # [9] n'existe pas
                           "pertinence": 1.0, "accord_reference": 0.5}
 
 
@@ -87,6 +87,7 @@ def test_rag_naif():
 
     assert repondre_naif(LLM(ABSENT), Retriever(), "?")["abstention"] == "information_absente"
     assert repondre_naif(LLM("La dose est de 1 g [1]."), Retriever(), "?")["abstention"] is None
+    assert repondre_naif(LLM("La dose est de 1 g【1†L3】."), Retriever(), "?")["reponse"] == "La dose est de 1 g[1]."
     # une réponse citée qui signale un manque reste une réponse
     assert repondre_naif(LLM(f"La dose est de 1 g [1]. {ABSENT}"), Retriever(), "?")["abstention"] is None
 
@@ -106,9 +107,10 @@ def mesure(answerable, abstention=None, **notes):
 
 
 def test_resumer():
-    m = resumer([mesure(True, fidelite=1.0, phrases_citees=3, citations_correctes=3), mesure(True, "aucun_passage"),
-                 mesure(False, fidelite=0.5, phrases_citees=1, citations_correctes=0), mesure(False, "hors_sujet")])
+    m = resumer([mesure(True, fidelite=1.0, phrases=4, phrases_citees=3, citations_correctes=3), mesure(True, "aucun_passage"),
+                 mesure(False, fidelite=0.5, phrases=1, phrases_citees=1, citations_correctes=0), mesure(False, "hors_sujet")])
     assert m["fidelite"] == 0.75 and m["exactitude_citations"] == 0.75
+    assert m["couverture_citations"] == 0.8
     assert m["abstention_precision"] == m["abstention_rappel"] == m["fausses_abstentions"] == 0.5
     assert "pertinence" not in m and "niveau_exact" not in m
     sans_impossible = resumer([mesure(True, fidelite=1.0)])
