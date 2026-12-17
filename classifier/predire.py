@@ -6,8 +6,9 @@ Utilisé par extract_side_effects (outil MCP et API) :
     gravites = graduer(effets, classifieur)             # [(gravité, "regles" | "classifieur"), …]
 
 Quel modèle est accepté : classifier/model/ doit contenir metriques.json avec `etiquettes` = « gravite »
-(annotation humaine) ou « gravite_claude » (annotation par l'assistant IA Claude, documentée dans
-docs/classifier.md, en attendant la relecture humaine). Un modèle d'essai entraîné sur les suggestions du LLM
+(annotation humaine) ou « gravite_llm_ref » (annotation automatique par un modèle de langage, documentée
+dans docs/classifier.md, en attendant la relecture humaine). Un modèle entraîné avant le renommage de cette
+colonne (ancien nom dans ANCIENS_NOMS) reste accepté. Un modèle d'essai entraîné sur les suggestions du LLM
 (`--etiquettes gravite_llm`) est refusé, sauf avec PHARMAVIGIL_CLASSIFIEUR=essai. PHARMAVIGIL_CLASSIFIEUR=0
 désactive le modèle ; PHARMAVIGIL_CLASSIFIEUR_DOSSIER change le dossier.
 
@@ -27,6 +28,9 @@ from classifier.regles import Gravite, gravite_par_regles
 DOSSIER = Path(__file__).resolve().parent / "model"
 # [{"effet": …, "classe_organe": …}, …] -> une classe par effet
 Predicteur = Callable[[list[dict]], list[str]]
+ETIQUETTES_REFERENCE = ("gravite", "gravite_llm_ref")
+# ancien nom de la colonne de référence -> nom actuel : metriques.json d'un modèle déjà entraîné garde l'ancien
+ANCIENS_NOMS = {"gravite_claude": "gravite_llm_ref"}
 
 
 def modele_utilisable(dossier: Path = DOSSIER, mode: str | None = None) -> bool:
@@ -40,7 +44,8 @@ def modele_utilisable(dossier: Path = DOSSIER, mode: str | None = None) -> bool:
         etiquettes = json.loads(fiche.read_text(encoding="utf-8")).get("meta", {}).get("etiquettes")
     except (OSError, ValueError):
         return False
-    return etiquettes in ("gravite", "gravite_claude") or (mode == "essai" and etiquettes == "gravite_llm")
+    etiquettes = ANCIENS_NOMS.get(etiquettes, etiquettes)
+    return etiquettes in ETIQUETTES_REFERENCE or (mode == "essai" and etiquettes == "gravite_llm")
 
 
 @lru_cache(maxsize=1)

@@ -1,8 +1,9 @@
 # Classifieur de gravité des effets indésirables
 
 Code : `classifier/` (`regles.py`, `dataset.py`, `preannoter.py`, `train.py`, `metriques.py`).
-Plan : section 9 (fine-tuning optionnel). **État au 20/11/2026 : les 1 500 lignes sont annotées par
-l'assistant IA Claude (colonne `gravite_claude`, méthode ci-dessous), le modèle est entraîné sur ces
+Plan : section 9 (fine-tuning optionnel). **État au 20/11/2026 : les 1 500 lignes sont annotées
+automatiquement par un modèle de langage, l'« annotateur automatique » (colonne `gravite_llm_ref`, méthode
+ci-dessous), le modèle est entraîné sur ces
 étiquettes et utilisé par l'application. La relecture humaine (colonne `gravite`) reste à faire : elle
 remplacera ces étiquettes comme référence.**
 
@@ -30,8 +31,8 @@ information de la notice : l'interface le dit.
 | `id`, `effet`, `classe_organe`, `frequence`, `molecule` | le libellé et son contexte dans la notice |
 | `gravite_regles` | règles de mots-clés (`classifier/regles.py`) ; « non classé » quand aucune règle ne s'applique |
 | `gravite_llm` | suggestion du LLM (`classifier/preannoter.py`) : grave / modéré / bénin / écarter |
-| `gravite_claude_1er_passage` | annotation de Claude **à l'aveugle** (sans voir les règles ni le LLM) |
-| `gravite_claude` | même annotation après arbitrage des désaccords sur « grave » (34 lignes relevées) |
+| `gravite_llm_ref_1er_passage` | annotation automatique **à l'aveugle** (sans voir les règles ni le LLM) |
+| `gravite_llm_ref` | même annotation après arbitrage des désaccords sur « grave » (34 lignes relevées) |
 | `gravite` | **à remplir à la main** : grave / modéré / bénin, ou « écarter » |
 | `annotateur` | qui relit la ligne |
 
@@ -105,50 +106,50 @@ Ces scores mesurent l'accord avec le LLM, pas la qualité réelle : ils ne sont 
 modèle apprend (il dépasse les règles) et ont servi à fixer les valeurs par défaut : avec 10 époques le F1
 de validation plafonne à partir de la 5e, d'où 6 époques et un taux de 5e-5.
 
-## Annotation par Claude (20/11/2026)
+## Annotation automatique par un modèle de langage (20/11/2026)
 
 L'annotation manuelle prévue (trois lots de 500, un par membre) n'avait pas commencé. Pour pouvoir entraîner
-et évaluer le modèle final, les 1 500 lignes ont été annotées par l'assistant IA **Claude** (Anthropic), à la
-demande d'Anas. Ce n'est **pas** une annotation humaine, et les documents du projet ne la présentent jamais
+et évaluer le modèle final, les 1 500 lignes ont fait l'objet d'une **annotation automatique par un modèle de langage**
+(l'« annotateur automatique »), à la demande d'Anas. Ce n'est **pas** une annotation humaine, et les documents du projet ne la présentent jamais
 comme telle.
 
 **Méthode.**
 
-1. *Passage à l'aveugle* : Claude a lu les lignes par lots de 150 en ne voyant que le libellé et la classe
+1. *Passage à l'aveugle* : l'annotateur automatique a lu les lignes par lots de 150 en ne voyant que le libellé et la classe
    d'organe (ni `gravite_regles`, ni `gravite_llm`), et a appliqué le guide ci-dessus (définitions des trois
    classes, « écarter » pour les fragments, la classe la plus grave en cas d'hésitation). Résultat dans
-   `gravite_claude_1er_passage`.
+   `gravite_llm_ref_1er_passage`.
 2. *Mesure d'accord* avec l'autre annotateur automatique indépendant (le LLM `gpt-oss-120b`) : 75,5 %
    d'accord brut, **kappa de Cohen 0,66** sur les 4 classes (0,61 sur les 1 280 lignes que ni l'un ni
-   l'autre n'écarte). Les deux s'accordent sur 179 des lignes à écarter (Claude 195, LLM 204).
-3. *Arbitrage* des désaccords qui touchent « grave » (l'erreur la plus coûteuse) : Claude a relu les 117
+   l'autre n'écarte). Les deux s'accordent sur 179 des lignes à écarter (annotateur automatique 195, LLM 204).
+3. *Arbitrage* des désaccords qui touchent « grave » (l'erreur la plus coûteuse) : l'annotateur automatique a relu les 117
    lignes « modéré » pour lui et « grave » pour le LLM, et en a passé **34** en « grave » en appliquant la
    définition du guide (effet qui impose en général l'arrêt du traitement ou expose à un risque vital) :
    ulcères digestifs, hémorragies (les « saignements » de faible abondance restent « modéré »), ictères
    d'origine médicamenteuse, troubles de conduction auriculo-ventriculaire, pneumonies, délire,
    hyperammoniémie, atrophie surrénalienne, diarrhée persistante sévère. Les anomalies biologiques,
    l'hypotension et la confusion restent « modéré », comme le dit le guide. Les 43 lignes « grave » pour
-   Claude et non pour le LLM ont été gardées (par exemple « Névrite optique », « Rupture des tendons »,
-   « Syncope », « Pemphigoïde bulleuse »). Résultat dans `gravite_claude` : accord avec le LLM 77,1 %,
+   l'annotateur automatique et non pour le LLM ont été gardées (par exemple « Névrite optique », « Rupture des tendons »,
+   « Syncope », « Pemphigoïde bulleuse »). Résultat dans `gravite_llm_ref` : accord avec le LLM 77,1 %,
    kappa 0,68.
 
 | Étiquettes | grave | modéré | bénin | écarter |
 |---|---|---|---|---|
-| Claude, passage à l'aveugle | 388 | 570 | 347 | 195 |
-| **Claude, après arbitrage (`gravite_claude`)** | **422** | **536** | **347** | **195** |
+| Annotateur automatique, passage à l'aveugle | 388 | 570 | 347 | 195 |
+| **Annotateur automatique, après arbitrage (`gravite_llm_ref`)** | **422** | **536** | **347** | **195** |
 | LLM `gpt-oss-120b` (`gravite_llm`) | 465 | 593 | 238 | 204 |
 
-Les règles de mots-clés sont d'accord avec `gravite_claude` sur 78 % des 517 lignes qu'elles classent, et
-195 des 208 effets qu'elles disent « grave » le sont aussi pour Claude (précision 0,94).
+Les règles de mots-clés sont d'accord avec `gravite_llm_ref` sur 78 % des 517 lignes qu'elles classent, et
+195 des 208 effets qu'elles disent « grave » le sont aussi pour l'annotateur automatique (précision 0,94).
 
-**Limites propres à cette annotation.** Un seul annotateur ; pas de professionnel de santé ; Claude et le
+**Limites propres à cette annotation.** Un seul annotateur ; pas de professionnel de santé ; l'annotateur automatique et le
 LLM de pré-annotation sont deux modèles de langage, qui peuvent partager des biais : leur accord n'est pas
 un accord inter-annotateurs humain. Les deux catégories les plus incertaines sont les cytopénies isolées
 (thrombopénie, neutropénie : « modéré » ici, « grave » pour le LLM) et les saignements de site mineur.
 
-## Résultats du modèle (référence = `gravite_claude`)
+## Résultats du modèle (référence = `gravite_llm_ref`)
 
-`python -m classifier.train --etiquettes gravite_claude --tokenizer data/tokenizers/distilcamembert-base`,
+`python -m classifier.train --etiquettes gravite_llm_ref --tokenizer data/tokenizers/distilcamembert-base`,
 résultat `eval/results/classifier_20261120-1047_9a7e5ec.json`. 1 305 lignes gardées (hors « écarter ») :
 913 entraînement, 197 validation, 195 test (63 grave, 80 modéré, 52 bénin). Meilleure époque : 5 (F1 macro
 de validation 0,70). 43 s sur RTX 2050.
@@ -179,13 +180,13 @@ de l'essai du 17/11 (`data/tokenizers/distilcamembert-base/`, non versionné ; t
 ## Reste à faire
 
 - Relecture humaine : remplir `gravite` (au minimum un échantillon de 150 lignes en double annotation pour
-  mesurer l'accord avec `gravite_claude`), puis `python -m classifier.train` sur la colonne `gravite`.
+  mesurer l'accord avec `gravite_llm_ref`), puis `python -m classifier.train` sur la colonne `gravite`.
 - Mettre à jour la carte du modèle avec ces chiffres.
 
 ## Utilisation par `extract_side_effects` (`classifier/predire.py`)
 
 L'outil MCP et l'API appellent `charger_classifieur()` : si `classifier/model/` contient un modèle entraîné
-sur des étiquettes de référence (`metriques.json` avec `etiquettes` = « gravite » ou « gravite_claude »), il
+sur des étiquettes de référence (`metriques.json` avec `etiquettes` = « gravite » ou « gravite_llm_ref »), il
 classe les effets et
 `gravite_methode` vaut « classifieur » ; sinon les règles s'appliquent, comme avant. Un effet que les règles
 disent « grave » reste grave quel que soit le modèle. Le modèle d'essai (étiquettes du LLM) est refusé, sauf

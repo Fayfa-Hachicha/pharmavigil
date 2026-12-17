@@ -1,7 +1,7 @@
 """Entraînement du classifieur de gravité (plan, section 9) et comparaison aux baselines.
 
     python -m classifier.train                          # étiquettes : colonne `gravite` (annotation manuelle)
-    python -m classifier.train --etiquettes gravite_claude  # annotation de Claude (en attendant la relecture humaine)
+    python -m classifier.train --etiquettes gravite_llm_ref  # annotation automatique (en attendant la relecture humaine)
     python -m classifier.train --etiquettes gravite_llm # essai du pipeline sur les suggestions du LLM
     python -m classifier.train --epoques 8 --modele almanach/camembert-bio-base
 
@@ -17,7 +17,7 @@ Comparés sur le même jeu de test : règles de mots-clés (classifier/regles.py
 `gravite_llm`), modèle fine-tuné. Métriques : F1 macro, rappel sur « grave », matrice de confusion.
 
 Sorties : classifier/model/ (poids + tokenizer + metriques.json, non versionné) et, avec les étiquettes
-de référence (`gravite` humaine, ou `gravite_claude`), eval/results/classifier_<date>_<commit>.json (+ .csv) au
+de référence (`gravite` humaine, ou `gravite_llm_ref`), eval/results/classifier_<date>_<commit>.json (+ .csv) au
 format de la page Benchmarks ; le champ meta.etiquettes dit lesquelles. Avec
 `--etiquettes gravite_llm` rien n'est écrit dans eval/results/ : le score mesure l'accord avec le LLM, pas
 la qualité du classifieur.
@@ -42,7 +42,7 @@ RESULTATS = RACINE / "eval" / "results"
 MODELE_BASE = "cmarkea/distilcamembert-base"
 MAX_TOKENS = 64
 # colonnes d'étiquettes qui servent de référence (écrites dans eval/results/, modèle accepté par predire.py)
-ETIQUETTES_REFERENCE = ("gravite", "gravite_claude")
+ETIQUETTES_REFERENCE = ("gravite", "gravite_llm_ref")
 
 
 def exemples_etiquetes(lignes: list[dict], colonne: str = "gravite") -> list[dict]:
@@ -219,7 +219,7 @@ def main() -> None:
     exemples = exemples_etiquetes(lire(args.donnees), args.etiquettes)
     if len(exemples) < 30:
         raise SystemExit(f"{len(exemples)} lignes étiquetées dans la colonne « {args.etiquettes} » de "
-                         f"{args.donnees.name} : annoter d'abord (ou --etiquettes gravite_claude / gravite_llm)")
+                         f"{args.donnees.name} : annoter d'abord (ou --etiquettes gravite_llm_ref / gravite_llm)")
     train, val, test = decouper(exemples, args.graine)
     print(f"{len(exemples)} exemples ({dict(Counter(ex['etiquette'] for ex in exemples))}) : "
           f"{len(train)} entraînement, {len(val)} validation, {len(test)} test")

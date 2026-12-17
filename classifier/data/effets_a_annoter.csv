@@ -1,4 +1,4 @@
-﻿id,effet,classe_organe,frequence,molecule,gravite_regles,gravite_llm,gravite_claude_1er_passage,gravite_claude,gravite,annotateur
+﻿id,effet,classe_organe,frequence,molecule,gravite_regles,gravite_llm,gravite_llm_ref_1er_passage,gravite_llm_ref,gravite,annotateur
 G-0001,Sécrétion sanglante,,rare,DABIGATRAN,non classé,grave,modéré,modéré,,yosra
 G-0002,Encéphalopathie,,non précisée,METRONIDAZOLE,non classé,grave,grave,grave,,fayfa
 G-0003,Uvéite,Affections oculaires,très rare,SULFAMETHOXAZOLE,non classé,grave,modéré,modéré,,anas
