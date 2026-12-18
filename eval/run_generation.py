@@ -298,6 +298,10 @@ def assembler(questions: list[dict], faites: dict, configs: list[str]) -> dict:
     return resultats
 
 
+# Paramètres du run recopiés sur chaque ligne du CSV, pour qu'il reste lisible sans le JSON.
+COLONNES_CONTEXTE = ("fournisseur", "modele", "juge", "retriever", "mode", "nb_questions", "commit")
+
+
 def enregistrer(resultats: dict, meta: dict, dossier: Path = RESULTATS, nom: str | None = None) -> Path:
     """JSON + CSV dans `dossier`. `nom` fixe le nom des fichiers (réécrits à chaque sauvegarde d'un même run) ;
     sinon generation_<date>_<commit>. Écriture dans un fichier temporaire puis remplacement : un arrêt brutal
@@ -314,12 +318,14 @@ def enregistrer(resultats: dict, meta: dict, dossier: Path = RESULTATS, nom: str
     ecrire(base.with_suffix(".json"),
            lambda f: json.dump({"meta": meta, "configs": resultats}, f, ensure_ascii=False, indent=2))
     colonnes = list(dict.fromkeys(c for r in resultats.values() for c in r["moyennes"]))
+    contexte = [c for c in COLONNES_CONTEXTE if c in meta]
 
     def remplir_csv(f) -> None:
         ecrivain = csv.writer(f)
-        ecrivain.writerow(["configuration", *colonnes])
+        ecrivain.writerow(["configuration", *colonnes, *contexte])
         for config, r in resultats.items():
-            ecrivain.writerow([config, *(round(r["moyennes"][c], 6) if c in r["moyennes"] else "" for c in colonnes)])
+            ecrivain.writerow([config, *(round(r["moyennes"][c], 6) if c in r["moyennes"] else "" for c in colonnes),
+                               *(meta[c] for c in contexte)])
 
     ecrire(base.with_suffix(".csv"), remplir_csv)
     return base.with_suffix(".json")

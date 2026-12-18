@@ -223,6 +223,14 @@ def test_resultats_a_nom_fixe_reecrits(tmp_path):
     assert sorted(p.name for p in tmp_path.iterdir()) == ["generation_essai.csv", "generation_essai.json"]
 
 
+def test_csv_avec_la_config_et_le_commit(tmp_path):
+    r = {"agent": {"moyennes": {"fidelite": 0.5}, "details": []}}
+    meta = {"commit": "abc", "modele": "m", "juge": "m", "nb_questions": 3, "date": "2026-12-18"}
+    chemin = enregistrer(r, meta, tmp_path, nom="generation_essai")
+    lignes = chemin.with_suffix(".csv").read_text(encoding="utf-8").splitlines()
+    assert lignes == ["configuration,fidelite,modele,juge,nb_questions,commit", "agent,0.5,m,m,3,abc"]
+
+
 def test_jeu_de_100_questions():
     from eval.construire_benchmark_100 import construire
 
