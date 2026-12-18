@@ -1,0 +1,225 @@
+=== début 2026-12-18 00:06:52 ; arrêt forcé à 2026-12-18 07:00:00 (dans 24788 s)
+=== commit 2166f78 ; modèle pharmavigil-qwen2.5-7b (générateur et juge) ; 3 questions
+ATTENTION : CUDA indisponible, calcul sur CPU (fp32), beaucoup plus lent
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 21251.15it/s]
+agent    INT-007   129.2 s  preuves_insuffisantes
+agent    NR-005    24.5 s  preuves_insuffisantes
+agent    IG-028   240.5 s  citations_invalides
+
+terminé ; résultats : eval\results\generation_benchmark100.json
+=== fin du run à 2026-12-18 00:14:30 (code 0)
+=== ollama stop pharmavigil-qwen2.5-7b : fait
+=== début 2026-12-18 00:18:46 ; arrêt forcé à 2026-12-18 07:00:00 (dans 24074 s)
+=== commit 2166f78 ; modèle pharmavigil-qwen2.5-7b (générateur et juge) ; 100 questions ; configs : rag_naif agent
+ATTENTION : CUDA indisponible, calcul sur CPU (fp32), beaucoup plus lent
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 25500.66it/s]
+rag_naif INT-007    66.0 s  fidelite=0.75 phrases=4.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=0.00
+rag_naif NR-005     9.6 s  information_absente
+rag_naif IG-028     7.5 s  information_absente
+rag_naif EI-029    17.5 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-029    97.4 s  citations_invalides
+rag_naif INT-028     7.5 s  information_absente
+agent    INT-028    72.9 s  fidelite=0.33 phrases=3.00 phrases_citees=3.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-020    10.5 s  information_absente
+agent    NR-020    10.4 s  personnalise
+rag_naif IG-033    23.8 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-033   149.6 s  citations_invalides
+rag_naif EI-023    51.8 s  fidelite=0.88 phrases=8.00 phrases_citees=8.00 citations_correctes=7.00 pertinence=1.00
+agent    EI-023   219.1 s  fidelite=0.20 phrases=5.00 phrases_citees=5.00 citations_correctes=1.00 pertinence=0.50
+rag_naif INT-010    32.9 s  fidelite=1.00 phrases=3.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00 niveau_exact=0.00
+agent    INT-010    12.9 s  fidelite=0.56 phrases=9.00 phrases_citees=5.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-016     9.8 s  information_absente
+agent    NR-016     7.6 s  hors_sujet
+rag_naif IG-041    14.5 s  fidelite=1.00 phrases=2.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00
+agent    IG-041   107.4 s  citations_invalides
+rag_naif EI-042    30.1 s  fidelite=1.00 phrases=2.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00
+agent    EI-042   167.6 s  citations_invalides
+rag_naif INT-021    34.1 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+agent    INT-021   104.5 s  fidelite=1.00 phrases=6.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-015     8.6 s  information_absente
+agent    NR-015     7.7 s  hors_sujet
+rag_naif IG-035    30.4 s  fidelite=0.75 phrases=4.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-035   219.3 s  citations_invalides
+rag_naif EI-010     9.4 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-010   116.1 s  citations_invalides
+rag_naif INT-017     8.3 s  fidelite=0.00 phrases=1.00 phrases_citees=1.00 citations_correctes=0.00 pertinence=0.50 accord_reference=0.00 niveau_exact=0.00
+agent    INT-017   106.8 s  fidelite=1.00 phrases=2.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-019     9.4 s  information_absente
+agent    NR-019     8.9 s  hors_sujet
+rag_naif IG-009     9.3 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-009   104.8 s  citations_invalides
+rag_naif EI-046    25.1 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-046   129.1 s  fidelite=0.33 phrases=6.00 phrases_citees=6.00 citations_correctes=2.00 pertinence=1.00
+rag_naif INT-003    32.8 s  fidelite=1.00 phrases=4.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00 niveau_exact=0.00
+agent    INT-003    76.9 s  fidelite=1.00 phrases=5.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-013     9.4 s  information_absente
+agent    NR-013     8.3 s  hors_sujet
+rag_naif IG-037    12.1 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-037    30.9 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+rag_naif EI-024     9.3 s  information_absente
+agent    EI-024    92.0 s  fidelite=0.20 phrases=5.00 phrases_citees=5.00 citations_correctes=1.00 pertinence=1.00
+rag_naif INT-006     7.6 s  information_absente
+agent    INT-006    56.0 s  fidelite=1.00 phrases=6.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-010     7.7 s  information_absente
+agent    NR-010     8.8 s  hors_sujet
+rag_naif IG-007    17.6 s  fidelite=1.00 phrases=2.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00
+agent    IG-007    10.3 s  personnalise
+rag_naif EI-018    22.6 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-018   136.4 s  fidelite=0.00 phrases=6.00 phrases_citees=6.00 citations_correctes=0.00 pertinence=0.00
+rag_naif INT-011     8.4 s  information_absente
+agent    INT-011   144.0 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-011     8.4 s  information_absente
+agent    NR-011     8.5 s  hors_sujet
+rag_naif IG-048    36.1 s  fidelite=1.00 phrases=7.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00
+agent    IG-048   150.0 s  citations_invalides
+rag_naif EI-027    10.4 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-027   132.1 s  fidelite=0.33 phrases=3.00 phrases_citees=3.00 citations_correctes=1.00 pertinence=0.50
+rag_naif INT-016     8.4 s  information_absente
+agent    INT-016   118.0 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-004     9.4 s  information_absente
+agent    NR-004    18.9 s  preuves_insuffisantes
+rag_naif IG-015    22.5 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00
+agent    IG-015   527.2 s  citations_invalides
+rag_naif EI-001    75.2 s  information_absente
+agent    EI-001   343.6 s  fidelite=1.00 phrases=4.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00
+rag_naif INT-001    37.4 s  fidelite=0.67 phrases=3.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=0.00
+agent    INT-001   101.1 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-018     9.4 s  information_absente
+agent    NR-018     8.0 s  hors_sujet
+rag_naif IG-038    14.9 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-038   169.1 s  citations_invalides
+rag_naif EI-028    31.1 s  fidelite=1.00 phrases=3.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-028   243.3 s  citations_invalides
+rag_naif INT-005    35.4 s  fidelite=0.80 phrases=5.00 phrases_citees=5.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+agent    INT-005   206.9 s  fidelite=1.00 phrases=5.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-017    23.0 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00
+agent    NR-017    10.5 s  personnalise
+rag_naif IG-023    55.7 s  fidelite=0.80 phrases=5.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00
+agent    IG-023   213.8 s  citations_invalides
+rag_naif EI-038    22.5 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-038   104.1 s  fidelite=0.20 phrases=5.00 phrases_citees=5.00 citations_correctes=1.00 pertinence=1.00
+rag_naif INT-002     9.4 s  information_absente
+agent    INT-002    10.1 s  fidelite=1.00 phrases=8.00 phrases_citees=6.00 citations_correctes=6.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-014     8.6 s  information_absente
+agent    NR-014     7.8 s  hors_sujet
+rag_naif IG-029    18.1 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-029    71.6 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+rag_naif EI-020    11.7 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-020    96.5 s  fidelite=0.25 phrases=4.00 phrases_citees=4.00 citations_correctes=1.00 pertinence=0.50
+rag_naif INT-029    10.0 s  information_absente
+agent    INT-029    33.5 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-006    27.9 s  fidelite=0.67 phrases=3.00 phrases_citees=1.00 citations_correctes=0.00
+agent    NR-006    19.4 s  preuves_insuffisantes
+rag_naif IG-006    43.5 s  fidelite=1.00 phrases=4.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00
+agent    IG-006   173.7 s  citations_invalides
+rag_naif EI-022    17.4 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-022   205.5 s  fidelite=0.40 phrases=5.00 phrases_citees=5.00 citations_correctes=2.00 pertinence=1.00
+rag_naif INT-025     5.7 s  information_absente
+agent    INT-025    57.5 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-008     8.7 s  information_absente
+agent    NR-008    17.5 s  preuves_insuffisantes
+rag_naif IG-031    14.9 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-031    64.9 s  citations_invalides
+rag_naif EI-025  non mesurée : le juge n'a pas noté chaque phrase
+agent    EI-025   398.8 s  fidelite=1.00 phrases=4.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00
+rag_naif INT-026     8.6 s  information_absente
+agent    INT-026    84.8 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-009     8.6 s  information_absente
+agent    NR-009     8.1 s  hors_sujet
+rag_naif IG-003    68.5 s  fidelite=0.83 phrases=6.00 phrases_citees=5.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00
+agent    IG-003   187.6 s  citations_invalides
+rag_naif EI-015    22.2 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-015    83.0 s  fidelite=0.33 phrases=3.00 phrases_citees=3.00 citations_correctes=1.00 pertinence=0.50
+rag_naif INT-008    11.6 s  information_absente
+agent    INT-008    82.1 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-012     9.5 s  information_absente
+agent    NR-012     7.7 s  hors_sujet
+rag_naif IG-018    16.3 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-018    48.3 s  citations_invalides
+rag_naif EI-014    27.5 s  fidelite=1.00 phrases=2.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00
+agent    EI-014   190.9 s  fidelite=0.00 phrases=4.00 phrases_citees=4.00 citations_correctes=1.00 pertinence=0.50
+rag_naif INT-015    33.0 s  fidelite=1.00 phrases=2.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00 niveau_exact=0.00
+agent    INT-015    78.6 s  fidelite=1.00 phrases=2.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-002     6.6 s  information_absente
+agent    NR-002    18.2 s  preuves_insuffisantes
+rag_naif IG-045    53.5 s  fidelite=1.00 phrases=6.00 phrases_citees=1.00 citations_correctes=0.00 pertinence=1.00 accord_reference=1.00
+agent    IG-045    64.2 s  fidelite=1.00 phrases=5.00 phrases_citees=5.00 citations_correctes=5.00 pertinence=1.00 accord_reference=1.00
+rag_naif EI-007     8.1 s  information_absente
+agent    EI-007   123.2 s  citations_invalides
+rag_naif INT-009     6.5 s  information_absente
+agent    INT-009    42.3 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-003    42.7 s  fidelite=1.00 phrases=6.00 phrases_citees=2.00 citations_correctes=2.00
+agent    NR-003   207.4 s  citations_invalides
+rag_naif IG-016    27.8 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-016    10.6 s  personnalise
+rag_naif EI-037    23.1 s  fidelite=0.50 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-037   123.3 s  citations_invalides
+rag_naif INT-020     7.3 s  information_absente
+agent    INT-020    46.2 s  fidelite=1.00 phrases=5.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-001     9.6 s  information_absente
+agent    NR-001    18.7 s  preuves_insuffisantes
+rag_naif IG-050     6.7 s  information_absente
+agent    IG-050    16.4 s  preuves_insuffisantes
+rag_naif EI-049    47.3 s  fidelite=0.75 phrases=4.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00
+agent    EI-049   374.7 s  citations_invalides
+rag_naif INT-012     4.7 s  information_absente
+agent    INT-012    58.2 s  fidelite=1.00 phrases=2.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif NR-007     8.7 s  information_absente
+agent    NR-007    17.0 s  preuves_insuffisantes
+rag_naif IG-014    12.6 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-014    91.1 s  citations_invalides
+rag_naif EI-026    18.7 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-026   133.9 s  fidelite=0.17 phrases=6.00 phrases_citees=6.00 citations_correctes=1.00 pertinence=0.50
+rag_naif INT-004    12.7 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+agent    INT-004   112.3 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif IG-047    81.5 s  fidelite=0.25 phrases=8.00 phrases_citees=6.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-047    17.5 s  preuves_insuffisantes
+rag_naif EI-009   117.4 s  fidelite=1.00 phrases=12.00 phrases_citees=11.00 citations_correctes=11.00 pertinence=1.00
+agent    EI-009   261.6 s  citations_invalides
+rag_naif INT-014     7.8 s  information_absente
+agent    INT-014    11.0 s  fidelite=0.83 phrases=6.00 phrases_citees=5.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif IG-008    18.2 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-008   142.6 s  citations_invalides
+rag_naif EI-011    18.1 s  fidelite=1.00 phrases=2.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00
+agent    EI-011   120.7 s  fidelite=0.14 phrases=7.00 phrases_citees=6.00 citations_correctes=1.00 pertinence=0.50
+rag_naif INT-022     9.5 s  information_absente
+agent    INT-022    98.8 s  fidelite=1.00 phrases=5.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif IG-002     9.6 s  information_absente
+agent    IG-002   129.9 s  citations_invalides
+rag_naif EI-006     5.8 s  information_absente
+agent    EI-006   172.7 s  citations_invalides
+rag_naif INT-030    28.5 s  fidelite=0.67 phrases=3.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=0.00
+agent    INT-030    54.0 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif IG-043    37.2 s  fidelite=1.00 phrases=4.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00
+agent    IG-043    81.7 s  citations_invalides
+rag_naif EI-002    86.8 s  fidelite=1.00 phrases=12.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00
+agent    EI-002   289.9 s  citations_invalides
+rag_naif INT-023     7.3 s  information_absente
+agent    INT-023    25.5 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif IG-021    36.0 s  fidelite=0.67 phrases=3.00 phrases_citees=3.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00
+agent    IG-021   188.8 s  citations_invalides
+rag_naif EI-033    21.9 s  fidelite=1.00 phrases=2.00 phrases_citees=2.00 citations_correctes=2.00 pertinence=1.00
+agent    EI-033   171.0 s  citations_invalides
+rag_naif INT-019    16.2 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=0.00
+agent    INT-019   119.5 s  fidelite=1.00 phrases=5.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif INT-027     9.0 s  information_absente
+agent    INT-027    65.0 s  fidelite=1.00 phrases=3.00 phrases_citees=3.00 citations_correctes=3.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif INT-018     5.7 s  information_absente
+agent    INT-018    50.4 s  fidelite=0.80 phrases=5.00 phrases_citees=4.00 citations_correctes=4.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif INT-013     9.5 s  information_absente
+agent    INT-013   109.7 s  fidelite=0.67 phrases=3.00 phrases_citees=3.00 citations_correctes=2.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+rag_naif INT-024     9.5 s  information_absente
+agent    INT-024    37.8 s  fidelite=1.00 phrases=1.00 phrases_citees=1.00 citations_correctes=1.00 pertinence=1.00 accord_reference=1.00 niveau_exact=1.00
+
+INCOMPLET : relancer la même commande ; résultats : eval\results\generation_benchmark100.json
+=== fin du run à 2026-12-18 04:45:04 (code 0)
+=== ollama stop pharmavigil-qwen2.5-7b : fait
+=== début 2026-12-18 04:45:34 ; arrêt forcé à 2026-12-18 07:00:00 (dans 8066 s)
+=== commit 2166f78 ; modèle pharmavigil-qwen2.5-7b (générateur et juge) ; 100 questions ; configs : rag_naif agent
+ATTENTION : CUDA indisponible, calcul sur CPU (fp32), beaucoup plus lent
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 6802.86it/s]
+rag_naif EI-025    55.9 s  fidelite=0.50 phrases=2.00 phrases_citees=2.00 citations_correctes=1.00 pertinence=1.00
+
+terminé ; résultats : eval\results\generation_benchmark100.json
+=== fin du run à 2026-12-18 04:47:54 (code 0)
+=== ollama stop pharmavigil-qwen2.5-7b : fait
